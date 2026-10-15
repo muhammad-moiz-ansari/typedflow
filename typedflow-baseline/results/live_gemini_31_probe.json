@@ -1,0 +1,223 @@
+{
+  "started_at": "2026-10-15T14:13:54.513652+00:00",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "provider_metadata": {
+    "provider": "Gemini REST",
+    "model": "gemini-3.1-flash-lite"
+  },
+  "temperature": 0,
+  "seed": null,
+  "structured_output_mode": "JSON object; no full graph schema constraint",
+  "dataset_sha256": "6034e2f08e4bbe48ec3a9e496b2bb21082afcdd7e0d2dff2b056d2fd65805969",
+  "dataset_path": "data/live_tasks.json",
+  "tool_catalog": [
+    {
+      "name": "search_catalog",
+      "args": {
+        "category": "string, use laptop",
+        "max_price": "integer in PKR"
+      },
+      "returns": {
+        "items": "product array",
+        "count": "integer"
+      }
+    },
+    {
+      "name": "filter_min_ram",
+      "args": {
+        "items": "reference to upstream items array",
+        "min_ram_gb": "integer"
+      },
+      "returns": {
+        "items": "product array",
+        "count": "integer"
+      }
+    },
+    {
+      "name": "rank_items",
+      "args": {
+        "items": "reference to upstream items array",
+        "key": "price or rating or ram_gb"
+      },
+      "description": "price sorts ascending; rating and ram_gb sort descending",
+      "returns": {
+        "items": "product array"
+      }
+    },
+    {
+      "name": "summarize",
+      "args": {
+        "items": "reference to upstream items array",
+        "limit": "integer maximum products"
+      },
+      "returns": {
+        "summary": "formatted string",
+        "count": "integer"
+      }
+    }
+  ],
+  "system_prompt": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown.",
+  "cases": [
+    {
+      "task_id": "budget_two",
+      "objective": "Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.",
+      "expected_output": {
+        "summary": "StudyLite (PKR 145000, 8 GB RAM, rating 4.1); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+        "count": 2
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "generation": {
+            "request": {
+              "systemInstruction": {
+                "parts": [
+                  {
+                    "text": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                  }
+                ]
+              },
+              "contents": [
+                {
+                  "role": "user",
+                  "parts": [
+                    {
+                      "text": "{\"objective\": \"Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                    }
+                  ]
+                }
+              ],
+              "generationConfig": {
+                "temperature": 0,
+                "maxOutputTokens": 1500,
+                "responseMimeType": "application/json"
+              }
+            },
+            "response": {
+              "candidates": [
+                {
+                  "content": {
+                    "parts": [
+                      {
+                        "text": "{\n  \"id\": \"laptop_search_workflow\",\n  \"objective\": \"Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.\",\n  \"nodes\": [\n    {\n      \"id\": \"search_laptops\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"laptop\",\n        \"max_price\": 200000\n      },\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"rank_laptops\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"$search_laptops.items\",\n        \"key\": \"price\"\n      },\n      \"depends_on\": [\n        \"search_laptops\"\n      ]\n    },\n    {\n      \"id\": \"summarize_cheapest\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"$rank_laptops.items\",\n        \"limit\": 2\n      },\n      \"depends_on\": [\n        \"rank_laptops\"\n      ]\n    }\n  ],\n  \"output_node\": \"summarize_cheapest\"\n}",
+                        "thoughtSignature": "EnMKcQFpFH0TWL4m2meghwC9+HFAK/ZtsR7x94bhh+cJGDRdXV7gJ2NxIL9C93g4/P+KL55nueQDvTGtes7s4A2AqGyvhYJIhs900cJdbyLfiSPqMEg1SGJcQ65cjxIZ/QCVwp5XRoWzezpNL4BrBDDBpHtY"
+                      }
+                    ],
+                    "role": "model"
+                  },
+                  "finishReason": "STOP",
+                  "index": 0
+                }
+              ],
+              "usageMetadata": {
+                "promptTokenCount": 430,
+                "candidatesTokenCount": 291,
+                "totalTokenCount": 721,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 430
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "modelVersion": "gemini-3.1-flash-lite",
+              "responseId": "o9_QarfONcTlnsEP0cSS2Ao"
+            },
+            "text": "{\n  \"id\": \"laptop_search_workflow\",\n  \"objective\": \"Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.\",\n  \"nodes\": [\n    {\n      \"id\": \"search_laptops\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"laptop\",\n        \"max_price\": 200000\n      },\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"rank_laptops\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"$search_laptops.items\",\n        \"key\": \"price\"\n      },\n      \"depends_on\": [\n        \"search_laptops\"\n      ]\n    },\n    {\n      \"id\": \"summarize_cheapest\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"$rank_laptops.items\",\n        \"limit\": 2\n      },\n      \"depends_on\": [\n        \"rank_laptops\"\n      ]\n    }\n  ],\n  \"output_node\": \"summarize_cheapest\"\n}",
+            "tokens": {
+              "input": 430,
+              "output": 291
+            },
+            "latency_seconds": 1.9179146999995282
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": true,
+            "execution_completed": true,
+            "task_success": true,
+            "validation_issues": [],
+            "execution": {
+              "workflow_id": "laptop_search_workflow",
+              "success": true,
+              "output": {
+                "summary": "StudyLite (PKR 145000, 8 GB RAM, rating 4.1); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+                "count": 2
+              },
+              "validation_issues": [],
+              "trace": [
+                {
+                  "node_id": "search_laptops",
+                  "tool": "search_catalog",
+                  "status": "ok",
+                  "duration_ms": 0.008200000593205914,
+                  "detail": ""
+                },
+                {
+                  "node_id": "rank_laptops",
+                  "tool": "rank_items",
+                  "status": "ok",
+                  "duration_ms": 0.005899997631786391,
+                  "detail": ""
+                },
+                {
+                  "node_id": "summarize_cheapest",
+                  "tool": "summarize",
+                  "status": "ok",
+                  "duration_ms": 0.010100000508828089,
+                  "detail": ""
+                }
+              ],
+              "recovered_failures": 0,
+              "total_ms": 0.09049999789567664
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "maximum_attempts_per_task": 2,
+    "repair": "one regeneration after structural or execution failure"
+  },
+  "limitations": [
+    "Five author-designed development tasks in one synthetic domain",
+    "Single small model and one seed",
+    "Structural validator is not a complete type checker",
+    "JSON mode influences parse validity",
+    "No WorfBench evaluation, fault injection, or scientific runtime-repair comparison"
+  ],
+  "finished_at": "2026-10-15T14:13:56.433596+00:00",
+  "initial_metrics": {
+    "tasks": 1,
+    "parse_valid_count": 1,
+    "parse_valid_rate": 1.0,
+    "structural_valid_count": 1,
+    "structural_valid_rate": 1.0,
+    "execution_completed_count": 1,
+    "execution_completed_rate": 1.0,
+    "task_success_count": 1,
+    "task_success_rate": 1.0
+  },
+  "final_metrics": {
+    "tasks": 1,
+    "parse_valid_count": 1,
+    "parse_valid_rate": 1.0,
+    "structural_valid_count": 1,
+    "structural_valid_rate": 1.0,
+    "execution_completed_count": 1,
+    "execution_completed_rate": 1.0,
+    "task_success_count": 1,
+    "task_success_rate": 1.0
+  },
+  "usage": {
+    "model_calls": 1,
+    "input_tokens": 430,
+    "output_tokens": 291,
+    "model_latency_seconds": 1.9179146999995282,
+    "mean_model_latency_seconds": 1.9179146999995282,
+    "api_cost_usd": null,
+    "cost_note": "Apply provider prices for the exact model; cost not yet calculated"
+  }
+}

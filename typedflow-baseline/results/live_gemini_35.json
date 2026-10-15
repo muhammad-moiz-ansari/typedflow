@@ -1,0 +1,705 @@
+{
+  "started_at": "2026-10-15T14:15:34.644803+00:00",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "provider_metadata": {
+    "provider": "Gemini REST",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "temperature": 0,
+  "seed": null,
+  "structured_output_mode": "JSON object; no full graph schema constraint",
+  "dataset_sha256": "6034e2f08e4bbe48ec3a9e496b2bb21082afcdd7e0d2dff2b056d2fd65805969",
+  "dataset_path": "data/live_tasks.json",
+  "tool_catalog": [
+    {
+      "name": "search_catalog",
+      "args": {
+        "category": "string, use laptop",
+        "max_price": "integer in PKR"
+      },
+      "returns": {
+        "items": "product array",
+        "count": "integer"
+      }
+    },
+    {
+      "name": "filter_min_ram",
+      "args": {
+        "items": "reference to upstream items array",
+        "min_ram_gb": "integer"
+      },
+      "returns": {
+        "items": "product array",
+        "count": "integer"
+      }
+    },
+    {
+      "name": "rank_items",
+      "args": {
+        "items": "reference to upstream items array",
+        "key": "price or rating or ram_gb"
+      },
+      "description": "price sorts ascending; rating and ram_gb sort descending",
+      "returns": {
+        "items": "product array"
+      }
+    },
+    {
+      "name": "summarize",
+      "args": {
+        "items": "reference to upstream items array",
+        "limit": "integer maximum products"
+      },
+      "returns": {
+        "summary": "formatted string",
+        "count": "integer"
+      }
+    }
+  ],
+  "system_prompt": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown.",
+  "cases": [
+    {
+      "task_id": "budget_two",
+      "objective": "Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.",
+      "expected_output": {
+        "summary": "StudyLite (PKR 145000, 8 GB RAM, rating 4.1); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+        "count": 2
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "generation": {
+            "request": {
+              "systemInstruction": {
+                "parts": [
+                  {
+                    "text": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                  }
+                ]
+              },
+              "contents": [
+                {
+                  "role": "user",
+                  "parts": [
+                    {
+                      "text": "{\"objective\": \"Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                    }
+                  ]
+                }
+              ],
+              "generationConfig": {
+                "temperature": 0,
+                "maxOutputTokens": 1500,
+                "responseMimeType": "application/json"
+              }
+            },
+            "response": {
+              "candidates": [
+                {
+                  "content": {
+                    "parts": [
+                      {
+                        "text": "{\n  \"id\": \"workflow_laptop_budget_ranking\",\n  \"objective\": \"Search the laptop catalog for products costing at most PKR 200000, rank by ascending price, and summarize the cheapest two products.\",\n  \"nodes\": [\n    {\n      \"id\": \"search_laptops\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"laptop\",\n        \"max_price\": 200000\n      },\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"rank_laptops_by_price\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"$search_laptops.items\",\n        \"key\": \"price\"\n      },\n      \"depends_on\": [\n        \"search_laptops\"\n      ]\n    },\n    {\n      \"id\": \"summarize_cheapest_laptops\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"$rank_laptops_by_price.items\",\n        \"limit\": 2\n      },\n      \"depends_on\": [\n        \"rank_laptops_by_price\"\n      ]\n    }\n  ],\n  \"output_node\": \"summarize_cheapest_laptops\"\n}",
+                        "thoughtSignature": "EmAKXgFpFH0Tkm/3+9OtI432Lpxye+4HdyY8QsNC+ilJ+7NkQ9/cPXpyTMBMB9IbNaYJ9xiqFwPXYIx0jJ02fEoAEf2UO/cwfZzcRuKNBYmh7VKsWCdt1l9EfnR9bwRKZas="
+                      }
+                    ],
+                    "role": "model"
+                  },
+                  "finishReason": "STOP",
+                  "index": 0
+                }
+              ],
+              "usageMetadata": {
+                "promptTokenCount": 430,
+                "candidatesTokenCount": 311,
+                "totalTokenCount": 741,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 430
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "modelVersion": "gemini-3.5-flash-lite",
+              "responseId": "CODQaoX6Cr2unsEP9JmV8Ak"
+            },
+            "text": "{\n  \"id\": \"workflow_laptop_budget_ranking\",\n  \"objective\": \"Search the laptop catalog for products costing at most PKR 200000, rank by ascending price, and summarize the cheapest two products.\",\n  \"nodes\": [\n    {\n      \"id\": \"search_laptops\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"laptop\",\n        \"max_price\": 200000\n      },\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"rank_laptops_by_price\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"$search_laptops.items\",\n        \"key\": \"price\"\n      },\n      \"depends_on\": [\n        \"search_laptops\"\n      ]\n    },\n    {\n      \"id\": \"summarize_cheapest_laptops\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"$rank_laptops_by_price.items\",\n        \"limit\": 2\n      },\n      \"depends_on\": [\n        \"rank_laptops_by_price\"\n      ]\n    }\n  ],\n  \"output_node\": \"summarize_cheapest_laptops\"\n}",
+            "tokens": {
+              "input": 430,
+              "output": 311
+            },
+            "latency_seconds": 2.377513800001907
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": true,
+            "execution_completed": true,
+            "task_success": true,
+            "validation_issues": [],
+            "execution": {
+              "workflow_id": "workflow_laptop_budget_ranking",
+              "success": true,
+              "output": {
+                "summary": "StudyLite (PKR 145000, 8 GB RAM, rating 4.1); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+                "count": 2
+              },
+              "validation_issues": [],
+              "trace": [
+                {
+                  "node_id": "search_laptops",
+                  "tool": "search_catalog",
+                  "status": "ok",
+                  "duration_ms": 0.008500002877553925,
+                  "detail": ""
+                },
+                {
+                  "node_id": "rank_laptops_by_price",
+                  "tool": "rank_items",
+                  "status": "ok",
+                  "duration_ms": 0.005800000508315861,
+                  "detail": ""
+                },
+                {
+                  "node_id": "summarize_cheapest_laptops",
+                  "tool": "summarize",
+                  "status": "ok",
+                  "duration_ms": 0.011899999663000926,
+                  "detail": ""
+                }
+              ],
+              "recovered_failures": 0,
+              "total_ms": 0.09359999967273325
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "ram_and_rating",
+      "objective": "Find laptops costing at most PKR 200000 with at least 16 GB RAM. Rank by descending rating and summarize the best two products.",
+      "expected_output": {
+        "summary": "Vector Pro (PKR 198000, 16 GB RAM, rating 4.7); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+        "count": 2
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "generation": {
+            "request": {
+              "systemInstruction": {
+                "parts": [
+                  {
+                    "text": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                  }
+                ]
+              },
+              "contents": [
+                {
+                  "role": "user",
+                  "parts": [
+                    {
+                      "text": "{\"objective\": \"Find laptops costing at most PKR 200000 with at least 16 GB RAM. Rank by descending rating and summarize the best two products.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                    }
+                  ]
+                }
+              ],
+              "generationConfig": {
+                "temperature": 0,
+                "maxOutputTokens": 1500,
+                "responseMimeType": "application/json"
+              }
+            },
+            "response": {
+              "candidates": [
+                {
+                  "content": {
+                    "parts": [
+                      {
+                        "text": "{\n  \"id\": \"laptop_search_workflow\",\n  \"objective\": \"Find laptops costing at most PKR 200000 with at least 16 GB RAM, rank by descending rating, and summarize the best two products.\",\n  \"nodes\": [\n    {\n      \"id\": \"search_laptops\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"laptop\",\n        \"max_price\": 200000\n      },\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"filter_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"$search_laptops.items\",\n        \"min_ram_gb\": 16\n      },\n      \"depends_on\": [\n        \"search_laptops\"\n      ]\n    },\n    {\n      \"id\": \"rank_laptops\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"$filter_ram.items\",\n        \"key\": \"rating\"\n      },\n      \"depends_on\": [\n        \"filter_ram\"\n      ]\n    },\n    {\n      \"id\": \"summarize_results\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"$rank_laptops.items\",\n        \"limit\": 2\n      },\n      \"depends_on\": [\n        \"rank_laptops\"\n      ]\n    }\n  ],\n  \"output_node\": \"summarize_results\"\n}",
+                        "thoughtSignature": "EmAKXgFpFH0TZ7hPr5VXQA2OgXrFVTMWzOmlWR5DV/pd3a3M4wQh8SjJ4D5M/zjPJrpspNIfkjL3lZVRYePSLiCfbdnwCbVpP0Y/Tc2uJIFN81Qr/ihU31Z98cqI+4f1IWs="
+                      }
+                    ],
+                    "role": "model"
+                  },
+                  "finishReason": "STOP",
+                  "index": 0
+                }
+              ],
+              "usageMetadata": {
+                "promptTokenCount": 433,
+                "candidatesTokenCount": 372,
+                "totalTokenCount": 805,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 433
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "modelVersion": "gemini-3.5-flash-lite",
+              "responseId": "CuDQasGHEe65kdUP86jPkAw"
+            },
+            "text": "{\n  \"id\": \"laptop_search_workflow\",\n  \"objective\": \"Find laptops costing at most PKR 200000 with at least 16 GB RAM, rank by descending rating, and summarize the best two products.\",\n  \"nodes\": [\n    {\n      \"id\": \"search_laptops\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"laptop\",\n        \"max_price\": 200000\n      },\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"filter_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"$search_laptops.items\",\n        \"min_ram_gb\": 16\n      },\n      \"depends_on\": [\n        \"search_laptops\"\n      ]\n    },\n    {\n      \"id\": \"rank_laptops\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"$filter_ram.items\",\n        \"key\": \"rating\"\n      },\n      \"depends_on\": [\n        \"filter_ram\"\n      ]\n    },\n    {\n      \"id\": \"summarize_results\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"$rank_laptops.items\",\n        \"limit\": 2\n      },\n      \"depends_on\": [\n        \"rank_laptops\"\n      ]\n    }\n  ],\n  \"output_node\": \"summarize_results\"\n}",
+            "tokens": {
+              "input": 433,
+              "output": 372
+            },
+            "latency_seconds": 1.6714609999980894
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": true,
+            "execution_completed": true,
+            "task_success": true,
+            "validation_issues": [],
+            "execution": {
+              "workflow_id": "laptop_search_workflow",
+              "success": true,
+              "output": {
+                "summary": "Vector Pro (PKR 198000, 16 GB RAM, rating 4.7); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+                "count": 2
+              },
+              "validation_issues": [],
+              "trace": [
+                {
+                  "node_id": "search_laptops",
+                  "tool": "search_catalog",
+                  "status": "ok",
+                  "duration_ms": 0.007899998308857903,
+                  "detail": ""
+                },
+                {
+                  "node_id": "filter_ram",
+                  "tool": "filter_min_ram",
+                  "status": "ok",
+                  "duration_ms": 0.005599998985417187,
+                  "detail": ""
+                },
+                {
+                  "node_id": "rank_laptops",
+                  "tool": "rank_items",
+                  "status": "ok",
+                  "duration_ms": 0.007899998308857903,
+                  "detail": ""
+                },
+                {
+                  "node_id": "summarize_results",
+                  "tool": "summarize",
+                  "status": "ok",
+                  "duration_ms": 0.023699998564552516,
+                  "detail": ""
+                }
+              ],
+              "recovered_failures": 0,
+              "total_ms": 0.1140000022132881
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "tight_budget",
+      "objective": "Search laptops costing at most PKR 150000. Summarize the cheapest single product.",
+      "expected_output": {
+        "summary": "StudyLite (PKR 145000, 8 GB RAM, rating 4.1)",
+        "count": 1
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "generation": {
+            "request": {
+              "systemInstruction": {
+                "parts": [
+                  {
+                    "text": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                  }
+                ]
+              },
+              "contents": [
+                {
+                  "role": "user",
+                  "parts": [
+                    {
+                      "text": "{\"objective\": \"Search laptops costing at most PKR 150000. Summarize the cheapest single product.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                    }
+                  ]
+                }
+              ],
+              "generationConfig": {
+                "temperature": 0,
+                "maxOutputTokens": 1500,
+                "responseMimeType": "application/json"
+              }
+            },
+            "response": {
+              "candidates": [
+                {
+                  "content": {
+                    "parts": [
+                      {
+                        "text": "{\n  \"id\": \"search_and_summarize_cheapest_laptop\",\n  \"objective\": \"Search laptops costing at most PKR 150000. Summarize the cheapest single product.\",\n  \"nodes\": [\n    {\n      \"id\": \"node_search\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"laptop\",\n        \"max_price\": 150000\n      },\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"node_rank\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"$node_search.items\",\n        \"key\": \"price\"\n      },\n      \"depends_on\": [\n        \"node_search\"\n      ]\n    },\n    {\n      \"id\": \"node_summarize\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"$node_rank.items\",\n        \"limit\": 1\n      },\n      \"depends_on\": [\n        \"node_rank\"\n      ]\n    }\n  ],\n  \"output_node\": \"node_summarize\"\n}",
+                        "thoughtSignature": "EmAKXgFpFH0TAOK4zNqzteCfQm+1dnr2Tbr9t6mJ8wO3jz63dUEZu0TDaF4p7WKY8a+JPvmScqxqaLLXRGcyHBNJAIyucrzlnFx8FYcO3K+cbBfqQUR8qikP4YAxBy/ogXs="
+                      }
+                    ],
+                    "role": "model"
+                  },
+                  "finishReason": "STOP",
+                  "index": 0
+                }
+              ],
+              "usageMetadata": {
+                "promptTokenCount": 421,
+                "candidatesTokenCount": 280,
+                "totalTokenCount": 701,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 421
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "modelVersion": "gemini-3.5-flash-lite",
+              "responseId": "DODQavW8BYH1xN8P_Pr8qAg"
+            },
+            "text": "{\n  \"id\": \"search_and_summarize_cheapest_laptop\",\n  \"objective\": \"Search laptops costing at most PKR 150000. Summarize the cheapest single product.\",\n  \"nodes\": [\n    {\n      \"id\": \"node_search\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"laptop\",\n        \"max_price\": 150000\n      },\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"node_rank\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"$node_search.items\",\n        \"key\": \"price\"\n      },\n      \"depends_on\": [\n        \"node_search\"\n      ]\n    },\n    {\n      \"id\": \"node_summarize\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"$node_rank.items\",\n        \"limit\": 1\n      },\n      \"depends_on\": [\n        \"node_rank\"\n      ]\n    }\n  ],\n  \"output_node\": \"node_summarize\"\n}",
+            "tokens": {
+              "input": 421,
+              "output": 280
+            },
+            "latency_seconds": 3.461167999997997
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": true,
+            "execution_completed": true,
+            "task_success": true,
+            "validation_issues": [],
+            "execution": {
+              "workflow_id": "search_and_summarize_cheapest_laptop",
+              "success": true,
+              "output": {
+                "summary": "StudyLite (PKR 145000, 8 GB RAM, rating 4.1)",
+                "count": 1
+              },
+              "validation_issues": [],
+              "trace": [
+                {
+                  "node_id": "node_search",
+                  "tool": "search_catalog",
+                  "status": "ok",
+                  "duration_ms": 0.00670000008540228,
+                  "detail": ""
+                },
+                {
+                  "node_id": "node_rank",
+                  "tool": "rank_items",
+                  "status": "ok",
+                  "duration_ms": 0.004300000000512227,
+                  "detail": ""
+                },
+                {
+                  "node_id": "node_summarize",
+                  "tool": "summarize",
+                  "status": "ok",
+                  "duration_ms": 0.008000002708286047,
+                  "detail": ""
+                }
+              ],
+              "recovered_failures": 0,
+              "total_ms": 0.07190000178525224
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "three_rated",
+      "objective": "Find laptops costing at most PKR 220000. Rank by descending rating and summarize the best three products.",
+      "expected_output": {
+        "summary": "Vector Pro (PKR 198000, 16 GB RAM, rating 4.7); NovaBook (PKR 215000, 32 GB RAM, rating 4.6); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+        "count": 3
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "generation": {
+            "request": {
+              "systemInstruction": {
+                "parts": [
+                  {
+                    "text": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                  }
+                ]
+              },
+              "contents": [
+                {
+                  "role": "user",
+                  "parts": [
+                    {
+                      "text": "{\"objective\": \"Find laptops costing at most PKR 220000. Rank by descending rating and summarize the best three products.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                    }
+                  ]
+                }
+              ],
+              "generationConfig": {
+                "temperature": 0,
+                "maxOutputTokens": 1500,
+                "responseMimeType": "application/json"
+              }
+            },
+            "response": {
+              "candidates": [
+                {
+                  "content": {
+                    "parts": [
+                      {
+                        "text": "{\n  \"id\": \"laptop_search_workflow\",\n  \"objective\": \"Find laptops costing at most PKR 220000, rank by descending rating, and summarize the best three products.\",\n  \"nodes\": [\n    {\n      \"id\": \"search_laptops\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"laptop\",\n        \"max_price\": 220000\n      },\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"rank_by_rating\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"$search_laptops.items\",\n        \"key\": \"rating\"\n      },\n      \"depends_on\": [\n        \"search_laptops\"\n      ]\n    },\n    {\n      \"id\": \"summarize_results\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"$rank_by_rating.items\",\n        \"limit\": 3\n      },\n      \"depends_on\": [\n        \"rank_by_rating\"\n      ]\n    }\n  ],\n  \"output_node\": \"summarize_results\"\n}",
+                        "thoughtSignature": "EmAKXgFpFH0Ta6gnvKXHhG95O9kCrk0Uqp/apIVsAUrJDsbWQHAIZgzqiU6KqpkzAE9PSo7OUjNPOyvRChMhKOfzOAYwrMgU632ZXrM1lKU1h8DESb3Dve0hs5V8vf/mWnE="
+                      }
+                    ],
+                    "role": "model"
+                  },
+                  "finishReason": "STOP",
+                  "index": 0
+                }
+              ],
+              "usageMetadata": {
+                "promptTokenCount": 425,
+                "candidatesTokenCount": 288,
+                "totalTokenCount": 713,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 425
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "modelVersion": "gemini-3.5-flash-lite",
+              "responseId": "D-DQauq0GfOonsEPs-bz6As"
+            },
+            "text": "{\n  \"id\": \"laptop_search_workflow\",\n  \"objective\": \"Find laptops costing at most PKR 220000, rank by descending rating, and summarize the best three products.\",\n  \"nodes\": [\n    {\n      \"id\": \"search_laptops\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"laptop\",\n        \"max_price\": 220000\n      },\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"rank_by_rating\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"$search_laptops.items\",\n        \"key\": \"rating\"\n      },\n      \"depends_on\": [\n        \"search_laptops\"\n      ]\n    },\n    {\n      \"id\": \"summarize_results\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"$rank_by_rating.items\",\n        \"limit\": 3\n      },\n      \"depends_on\": [\n        \"rank_by_rating\"\n      ]\n    }\n  ],\n  \"output_node\": \"summarize_results\"\n}",
+            "tokens": {
+              "input": 425,
+              "output": 288
+            },
+            "latency_seconds": 1.507208899998659
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": true,
+            "execution_completed": true,
+            "task_success": true,
+            "validation_issues": [],
+            "execution": {
+              "workflow_id": "laptop_search_workflow",
+              "success": true,
+              "output": {
+                "summary": "Vector Pro (PKR 198000, 16 GB RAM, rating 4.7); NovaBook (PKR 215000, 32 GB RAM, rating 4.6); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+                "count": 3
+              },
+              "validation_issues": [],
+              "trace": [
+                {
+                  "node_id": "search_laptops",
+                  "tool": "search_catalog",
+                  "status": "ok",
+                  "duration_ms": 0.008600000001024455,
+                  "detail": ""
+                },
+                {
+                  "node_id": "rank_by_rating",
+                  "tool": "rank_items",
+                  "status": "ok",
+                  "duration_ms": 0.008300001354655251,
+                  "detail": ""
+                },
+                {
+                  "node_id": "summarize_results",
+                  "tool": "summarize",
+                  "status": "ok",
+                  "duration_ms": 0.01460000203223899,
+                  "detail": ""
+                }
+              ],
+              "recovered_failures": 0,
+              "total_ms": 0.10579999798210338
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "high_memory",
+      "objective": "Find laptops costing at most PKR 220000 with at least 32 GB RAM. Summarize the matching products, with a maximum of two.",
+      "expected_output": {
+        "summary": "NovaBook (PKR 215000, 32 GB RAM, rating 4.6)",
+        "count": 1
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "generation": {
+            "request": {
+              "systemInstruction": {
+                "parts": [
+                  {
+                    "text": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                  }
+                ]
+              },
+              "contents": [
+                {
+                  "role": "user",
+                  "parts": [
+                    {
+                      "text": "{\"objective\": \"Find laptops costing at most PKR 220000 with at least 32 GB RAM. Summarize the matching products, with a maximum of two.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                    }
+                  ]
+                }
+              ],
+              "generationConfig": {
+                "temperature": 0,
+                "maxOutputTokens": 1500,
+                "responseMimeType": "application/json"
+              }
+            },
+            "response": {
+              "candidates": [
+                {
+                  "content": {
+                    "parts": [
+                      {
+                        "text": "{\n  \"id\": \"laptop_search_workflow\",\n  \"objective\": \"Find laptops costing at most PKR 220000 with at least 32 GB RAM. Summarize the matching products, with a maximum of two.\",\n  \"nodes\": [\n    {\n      \"id\": \"node_search\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"laptop\",\n        \"max_price\": 220000\n      },\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"node_filter\",\n      \"tool\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"$node_search.items\",\n        \"min_ram_gb\": 32\n      },\n      \"depends_on\": [\n        \"node_search\"\n      ]\n    },\n    {\n      \"id\": \"node_rank\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"$node_filter.items\",\n        \"key\": \"price\"\n      },\n      \"depends_on\": [\n        \"node_filter\"\n      ]\n    },\n    {\n      \"id\": \"node_summarize\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"$node_rank.items\",\n        \"limit\": 2\n      },\n      \"depends_on\": [\n        \"node_rank\"\n      ]\n    }\n  ],\n  \"output_node\": \"node_summarize\"\n}",
+                        "thoughtSignature": "EmAKXgFpFH0TDmmCL9Cex0DnFjPDBKzYiR/LIO3eCReNHtUhwtP+wZfYTaFPL3xOaz7eVBgnfRYX3gMgdn8nF9jh1r+J3Q2RPMcf5LejWXGPtcBelsHFmWM83ho74htPxEs="
+                      }
+                    ],
+                    "role": "model"
+                  },
+                  "finishReason": "STOP",
+                  "index": 0
+                }
+              ],
+              "usageMetadata": {
+                "promptTokenCount": 434,
+                "candidatesTokenCount": 366,
+                "totalTokenCount": 800,
+                "promptTokensDetails": [
+                  {
+                    "modality": "TEXT",
+                    "tokenCount": 434
+                  }
+                ],
+                "serviceTier": "standard"
+              },
+              "modelVersion": "gemini-3.5-flash-lite",
+              "responseId": "EODQatHKOd_GnsEP6Yag4Qs"
+            },
+            "text": "{\n  \"id\": \"laptop_search_workflow\",\n  \"objective\": \"Find laptops costing at most PKR 220000 with at least 32 GB RAM. Summarize the matching products, with a maximum of two.\",\n  \"nodes\": [\n    {\n      \"id\": \"node_search\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"laptop\",\n        \"max_price\": 220000\n      },\n      \"depends_on\": []\n    },\n    {\n      \"id\": \"node_filter\",\n      \"tool\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"$node_search.items\",\n        \"min_ram_gb\": 32\n      },\n      \"depends_on\": [\n        \"node_search\"\n      ]\n    },\n    {\n      \"id\": \"node_rank\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"$node_filter.items\",\n        \"key\": \"price\"\n      },\n      \"depends_on\": [\n        \"node_filter\"\n      ]\n    },\n    {\n      \"id\": \"node_summarize\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"$node_rank.items\",\n        \"limit\": 2\n      },\n      \"depends_on\": [\n        \"node_rank\"\n      ]\n    }\n  ],\n  \"output_node\": \"node_summarize\"\n}",
+            "tokens": {
+              "input": 434,
+              "output": 366
+            },
+            "latency_seconds": 1.7992884000013873
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": true,
+            "execution_completed": true,
+            "task_success": true,
+            "validation_issues": [],
+            "execution": {
+              "workflow_id": "laptop_search_workflow",
+              "success": true,
+              "output": {
+                "summary": "NovaBook (PKR 215000, 32 GB RAM, rating 4.6)",
+                "count": 1
+              },
+              "validation_issues": [],
+              "trace": [
+                {
+                  "node_id": "node_search",
+                  "tool": "search_catalog",
+                  "status": "ok",
+                  "duration_ms": 0.006500002200482413,
+                  "detail": ""
+                },
+                {
+                  "node_id": "node_filter",
+                  "tool": "filter_min_ram",
+                  "status": "ok",
+                  "duration_ms": 0.004099998477613553,
+                  "detail": ""
+                },
+                {
+                  "node_id": "node_rank",
+                  "tool": "rank_items",
+                  "status": "ok",
+                  "duration_ms": 0.004600002284860238,
+                  "detail": ""
+                },
+                {
+                  "node_id": "node_summarize",
+                  "tool": "summarize",
+                  "status": "ok",
+                  "duration_ms": 0.008799997885944322,
+                  "detail": ""
+                }
+              ],
+              "recovered_failures": 0,
+              "total_ms": 0.09090000094147399
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "maximum_attempts_per_task": 2,
+    "repair": "one regeneration after structural or execution failure"
+  },
+  "limitations": [
+    "Five author-designed development tasks in one synthetic domain",
+    "Single small model and one seed",
+    "Structural validator is not a complete type checker",
+    "JSON mode influences parse validity",
+    "No WorfBench evaluation, fault injection, or scientific runtime-repair comparison"
+  ],
+  "finished_at": "2026-10-15T14:15:45.473651+00:00",
+  "initial_metrics": {
+    "tasks": 5,
+    "parse_valid_count": 5,
+    "parse_valid_rate": 1.0,
+    "structural_valid_count": 5,
+    "structural_valid_rate": 1.0,
+    "execution_completed_count": 5,
+    "execution_completed_rate": 1.0,
+    "task_success_count": 5,
+    "task_success_rate": 1.0
+  },
+  "final_metrics": {
+    "tasks": 5,
+    "parse_valid_count": 5,
+    "parse_valid_rate": 1.0,
+    "structural_valid_count": 5,
+    "structural_valid_rate": 1.0,
+    "execution_completed_count": 5,
+    "execution_completed_rate": 1.0,
+    "task_success_count": 5,
+    "task_success_rate": 1.0
+  },
+  "usage": {
+    "model_calls": 5,
+    "input_tokens": 2143,
+    "output_tokens": 1617,
+    "model_latency_seconds": 10.81664009999804,
+    "mean_model_latency_seconds": 2.163328019999608,
+    "api_cost_usd": null,
+    "cost_note": "Apply provider prices for the exact model; cost not yet calculated"
+  }
+}

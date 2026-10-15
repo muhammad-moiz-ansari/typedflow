@@ -1,0 +1,27 @@
+[
+  {
+    "id": "budget_two",
+    "objective": "Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.",
+    "expected_names": ["StudyLite", "Atlas 14"]
+  },
+  {
+    "id": "ram_and_rating",
+    "objective": "Find laptops costing at most PKR 200000 with at least 16 GB RAM. Rank by descending rating and summarize the best two products.",
+    "expected_names": ["Vector Pro", "Atlas 14"]
+  },
+  {
+    "id": "tight_budget",
+    "objective": "Search laptops costing at most PKR 150000. Summarize the cheapest single product.",
+    "expected_names": ["StudyLite"]
+  },
+  {
+    "id": "three_rated",
+    "objective": "Find laptops costing at most PKR 220000. Rank by descending rating and summarize the best three products.",
+    "expected_names": ["Vector Pro", "NovaBook", "Atlas 14"]
+  },
+  {
+    "id": "high_memory",
+    "objective": "Find laptops costing at most PKR 220000 with at least 32 GB RAM. Summarize the matching products, with a maximum of two.",
+    "expected_names": ["NovaBook"]
+  }
+]

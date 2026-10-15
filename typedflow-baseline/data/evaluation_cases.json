@@ -1,0 +1,56 @@
+[
+  {
+    "id": "valid_laptop_report",
+    "objective": "Recommend laptops under PKR 200000 with at least 16 GB RAM",
+    "nodes": [
+      {"id": "search", "tool": "search_catalog", "args": {"category": "laptop", "max_price": 200000}, "depends_on": []},
+      {"id": "filter", "tool": "filter_min_ram", "args": {"items": "$search.items", "min_ram_gb": 16}, "depends_on": ["search"]},
+      {"id": "rank", "tool": "rank_items", "args": {"items": "$filter.items", "key": "rating"}, "depends_on": ["filter"]},
+      {"id": "report", "tool": "summarize", "args": {"items": "$rank.items", "limit": 3}, "depends_on": ["rank"]}
+    ],
+    "output_node": "report"
+  },
+  {
+    "id": "valid_price_report",
+    "objective": "List the cheapest laptops under PKR 220000",
+    "nodes": [
+      {"id": "search", "tool": "search_catalog", "args": {"category": "laptop", "max_price": 220000}, "depends_on": []},
+      {"id": "rank", "tool": "rank_items", "args": {"items": "$search.items", "key": "price"}, "depends_on": ["search"]},
+      {"id": "report", "tool": "summarize", "args": {"items": "$rank.items", "limit": 2}, "depends_on": ["rank"]}
+    ],
+    "output_node": "report"
+  },
+  {
+    "id": "runtime_failure_with_fallback",
+    "objective": "Retrieve a review summary with a local fallback",
+    "nodes": [
+      {"id": "reviews", "tool": "always_fail", "args": {"query": "Atlas 14"}, "depends_on": [], "fallback_tool": "fallback_reviews"}
+    ],
+    "output_node": "reviews"
+  },
+  {
+    "id": "unknown_tool",
+    "objective": "Demonstrate unknown tool rejection",
+    "nodes": [
+      {"id": "x", "tool": "live_web_search", "args": {"query": "laptops"}, "depends_on": []}
+    ],
+    "output_node": "x"
+  },
+  {
+    "id": "cyclic_graph",
+    "objective": "Demonstrate cycle rejection",
+    "nodes": [
+      {"id": "a", "tool": "fallback_reviews", "args": {"query": "A"}, "depends_on": ["b"]},
+      {"id": "b", "tool": "fallback_reviews", "args": {"query": "B"}, "depends_on": ["a"]}
+    ],
+    "output_node": "b"
+  },
+  {
+    "id": "invalid_reference",
+    "objective": "Demonstrate data dependency validation",
+    "nodes": [
+      {"id": "report", "tool": "summarize", "args": {"items": "$missing.items"}, "depends_on": []}
+    ],
+    "output_node": "report"
+  }
+]

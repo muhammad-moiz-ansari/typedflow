@@ -1,0 +1,835 @@
+{
+  "started_at": "2026-10-15T14:10:56.366966+00:00",
+  "provider": "ollama",
+  "model": "llama3.2:1b",
+  "provider_metadata": {
+    "version": {
+      "version": "0.40.4"
+    },
+    "models": {
+      "models": [
+        {
+          "name": "llama3.2:1b",
+          "model": "llama3.2:1b",
+          "modified_at": "2026-10-14T17:37:13.0362563+05:00",
+          "size": 1321098329,
+          "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "llama",
+            "families": [
+              "llama"
+            ],
+            "parameter_size": "1.2B",
+            "quantization_level": "Q8_0",
+            "context_length": 131072,
+            "embedding_length": 2048,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "tools"
+          ]
+        }
+      ]
+    }
+  },
+  "temperature": 0,
+  "seed": 4015,
+  "structured_output_mode": "JSON object; no full graph schema constraint",
+  "dataset_sha256": "6034e2f08e4bbe48ec3a9e496b2bb21082afcdd7e0d2dff2b056d2fd65805969",
+  "dataset_path": "data/live_tasks.json",
+  "tool_catalog": [
+    {
+      "name": "search_catalog",
+      "args": {
+        "category": "string, use laptop",
+        "max_price": "integer in PKR"
+      },
+      "returns": {
+        "items": "product array",
+        "count": "integer"
+      }
+    },
+    {
+      "name": "filter_min_ram",
+      "args": {
+        "items": "reference to upstream items array",
+        "min_ram_gb": "integer"
+      },
+      "returns": {
+        "items": "product array",
+        "count": "integer"
+      }
+    },
+    {
+      "name": "rank_items",
+      "args": {
+        "items": "reference to upstream items array",
+        "key": "price or rating or ram_gb"
+      },
+      "description": "price sorts ascending; rating and ram_gb sort descending",
+      "returns": {
+        "items": "product array"
+      }
+    },
+    {
+      "name": "summarize",
+      "args": {
+        "items": "reference to upstream items array",
+        "limit": "integer maximum products"
+      },
+      "returns": {
+        "summary": "formatted string",
+        "count": "integer"
+      }
+    }
+  ],
+  "system_prompt": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown.",
+  "cases": [
+    {
+      "task_id": "budget_two",
+      "objective": "Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.",
+      "expected_output": {
+        "summary": "StudyLite (PKR 145000, 8 GB RAM, rating 4.1); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+        "count": 2
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "generation": {
+            "request": {
+              "model": "llama3.2:1b",
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                },
+                {
+                  "role": "user",
+                  "content": "{\"objective\": \"Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\n  \"objective\": \"Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"1\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"min_ram_gb\": \"1\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"2\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"2\"\n    }\n  }\n}"
+                },
+                {
+                  "role": "user",
+                  "content": "Correct this workflow using the errors below. Return the complete corrected JSON graph. Do not change the objective. {\"validation_issues\": [], \"error\": \"KeyError: 'id'\"}"
+                }
+              ],
+              "stream": false,
+              "format": "json",
+              "keep_alive": "5m",
+              "options": {
+                "temperature": 0,
+                "seed": 4015,
+                "num_predict": 1000,
+                "num_ctx": 4096
+              }
+            },
+            "response": {
+              "model": "llama3.2:1b",
+              "created_at": "2026-10-15T14:11:06.9471991Z",
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"objective\": \"Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"1\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"min_ram_gb\": \"1\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"2\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"2\"\n    }\n  }\n}"
+              },
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 10447843400,
+              "load_duration": 7774297600,
+              "prompt_eval_count": 432,
+              "prompt_eval_cached_count": 0,
+              "prompt_eval_duration": 118473000,
+              "eval_count": 559,
+              "eval_duration": 2533588000
+            },
+            "text": "{\n  \"objective\": \"Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"1\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"min_ram_gb\": \"1\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"2\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"2\"\n    }\n  }\n}",
+            "tokens": {
+              "input": 432,
+              "output": 559
+            },
+            "latency_seconds": 10.46980099999928
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": false,
+            "execution_completed": false,
+            "task_success": false,
+            "error": "KeyError: 'id'"
+          }
+        },
+        {
+          "number": 2,
+          "generation": {
+            "request": {
+              "model": "llama3.2:1b",
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                },
+                {
+                  "role": "user",
+                  "content": "{\"objective\": \"Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\n  \"objective\": \"Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"1\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"min_ram_gb\": \"1\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"2\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"2\"\n    }\n  }\n}"
+                },
+                {
+                  "role": "user",
+                  "content": "Correct this workflow using the errors below. Return the complete corrected JSON graph. Do not change the objective. {\"validation_issues\": [], \"error\": \"KeyError: 'id'\"}"
+                }
+              ],
+              "stream": false,
+              "format": "json",
+              "keep_alive": "5m",
+              "options": {
+                "temperature": 0,
+                "seed": 4015,
+                "num_predict": 1000,
+                "num_ctx": 4096
+              }
+            },
+            "response": {
+              "model": "llama3.2:1b",
+              "created_at": "2026-10-15T14:11:09.5690532Z",
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"objective\": \"Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"1\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"min_ram_gb\": \"1\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"2\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"2\"\n    }\n  }\n}"
+              },
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 2605830100,
+              "load_duration": 13056200,
+              "prompt_eval_count": 1037,
+              "prompt_eval_cached_count": 990,
+              "prompt_eval_duration": 10634000,
+              "eval_count": 559,
+              "eval_duration": 2571760000
+            },
+            "text": "{\n  \"objective\": \"Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"1\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"min_ram_gb\": \"1\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"2\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"2\"\n    }\n  }\n}",
+            "tokens": {
+              "input": 1037,
+              "output": 559
+            },
+            "latency_seconds": 2.6199235999993107
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": false,
+            "execution_completed": false,
+            "task_success": false,
+            "error": "KeyError: 'id'"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "ram_and_rating",
+      "objective": "Find laptops costing at most PKR 200000 with at least 16 GB RAM. Rank by descending rating and summarize the best two products.",
+      "expected_output": {
+        "summary": "Vector Pro (PKR 198000, 16 GB RAM, rating 4.7); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+        "count": 2
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "generation": {
+            "request": {
+              "model": "llama3.2:1b",
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                },
+                {
+                  "role": "user",
+                  "content": "{\"objective\": \"Find laptops costing at most PKR 200000 with at least 16 GB RAM. Rank by descending rating and summarize the best two products.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\n  \"objective\": \"Find laptops costing at most PKR 200000 with at least 16 GB RAM. Rank by descending rating and summarize the best two products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"16\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"16\"\n      },\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"output_node\": \"rank_items\"\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"depends_on\": [\"rank_items\"],\n      \"output_node\": \"summarize\"\n    }\n  ],\n  \"output_node\": \"summarize\",\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"name\": \"Search Catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"name\": \"Filter by RAM\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"output_node\": \"rank_items\"\n    },\n    {\n      \"id\": \"rank_items\",\n      \"name\": \"Rank by Rating\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"summarize\",\n      \"name\": \"Summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"output_node\": \"summarize\"\n    }\n  ]\n}"
+                },
+                {
+                  "role": "user",
+                  "content": "Correct this workflow using the errors below. Return the complete corrected JSON graph. Do not change the objective. {\"validation_issues\": [], \"error\": \"KeyError: 'id'\"}"
+                }
+              ],
+              "stream": false,
+              "format": "json",
+              "keep_alive": "5m",
+              "options": {
+                "temperature": 0,
+                "seed": 4015,
+                "num_predict": 1000,
+                "num_ctx": 4096
+              }
+            },
+            "response": {
+              "model": "llama3.2:1b",
+              "created_at": "2026-10-15T14:11:13.1951589Z",
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"objective\": \"Find laptops costing at most PKR 200000 with at least 16 GB RAM. Rank by descending rating and summarize the best two products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"16\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"16\"\n      },\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"output_node\": \"rank_items\"\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"depends_on\": [\"rank_items\"],\n      \"output_node\": \"summarize\"\n    }\n  ],\n  \"output_node\": \"summarize\",\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"name\": \"Search Catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"name\": \"Filter by RAM\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"output_node\": \"rank_items\"\n    },\n    {\n      \"id\": \"rank_items\",\n      \"name\": \"Rank by Rating\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"summarize\",\n      \"name\": \"Summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"output_node\": \"summarize\"\n    }\n  ]\n}"
+              },
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 3622912400,
+              "load_duration": 7559300,
+              "prompt_eval_count": 433,
+              "prompt_eval_cached_count": 201,
+              "prompt_eval_duration": 19212000,
+              "eval_count": 796,
+              "eval_duration": 3577752000
+            },
+            "text": "{\n  \"objective\": \"Find laptops costing at most PKR 200000 with at least 16 GB RAM. Rank by descending rating and summarize the best two products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"16\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"16\"\n      },\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"output_node\": \"rank_items\"\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"depends_on\": [\"rank_items\"],\n      \"output_node\": \"summarize\"\n    }\n  ],\n  \"output_node\": \"summarize\",\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"name\": \"Search Catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"name\": \"Filter by RAM\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"output_node\": \"rank_items\"\n    },\n    {\n      \"id\": \"rank_items\",\n      \"name\": \"Rank by Rating\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"summarize\",\n      \"name\": \"Summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"output_node\": \"summarize\"\n    }\n  ]\n}",
+            "tokens": {
+              "input": 433,
+              "output": 796
+            },
+            "latency_seconds": 3.624834099999134
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": false,
+            "execution_completed": false,
+            "task_success": false,
+            "error": "KeyError: 'id'"
+          }
+        },
+        {
+          "number": 2,
+          "generation": {
+            "request": {
+              "model": "llama3.2:1b",
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                },
+                {
+                  "role": "user",
+                  "content": "{\"objective\": \"Find laptops costing at most PKR 200000 with at least 16 GB RAM. Rank by descending rating and summarize the best two products.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\n  \"objective\": \"Find laptops costing at most PKR 200000 with at least 16 GB RAM. Rank by descending rating and summarize the best two products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"16\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"16\"\n      },\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"output_node\": \"rank_items\"\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"depends_on\": [\"rank_items\"],\n      \"output_node\": \"summarize\"\n    }\n  ],\n  \"output_node\": \"summarize\",\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"name\": \"Search Catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"name\": \"Filter by RAM\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"output_node\": \"rank_items\"\n    },\n    {\n      \"id\": \"rank_items\",\n      \"name\": \"Rank by Rating\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"summarize\",\n      \"name\": \"Summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"output_node\": \"summarize\"\n    }\n  ]\n}"
+                },
+                {
+                  "role": "user",
+                  "content": "Correct this workflow using the errors below. Return the complete corrected JSON graph. Do not change the objective. {\"validation_issues\": [], \"error\": \"KeyError: 'id'\"}"
+                }
+              ],
+              "stream": false,
+              "format": "json",
+              "keep_alive": "5m",
+              "options": {
+                "temperature": 0,
+                "seed": 4015,
+                "num_predict": 1000,
+                "num_ctx": 4096
+              }
+            },
+            "response": {
+              "model": "llama3.2:1b",
+              "created_at": "2026-10-15T14:11:16.5678761Z",
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"objective\": \"Find laptops costing at most PKR 200000 with at least 16 GB RAM. Rank by descending rating and summarize the best two products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"16\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"name\": \"Search Catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"name\": \"Filter by RAM\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"output_node\": \"rank_items\"\n    },\n    {\n      \"id\": \"rank_items\",\n      \"name\": \"Rank by Rating\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"summarize\",\n      \"name\": \"Summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"output_node\": \"summarize\"\n    }\n  ],\n  \"output_node\": \"summarize\",\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"name\": \"Search Catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"name\": \"Filter by RAM\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"output_node\": \"rank_items\"\n    },\n    {\n      \"id\": \"rank_items\",\n      \"name\": \"Rank by Rating\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"summarize\",\n      \"name\": \"Summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"output_node\": \"summarize\"\n    }\n  ]\n}"
+              },
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 3356335900,
+              "load_duration": 6731800,
+              "prompt_eval_count": 1275,
+              "prompt_eval_cached_count": 1228,
+              "prompt_eval_duration": 30556000,
+              "eval_count": 723,
+              "eval_duration": 3311285000
+            },
+            "text": "{\n  \"objective\": \"Find laptops costing at most PKR 200000 with at least 16 GB RAM. Rank by descending rating and summarize the best two products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"200000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"16\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"name\": \"Search Catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"name\": \"Filter by RAM\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"output_node\": \"rank_items\"\n    },\n    {\n      \"id\": \"rank_items\",\n      \"name\": \"Rank by Rating\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"summarize\",\n      \"name\": \"Summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"output_node\": \"summarize\"\n    }\n  ],\n  \"output_node\": \"summarize\",\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"name\": \"Search Catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"name\": \"Filter by RAM\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"output_node\": \"rank_items\"\n    },\n    {\n      \"id\": \"rank_items\",\n      \"name\": \"Rank by Rating\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"output_node\": \"summarize\"\n    },\n    {\n      \"id\": \"summarize\",\n      \"name\": \"Summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"output_node\": \"summarize\"\n    }\n  ]\n}",
+            "tokens": {
+              "input": 1275,
+              "output": 723
+            },
+            "latency_seconds": 3.3723317999974824
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": false,
+            "execution_completed": false,
+            "task_success": false,
+            "error": "KeyError: 'id'"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "tight_budget",
+      "objective": "Search laptops costing at most PKR 150000. Summarize the cheapest single product.",
+      "expected_output": {
+        "summary": "StudyLite (PKR 145000, 8 GB RAM, rating 4.1)",
+        "count": 1
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "generation": {
+            "request": {
+              "model": "llama3.2:1b",
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                },
+                {
+                  "role": "user",
+                  "content": "{\"objective\": \"Search laptops costing at most PKR 150000. Summarize the cheapest single product.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\n  \"objective\": \"Search laptops costing at most PKR 150000. Summarize the cheapest single product.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"150000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"10\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"1\"\n      },\n      \"returns\": {\n        \"summary\": \" cheapest laptop\",\n        \"count\": \"1\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"150000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"min_ram_gb\": \"10\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"summarize\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"1\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"1\"\n    }\n  }\n}"
+                },
+                {
+                  "role": "user",
+                  "content": "Correct this workflow using the errors below. Return the complete corrected JSON graph. Do not change the objective. {\"validation_issues\": [], \"error\": \"KeyError: 'id'\"}"
+                }
+              ],
+              "stream": false,
+              "format": "json",
+              "keep_alive": "5m",
+              "options": {
+                "temperature": 0,
+                "seed": 4015,
+                "num_predict": 1000,
+                "num_ctx": 4096
+              }
+            },
+            "response": {
+              "model": "llama3.2:1b",
+              "created_at": "2026-10-15T14:11:19.1363174Z",
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"objective\": \"Search laptops costing at most PKR 150000. Summarize the cheapest single product.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"150000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"10\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"1\"\n      },\n      \"returns\": {\n        \"summary\": \" cheapest laptop\",\n        \"count\": \"1\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"150000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"min_ram_gb\": \"10\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"summarize\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"1\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"1\"\n    }\n  }\n}"
+              },
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 2564847700,
+              "load_duration": 7470400,
+              "prompt_eval_count": 423,
+              "prompt_eval_cached_count": 201,
+              "prompt_eval_duration": 17774000,
+              "eval_count": 561,
+              "eval_duration": 2519389000
+            },
+            "text": "{\n  \"objective\": \"Search laptops costing at most PKR 150000. Summarize the cheapest single product.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"150000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"10\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"1\"\n      },\n      \"returns\": {\n        \"summary\": \" cheapest laptop\",\n        \"count\": \"1\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"150000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"min_ram_gb\": \"10\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"summarize\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"1\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"1\"\n    }\n  }\n}",
+            "tokens": {
+              "input": 423,
+              "output": 561
+            },
+            "latency_seconds": 2.566581799997948
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": false,
+            "execution_completed": false,
+            "task_success": false,
+            "error": "KeyError: 'id'"
+          }
+        },
+        {
+          "number": 2,
+          "generation": {
+            "request": {
+              "model": "llama3.2:1b",
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                },
+                {
+                  "role": "user",
+                  "content": "{\"objective\": \"Search laptops costing at most PKR 150000. Summarize the cheapest single product.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\n  \"objective\": \"Search laptops costing at most PKR 150000. Summarize the cheapest single product.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"150000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"10\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"1\"\n      },\n      \"returns\": {\n        \"summary\": \" cheapest laptop\",\n        \"count\": \"1\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"150000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"min_ram_gb\": \"10\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"summarize\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"1\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"1\"\n    }\n  }\n}"
+                },
+                {
+                  "role": "user",
+                  "content": "Correct this workflow using the errors below. Return the complete corrected JSON graph. Do not change the objective. {\"validation_issues\": [], \"error\": \"KeyError: 'id'\"}"
+                }
+              ],
+              "stream": false,
+              "format": "json",
+              "keep_alive": "5m",
+              "options": {
+                "temperature": 0,
+                "seed": 4015,
+                "num_predict": 1000,
+                "num_ctx": 4096
+              }
+            },
+            "response": {
+              "model": "llama3.2:1b",
+              "created_at": "2026-10-15T14:11:21.7102436Z",
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"objective\": \"Search laptops costing at most PKR 150000. Summarize the cheapest single product.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"150000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"10\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"1\"\n      },\n      \"returns\": {\n        \"summary\": \" cheapest laptop\",\n        \"count\": \"1\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"150000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"min_ram_gb\": \"10\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"summarize\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"1\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"1\"\n    }\n  }\n}"
+              },
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 2572372400,
+              "load_duration": 7355200,
+              "prompt_eval_count": 1030,
+              "prompt_eval_cached_count": 983,
+              "prompt_eval_duration": 10706000,
+              "eval_count": 561,
+              "eval_duration": 2546106000
+            },
+            "text": "{\n  \"objective\": \"Search laptops costing at most PKR 150000. Summarize the cheapest single product.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"150000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"10\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"1\"\n      },\n      \"returns\": {\n        \"summary\": \" cheapest laptop\",\n        \"count\": \"1\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"150000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"min_ram_gb\": \"10\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"summarize\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"1\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"1\"\n    }\n  }\n}",
+            "tokens": {
+              "input": 1030,
+              "output": 561
+            },
+            "latency_seconds": 2.5735143999991124
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": false,
+            "execution_completed": false,
+            "task_success": false,
+            "error": "KeyError: 'id'"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "three_rated",
+      "objective": "Find laptops costing at most PKR 220000. Rank by descending rating and summarize the best three products.",
+      "expected_output": {
+        "summary": "Vector Pro (PKR 198000, 16 GB RAM, rating 4.7); NovaBook (PKR 215000, 32 GB RAM, rating 4.6); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+        "count": 3
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "generation": {
+            "request": {
+              "model": "llama3.2:1b",
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                },
+                {
+                  "role": "user",
+                  "content": "{\"objective\": \"Find laptops costing at most PKR 220000. Rank by descending rating and summarize the best three products.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\n  \"objective\": \"Rank laptops costing at most PKR 220000 by descending rating and summarize the best three products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"10\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"3\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"min_ram_gb\": \"10\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"3\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"3\"\n    }\n  }\n}"
+                },
+                {
+                  "role": "user",
+                  "content": "Correct this workflow using the errors below. Return the complete corrected JSON graph. Do not change the objective. {\"validation_issues\": [], \"error\": \"KeyError: 'id'\"}"
+                }
+              ],
+              "stream": false,
+              "format": "json",
+              "keep_alive": "5m",
+              "options": {
+                "temperature": 0,
+                "seed": 4015,
+                "num_predict": 1000,
+                "num_ctx": 4096
+              }
+            },
+            "response": {
+              "model": "llama3.2:1b",
+              "created_at": "2026-10-15T14:11:24.2282209Z",
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"objective\": \"Rank laptops costing at most PKR 220000 by descending rating and summarize the best three products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"10\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"3\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"min_ram_gb\": \"10\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"3\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"3\"\n    }\n  }\n}"
+              },
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 2497212800,
+              "load_duration": 6570500,
+              "prompt_eval_count": 426,
+              "prompt_eval_cached_count": 201,
+              "prompt_eval_duration": 18441000,
+              "eval_count": 547,
+              "eval_duration": 2454550000
+            },
+            "text": "{\n  \"objective\": \"Rank laptops costing at most PKR 220000 by descending rating and summarize the best three products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"10\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"3\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"min_ram_gb\": \"10\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"3\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"3\"\n    }\n  }\n}",
+            "tokens": {
+              "input": 426,
+              "output": 547
+            },
+            "latency_seconds": 2.5162978999978804
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": false,
+            "execution_completed": false,
+            "task_success": false,
+            "error": "KeyError: 'id'"
+          }
+        },
+        {
+          "number": 2,
+          "generation": {
+            "request": {
+              "model": "llama3.2:1b",
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                },
+                {
+                  "role": "user",
+                  "content": "{\"objective\": \"Find laptops costing at most PKR 220000. Rank by descending rating and summarize the best three products.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\n  \"objective\": \"Rank laptops costing at most PKR 220000 by descending rating and summarize the best three products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"10\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"3\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"min_ram_gb\": \"10\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"3\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"3\"\n    }\n  }\n}"
+                },
+                {
+                  "role": "user",
+                  "content": "Correct this workflow using the errors below. Return the complete corrected JSON graph. Do not change the objective. {\"validation_issues\": [], \"error\": \"KeyError: 'id'\"}"
+                }
+              ],
+              "stream": false,
+              "format": "json",
+              "keep_alive": "5m",
+              "options": {
+                "temperature": 0,
+                "seed": 4015,
+                "num_predict": 1000,
+                "num_ctx": 4096
+              }
+            },
+            "response": {
+              "model": "llama3.2:1b",
+              "created_at": "2026-10-15T14:11:26.7663025Z",
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"objective\": \"Rank laptops costing at most PKR 220000 by descending rating and summarize the best three products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"10\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"3\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"min_ram_gb\": \"10\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"3\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"3\"\n    }\n  }\n}"
+              },
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 2536522800,
+              "load_duration": 6935400,
+              "prompt_eval_count": 1019,
+              "prompt_eval_cached_count": 972,
+              "prompt_eval_duration": 9962000,
+              "eval_count": 547,
+              "eval_duration": 2510978000
+            },
+            "text": "{\n  \"objective\": \"Rank laptops costing at most PKR 220000 by descending rating and summarize the best three products.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"10\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"3\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\"],\n      \"args\": {\n        \"min_ram_gb\": \"10\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\"],\n      \"args\": {\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\"],\n      \"args\": {\n        \"limit\": \"3\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"3\"\n    }\n  }\n}",
+            "tokens": {
+              "input": 1019,
+              "output": 547
+            },
+            "latency_seconds": 2.5381436999996367
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": false,
+            "execution_completed": false,
+            "task_success": false,
+            "error": "KeyError: 'id'"
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "high_memory",
+      "objective": "Find laptops costing at most PKR 220000 with at least 32 GB RAM. Summarize the matching products, with a maximum of two.",
+      "expected_output": {
+        "summary": "NovaBook (PKR 215000, 32 GB RAM, rating 4.6)",
+        "count": 1
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "generation": {
+            "request": {
+              "model": "llama3.2:1b",
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                },
+                {
+                  "role": "user",
+                  "content": "{\"objective\": \"Find laptops costing at most PKR 220000 with at least 32 GB RAM. Summarize the matching products, with a maximum of two.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\n  \"objective\": \"Find laptops costing at most PKR 220000 with at least 32 GB RAM. Summarize the matching products, with a maximum of two.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"32\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"32\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"summarize\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\", \"search_catalog\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [\"rank_items\", \"search_catalog\"],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"2\"\n    }\n  } }"
+                },
+                {
+                  "role": "user",
+                  "content": "Correct this workflow using the errors below. Return the complete corrected JSON graph. Do not change the objective. {\"validation_issues\": [], \"error\": \"KeyError: 'id'\"}"
+                }
+              ],
+              "stream": false,
+              "format": "json",
+              "keep_alive": "5m",
+              "options": {
+                "temperature": 0,
+                "seed": 4015,
+                "num_predict": 1000,
+                "num_ctx": 4096
+              }
+            },
+            "response": {
+              "model": "llama3.2:1b",
+              "created_at": "2026-10-15T14:11:29.6332637Z",
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"objective\": \"Find laptops costing at most PKR 220000 with at least 32 GB RAM. Summarize the matching products, with a maximum of two.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"32\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"32\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"summarize\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\", \"search_catalog\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [\"rank_items\", \"search_catalog\"],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"2\"\n    }\n  } }"
+              },
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 2862673300,
+              "load_duration": 6793200,
+              "prompt_eval_count": 435,
+              "prompt_eval_cached_count": 211,
+              "prompt_eval_duration": 17617000,
+              "eval_count": 617,
+              "eval_duration": 2821430000
+            },
+            "text": "{\n  \"objective\": \"Find laptops costing at most PKR 220000 with at least 32 GB RAM. Summarize the matching products, with a maximum of two.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"32\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"32\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"summarize\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\", \"search_catalog\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [\"rank_items\", \"search_catalog\"],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"2\"\n    }\n  } }",
+            "tokens": {
+              "input": 435,
+              "output": 617
+            },
+            "latency_seconds": 2.8648857999978645
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": false,
+            "execution_completed": false,
+            "task_success": false,
+            "error": "KeyError: 'id'"
+          }
+        },
+        {
+          "number": 2,
+          "generation": {
+            "request": {
+              "model": "llama3.2:1b",
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown."
+                },
+                {
+                  "role": "user",
+                  "content": "{\"objective\": \"Find laptops costing at most PKR 220000 with at least 32 GB RAM. Summarize the matching products, with a maximum of two.\", \"tools\": [{\"name\": \"search_catalog\", \"args\": {\"category\": \"string, use laptop\", \"max_price\": \"integer in PKR\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"filter_min_ram\", \"args\": {\"items\": \"reference to upstream items array\", \"min_ram_gb\": \"integer\"}, \"returns\": {\"items\": \"product array\", \"count\": \"integer\"}}, {\"name\": \"rank_items\", \"args\": {\"items\": \"reference to upstream items array\", \"key\": \"price or rating or ram_gb\"}, \"description\": \"price sorts ascending; rating and ram_gb sort descending\", \"returns\": {\"items\": \"product array\"}}, {\"name\": \"summarize\", \"args\": {\"items\": \"reference to upstream items array\", \"limit\": \"integer maximum products\"}, \"returns\": {\"summary\": \"formatted string\", \"count\": \"integer\"}}]}"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\n  \"objective\": \"Find laptops costing at most PKR 220000 with at least 32 GB RAM. Summarize the matching products, with a maximum of two.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"32\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"32\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"summarize\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\", \"search_catalog\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [\"rank_items\", \"search_catalog\"],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"2\"\n    }\n  } }"
+                },
+                {
+                  "role": "user",
+                  "content": "Correct this workflow using the errors below. Return the complete corrected JSON graph. Do not change the objective. {\"validation_issues\": [], \"error\": \"KeyError: 'id'\"}"
+                }
+              ],
+              "stream": false,
+              "format": "json",
+              "keep_alive": "5m",
+              "options": {
+                "temperature": 0,
+                "seed": 4015,
+                "num_predict": 1000,
+                "num_ctx": 4096
+              }
+            },
+            "response": {
+              "model": "llama3.2:1b",
+              "created_at": "2026-10-15T14:11:32.4663786Z",
+              "message": {
+                "role": "assistant",
+                "content": "{\n  \"objective\": \"Find laptops costing at most PKR 220000 with at least 32 GB RAM. Summarize the matching products, with a maximum of two.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"32\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"32\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"summarize\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\", \"search_catalog\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [\"rank_items\", \"search_catalog\"],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"2\"\n    }\n  }\n}"
+              },
+              "done": true,
+              "done_reason": "stop",
+              "total_duration": 2831317300,
+              "load_duration": 7401200,
+              "prompt_eval_count": 1098,
+              "prompt_eval_cached_count": 1051,
+              "prompt_eval_duration": 10102000,
+              "eval_count": 617,
+              "eval_duration": 2805537000
+            },
+            "text": "{\n  \"objective\": \"Find laptops costing at most PKR 220000 with at least 32 GB RAM. Summarize the matching products, with a maximum of two.\",\n  \"tools\": [\n    {\n      \"name\": \"search_catalog\",\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"filter_min_ram\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"32\"\n      },\n      \"returns\": {\n        \"items\": \"product array\",\n        \"count\": \"integer\"\n      }\n    },\n    {\n      \"name\": \"rank_items\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      },\n      \"returns\": {\n        \"items\": \"product array\"\n      }\n    },\n    {\n      \"name\": \"summarize\",\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      },\n      \"returns\": {\n        \"summary\": \"formatted string\",\n        \"count\": \"integer\"\n      }\n    }\n  ],\n  \"nodes\": [\n    {\n      \"id\": \"search_catalog\",\n      \"tool\": \"search_catalog\",\n      \"depends_on\": [\"filter_min_ram\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"category\": \"string, use laptop\",\n        \"max_price\": \"220000\"\n      }\n    },\n    {\n      \"id\": \"filter_min_ram\",\n      \"tool\": \"filter_min_ram\",\n      \"depends_on\": [\"search_catalog\", \"rank_items\", \"summarize\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"min_ram_gb\": \"32\"\n      }\n    },\n    {\n      \"id\": \"rank_items\",\n      \"tool\": \"rank_items\",\n      \"depends_on\": [\"filter_min_ram\", \"search_catalog\", \"summarize\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"key\": \"price or rating or ram_gb\"\n      }\n    },\n    {\n      \"id\": \"summarize\",\n      \"tool\": \"summarize\",\n      \"depends_on\": [\"rank_items\", \"search_catalog\"],\n      \"args\": {\n        \"items\": \"reference to upstream items array\",\n        \"limit\": \"2\"\n      }\n    }\n  ],\n  \"output_node\": {\n    \"id\": \"summarize\",\n    \"tool\": \"summarize\",\n    \"depends_on\": [\"rank_items\", \"search_catalog\"],\n    \"args\": {\n      \"items\": \"reference to upstream items array\",\n      \"limit\": \"2\"\n    }\n  }\n}",
+            "tokens": {
+              "input": 1098,
+              "output": 617
+            },
+            "latency_seconds": 2.8328408999987005
+          },
+          "assessment": {
+            "parse_valid": true,
+            "structural_valid": false,
+            "execution_completed": false,
+            "task_success": false,
+            "error": "KeyError: 'id'"
+          }
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "maximum_attempts_per_task": 2,
+    "repair": "one regeneration after structural or execution failure"
+  },
+  "limitations": [
+    "Five author-designed development tasks in one synthetic domain",
+    "Single small model and one seed",
+    "Structural validator is not a complete type checker",
+    "JSON mode influences parse validity",
+    "No WorfBench evaluation, fault injection, or scientific runtime-repair comparison"
+  ],
+  "finished_at": "2026-10-15T14:11:32.469966+00:00",
+  "initial_metrics": {
+    "tasks": 5,
+    "parse_valid_count": 5,
+    "parse_valid_rate": 1.0,
+    "structural_valid_count": 0,
+    "structural_valid_rate": 0.0,
+    "execution_completed_count": 0,
+    "execution_completed_rate": 0.0,
+    "task_success_count": 0,
+    "task_success_rate": 0.0
+  },
+  "final_metrics": {
+    "tasks": 5,
+    "parse_valid_count": 5,
+    "parse_valid_rate": 1.0,
+    "structural_valid_count": 0,
+    "structural_valid_rate": 0.0,
+    "execution_completed_count": 0,
+    "execution_completed_rate": 0.0,
+    "task_success_count": 0,
+    "task_success_rate": 0.0
+  },
+  "usage": {
+    "model_calls": 10,
+    "input_tokens": 7608,
+    "output_tokens": 6087,
+    "model_latency_seconds": 35.97915499998635,
+    "mean_model_latency_seconds": 3.597915499998635,
+    "api_cost_usd": 0,
+    "cost_note": "Local electricity and hardware cost not measured"
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "static": {
+    "metrics": {
+      "cases": 6,
+      "validity_rate": 0.5,
+      "execution_success_rate": 0.3333333333333333,
+      "recovered_failures": 0,
+      "mean_tool_calls": 1.3333333333333333,
+      "mean_latency_ms": 0.03803333335857436
+    },
+    "cases": [
+      {
+        "workflow_id": "valid_laptop_report",
+        "success": true,
+        "output": {
+          "summary": "Vector Pro (PKR 198000, 16 GB RAM, rating 4.7); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+          "count": 2
+        },
+        "validation_issues": [],
+        "trace": [
+          {
+            "node_id": "search",
+            "tool": "search_catalog",
+            "status": "ok",
+            "duration_ms": 0.006999999982326699,
+            "detail": ""
+          },
+          {
+            "node_id": "filter",
+            "tool": "filter_min_ram",
+            "status": "ok",
+            "duration_ms": 0.0036000000136482413,
+            "detail": ""
+          },
+          {
+            "node_id": "rank",
+            "tool": "rank_items",
+            "status": "ok",
+            "duration_ms": 0.0041000000692292815,
+            "detail": ""
+          },
+          {
+            "node_id": "report",
+            "tool": "summarize",
+            "status": "ok",
+            "duration_ms": 0.01059999999597494,
+            "detail": ""
+          }
+        ],
+        "recovered_failures": 0,
+        "total_ms": 0.11300000005576294
+      },
+      {
+        "workflow_id": "valid_price_report",
+        "success": true,
+        "output": {
+          "summary": "StudyLite (PKR 145000, 8 GB RAM, rating 4.1); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+          "count": 2
+        },
+        "validation_issues": [],
+        "trace": [
+          {
+            "node_id": "search",
+            "tool": "search_catalog",
+            "status": "ok",
+            "duration_ms": 0.003099999958067201,
+            "detail": ""
+          },
+          {
+            "node_id": "rank",
+            "tool": "rank_items",
+            "status": "ok",
+            "duration_ms": 0.002499999936844688,
+            "detail": ""
+          },
+          {
+            "node_id": "report",
+            "tool": "summarize",
+            "status": "ok",
+            "duration_ms": 0.005200000032345997,
+            "detail": ""
+          }
+        ],
+        "recovered_failures": 0,
+        "total_ms": 0.049599999897509406
+      },
+      {
+        "workflow_id": "runtime_failure_with_fallback",
+        "success": false,
+        "output": {
+          "error": "simulated provider failure for Atlas 14",
+          "node": "reviews"
+        },
+        "validation_issues": [],
+        "trace": [
+          {
+            "node_id": "reviews",
+            "tool": "always_fail",
+            "status": "failed",
+            "duration_ms": 0.0041000000692292815,
+            "detail": "simulated provider failure for Atlas 14"
+          }
+        ],
+        "recovered_failures": 0,
+        "total_ms": 0.018900000100074976
+      },
+      {
+        "workflow_id": "unknown_tool",
+        "success": false,
+        "output": null,
+        "validation_issues": [
+          {
+            "code": "unknown_tool",
+            "message": "unknown tool live_web_search",
+            "node_id": "x"
+          }
+        ],
+        "trace": [],
+        "recovered_failures": 0,
+        "total_ms": 0.020700000050055678
+      },
+      {
+        "workflow_id": "cyclic_graph",
+        "success": false,
+        "output": null,
+        "validation_issues": [
+          {
+            "code": "cycle",
+            "message": "workflow contains a dependency cycle",
+            "node_id": null
+          }
+        ],
+        "trace": [],
+        "recovered_failures": 0,
+        "total_ms": 0.015400000052068208
+      },
+      {
+        "workflow_id": "invalid_reference",
+        "success": false,
+        "output": null,
+        "validation_issues": [
+          {
+            "code": "invalid_reference",
+            "message": "reference missing does not exist",
+            "node_id": "report"
+          }
+        ],
+        "trace": [],
+        "recovered_failures": 0,
+        "total_ms": 0.01059999999597494
+      }
+    ]
+  },
+  "validated_repair": {
+    "metrics": {
+      "cases": 6,
+      "validity_rate": 0.5,
+      "execution_success_rate": 0.5,
+      "recovered_failures": 1,
+      "mean_tool_calls": 1.5,
+      "mean_latency_ms": 0.028133333330515597
+    },
+    "cases": [
+      {
+        "workflow_id": "valid_laptop_report",
+        "success": true,
+        "output": {
+          "summary": "Vector Pro (PKR 198000, 16 GB RAM, rating 4.7); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+          "count": 2
+        },
+        "validation_issues": [],
+        "trace": [
+          {
+            "node_id": "search",
+            "tool": "search_catalog",
+            "status": "ok",
+            "duration_ms": 0.0033999999686784577,
+            "detail": ""
+          },
+          {
+            "node_id": "filter",
+            "tool": "filter_min_ram",
+            "status": "ok",
+            "duration_ms": 0.0026000000161729986,
+            "detail": ""
+          },
+          {
+            "node_id": "rank",
+            "tool": "rank_items",
+            "status": "ok",
+            "duration_ms": 0.002999999992425728,
+            "detail": ""
+          },
+          {
+            "node_id": "report",
+            "tool": "summarize",
+            "status": "ok",
+            "duration_ms": 0.009800000043469481,
+            "detail": ""
+          }
+        ],
+        "recovered_failures": 0,
+        "total_ms": 0.07180000000062137
+      },
+      {
+        "workflow_id": "valid_price_report",
+        "success": true,
+        "output": {
+          "summary": "StudyLite (PKR 145000, 8 GB RAM, rating 4.1); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+          "count": 2
+        },
+        "validation_issues": [],
+        "trace": [
+          {
+            "node_id": "search",
+            "tool": "search_catalog",
+            "status": "ok",
+            "duration_ms": 0.002399999971203215,
+            "detail": ""
+          },
+          {
+            "node_id": "rank",
+            "tool": "rank_items",
+            "status": "ok",
+            "duration_ms": 0.002300000005561742,
+            "detail": ""
+          },
+          {
+            "node_id": "report",
+            "tool": "summarize",
+            "status": "ok",
+            "duration_ms": 0.004500000045482011,
+            "detail": ""
+          }
+        ],
+        "recovered_failures": 0,
+        "total_ms": 0.041699999997035775
+      },
+      {
+        "workflow_id": "runtime_failure_with_fallback",
+        "success": true,
+        "output": {
+          "summary": "Cached review summary for Atlas 14",
+          "source": "local-cache"
+        },
+        "validation_issues": [],
+        "trace": [
+          {
+            "node_id": "reviews",
+            "tool": "always_fail",
+            "status": "failed",
+            "duration_ms": 0.002999999992425728,
+            "detail": "simulated provider failure for Atlas 14"
+          },
+          {
+            "node_id": "reviews",
+            "tool": "fallback_reviews",
+            "status": "recovered",
+            "duration_ms": 0.0013000000080864993,
+            "detail": "simulated provider failure for Atlas 14"
+          }
+        ],
+        "recovered_failures": 1,
+        "total_ms": 0.02250000000003638
+      },
+      {
+        "workflow_id": "unknown_tool",
+        "success": false,
+        "output": null,
+        "validation_issues": [
+          {
+            "code": "unknown_tool",
+            "message": "unknown tool live_web_search",
+            "node_id": "x"
+          }
+        ],
+        "trace": [],
+        "recovered_failures": 0,
+        "total_ms": 0.010100000054080738
+      },
+      {
+        "workflow_id": "cyclic_graph",
+        "success": false,
+        "output": null,
+        "validation_issues": [
+          {
+            "code": "cycle",
+            "message": "workflow contains a dependency cycle",
+            "node_id": null
+          }
+        ],
+        "trace": [],
+        "recovered_failures": 0,
+        "total_ms": 0.013399999943430885
+      },
+      {
+        "workflow_id": "invalid_reference",
+        "success": false,
+        "output": null,
+        "validation_issues": [
+          {
+            "code": "invalid_reference",
+            "message": "reference missing does not exist",
+            "node_id": "report"
+          }
+        ],
+        "trace": [],
+        "recovered_failures": 0,
+        "total_ms": 0.009299999987888441
+      }
+    ]
+  }
+}

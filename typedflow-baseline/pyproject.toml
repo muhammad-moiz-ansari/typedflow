@@ -1,0 +1,8 @@
+[project]
+name = "typedflow-baseline"
+version = "0.1.0"
+description = "Phase 1 baseline for typed, executable, and repairable LLM-agent workflows"
+requires-python = ">=3.11"
+
+[tool.unittest]
+start-directory = "tests"

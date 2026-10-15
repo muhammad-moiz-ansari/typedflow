@@ -1,0 +1,156 @@
+{
+  "started_at": "2026-10-15T14:13:21.298354+00:00",
+  "provider": "gemini",
+  "model": "gemini-2.5-flash-lite",
+  "provider_metadata": {
+    "provider": "Gemini REST",
+    "model": "gemini-2.5-flash-lite"
+  },
+  "temperature": 0,
+  "seed": null,
+  "structured_output_mode": "JSON object; no full graph schema constraint",
+  "dataset_sha256": "6034e2f08e4bbe48ec3a9e496b2bb21082afcdd7e0d2dff2b056d2fd65805969",
+  "dataset_path": "data/live_tasks.json",
+  "tool_catalog": [
+    {
+      "name": "search_catalog",
+      "args": {
+        "category": "string, use laptop",
+        "max_price": "integer in PKR"
+      },
+      "returns": {
+        "items": "product array",
+        "count": "integer"
+      }
+    },
+    {
+      "name": "filter_min_ram",
+      "args": {
+        "items": "reference to upstream items array",
+        "min_ram_gb": "integer"
+      },
+      "returns": {
+        "items": "product array",
+        "count": "integer"
+      }
+    },
+    {
+      "name": "rank_items",
+      "args": {
+        "items": "reference to upstream items array",
+        "key": "price or rating or ram_gb"
+      },
+      "description": "price sorts ascending; rating and ram_gb sort descending",
+      "returns": {
+        "items": "product array"
+      }
+    },
+    {
+      "name": "summarize",
+      "args": {
+        "items": "reference to upstream items array",
+        "limit": "integer maximum products"
+      },
+      "returns": {
+        "summary": "formatted string",
+        "count": "integer"
+      }
+    }
+  ],
+  "system_prompt": "You generate executable workflows, not answers. Return ONE JSON object\nwith keys id, objective, nodes, output_node. nodes is an array of objects containing\nid, tool, args (an object), and depends_on (an array of node IDs).\nOnly use the listed tools. All task data must come from tool calls; do not invent\nproduct data. Pass an upstream list using the string $node_id.items, never an\nobject or a natural-language description. Every referenced upstream node must\nalso appear in depends_on. Dependencies must form an acyclic graph. The output\nnode must call summarize. Include every filter and ranking requested by the task.\nsearch_catalog returns {items: [...], count: integer}; filter_min_ram and\nrank_items also return {items: [...]}. summarize returns {summary: string,\ncount: integer}. Output JSON only, no Markdown.",
+  "cases": [
+    {
+      "task_id": "budget_two",
+      "objective": "Search the laptop catalog for products costing at most PKR 200000. Rank by ascending price. Summarize the cheapest two products.",
+      "expected_output": {
+        "summary": "StudyLite (PKR 145000, 8 GB RAM, rating 4.1); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+        "count": 2
+      },
+      "attempts": [],
+      "provider_error": "RuntimeError: Provider returned HTTP 404"
+    },
+    {
+      "task_id": "ram_and_rating",
+      "objective": "Find laptops costing at most PKR 200000 with at least 16 GB RAM. Rank by descending rating and summarize the best two products.",
+      "expected_output": {
+        "summary": "Vector Pro (PKR 198000, 16 GB RAM, rating 4.7); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+        "count": 2
+      },
+      "attempts": [],
+      "provider_error": "RuntimeError: Provider returned HTTP 404"
+    },
+    {
+      "task_id": "tight_budget",
+      "objective": "Search laptops costing at most PKR 150000. Summarize the cheapest single product.",
+      "expected_output": {
+        "summary": "StudyLite (PKR 145000, 8 GB RAM, rating 4.1)",
+        "count": 1
+      },
+      "attempts": [],
+      "provider_error": "RuntimeError: Provider returned HTTP 404"
+    },
+    {
+      "task_id": "three_rated",
+      "objective": "Find laptops costing at most PKR 220000. Rank by descending rating and summarize the best three products.",
+      "expected_output": {
+        "summary": "Vector Pro (PKR 198000, 16 GB RAM, rating 4.7); NovaBook (PKR 215000, 32 GB RAM, rating 4.6); Atlas 14 (PKR 185000, 16 GB RAM, rating 4.4)",
+        "count": 3
+      },
+      "attempts": [],
+      "provider_error": "RuntimeError: Provider returned HTTP 404"
+    },
+    {
+      "task_id": "high_memory",
+      "objective": "Find laptops costing at most PKR 220000 with at least 32 GB RAM. Summarize the matching products, with a maximum of two.",
+      "expected_output": {
+        "summary": "NovaBook (PKR 215000, 32 GB RAM, rating 4.6)",
+        "count": 1
+      },
+      "attempts": [],
+      "provider_error": "RuntimeError: Provider returned HTTP 404"
+    }
+  ],
+  "limits": {
+    "maximum_attempts_per_task": 2,
+    "repair": "one regeneration after structural or execution failure"
+  },
+  "limitations": [
+    "Five author-designed development tasks in one synthetic domain",
+    "Single small model and one seed",
+    "Structural validator is not a complete type checker",
+    "JSON mode influences parse validity",
+    "No WorfBench evaluation, fault injection, or scientific runtime-repair comparison"
+  ],
+  "finished_at": "2026-10-15T14:13:24.155498+00:00",
+  "initial_metrics": {
+    "tasks": 5,
+    "parse_valid_count": 0,
+    "parse_valid_rate": 0.0,
+    "structural_valid_count": 0,
+    "structural_valid_rate": 0.0,
+    "execution_completed_count": 0,
+    "execution_completed_rate": 0.0,
+    "task_success_count": 0,
+    "task_success_rate": 0.0
+  },
+  "final_metrics": {
+    "tasks": 5,
+    "parse_valid_count": 0,
+    "parse_valid_rate": 0.0,
+    "structural_valid_count": 0,
+    "structural_valid_rate": 0.0,
+    "execution_completed_count": 0,
+    "execution_completed_rate": 0.0,
+    "task_success_count": 0,
+    "task_success_rate": 0.0
+  },
+  "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "model_latency_seconds": 0,
+    "mean_model_latency_seconds": null,
+    "api_cost_usd": null,
+    "cost_note": "Apply provider prices for the exact model; cost not yet calculated"
+  }
+}

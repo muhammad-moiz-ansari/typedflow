@@ -1,1 +1,55 @@
-# typedflow
+# TypedFlow
+
+Phase 1 prototype for G2 Dynamic Workflow Generation for LLM-based AI Agents.
+The proposed system combines workflow contracts, validation, execution, and
+budget-aware runtime repair. This repository contains the initial executable
+baseline and feasibility evidence, not the complete proposed research system.
+
+## Start here
+
+- [Baseline setup and reproduction](typedflow-baseline/README.md)
+- [Revised Phase 1 report](docs/TypedFlow_Phase1_Revised.docx)
+- [Primary Gemini 3.5 Flash-Lite run](typedflow-baseline/results/live_gemini_35.json)
+- [Development task manifest](typedflow-baseline/data/live_tasks.json)
+
+## Run offline tests
+
+Python 3.11 or later is required. The baseline has no third-party runtime dependencies.
+
+```powershell
+cd typedflow-baseline
+python -m unittest discover -s tests -v
+python scripts/run_baseline.py
+```
+
+For a live Gemini run, copy `typedflow-baseline/.env.example` to
+`typedflow-baseline/.env`, fill in your own API key locally, and follow the baseline
+README. Credentials are not included in this repository.
+
+## Recorded evidence
+
+On October 15, 2026, Gemini 3.5 Flash-Lite generated and executed correct workflows
+for all five development tasks on the first attempt. The recorded batch used
+five model calls and 17 local tool calls; mean model-request latency was 2.163
+seconds. Raw prompts, responses, token metadata, workflow graphs, execution traces,
+and exact-output checks are preserved in the primary results file.
+
+These are five synthetic development tasks in one domain, not a held-out
+benchmark or proof of improvement. Secondary model runs and failed endpoint
+diagnostics are retained and labeled in the baseline README.
+
+## Current scope and limitations
+
+Implemented: workflow data classes, structural validation, local tools, execution
+traces, predefined retry/fallback recovery, deterministic tests, and native Gemini
+and Ollama live-model runners.
+
+Planned: complete input/output type enforcement, versioned graph repair, fault
+injection, budget-aware recovery, Sherpa integration, and WorfBench evaluation.
+The report distinguishes current evidence from these planned contributions.
+
+The Word report is a revision for group review, not an unchanged final submission.
+Students must write the final prose as required by the course, resolve its review
+comments, verify supervisor repository access, and export the required PDF.
+Each member should make genuine contributions; this upload does not establish
+individual member contributions.
