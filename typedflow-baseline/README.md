@@ -68,6 +68,12 @@ typedflow-baseline/
 
 ## Phase 1 interpretation
 
+The structural evaluation dataset is selected and materialized separately in
+[`data/worfbench`](data/worfbench/README.md): 200 unique tasks, 50 per scenario
+family, with pinned upstream revision, selected IDs, seed, and source/task hashes.
+Use `scripts/prepare_worfbench.py` to reproduce the selection. No model generation
+or WorfEval scores on this larger subset are claimed.
+
 The baseline validates technical feasibility, including live LLM-generated workflows. It is not the final proposed system. Complete tool input/output contracts, WorfBench evaluation, budget-aware graph repair, fault injection, Sherpa integration, and research comparisons remain planned. Current recovery uses predefined retry/fallback behavior, not LLM-guided graph repair.
 
 ## Required student actions before submission

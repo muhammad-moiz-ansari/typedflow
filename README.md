@@ -1,6 +1,6 @@
 # TypedFlow
 
-Phase 1 prototype for G2 Dynamic Workflow Generation for LLM-based AI Agents.
+Phase 1 prototype for G2-03 Dynamic Workflow Generation for LLM-based AI Agents.
 The proposed system combines workflow contracts, validation, execution, and
 budget-aware runtime repair. This repository contains the initial executable
 baseline and feasibility evidence, not the complete proposed research system.
@@ -11,6 +11,7 @@ baseline and feasibility evidence, not the complete proposed research system.
 - [Revised Phase 1 report](docs/TypedFlow_Phase1_Revised.docx)
 - [Primary Gemini 3.5 Flash-Lite run](typedflow-baseline/results/live_gemini_35.json)
 - [Development task manifest](typedflow-baseline/data/live_tasks.json)
+- [Frozen 200-task WorfBench selection](typedflow-baseline/data/worfbench/manifest.json)
 
 ## Run offline tests
 
@@ -38,6 +39,14 @@ These are five synthetic development tasks in one domain, not a held-out
 benchmark or proof of improvement. Secondary model runs and failed endpoint
 diagnostics are retained and labeled in the baseline README.
 
+The WorfBench structural evaluation subset is now materialized: 200 distinct
+tasks, 50 per scenario family, selected with seed 4015 from upstream revision
+`38a6455557128dffceae9a08ffd745f04a4a9d03`. Its manifest records all selected IDs,
+source-file hashes, and the task-file hash. The separate held-out sources are
+excluded. See [selection and reproduction instructions](typedflow-baseline/data/worfbench/README.md).
+Selection is complete; model generation and WorfEval scoring on these 200 tasks
+have not been run. These tasks are separate from the five-task live pilot.
+
 ## Current scope and limitations
 
 Implemented: workflow data classes, structural validation, local tools, execution
@@ -49,7 +58,8 @@ injection, budget-aware recovery, Sherpa integration, and WorfBench evaluation.
 The report distinguishes current evidence from these planned contributions.
 
 The Word report is a revision for group review, not an unchanged final submission.
-Students must write the final prose as required by the course, resolve its review
-comments, verify supervisor repository access, and export the required PDF.
+Its three remaining review comments have been addressed and removed. Students
+must write the final prose as required by the course, verify supervisor repository
+access, and export the required PDF.
 Each member should make genuine contributions; this upload does not establish
 individual member contributions.

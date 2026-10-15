@@ -1,0 +1,6 @@
+# Preserve dataset and evidence hashes across Windows and Unix checkouts.
+*.json text eol=lf
+*.jsonl text eol=lf
+*.txt text eol=lf
+*.py text eol=lf
+*.docx binary
