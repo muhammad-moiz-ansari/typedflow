@@ -1,0 +1,53 @@
+{
+  "spec_version": "tfsm/9",
+  "name": "base",
+  "inputs": {
+    "x": {
+      "type": "string"
+    }
+  },
+  "initial": "start",
+  "states": [
+    {
+      "name": "start"
+    },
+    {
+      "name": "mid"
+    },
+    {
+      "name": "done",
+      "terminal": "success"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t1",
+      "trigger": "go",
+      "source": "start",
+      "dest": "mid",
+      "action": {
+        "tool": "a",
+        "args": {
+          "x": {
+            "ref": "input.x"
+          }
+        },
+        "output_key": "r1"
+      }
+    },
+    {
+      "id": "t2",
+      "trigger": "fin",
+      "source": "mid",
+      "dest": "done",
+      "action": {
+        "tool": "b",
+        "args": {},
+        "output_key": "result"
+      }
+    }
+  ],
+  "output": {
+    "ref": "result"
+  }
+}
