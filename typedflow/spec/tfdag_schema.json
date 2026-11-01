@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://typedflow/spec/tfdag_schema.json",
+  "title": "tfdag/1",
+  "type": "object",
+  "required": ["spec_version", "inputs", "nodes", "output"],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": {"const": "tfdag/1"},
+    "inputs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {"type": {"enum": ["string", "number", "integer", "boolean", "array", "object"]}}
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "tool", "args", "deps"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+          "tool": {"type": "string", "minLength": 1},
+          "args": {"type": "object", "additionalProperties": {"$ref": "#/$defs/value"}},
+          "deps": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "output": {"$ref": "#/$defs/ref"}
+  },
+  "$defs": {
+    "ref": {
+      "type": "object", "required": ["ref"], "additionalProperties": false,
+      "properties": {"ref": {"type": "string", "minLength": 1}}
+    },
+    "value": {
+      "oneOf": [
+        {"type": "object", "required": ["const"], "additionalProperties": false, "properties": {"const": {}}},
+        {"$ref": "#/$defs/ref"}
+      ]
+    }
+  }
+}
