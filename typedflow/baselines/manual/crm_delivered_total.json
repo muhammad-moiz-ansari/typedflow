@@ -1,0 +1,109 @@
+{
+ "spec_version": "tfsm/1",
+ "name": "crm_delivered_total",
+ "inputs": {
+  "email": {
+   "type": "string"
+  }
+ },
+ "initial": "start",
+ "states": [
+  {
+   "name": "start"
+  },
+  {
+   "name": "s1"
+  },
+  {
+   "name": "s2"
+  },
+  {
+   "name": "s3"
+  },
+  {
+   "name": "done",
+   "terminal": "success"
+  }
+ ],
+ "transitions": [
+  {
+   "id": "t1",
+   "trigger": "get_customer",
+   "source": "start",
+   "dest": "s1",
+   "action": {
+    "tool": "get_customer",
+    "args": {
+     "email": {
+      "ref": "input.email"
+     }
+    },
+    "output_key": "customer"
+   }
+  },
+  {
+   "id": "t2",
+   "trigger": "list_orders",
+   "source": "s1",
+   "dest": "s2",
+   "action": {
+    "tool": "list_orders",
+    "args": {
+     "customer_id": {
+      "ref": "customer.customer_id"
+     }
+    },
+    "output_key": "orders"
+   }
+  },
+  {
+   "id": "t3",
+   "trigger": "filter",
+   "source": "s2",
+   "dest": "s3",
+   "action": {
+    "tool": "filter_items",
+    "args": {
+     "items": {
+      "ref": "orders.orders"
+     },
+     "field": {
+      "const": "status"
+     },
+     "op": {
+      "const": "=="
+     },
+     "value": {
+      "const": "delivered"
+     }
+    },
+    "output_key": "delivered"
+   }
+  },
+  {
+   "id": "t4",
+   "trigger": "sum",
+   "source": "s3",
+   "dest": "done",
+   "action": {
+    "tool": "sum_field",
+    "args": {
+     "items": {
+      "ref": "delivered.items"
+     },
+     "field": {
+      "const": "total"
+     }
+    },
+    "output_key": "result"
+   }
+  }
+ ],
+ "output": {
+  "ref": "result"
+ },
+ "limits": {
+  "max_visits_per_state": 3,
+  "max_steps": 30
+ }
+}

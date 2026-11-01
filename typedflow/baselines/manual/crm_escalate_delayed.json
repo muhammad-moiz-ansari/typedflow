@@ -1,0 +1,205 @@
+{
+ "spec_version": "tfsm/1",
+ "name": "crm_escalate_delayed",
+ "inputs": {
+  "email": {
+   "type": "string"
+  }
+ },
+ "initial": "start",
+ "states": [
+  {
+   "name": "start"
+  },
+  {
+   "name": "s1"
+  },
+  {
+   "name": "s2"
+  },
+  {
+   "name": "s3"
+  },
+  {
+   "name": "s3b"
+  },
+  {
+   "name": "ticketed"
+  },
+  {
+   "name": "escalated"
+  },
+  {
+   "name": "done",
+   "terminal": "success"
+  },
+  {
+   "name": "no_delayed",
+   "terminal": "abstained"
+  }
+ ],
+ "transitions": [
+  {
+   "id": "t1",
+   "trigger": "get_customer",
+   "source": "start",
+   "dest": "s1",
+   "action": {
+    "tool": "get_customer",
+    "args": {
+     "email": {
+      "ref": "input.email"
+     }
+    },
+    "output_key": "customer"
+   }
+  },
+  {
+   "id": "t2",
+   "trigger": "list_orders",
+   "source": "s1",
+   "dest": "s2",
+   "action": {
+    "tool": "list_orders",
+    "args": {
+     "customer_id": {
+      "ref": "customer.customer_id"
+     }
+    },
+    "output_key": "orders"
+   }
+  },
+  {
+   "id": "t3",
+   "trigger": "filter",
+   "source": "s2",
+   "dest": "s3",
+   "action": {
+    "tool": "filter_items",
+    "args": {
+     "items": {
+      "ref": "orders.orders"
+     },
+     "field": {
+      "const": "status"
+     },
+     "op": {
+      "const": "=="
+     },
+     "value": {
+      "const": "delayed"
+     }
+    },
+    "output_key": "delayed"
+   }
+  },
+  {
+   "id": "t4",
+   "trigger": "count",
+   "source": "s3",
+   "dest": "s3b",
+   "action": {
+    "tool": "count_items",
+    "args": {
+     "items": {
+      "ref": "delayed.items"
+     }
+    },
+    "output_key": "n"
+   }
+  },
+  {
+   "id": "t5",
+   "trigger": "open_ticket",
+   "source": "s3b",
+   "dest": "ticketed",
+   "guard": {
+    "ref": "n.count",
+    "op": ">",
+    "value": {
+     "const": 0
+    }
+   },
+   "action": {
+    "tool": "create_ticket",
+    "args": {
+     "customer_id": {
+      "ref": "customer.customer_id"
+     },
+     "category": {
+      "const": "delivery"
+     },
+     "priority": {
+      "const": "normal"
+     }
+    },
+    "output_key": "ticket"
+   }
+  },
+  {
+   "id": "t6",
+   "trigger": "nothing_to_do",
+   "source": "s3b",
+   "dest": "no_delayed"
+  },
+  {
+   "id": "t7",
+   "trigger": "escalate",
+   "source": "ticketed",
+   "dest": "escalated",
+   "guard": {
+    "ref": "customer.tier",
+    "op": "!=",
+    "value": {
+     "const": "basic"
+    }
+   },
+   "action": {
+    "tool": "escalate_ticket",
+    "args": {
+     "ticket_id": {
+      "ref": "ticket.ticket_id"
+     }
+    },
+    "output_key": "esc"
+   }
+  },
+  {
+   "id": "t8",
+   "trigger": "list_basic",
+   "source": "ticketed",
+   "dest": "done",
+   "action": {
+    "tool": "list_tickets",
+    "args": {
+     "customer_id": {
+      "ref": "customer.customer_id"
+     }
+    },
+    "output_key": "tickets"
+   }
+  },
+  {
+   "id": "t9",
+   "trigger": "list_escalated",
+   "source": "escalated",
+   "dest": "done",
+   "action": {
+    "tool": "list_tickets",
+    "args": {
+     "customer_id": {
+      "ref": "customer.customer_id"
+     }
+    },
+    "output_key": "tickets"
+   }
+  }
+ ],
+ "output": {
+  "ref": "tickets"
+ },
+ "limits": {
+  "max_visits_per_state": 3,
+  "max_steps": 30
+ }
+}

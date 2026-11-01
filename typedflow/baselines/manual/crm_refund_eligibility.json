@@ -1,0 +1,129 @@
+{
+ "spec_version": "tfsm/1",
+ "name": "crm_refund_eligibility",
+ "inputs": {
+  "email": {
+   "type": "string"
+  },
+  "order_id": {
+   "type": "string"
+  }
+ },
+ "initial": "start",
+ "states": [
+  {
+   "name": "start"
+  },
+  {
+   "name": "s1"
+  },
+  {
+   "name": "s2"
+  },
+  {
+   "name": "s3"
+  },
+  {
+   "name": "done",
+   "terminal": "success"
+  },
+  {
+   "name": "not_eligible",
+   "terminal": "success"
+  }
+ ],
+ "transitions": [
+  {
+   "id": "t1",
+   "trigger": "lookup_customer",
+   "source": "start",
+   "dest": "s1",
+   "action": {
+    "tool": "get_customer",
+    "args": {
+     "email": {
+      "ref": "input.email"
+     }
+    },
+    "output_key": "customer"
+   }
+  },
+  {
+   "id": "t2",
+   "trigger": "load_order",
+   "source": "s1",
+   "dest": "s2",
+   "action": {
+    "tool": "get_order",
+    "args": {
+     "order_id": {
+      "ref": "input.order_id"
+     }
+    },
+    "output_key": "order"
+   }
+  },
+  {
+   "id": "t3",
+   "trigger": "load_policy",
+   "source": "s2",
+   "dest": "s3",
+   "action": {
+    "tool": "get_refund_policy",
+    "args": {
+     "tier": {
+      "ref": "customer.tier"
+     }
+    },
+    "output_key": "policy"
+   }
+  },
+  {
+   "id": "t4",
+   "trigger": "compute",
+   "source": "s3",
+   "dest": "done",
+   "guard": {
+    "ref": "order.days_since_delivery",
+    "op": "<=",
+    "value": {
+     "ref": "policy.window_days"
+    }
+   },
+   "action": {
+    "tool": "compute_refund",
+    "args": {
+     "amount": {
+      "ref": "order.total"
+     },
+     "pct": {
+      "ref": "policy.max_refund_pct"
+     }
+    },
+    "output_key": "result"
+   }
+  },
+  {
+   "id": "t5",
+   "trigger": "reject",
+   "source": "s3",
+   "dest": "not_eligible",
+   "action": {
+    "tool": "make_ineligible_result",
+    "args": {
+     "reason": {
+      "const": "outside_window"
+     }
+    },
+    "output_key": "result"
+   }
+  }
+ ],
+ "output": {
+  "ref": "result"
+ },
+ "limits": {
+  "max_visits_per_state": 3,
+  "max_steps": 30
+ }
+}

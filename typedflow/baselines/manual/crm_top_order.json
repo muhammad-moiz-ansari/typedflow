@@ -1,0 +1,172 @@
+{
+ "spec_version": "tfsm/1",
+ "name": "crm_top_order",
+ "inputs": {
+  "email": {
+   "type": "string"
+  }
+ },
+ "initial": "start",
+ "states": [
+  {
+   "name": "start"
+  },
+  {
+   "name": "s1"
+  },
+  {
+   "name": "s2"
+  },
+  {
+   "name": "s3"
+  },
+  {
+   "name": "s4"
+  },
+  {
+   "name": "s5"
+  },
+  {
+   "name": "s6"
+  },
+  {
+   "name": "done",
+   "terminal": "success"
+  }
+ ],
+ "transitions": [
+  {
+   "id": "t1",
+   "trigger": "get_customer",
+   "source": "start",
+   "dest": "s1",
+   "action": {
+    "tool": "get_customer",
+    "args": {
+     "email": {
+      "ref": "input.email"
+     }
+    },
+    "output_key": "customer"
+   }
+  },
+  {
+   "id": "t2",
+   "trigger": "list_orders",
+   "source": "s1",
+   "dest": "s2",
+   "action": {
+    "tool": "list_orders",
+    "args": {
+     "customer_id": {
+      "ref": "customer.customer_id"
+     }
+    },
+    "output_key": "orders"
+   }
+  },
+  {
+   "id": "t3",
+   "trigger": "filter",
+   "source": "s2",
+   "dest": "s3",
+   "action": {
+    "tool": "filter_items",
+    "args": {
+     "items": {
+      "ref": "orders.orders"
+     },
+     "field": {
+      "const": "status"
+     },
+     "op": {
+      "const": "=="
+     },
+     "value": {
+      "const": "delivered"
+     }
+    },
+    "output_key": "delivered"
+   }
+  },
+  {
+   "id": "t4",
+   "trigger": "sort",
+   "source": "s3",
+   "dest": "s4",
+   "action": {
+    "tool": "sort_items",
+    "args": {
+     "items": {
+      "ref": "delivered.items"
+     },
+     "field": {
+      "const": "total"
+     },
+     "order": {
+      "const": "desc"
+     }
+    },
+    "output_key": "sorted"
+   }
+  },
+  {
+   "id": "t5",
+   "trigger": "top",
+   "source": "s4",
+   "dest": "s5",
+   "action": {
+    "tool": "take_top",
+    "args": {
+     "items": {
+      "ref": "sorted.items"
+     },
+     "k": {
+      "const": 2
+     }
+    },
+    "output_key": "top"
+   }
+  },
+  {
+   "id": "t6",
+   "trigger": "ids",
+   "source": "s5",
+   "dest": "s6",
+   "action": {
+    "tool": "pluck",
+    "args": {
+     "items": {
+      "ref": "top.items"
+     },
+     "field": {
+      "const": "order_id"
+     }
+    },
+    "output_key": "ids"
+   }
+  },
+  {
+   "id": "t7",
+   "trigger": "fetch",
+   "source": "s6",
+   "dest": "done",
+   "action": {
+    "tool": "get_order",
+    "args": {
+     "order_id": {
+      "ref": "ids.values.0"
+     }
+    },
+    "output_key": "result"
+   }
+  }
+ ],
+ "output": {
+  "ref": "result"
+ },
+ "limits": {
+  "max_visits_per_state": 3,
+  "max_steps": 30
+ }
+}
