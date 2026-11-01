@@ -1,0 +1,23 @@
+[project]
+name = "typedflow"
+version = "0.2.0"
+description = "TypedFlow: typed, validated, repairable workflow generation for Sherpa agents"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2", "jsonschema>=4.18"]
+
+[project.scripts]
+typedflow = "typedflow.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+# Sherpa fork, pinned. For local work: pip install -e ../sherpa/src
+sherpa = ["sherpa-ai @ git+https://github.com/basitkhvn/sherpa@0b190b5cdd0c166ddbabdf1d7c52c90aba6a2cf6#subdirectory=src"]
+
+[tool.setuptools.packages.find]
+include = ["typedflow*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
