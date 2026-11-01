@@ -1,0 +1,323 @@
+{
+ "customers": [
+  {
+   "customer_id": "C-1001",
+   "email": "ana@example.com",
+   "name": "Ana Rivera",
+   "tier": "gold"
+  },
+  {
+   "customer_id": "C-1002",
+   "email": "ben@example.com",
+   "name": "Ben Okafor",
+   "tier": "basic"
+  },
+  {
+   "customer_id": "C-1003",
+   "email": "chloe@example.com",
+   "name": "Chloe Tran",
+   "tier": "platinum"
+  },
+  {
+   "customer_id": "C-1004",
+   "email": "dev@example.com",
+   "name": "Dev Patel",
+   "tier": "basic"
+  },
+  {
+   "customer_id": "C-1005",
+   "email": "eli@example.com",
+   "name": "Eli Novak",
+   "tier": "gold"
+  },
+  {
+   "customer_id": "C-1006",
+   "email": "fay@example.com",
+   "name": "Fay Haddad",
+   "tier": "platinum"
+  },
+  {
+   "customer_id": "C-1007",
+   "email": "gus@example.com",
+   "name": "Gus Moreau",
+   "tier": "basic"
+  },
+  {
+   "customer_id": "C-1008",
+   "email": "hana@example.com",
+   "name": "Hana Sato",
+   "tier": "gold"
+  }
+ ],
+ "orders": [
+  {
+   "order_id": "O-1001",
+   "customer_id": "C-1001",
+   "total": 135.87,
+   "status": "delivered",
+   "days_since_delivery": 59
+  },
+  {
+   "order_id": "O-1002",
+   "customer_id": "C-1001",
+   "total": 341.66,
+   "status": "delivered",
+   "days_since_delivery": 23
+  },
+  {
+   "order_id": "O-1003",
+   "customer_id": "C-1001",
+   "total": 171.5,
+   "status": "delayed",
+   "days_since_delivery": 0
+  },
+  {
+   "order_id": "O-1004",
+   "customer_id": "C-1002",
+   "total": 245.69,
+   "status": "delivered",
+   "days_since_delivery": 21
+  },
+  {
+   "order_id": "O-1005",
+   "customer_id": "C-1002",
+   "total": 288.36,
+   "status": "delivered",
+   "days_since_delivery": 49
+  },
+  {
+   "order_id": "O-1006",
+   "customer_id": "C-1002",
+   "total": 364.79,
+   "status": "delayed",
+   "days_since_delivery": 0
+  },
+  {
+   "order_id": "O-1007",
+   "customer_id": "C-1002",
+   "total": 79.85,
+   "status": "delivered",
+   "days_since_delivery": 22
+  },
+  {
+   "order_id": "O-1008",
+   "customer_id": "C-1003",
+   "total": 322.04,
+   "status": "delivered",
+   "days_since_delivery": 66
+  },
+  {
+   "order_id": "O-1009",
+   "customer_id": "C-1003",
+   "total": 384.14,
+   "status": "delivered",
+   "days_since_delivery": 70
+  },
+  {
+   "order_id": "O-1010",
+   "customer_id": "C-1003",
+   "total": 177.08,
+   "status": "delayed",
+   "days_since_delivery": 0
+  },
+  {
+   "order_id": "O-1011",
+   "customer_id": "C-1003",
+   "total": 35.89,
+   "status": "delivered",
+   "days_since_delivery": 6
+  },
+  {
+   "order_id": "O-1012",
+   "customer_id": "C-1003",
+   "total": 278.66,
+   "status": "delayed",
+   "days_since_delivery": 0
+  },
+  {
+   "order_id": "O-1013",
+   "customer_id": "C-1004",
+   "total": 24.35,
+   "status": "delivered",
+   "days_since_delivery": 14
+  },
+  {
+   "order_id": "O-1014",
+   "customer_id": "C-1004",
+   "total": 304.17,
+   "status": "delivered",
+   "days_since_delivery": 49
+  },
+  {
+   "order_id": "O-1015",
+   "customer_id": "C-1004",
+   "total": 123.22,
+   "status": "delayed",
+   "days_since_delivery": 0
+  },
+  {
+   "order_id": "O-1016",
+   "customer_id": "C-1004",
+   "total": 22.52,
+   "status": "delayed",
+   "days_since_delivery": 0
+  },
+  {
+   "order_id": "O-1017",
+   "customer_id": "C-1004",
+   "total": 380.61,
+   "status": "delivered",
+   "days_since_delivery": 67
+  },
+  {
+   "order_id": "O-1018",
+   "customer_id": "C-1004",
+   "total": 154.79,
+   "status": "delivered",
+   "days_since_delivery": 45
+  },
+  {
+   "order_id": "O-1019",
+   "customer_id": "C-1005",
+   "total": 125.37,
+   "status": "delivered",
+   "days_since_delivery": 65
+  },
+  {
+   "order_id": "O-1020",
+   "customer_id": "C-1005",
+   "total": 374.15,
+   "status": "delivered",
+   "days_since_delivery": 40
+  },
+  {
+   "order_id": "O-1021",
+   "customer_id": "C-1005",
+   "total": 274.54,
+   "status": "delayed",
+   "days_since_delivery": 0
+  },
+  {
+   "order_id": "O-1022",
+   "customer_id": "C-1006",
+   "total": 188.85,
+   "status": "delivered",
+   "days_since_delivery": 75
+  },
+  {
+   "order_id": "O-1023",
+   "customer_id": "C-1006",
+   "total": 182.27,
+   "status": "delivered",
+   "days_since_delivery": 52
+  },
+  {
+   "order_id": "O-1024",
+   "customer_id": "C-1006",
+   "total": 288.7,
+   "status": "delayed",
+   "days_since_delivery": 0
+  },
+  {
+   "order_id": "O-1025",
+   "customer_id": "C-1006",
+   "total": 93.09,
+   "status": "cancelled",
+   "days_since_delivery": 0
+  },
+  {
+   "order_id": "O-1026",
+   "customer_id": "C-1006",
+   "total": 20.27,
+   "status": "delayed",
+   "days_since_delivery": 0
+  },
+  {
+   "order_id": "O-1027",
+   "customer_id": "C-1007",
+   "total": 321.27,
+   "status": "delivered",
+   "days_since_delivery": 72
+  },
+  {
+   "order_id": "O-1028",
+   "customer_id": "C-1007",
+   "total": 388.99,
+   "status": "delivered",
+   "days_since_delivery": 63
+  },
+  {
+   "order_id": "O-1029",
+   "customer_id": "C-1007",
+   "total": 81.26,
+   "status": "delayed",
+   "days_since_delivery": 0
+  },
+  {
+   "order_id": "O-1030",
+   "customer_id": "C-1007",
+   "total": 134.87,
+   "status": "delayed",
+   "days_since_delivery": 0
+  },
+  {
+   "order_id": "O-1031",
+   "customer_id": "C-1008",
+   "total": 180.2,
+   "status": "delivered",
+   "days_since_delivery": 62
+  },
+  {
+   "order_id": "O-1032",
+   "customer_id": "C-1008",
+   "total": 251.1,
+   "status": "delivered",
+   "days_since_delivery": 13
+  },
+  {
+   "order_id": "O-1033",
+   "customer_id": "C-1008",
+   "total": 336.03,
+   "status": "delayed",
+   "days_since_delivery": 0
+  },
+  {
+   "order_id": "O-1034",
+   "customer_id": "C-1008",
+   "total": 381.41,
+   "status": "delayed",
+   "days_since_delivery": 0
+  },
+  {
+   "order_id": "O-1035",
+   "customer_id": "C-1008",
+   "total": 383.39,
+   "status": "delivered",
+   "days_since_delivery": 48
+  },
+  {
+   "order_id": "O-1036",
+   "customer_id": "C-1008",
+   "total": 264.27,
+   "status": "delayed",
+   "days_since_delivery": 0
+  }
+ ],
+ "refund_policies": [
+  {
+   "tier": "basic",
+   "window_days": 14,
+   "max_refund_pct": 50.0
+  },
+  {
+   "tier": "gold",
+   "window_days": 30,
+   "max_refund_pct": 80.0
+  },
+  {
+   "tier": "platinum",
+   "window_days": 60,
+   "max_refund_pct": 100.0
+  }
+ ]
+}
