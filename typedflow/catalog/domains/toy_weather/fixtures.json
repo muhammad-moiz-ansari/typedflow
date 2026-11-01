@@ -1,0 +1,28 @@
+{
+ "cities": [
+  {
+   "city": "Lahore",
+   "lat": 31.52,
+   "lon": 74.36,
+   "temp_c": 33.0,
+   "rain_mm": 0.0,
+   "summary": "sunny"
+  },
+  {
+   "city": "Karachi",
+   "lat": 24.86,
+   "lon": 67.0,
+   "temp_c": 29.0,
+   "rain_mm": 4.5,
+   "summary": "rain"
+  },
+  {
+   "city": "Islamabad",
+   "lat": 33.68,
+   "lon": 73.05,
+   "temp_c": 22.0,
+   "rain_mm": 0.0,
+   "summary": "clear"
+  }
+ ]
+}
