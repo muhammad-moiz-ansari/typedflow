@@ -63,3 +63,25 @@ must write the final prose as required by the course, verify supervisor reposito
 access, and export the required PDF.
 Each member should make genuine contributions; this upload does not establish
 individual member contributions.
+
+## Phase 2: TypedFlow (typed workflow generation, validation, repair)
+
+The Phase 2 package lives at the repo root (`typedflow/`); `typedflow-baseline/` stays untouched as Phase 1 evidence. See `CONTEXT.md` for the full plan and `PROGRESS.md` for status.
+
+```bash
+uv venv --python 3.11 .venv && uv pip install -e ".[dev]"   # or: python3.11 -m venv .venv && pip install -e ".[dev]"
+.venv/bin/pytest                                              # offline, no API keys
+.venv/bin/python -m typedflow.tasks.crm_builder               # rebuild data/tasks/crm/{dev,test}.jsonl
+.venv/bin/typedflow validate typedflow/baselines/manual/crm_refund_eligibility.json \
+    --task <(sed -n 1p data/tasks/crm/dev.jsonl)              # static validation (V001-V070)
+```
+
+| Package | Contents |
+|---|---|
+| `typedflow/spec` | `tfsm/1` and `tfdag/1` JSON Schemas + pydantic models |
+| `typedflow/validator` | `tfsm.py` / `tfdag.py` validators, definite assignment (`dataflow.py`), type rules (`types.py`) |
+| `typedflow/catalog` | tool registry, shared data tools, `domains/crm`, `domains/toy_weather` (few-shot only) |
+| `typedflow/generator` | prompts, format repair, one guided regeneration, few-shot examples |
+| `typedflow/compiler` | `dag_to_tfsm` |
+| `typedflow/tasks` | CRM task templates + builder (25 tasks: 5 dev, 20 test, 2 infeasible) |
+| `typedflow/baselines/manual` | hand-written TFSMs for the CRM templates (sanity-tested against the validator and tools) |
