@@ -1,6 +1,8 @@
-# PROGRESS (Basit) — branch `dev-basit`
+# PROGRESS — TypedFlow Phase 2
 
-Source of truth for the plan: `CONTEXT.md`. Update this file with every work session.
+Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (and commits it with their own work) in the same commit as the code. Branches: `dev-basit`, `dev-raahim`, `dev-moiz`; `main` only via reviewed merge.
+
+# Basit (`dev-basit`)
 
 ## Setup
 - [x] Local repo linked to `muhammad-moiz-ansari/typedflow` (origin), branch `dev-basit` (main untouched)
@@ -38,3 +40,24 @@ Source of truth for the plan: `CONTEXT.md`. Update this file with every work ses
 ## Notes
 - Python env: `uv venv --python 3.11 .venv && uv pip install -e ".[dev]"`
 - `typedflow-baseline/` is Phase 1 evidence; never modify.
+
+
+# Raahim (`dev-raahim`) — add your progress here
+- [ ] Sherpa fork admin: team fork/shared owner decision (current fork: `basitkhvn/sherpa`)
+- [ ] Product domain: migrate 4 baseline tools, add `search_products`, `get_product`, `get_reviews`, `check_stock`, `convert_currency` (+ alternates for 2, decoy tool), fixtures, 5 templates with reference solvers (follow `typedflow/tasks/templates/crm_*.py`)
+- [ ] Manual SMs for product (`typedflow/baselines/manual/`, follow CRM files)
+- [ ] `typedflow/tasks/build_tasks.py` (all domains; CRM builder exists as a model: `crm_builder.py`)
+- [ ] Track A: WorfBench S0 pipeline, official WorfEval run (record commit, matching model/threshold), `validator/worfbench.py`, S1
+- [ ] Baselines R-S (Sherpa ReactPolicy) and R-L (LangGraph)
+- [ ] `eval/` run.py, systems.py, metrics.py, stats.py, tables.py, oracle.py, failure_sampler.py
+- [ ] Check `generator/prompts/b0_dag.md` against the official WorfBench prompt
+- [ ] Runs: Track A, `base`
+
+# Moiz (`dev-moiz`) — add your progress here
+- [ ] LLM adapters (`llm/`: gemini_native, openai_compat, cache, pricing, token accounting); make them satisfy `generator/llm_protocol.py`
+- [ ] Scheduling domain: tools, fixtures, 5 templates, manual SMs (follow CRM)
+- [ ] Compiler `compiler/tfsm_to_sherpa.py`, `runtime/policy.py` (GuardedPolicy), `runtime/agent.py` (TypedFlowAgent); Sherpa loader `sm_spec.py` in the fork can be reused
+- [ ] Fault injector (`runtime/faults.py`; exceptions are in `catalog/errors.py`, drift via `catalog/registry.apply_drift`) and monitor
+- [ ] Repair controller, patch ops, invalidation, budget (`repair/`)
+- [ ] Streamlit inspector, supervised mode, demo script
+- [ ] Runs: `g2`, `g3`, `abl`
