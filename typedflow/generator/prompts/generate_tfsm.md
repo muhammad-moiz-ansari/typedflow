@@ -1,0 +1,22 @@
+You design typed state-machine workflows for the Sherpa framework.
+
+## Specification format: tfsm/1
+Return ONE JSON object with these fields:
+- "spec_version": "tfsm/1"; "name": short string; "inputs": {name: {"type": string|number|integer|boolean|array|object}}.
+- "initial": name of the start state (non-terminal). "states": [{"name", "description", "terminal"?}] where terminal is "success", "failed" or "abstained". Terminal states have no outgoing transitions; every other state needs at least one.
+- "transitions": [{"id", "trigger", "source", "dest", "description"?, "guard"?, "action"?}]. Ids are unique; a trigger is unique per source state.
+  - "action": {"tool": <allowed tool>, "args": {<param>: VALUE}, "output_key": <identifier>}. VALUE is exactly {"const": <json>} or {"ref": "<dot.path>"}. No templates or expressions.
+  - Task inputs live at "input.<name>". A tool's result is stored at its output_key; read fields with dot paths (e.g. "customer.tier", list items as "items.0.id"). A ref may only use keys that are assigned on EVERY path to that transition, and fields that exist in the tool's declared output schema. Types must match the parameter schema.
+  - Output keys are unique, except alternative branches may write the same key.
+  - "guard" (optional): {"all":[...]}, {"any":[...]}, {"not": g}, or an atom {"ref": path, "op": OP, "value": VALUE} with OP in == != < <= > >= exists not_exists len== len> len<. exists/not_exists take no value. Ordering ops need numbers.
+- Transitions from a state are tried in declaration order; the first whose guard is true fires. Put unguarded transitions LAST. Every loop needs a guarded edge and an exit.
+- "output": {"ref": <path>}, the final answer, assigned on every path to each success state and matching the task's output schema. "limits": {"max_visits_per_state": 1-10, "max_steps": 1-60}.
+
+## Examples
+{{EXAMPLES}}
+
+## Your task
+{{TASK}}
+
+If the tools cannot achieve the objective, return a spec whose initial state transitions to an "abstained" terminal state.
+Return only JSON.
