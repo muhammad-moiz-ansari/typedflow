@@ -43,6 +43,7 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 
 # Raahim (`dev-raahim`) — add your progress here
+- [x] Runtime-independent oracle: answer schemas, all five compare modes, terminal expectations and exact final side effects. Abstention requires no answer; answer schemas apply only to answer tasks. Integration with the real runtime remains pending.
 - [x] Shared task-builder CLI for product/CRM, deterministic outputs and count checks. Scheduling is an explicit pending dependency; requesting it fails before writing any files.
 - [x] Five hand-authored product TFSMs with sanity tests against independent reference answers. Infeasible tasks reject forbidden capabilities and have a valid abstention control. Tests use the existing test-only interpreter, not a claimed Sherpa runtime.
 - [x] Product templates and independent reference solvers: difficulty/branch coverage, deterministic split builder, two capability-missing infeasible tests; no model tuning on test tasks.
@@ -50,8 +51,8 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 - [x] Pre-freeze configuration: two pinned local Qwen profiles, paid APIs off, sequential model execution; matched-attempt Gap 1 control specified in `docs/EXPERIMENT_AMENDMENTS.md` (implementation pending coordination).
 - [x] Isolated `dev-raahim` worktree created from `c106938`; old modified checkout and Phase 1 evidence retained.
 - [ ] Sherpa fork admin: team fork/shared owner decision (current fork: `basitkhvn/sherpa`)
-- [ ] Product domain: migrate 4 baseline tools, add `search_products`, `get_product`, `get_reviews`, `check_stock`, `convert_currency` (+ alternates for 2, decoy tool), fixtures, 5 templates with reference solvers (follow `typedflow/tasks/templates/crm_*.py`)
-- [ ] Manual SMs for product (`typedflow/baselines/manual/`, follow CRM files)
+- [x] Product domain: migrate 4 baseline tools, add `search_products`, `get_product`, `get_reviews`, `check_stock`, `convert_currency` (+ alternates for 2, decoy tool), fixtures, 5 templates with reference solvers (follow `typedflow/tasks/templates/crm_*.py`)
+- [x] Manual SMs for product (`typedflow/baselines/manual/`, follow CRM files)
 - [ ] `typedflow/tasks/build_tasks.py` (all domains; CRM builder exists as a model: `crm_builder.py`)
 - [ ] Track A: WorfBench S0 pipeline, official WorfEval run (record commit, matching model/threshold), `validator/worfbench.py`, S1
 - [ ] Baselines R-S (Sherpa ReactPolicy) and R-L (LangGraph)
