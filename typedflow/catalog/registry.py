@@ -107,7 +107,7 @@ class Catalog:
         return sorted(n for n, t in self.registry.items() if t.domain == domain)
 
 
-def load_domains(domains: tuple[str, ...] = ("common", "crm", "toy_weather")) -> Catalog:
+def load_domains(domains: tuple[str, ...] = ("common", "crm", "product", "toy_weather")) -> Catalog:
     """Import domain modules (registering their tools) and return a Catalog."""
     for d in domains:
         if d == "common":
