@@ -43,6 +43,7 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 
 # Raahim (`dev-raahim`) — add your progress here
+- [x] Metrics and paired statistics: conditional recovery/abstention denominators, unsafe completion, cost and realised-fault totals; task-cluster bootstrap (10,000, seed 4015), exact McNemar on three-repetition majority outcomes. Real run integration remains pending.
 - [x] Runtime-independent oracle: answer schemas, all five compare modes, terminal expectations and exact final side effects. Abstention requires no answer; answer schemas apply only to answer tasks. Integration with the real runtime remains pending.
 - [x] Shared task-builder CLI for product/CRM, deterministic outputs and count checks. Scheduling is an explicit pending dependency; requesting it fails before writing any files.
 - [x] Five hand-authored product TFSMs with sanity tests against independent reference answers. Infeasible tasks reject forbidden capabilities and have a valid abstention control. Tests use the existing test-only interpreter, not a claimed Sherpa runtime.
