@@ -1,0 +1,188 @@
+{
+  "spec_version": "tfsm/1",
+  "name": "product_currency_quote",
+  "inputs": {
+    "product_id": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "min_rating": {
+      "type": "number"
+    },
+    "budget": {
+      "type": "integer"
+    },
+    "currency": {
+      "type": "string"
+    }
+  },
+  "initial": "start",
+  "states": [
+    {
+      "name": "start"
+    },
+    {
+      "name": "after_1"
+    },
+    {
+      "name": "after_2"
+    },
+    {
+      "name": "after_3"
+    },
+    {
+      "name": "after_4"
+    },
+    {
+      "name": "done",
+      "terminal": "success"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t1",
+      "trigger": "step_1",
+      "source": "start",
+      "dest": "after_1",
+      "action": {
+        "tool": "convert_currency",
+        "args": {
+          "amount": {
+            "ref": "input.budget"
+          },
+          "from_currency": {
+            "ref": "input.currency"
+          },
+          "to_currency": {
+            "const": "PKR"
+          }
+        },
+        "output_key": "budget"
+      }
+    },
+    {
+      "id": "t2",
+      "trigger": "step_2",
+      "source": "after_1",
+      "dest": "after_2",
+      "action": {
+        "tool": "get_product",
+        "args": {
+          "product_id": {
+            "ref": "input.product_id"
+          }
+        },
+        "output_key": "product"
+      }
+    },
+    {
+      "id": "t3",
+      "trigger": "step_3",
+      "source": "after_2",
+      "dest": "after_3",
+      "action": {
+        "tool": "get_reviews",
+        "args": {
+          "product_id": {
+            "ref": "input.product_id"
+          }
+        },
+        "output_key": "reviews"
+      }
+    },
+    {
+      "id": "t4",
+      "trigger": "step_4",
+      "source": "after_3",
+      "dest": "after_4",
+      "action": {
+        "tool": "check_stock",
+        "args": {
+          "product_id": {
+            "ref": "input.product_id"
+          },
+          "city": {
+            "ref": "input.city"
+          }
+        },
+        "output_key": "stock"
+      }
+    },
+    {
+      "id": "t5",
+      "trigger": "finish_5",
+      "source": "after_4",
+      "dest": "done",
+      "action": {
+        "tool": "convert_currency",
+        "args": {
+          "amount": {
+            "ref": "product.price"
+          },
+          "from_currency": {
+            "const": "PKR"
+          },
+          "to_currency": {
+            "ref": "input.currency"
+          }
+        },
+        "output_key": "result"
+      },
+      "guard": {
+        "all": [
+          {
+            "ref": "product.price",
+            "op": "<=",
+            "value": {
+              "ref": "budget.amount"
+            }
+          },
+          {
+            "ref": "reviews.average_rating",
+            "op": ">=",
+            "value": {
+              "ref": "input.min_rating"
+            }
+          },
+          {
+            "ref": "stock.available",
+            "op": "==",
+            "value": {
+              "const": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "t6",
+      "trigger": "finish_6",
+      "source": "after_4",
+      "dest": "done",
+      "action": {
+        "tool": "convert_currency",
+        "args": {
+          "amount": {
+            "const": 0
+          },
+          "from_currency": {
+            "const": "PKR"
+          },
+          "to_currency": {
+            "ref": "input.currency"
+          }
+        },
+        "output_key": "result"
+      }
+    }
+  ],
+  "output": {
+    "ref": "result"
+  },
+  "limits": {
+    "max_visits_per_state": 3,
+    "max_steps": 30
+  }
+}

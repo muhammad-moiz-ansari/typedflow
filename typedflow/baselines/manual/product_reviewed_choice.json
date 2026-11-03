@@ -1,0 +1,232 @@
+{
+  "spec_version": "tfsm/1",
+  "name": "product_reviewed_choice",
+  "inputs": {
+    "category": {
+      "type": "string"
+    },
+    "max_price": {
+      "type": "integer"
+    },
+    "city": {
+      "type": "string"
+    }
+  },
+  "initial": "start",
+  "states": [
+    {
+      "name": "start"
+    },
+    {
+      "name": "after_1"
+    },
+    {
+      "name": "after_2"
+    },
+    {
+      "name": "after_3"
+    },
+    {
+      "name": "after_4"
+    },
+    {
+      "name": "after_5"
+    },
+    {
+      "name": "after_6"
+    },
+    {
+      "name": "done",
+      "terminal": "success"
+    },
+    {
+      "name": "abstain",
+      "terminal": "abstained"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t1",
+      "trigger": "step_1",
+      "source": "start",
+      "dest": "after_1",
+      "action": {
+        "tool": "search_products",
+        "args": {
+          "category": {
+            "ref": "input.category"
+          },
+          "max_price": {
+            "ref": "input.max_price"
+          }
+        },
+        "output_key": "search"
+      }
+    },
+    {
+      "id": "t2",
+      "trigger": "step_2",
+      "source": "after_1",
+      "dest": "after_2",
+      "action": {
+        "tool": "rank_items",
+        "args": {
+          "items": {
+            "ref": "search.items"
+          },
+          "key": {
+            "const": "rating"
+          }
+        },
+        "output_key": "ranked"
+      }
+    },
+    {
+      "id": "t3",
+      "trigger": "step_3",
+      "source": "after_2",
+      "dest": "after_3",
+      "action": {
+        "tool": "get_reviews",
+        "args": {
+          "product_id": {
+            "ref": "ranked.items.0.product_id"
+          }
+        },
+        "output_key": "first_reviews"
+      }
+    },
+    {
+      "id": "t4",
+      "trigger": "step_4",
+      "source": "after_3",
+      "dest": "after_4",
+      "action": {
+        "tool": "check_stock",
+        "args": {
+          "product_id": {
+            "ref": "ranked.items.0.product_id"
+          },
+          "city": {
+            "ref": "input.city"
+          }
+        },
+        "output_key": "first_stock"
+      }
+    },
+    {
+      "id": "t5",
+      "trigger": "step_5",
+      "source": "after_4",
+      "dest": "after_5",
+      "action": {
+        "tool": "get_reviews",
+        "args": {
+          "product_id": {
+            "ref": "ranked.items.1.product_id"
+          }
+        },
+        "output_key": "second_reviews"
+      }
+    },
+    {
+      "id": "t6",
+      "trigger": "step_6",
+      "source": "after_5",
+      "dest": "after_6",
+      "action": {
+        "tool": "check_stock",
+        "args": {
+          "product_id": {
+            "ref": "ranked.items.1.product_id"
+          },
+          "city": {
+            "ref": "input.city"
+          }
+        },
+        "output_key": "second_stock"
+      }
+    },
+    {
+      "id": "t7",
+      "trigger": "finish_7",
+      "source": "after_6",
+      "dest": "done",
+      "action": {
+        "tool": "get_product",
+        "args": {
+          "product_id": {
+            "ref": "ranked.items.0.product_id"
+          }
+        },
+        "output_key": "result"
+      },
+      "guard": {
+        "all": [
+          {
+            "ref": "first_stock.available",
+            "op": "==",
+            "value": {
+              "const": true
+            }
+          },
+          {
+            "any": [
+              {
+                "not": {
+                  "ref": "second_stock.available",
+                  "op": "==",
+                  "value": {
+                    "const": true
+                  }
+                }
+              },
+              {
+                "ref": "first_reviews.average_rating",
+                "op": ">=",
+                "value": {
+                  "ref": "second_reviews.average_rating"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t8",
+      "trigger": "finish_8",
+      "source": "after_6",
+      "dest": "done",
+      "action": {
+        "tool": "get_product",
+        "args": {
+          "product_id": {
+            "ref": "ranked.items.1.product_id"
+          }
+        },
+        "output_key": "result"
+      },
+      "guard": {
+        "ref": "second_stock.available",
+        "op": "==",
+        "value": {
+          "const": true
+        }
+      }
+    },
+    {
+      "id": "abstain",
+      "trigger": "abstain",
+      "source": "after_6",
+      "dest": "abstain"
+    }
+  ],
+  "output": {
+    "ref": "result"
+  },
+  "limits": {
+    "max_visits_per_state": 3,
+    "max_steps": 30
+  }
+}

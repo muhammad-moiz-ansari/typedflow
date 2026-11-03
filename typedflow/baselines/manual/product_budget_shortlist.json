@@ -1,0 +1,94 @@
+{
+  "spec_version": "tfsm/1",
+  "name": "product_budget_shortlist",
+  "inputs": {
+    "category": {
+      "type": "string"
+    },
+    "max_price": {
+      "type": "integer"
+    },
+    "limit": {
+      "type": "integer"
+    }
+  },
+  "initial": "start",
+  "states": [
+    {
+      "name": "start"
+    },
+    {
+      "name": "after_1"
+    },
+    {
+      "name": "after_2"
+    },
+    {
+      "name": "done",
+      "terminal": "success"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t1",
+      "trigger": "step_1",
+      "source": "start",
+      "dest": "after_1",
+      "action": {
+        "tool": "search_catalog",
+        "args": {
+          "category": {
+            "ref": "input.category"
+          },
+          "max_price": {
+            "ref": "input.max_price"
+          }
+        },
+        "output_key": "search"
+      }
+    },
+    {
+      "id": "t2",
+      "trigger": "step_2",
+      "source": "after_1",
+      "dest": "after_2",
+      "action": {
+        "tool": "rank_items",
+        "args": {
+          "items": {
+            "ref": "search.items"
+          },
+          "key": {
+            "const": "price"
+          }
+        },
+        "output_key": "ranked"
+      }
+    },
+    {
+      "id": "t3",
+      "trigger": "finish_3",
+      "source": "after_2",
+      "dest": "done",
+      "action": {
+        "tool": "summarize",
+        "args": {
+          "items": {
+            "ref": "ranked.items"
+          },
+          "limit": {
+            "ref": "input.limit"
+          }
+        },
+        "output_key": "result"
+      }
+    }
+  ],
+  "output": {
+    "ref": "result"
+  },
+  "limits": {
+    "max_visits_per_state": 3,
+    "max_steps": 30
+  }
+}
