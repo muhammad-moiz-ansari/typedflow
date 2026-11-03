@@ -43,6 +43,7 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 
 # Raahim (`dev-raahim`) — add your progress here
+- [x] Product templates and independent reference solvers: difficulty/branch coverage, deterministic split builder, two capability-missing infeasible tests; no model tuning on test tasks.
 - [x] Product tools: deterministic fixtures, legacy tool migration into the new package, structured search/detail/reviews/stock/currency tools, decoy, alternates, drift contracts, and input/contract tests. Phase 1 files unchanged.
 - [x] Pre-freeze configuration: two pinned local Qwen profiles, paid APIs off, sequential model execution; matched-attempt Gap 1 control specified in `docs/EXPERIMENT_AMENDMENTS.md` (implementation pending coordination).
 - [x] Isolated `dev-raahim` worktree created from `c106938`; old modified checkout and Phase 1 evidence retained.
