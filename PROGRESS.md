@@ -43,6 +43,7 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 
 # Raahim (`dev-raahim`) — add your progress here
+- [x] Offline condition summaries/CSV with task-cluster success CIs, and seeded domain-stratified failure review bundles with blank human labels. Specialised hypothesis tables/plots and real experiment results remain pending.
 - [x] Track A foundations: checked official frozen source; S0 official two-shot prompt constructor, S1 structural validation/one regeneration, frozen-input checksum verification and official scorer export/invocation. All 50 function-calling task tool lists parse from inputs. Live model/scorer runs still pending. See `docs/TRACK_A.md` for B0 differences and remaining prerequisites.
 - [x] Metrics and paired statistics: conditional recovery/abstention denominators, unsafe completion, cost and realised-fault totals; task-cluster bootstrap (10,000, seed 4015), exact McNemar on three-repetition majority outcomes. Real run integration remains pending.
 - [x] Runtime-independent oracle: answer schemas, all five compare modes, terminal expectations and exact final side effects. Abstention requires no answer; answer schemas apply only to answer tasks. Integration with the real runtime remains pending.

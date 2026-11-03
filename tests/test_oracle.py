@@ -9,7 +9,8 @@ from typedflow.tasks.build_tasks import build_domains
 
 
 @pytest.mark.parametrize("mode,expected,actual,passed", [
-    ("exact", True, 1, False), ("ordered", [1, 2], [2, 1], False),
+    ("exact", True, 1, False), ("exact", 1, 1.0, True),
+    ("ordered", [1, 2], [2, 1], False),
     ("set", [{"id": 1}, {"id": 2}], [{"id": 2}, {"id": 1}], True),
     ("set", [1, 1], [1], True),
     ("subset_keys", {"id": 1}, {"id": 1, "extra": 2}, True),

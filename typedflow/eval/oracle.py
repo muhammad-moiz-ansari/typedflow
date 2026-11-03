@@ -10,7 +10,16 @@ from jsonschema import Draft202012Validator
 
 
 def _json(value: Any) -> str:
-    return json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":"))
+    def normalise(item):
+        # JSON numbers have no int/float distinction; booleans remain distinct.
+        if isinstance(item, float) and math.isfinite(item) and item.is_integer():
+            return int(item)
+        if isinstance(item, list):
+            return [normalise(x) for x in item]
+        if isinstance(item, dict):
+            return {k: normalise(v) for k, v in item.items()}
+        return item
+    return json.dumps(normalise(value), sort_keys=True, allow_nan=False, separators=(",", ":"))
 
 
 def matches(expected: Any, actual: Any, mode: str) -> bool:
