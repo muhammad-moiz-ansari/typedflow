@@ -103,7 +103,7 @@ Hypothesis thresholds are research targets. If they aren't met, we report that h
 
 - **Sherpa fork:** fork `Aggregate-Intellect/sherpa` into the team's GitHub account and pin to commit `2f75736ceb9df790b81154432c556c91f4d7bb65` (2026-08-18). Work on branch `typedflow-integration`.
 - **TypedFlow repo:** the existing `muhammad-moiz-ansari/typedflow`. It depends on the fork via `pip install -e ../sherpa/src`. Also pin in `pyproject.toml` as `sherpa-ai @ git+https://github.com/<team>/sherpa@<sha>#subdirectory=src`.
-- **First task:** inspect the existing `typedflow-baseline/` directory. That means `scripts/run_live_model.py`, `data/live_tasks.json`, `data/evaluation_cases.json`, the 4 tests and the classes `Node`, `Workflow`, `TraceEvent`, `ExecutionResult`. Migrate what's reusable into the new layout, including the native Gemini adapter and the 4 catalog tools, and **keep the old directory and its results untouched** as Phase 1 evidence.
+- **First task:** inspect the existing `typedflow-baseline/` directory. That means `scripts/run_live_model.py`, `data/live_tasks.json`, `data/evaluation_cases.json`, the 4 tests and the classes `Node`, `Workflow`, `TraceEvent`, `ExecutionResult`. Migrate what's reusable into the new layout, including the HTTP client code from the Phase 1 Gemini adapter (as a base for the OpenAI-compatible adapter) and the 4 catalog tools, and **keep the old directory and its results untouched** as Phase 1 evidence.
 
 ### 4.2 Target structure of the typedflow repo
 
@@ -122,7 +122,7 @@ typedflow/
   runtime/         agent.py (TypedFlowAgent), policy.py (GuardedPolicy), monitor.py, faults.py
   repair/          controller.py, patch.py, invalidation.py, budget.py
   generator/       generator.py, prompts/ (*.md templates), format_repair.py
-  llm/             base.py, gemini_native.py, openai_compat.py, cache.py, pricing.py
+  llm/             base.py, openai_compat.py (DeepSeek API and local Ollama), cache.py, pricing.py
   baselines/       react_sherpa.py, react_langgraph.py, manual/ (hand-written TFSM per template)
   tasks/           templates/ (one file per template, with reference solver), build_tasks.py
   eval/            run.py, systems.py, metrics.py, stats.py, tables.py, failure_sampler.py
@@ -163,13 +163,13 @@ Keep TypedFlow-specific code (repair, faults, eval) in the typedflow repo.
 
 | Key | Provider / endpoint | Model id | Use |
 |---|---|---|---|
-| `gemini` (primary) | Native Gemini REST (existing adapter) for generation and repair; OpenAI-compat endpoint `https://generativelanguage.googleapis.com/v1beta/openai/` when Sherpa / LangGraph need a LangChain chat model | `gemini-3.5-flash-lite` | All experiments |
-| `qwen` (second) | OpenRouter, `https://openrouter.ai/api/v1`, OpenAI-compatible | Qwen2.5-7B-Instruct. Look up the exact slug on openrouter.ai/models at setup (expected `qwen/qwen-2.5-7b-instruct`) and record it here | Required cross-model runs |
+| `deepseek` (primary) | DeepSeek API, OpenAI-compatible, `https://api.deepseek.com` (usable directly from Sherpa / LangGraph through their OpenAI-compatible chat models) | Exact model id to be read from the DeepSeek API docs at setup (expected `deepseek-chat`) and recorded here, together with the date | All experiments |
+| `qwen` (second) | **Local** Qwen2.5-7B-Instruct run by Raahim through an OpenAI-compatible local server (e.g. Ollama at `http://localhost:11434/v1`, or llama.cpp / vLLM) | Record the exact local tag, quantization and server version here (expected Ollama `qwen2.5:7b-instruct`) | Required cross-model runs; no API cost, but results must be reproducible from the committed cache because only Raahim's machine runs it |
 
-- Settings: `temperature: 0`, max output tokens 1,500 for generation and repair, JSON mode when supported (Gemini `response_mime_type: application/json`; OpenRouter `response_format: {"type":"json_object"}` if the model supports it, otherwise prompt-only plus the format-repair step).
+- Settings: `temperature: 0`, max output tokens 1,500 for generation and repair, JSON mode when supported (OpenAI-style `response_format: {"type":"json_object"}` for DeepSeek and for the local server if it supports it, otherwise prompt-only plus the format-repair step). Local Qwen concurrency is low (1-2 workers); budget wall-clock time instead of dollars.
 - Record whether a `seed` parameter is supported and pass `seed = hash(rep)` when it is.
-- Keys go in `.env` (`GEMINI_API_KEY`, `OPENROUTER_API_KEY`), which is git-ignored. Provide `.env.example`.
-- **Pricing:** `llm/pricing.py` stores USD per million input/output tokens per model, with the source URL and the date checked. Gemini 3.5 Flash-Lite: $0.30 in / $2.50 out (checked 2026-10-15; re-verify). Qwen: read from OpenRouter at setup.
+- Keys go in `.env` (`DEEPSEEK_API_KEY`; the local server needs none, only `QWEN_BASE_URL`), which is git-ignored. Provide `.env.example`.
+- **Pricing:** `llm/pricing.py` stores USD per million input/output tokens per model, with the source URL and the date checked. DeepSeek: read the current price (cache-hit and cache-miss input, output) from the DeepSeek pricing page at setup and record the date; do not guess. Local Qwen: $0 in dollars; record tokens and latency only.
 - **Cache:** `llm/cache.py` is a SQLite cache keyed by `sha256(provider, model, messages, params, rep_index)`. `rep_index` is in the key so repetitions are independent calls. The cache exists for resumability and offline reproduction. Never reuse a response across different reps.
 - **Token accounting:** every LLM call records `{purpose: generate|regenerate|format_repair|repair|policy, in_tokens, out_tokens, latency_ms, model}` from provider usage metadata.
 
@@ -528,7 +528,7 @@ Note: **E0 = G1-B at the generation stage.** Its validated plan is G1-B's output
 
 ### 9.7 Supervised mode and the product
 
-- **CLI:** `typedflow run --domain crm --objective "..." --inputs '{...}' --model gemini [--supervised] [--show]`. It prints the validation report, the Mermaid `stateDiagram-v2` of each spec version, the live trace, and the final result.
+- **CLI:** `typedflow run --domain crm --objective "..." --inputs '{...}' --model deepseek [--supervised] [--show]`. It prints the validation report, the Mermaid `stateDiagram-v2` of each spec version, the live trace, and the final result.
 - `--supervised` asks `y/n` before applying any patch. Rejecting a patch means abstain.
 - `typedflow validate spec.json --task task.json` and `typedflow inspect results/<exp>/runs.jsonl --run <id>` also exist.
 - `app/inspector.py` (Streamlit): pick a run and see the spec versions as Mermaid diagrams side by side, the diffs, the trace timeline, failures, the repair decisions and the cost. This is the demo UI for Phase 3.
@@ -547,7 +547,7 @@ Note: **E0 = G1-B at the generation stage.** Its validated plan is G1-B's output
 - **S0:** the official WorfBench graph-generation prompt and representation, unchanged.
 - **S1:** S0 plus the WorfBench validator (§7) plus one guided regeneration.
 - **Scoring:** the **official WorfEval implementation** from the WorfBench repo. Do not reimplement it. Record its commit and its node-matching model and threshold.
-- **Grid:** 200 tasks × {S0, S1} × {gemini, qwen} × 3 reps.
+- **Grid:** 200 tasks × {S0, S1} × {deepseek, qwen} × 3 reps.
 - **Report:** parse-failure rate, f1_chain, f1_graph (as WorfEval defines them), regeneration rate, per family and overall, plus tokens and latency.
 - **This is the "base paper result" row for Gap 1** on the base paper's own data and metrics. Never pool Track A and Track B numbers.
 
@@ -559,12 +559,12 @@ Use the 60 test tasks (§6.4). Each condition is run for 3 repetitions.
 
 | Exp id | Purpose | Systems | Models | Fault rates | Reps | Runs |
 |---|---|---|---|---|---|---|
-| `g1` | Gap 1 + representations | B0, G1-A, G1-A-dag, G1-B-dag, E0 | gemini, qwen | 0 | 3 | 60×5×2×3 = 1,800 |
-| `g2` | Gap 2 | B0, E0, E1, E3, TF | gemini | 0, .10, .25, .50 | 3 | 3,600 |
+| `g1` | Gap 1 + representations | B0, G1-A, G1-A-dag, G1-B-dag, E0 | deepseek, qwen | 0 | 3 | 60×5×2×3 = 1,800 |
+| `g2` | Gap 2 | B0, E0, E1, E3, TF | deepseek | 0, .10, .25, .50 | 3 | 3,600 |
 | `g2x` | Gap 2 cross-model | B0, E0, E1, E3, TF | qwen | 0, .25 | 3 | 1,800 |
-| `g3` | Gap 3 budget sweep | TF with caps {0,1,4}; caps {2,10} reused from g2 | gemini | .25 | 3 | 540 |
-| `base` | Manual and free-form references | M0, M1, R-S, R-L | gemini | 0, .25 | 3 | 1,440 |
-| `abl` | Ablations | TF−validator (no static validation/regen), TF−history (no trace events in controller context) | gemini | .25 | 3 | 360 |
+| `g3` | Gap 3 budget sweep | TF with caps {0,1,4}; caps {2,10} reused from g2 | deepseek | .25 | 3 | 540 |
+| `base` | Manual and free-form references | M0, M1, R-S, R-L | deepseek | 0, .25 | 3 | 1,440 |
+| `abl` | Ablations | TF−validator (no static validation/regen), TF−history (no trace events in controller context) | deepseek | .25 | 3 | 360 |
 
 **Stretch:** E2 in `g2`, `base` with qwen, `extend`.
 
@@ -579,7 +579,7 @@ Ablation mapping, which reuses existing systems instead of extra runs:
 | Remove static validator | `abl` |
 | Remove failure history | `abl` |
 
-Concurrency is configurable (default 8 workers) with exponential backoff on 429 errors. Expected cost is roughly US$25–40 in total; record the actual figure.
+Concurrency is configurable (default 8 workers) with exponential backoff on 429 errors. Dollar cost now comes only from DeepSeek API calls (local Qwen is free but slow); the old US$25–40 estimate assumed Gemini pricing and must be recomputed from DeepSeek's current prices before running anything. Use a hard spend cap and record the actual figure.
 
 ### 10.3 Metrics (`eval/metrics.py`; exact definitions)
 
@@ -616,9 +616,9 @@ Reaching a terminal is **not** success by itself.
 
   | Hypothesis | Test |
   |---|---|
-  | H1 | E0 vs G1-A on `executable_rate` (gemini, 0 %) |
-  | H2 | TF vs E0 on `task_success` (gemini, 25 %), plus TF `recovery_rate` ≥ 0.5 |
-  | H3 | TF vs E3 success difference ≤ 5 pp **and** a ≥ 20 % reduction in mean `recovery_tokens` or `tool_calls` (gemini, 25 %) |
+  | H1 | E0 vs G1-A on `executable_rate` (deepseek, 0 %) |
+  | H2 | TF vs E0 on `task_success` (deepseek, 25 %), plus TF `recovery_rate` ≥ 0.5 |
+  | H3 | TF vs E3 success difference ≤ 5 pp **and** a ≥ 20 % reduction in mean `recovery_tokens` or `tool_calls` (deepseek, 25 %) |
 
 - Report effect sizes (pp differences) with CIs, and never only p-values.
 - Report realised fault counts per system to expose any pairing imbalance.
@@ -683,7 +683,7 @@ After `g1` and `g2` complete on the frozen system (**v1**):
 
 | Day | Raahim | Basit | Moiz | Exit check |
 |---|---|---|---|---|
-| D1 | Fork Sherpa, pin, fix `explicit_transitions` + test; restructure repo; migrate baseline | `tfsm_schema.json`, `tfdag_schema.json`, pydantic models | LLM adapters (gemini native, openai-compat), cache, token accounting, pricing | `make test` green; one Gemini and one Qwen call logged |
+| D1 | Fork Sherpa, pin, fix `explicit_transitions` + test; restructure repo; migrate baseline | `tfsm_schema.json`, `tfdag_schema.json`, pydantic models | LLM adapters (DeepSeek and local-Qwen via OpenAI-compatible), , cache, token accounting, pricing | `make test` green; one DeepSeek and one local Qwen call logged |
 | D2 | Product domain tools + fixtures + templates | Validator V001–V033 + fixtures; CRM tools + fixtures | Scheduling tools + fixtures | Unit tests per tool |
 | D3 | WorfBench S0 pipeline + WorfEval run on 10 tasks | Validator V040–V070 (dataflow, types) + tests | Compiler + `GuardedPolicy` + `TypedFlowAgent` | A manual SM executes end-to-end in Sherpa |
 | D4 | Task builder + reference solvers (all domains); manual SMs for product | Generator prompts (tfsm, tfdag, toy few-shot), format repair, regeneration; manual SMs for CRM | Fault injector + monitor; manual SMs for scheduling | All 15 manual SMs pass the sanity test |
