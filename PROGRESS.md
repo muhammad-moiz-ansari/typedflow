@@ -54,7 +54,7 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 - [ ] Runs: Track A, `base`
 
 # Moiz (`dev-moiz`) — add your progress here
-- [ ] LLM adapters (`llm/`: gemini_native, openai_compat, cache, pricing, token accounting); make them satisfy `generator/llm_protocol.py`
+- [ ] LLM adapters (`llm/`: openai_compat for DeepSeek and local Qwen, cache, pricing, token accounting); make them satisfy `generator/llm_protocol.py`
 - [ ] Scheduling domain: tools, fixtures, 5 templates, manual SMs (follow CRM)
 - [ ] Compiler `compiler/tfsm_to_sherpa.py`, `runtime/policy.py` (GuardedPolicy), `runtime/agent.py` (TypedFlowAgent); Sherpa loader `sm_spec.py` in the fork can be reused
 - [ ] Fault injector (`runtime/faults.py`; exceptions are in `catalog/errors.py`, drift via `catalog/registry.apply_drift`) and monitor
