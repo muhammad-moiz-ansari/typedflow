@@ -43,6 +43,7 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 
 # Raahim (`dev-raahim`) — add your progress here
+- [x] Shared task-builder CLI for product/CRM, deterministic outputs and count checks. Scheduling is an explicit pending dependency; requesting it fails before writing any files.
 - [x] Five hand-authored product TFSMs with sanity tests against independent reference answers. Infeasible tasks reject forbidden capabilities and have a valid abstention control. Tests use the existing test-only interpreter, not a claimed Sherpa runtime.
 - [x] Product templates and independent reference solvers: difficulty/branch coverage, deterministic split builder, two capability-missing infeasible tests; no model tuning on test tasks.
 - [x] Product tools: deterministic fixtures, legacy tool migration into the new package, structured search/detail/reviews/stock/currency tools, decoy, alternates, drift contracts, and input/contract tests. Phase 1 files unchanged.
