@@ -1,0 +1,45 @@
+{
+  "config_version": 1,
+  "primary": "qwen35",
+  "secondary": "qwen3",
+  "allow_paid_api": false,
+  "concurrency": 1,
+  "models": {
+    "qwen35": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "openai_base_url": "http://127.0.0.1:11434/v1",
+      "model": "qwen3.5:4b",
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "quantization": "Q4_K_M",
+      "ollama_version": "0.40.4",
+      "recorded_on": "2026-11-03",
+      "temperature": 0,
+      "max_output_tokens": 1500,
+      "num_ctx": 8192,
+      "thinking": false,
+      "json_mode": true,
+      "seed_base": 4015,
+      "input_usd_per_million": 0,
+      "output_usd_per_million": 0
+    },
+    "qwen3": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "openai_base_url": "http://127.0.0.1:11434/v1",
+      "model": "qwen3:8b",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "quantization": "Q4_K_M",
+      "ollama_version": "0.40.4",
+      "recorded_on": "2026-11-03",
+      "temperature": 0,
+      "max_output_tokens": 1500,
+      "num_ctx": 4096,
+      "thinking": false,
+      "json_mode": true,
+      "seed_base": 4015,
+      "input_usd_per_million": 0,
+      "output_usd_per_million": 0
+    }
+  }
+}

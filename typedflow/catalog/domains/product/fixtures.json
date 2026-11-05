@@ -1,0 +1,29 @@
+{
+  "products": [
+    {"product_id":"P-001","name":"Atlas 14","category":"laptop","price":185000,"ram_gb":16,"rating":4.4},
+    {"product_id":"P-002","name":"NovaBook","category":"laptop","price":215000,"ram_gb":32,"rating":4.6},
+    {"product_id":"P-003","name":"StudyLite","category":"laptop","price":145000,"ram_gb":8,"rating":4.1},
+    {"product_id":"P-004","name":"Vector Pro","category":"laptop","price":198000,"ram_gb":16,"rating":4.7},
+    {"product_id":"P-005","name":"Echo 15","category":"laptop","price":175000,"ram_gb":16,"rating":4.2},
+    {"product_id":"P-006","name":"Forge 16","category":"laptop","price":249000,"ram_gb":64,"rating":4.8},
+    {"product_id":"P-007","name":"Slate Mini","category":"tablet","price":85000,"ram_gb":8,"rating":4.3},
+    {"product_id":"P-008","name":"Slate Plus","category":"tablet","price":125000,"ram_gb":16,"rating":4.5}
+  ],
+  "reviews": {
+    "P-001":[{"review_id":"R-001","score":4,"text":"Portable"},{"review_id":"R-002","score":5,"text":"Good display"}],
+    "P-002":[{"review_id":"R-003","score":5,"text":"Plenty of memory"},{"review_id":"R-004","score":4,"text":"Heavy"}],
+    "P-003":[{"review_id":"R-005","score":4,"text":"Affordable"}],
+    "P-004":[{"review_id":"R-006","score":5,"text":"Fast"},{"review_id":"R-007","score":5,"text":"Reliable"}],
+    "P-005":[{"review_id":"R-008","score":3,"text":"Average battery"},{"review_id":"R-009","score":4,"text":"Useful ports"}],
+    "P-006":[{"review_id":"R-010","score":5,"text":"Powerful"}],
+    "P-007":[],
+    "P-008":[{"review_id":"R-011","score":4,"text":"Comfortable screen"}]
+  },
+  "stock": {
+    "Karachi":{"P-001":4,"P-002":0,"P-003":7,"P-004":0,"P-005":3,"P-006":1,"P-007":0,"P-008":5},
+    "Lahore":{"P-001":0,"P-002":3,"P-003":2,"P-004":4,"P-005":0,"P-006":0,"P-007":6,"P-008":1},
+    "Islamabad":{"P-001":2,"P-002":1,"P-003":0,"P-004":1,"P-005":4,"P-006":0,"P-007":2,"P-008":0}
+  },
+  "currency_to_pkr":{"PKR":1,"USD":280,"EUR":305,"GBP":360},
+  "note":"Synthetic research fixtures, not live prices, reviews, inventory, or exchange rates. Catalog order is the deterministic tie breaker."
+}

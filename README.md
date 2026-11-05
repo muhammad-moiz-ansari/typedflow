@@ -80,8 +80,16 @@ uv venv --python 3.11 .venv && uv pip install -e ".[dev]"   # or: python3.11 -m 
 |---|---|
 | `typedflow/spec` | `tfsm/1` and `tfdag/1` JSON Schemas + pydantic models |
 | `typedflow/validator` | `tfsm.py` / `tfdag.py` validators, definite assignment (`dataflow.py`), type rules (`types.py`) |
-| `typedflow/catalog` | tool registry, shared data tools, `domains/crm`, `domains/toy_weather` (few-shot only) |
+| `typedflow/catalog` | tool registry, shared data tools, `domains/crm`, `domains/product`, `domains/toy_weather` (few-shot only) |
 | `typedflow/generator` | prompts, format repair, one guided regeneration, few-shot examples |
 | `typedflow/compiler` | `dag_to_tfsm` |
-| `typedflow/tasks` | CRM task templates + builder (25 tasks: 5 dev, 20 test, 2 infeasible) |
-| `typedflow/baselines/manual` | hand-written TFSMs for the CRM templates (sanity-tested against the validator and tools) |
+| `typedflow/tasks` | CRM and product templates/builders (each 25 tasks: 5 dev, 20 test, 2 infeasible); shared builder explicitly rejects missing scheduling |
+| `typedflow/baselines/manual` | hand-written CRM and product TFSMs (sanity-tested against the validator and tools) |
+| `typedflow/eval` | independent oracle, metrics, paired bootstrap/McNemar, offline CSV summaries, failure sampling, official-prompt WorfBench S0/S1 and scoring bridge |
+
+Local model profiles and the matched-attempt experiment amendment are in
+`configs/models.yaml` and [the amendment](docs/EXPERIMENT_AMENDMENTS.md).
+See [evaluation integration](docs/EVALUATION_INTEGRATION.md) and
+[Track A prerequisites](docs/TRACK_A.md) before running experiments. Runtime,
+provider/cache and scheduling integration are still pending; the Phase 1
+recorded evidence above does not establish Phase 2 results.

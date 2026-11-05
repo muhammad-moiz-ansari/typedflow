@@ -1,0 +1,115 @@
+{
+  "spec_version": "tfsm/1",
+  "name": "product_ram_shortlist",
+  "inputs": {
+    "max_price": {
+      "type": "integer"
+    },
+    "min_ram_gb": {
+      "type": "integer"
+    },
+    "limit": {
+      "type": "integer"
+    }
+  },
+  "initial": "start",
+  "states": [
+    {
+      "name": "start"
+    },
+    {
+      "name": "after_1"
+    },
+    {
+      "name": "after_2"
+    },
+    {
+      "name": "after_3"
+    },
+    {
+      "name": "done",
+      "terminal": "success"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t1",
+      "trigger": "step_1",
+      "source": "start",
+      "dest": "after_1",
+      "action": {
+        "tool": "search_products",
+        "args": {
+          "category": {
+            "const": "laptop"
+          },
+          "max_price": {
+            "ref": "input.max_price"
+          }
+        },
+        "output_key": "search"
+      }
+    },
+    {
+      "id": "t2",
+      "trigger": "step_2",
+      "source": "after_1",
+      "dest": "after_2",
+      "action": {
+        "tool": "filter_min_ram",
+        "args": {
+          "items": {
+            "ref": "search.items"
+          },
+          "min_ram_gb": {
+            "ref": "input.min_ram_gb"
+          }
+        },
+        "output_key": "filtered"
+      }
+    },
+    {
+      "id": "t3",
+      "trigger": "step_3",
+      "source": "after_2",
+      "dest": "after_3",
+      "action": {
+        "tool": "rank_items",
+        "args": {
+          "items": {
+            "ref": "filtered.items"
+          },
+          "key": {
+            "const": "rating"
+          }
+        },
+        "output_key": "ranked"
+      }
+    },
+    {
+      "id": "t4",
+      "trigger": "finish_4",
+      "source": "after_3",
+      "dest": "done",
+      "action": {
+        "tool": "summarize",
+        "args": {
+          "items": {
+            "ref": "ranked.items"
+          },
+          "limit": {
+            "ref": "input.limit"
+          }
+        },
+        "output_key": "result"
+      }
+    }
+  ],
+  "output": {
+    "ref": "result"
+  },
+  "limits": {
+    "max_visits_per_state": 3,
+    "max_steps": 30
+  }
+}

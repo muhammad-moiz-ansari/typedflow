@@ -6,6 +6,14 @@
 
 ## 0. Ground rules for Claude Code
 
+**Pre-freeze amendment approved 2026-11-03:** read `docs/EXPERIMENT_AMENDMENTS.md`
+with this file. It supersedes the model allocation below: local Qwen3.5 4B is
+primary and local Qwen3 8B is secondary; paid APIs are disabled by default.
+The original one-shot H1 comparison is retained, with matched two-attempt
+unguided/guided diagnostic controls added to isolate validator feedback.
+Exact model profiles are pinned in `configs/models.yaml`. This amendment takes
+precedence wherever the original DeepSeek/Qwen2.5 allocation conflicts with it.
+
 1. **Never modify evidence files.** Treat `results/live_gemini_35.json` and everything under `results/` from Phase 1 as read-only. New runs always write to new paths.
 2. **Never tune on test tasks.** Prompts, budgets, guards and task hardening may only use the `dev` split. After the freeze tag (§11, D6), anything that changes behaviour gets a new system version (`v2`) and is reported separately.
 3. **Do not write paper prose.** The course runs Turnitin AI-writing detection, and the paper must be in the students' own words. You may produce tables, figures, numbers, LaTeX table code and bullet-point *notes* for the authors, but not paragraphs meant for the paper.
