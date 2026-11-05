@@ -72,8 +72,8 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--models", type=Path, default=ROOT / "configs/models.yaml")
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
-    parser.add_argument("--chars-per-token", type=float, default=3.0,
-                        help="Conservative estimate for JSON-heavy prompts (default 3.0)")
+    parser.add_argument("--chars-per-token", type=float, default=3.4,
+                        help="Measured on qwen3.5:4b generation prompts: 3.43-3.44 (default 3.4, slightly conservative)")
     parser.add_argument("--json", action="store_true", help="Print JSON instead of a table")
     args = parser.parse_args(argv)
     config = json.loads(args.models.read_text(encoding="utf-8-sig"))
