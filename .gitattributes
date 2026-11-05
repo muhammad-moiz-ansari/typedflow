@@ -4,3 +4,5 @@
 *.txt text eol=lf
 *.py text eol=lf
 *.docx binary
+*.yaml text eol=lf
+*.yml text eol=lf
