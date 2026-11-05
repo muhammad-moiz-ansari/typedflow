@@ -1,0 +1,327 @@
+# TypedFlow — remaining work and acceptance checklist
+
+Last audited: **2026-11-05**, branch **`dev-moiz`**, HEAD
+`2f449f5c09992c2e2b566be2179bb976b374cf6a` before this documentation change.
+
+## 1. Read this first
+
+**Core implementation through handoff Phases 0–7 and its offline/stubbed
+acceptance checks are complete. The full project work is NOT yet
+complete.** Live validation, ordinary branch integration, frozen experiments,
+analysis and shared course deliverables remain.
+
+This is the consolidated current checklist. Earlier “pending” sentences in
+`PROGRESS.md` describe the state at the end of each phase; do not treat all of
+them as still open. An unchecked item below means outstanding or not yet evidenced
+in this checkout, not necessarily that nobody has worked on another branch.
+
+Sources reviewed:
+
+- [CONTEXT.md](CONTEXT.md), especially §§9–14: requirements and schedule.
+- [PROGRESS.md](PROGRESS.md), especially Moiz's latest Phase 6/7 entries.
+- [HANDOVER.md](docs/HANDOVER.md).
+- Local `origin/dev-raahim:docs/EXPERIMENT_AMENDMENTS.md` and
+  `origin/dev-raahim:configs/models.yaml`, read without switching branches.
+- [Experiment integration](docs/EXPERIMENT_INTEGRATION.md),
+  [supervised demo](docs/SUPERVISED_DEMO.md),
+  [recovery](docs/RECOVERY.md), and existing implementation/evidence.
+
+**Approved amendments supersede old model/concurrency/pricing text in CONTEXT:**
+primary `qwen35` = Qwen3.5 4B, secondary `qwen3` = Qwen3 8B; local Ollama only,
+concurrency 1, zero API charges, separate unmeasured hardware/electricity costs.
+Do not revive the old paid DeepSeek setup or 8-worker default.
+
+Creating this checklist does **not** authorize model downloads, live inference,
+full experiment runs, branch merges, tags, commits, pushes or publication. Obtain
+the applicable run/freeze authorization before those actions. Preserve historical
+evidence and use fresh output paths.
+
+### How to close an item
+
+Keep its ID stable. Mark it `[x]` only when the stated acceptance evidence exists.
+Record the completion date, exact command/config, source/model/data versions, outcome
+and evidence path. “Implemented,” “stub verified,” “live verified,” and “full
+experiment completed” are different statuses. Do not replace a live check with a
+stub result. If a requirement is deliberately changed, link the team decision.
+
+## 2. Already done — do not re-list as missing implementation
+
+| Area | Verified status / evidence |
+| --- | --- |
+| Model adapter and accounting | Native Ollama adapter, JSON/text settings, protocol compatibility, SQLite, error handling and token/latency metadata verified with stub transport. Live compatibility remains open. |
+| Compiler/runtime | Actual pinned Sherpa execution, refs/guards, limits, isolation and DAG execution verified. |
+| Faults/monitoring | Deterministic paired schedule, all five effects, persistence, failure classification and rejected-target evidence tested. Policy sign-off remains open. |
+| Repair | All six patch operations, validation, versions/diffs, invalidation/resume, retry/fallback/replan, budgets and safe-replay refusal tested with scripted providers. |
+| Scheduling | Tools, fixtures, alternates/decoy, DST/time rules, solvers/templates, 25 cases, manual workflows and audited identical-booking retry tested. |
+| Three-domain oracle sanity | Exact teammate sources in isolated assembly; 75 manual/control cases passed the oracle. This is not a branch merge. |
+| Phase 6 boundary | g2/g3/abl/g2x adapters, plan sharing, IDs/provenance, joined usage and unchanged team reporting tested in isolated assembly. |
+| Saved Phase 6 pilots | [Evidence](results/phase6_stubbed_dev_20261105/README.md): 81 stubbed dev rows plus 81 offline replay duplicates. Synthetic usage/manual responses; not live experiments or 162 independent samples. |
+| Phase 7 | CLI run/inspect, supervised approval/rejection, offline records, optional Streamlit inspector and actual-runtime drift demo implemented. |
+| Saved Phase 7 demo | [Evidence](results/phase7_demo/README.md): approval installs the patch and returns `{"count":4}`; rejection preserves version 0 and abstains. Scripted model and approval inputs. |
+| Latest recorded tests | 374 root tests passed; one optional Streamlit module skipped in ordinary environment, then its 2 real AppTest checks passed separately; 4 archived baseline tests passed. These are recorded results, not a new run during this audit. |
+
+## 3. Suggested execution order
+
+1. Resolve shared integration and pre-freeze decisions (I/F items).
+2. Make both models available under separate authorization; perform L items.
+3. Complete live dev pilots, ceiling checks and hardware estimates (D items).
+4. Freeze the reviewed system and authorize the full grids (F/E items).
+5. Run analysis, failure labelling, v2, reproduction and submission work (A/R items).
+
+UI follow-ups and the upstream import fix can proceed independently.
+**This checklist assigns no work to individual developers. The team will divide
+the work itself.**
+
+## 4. I — pending integration / implementation handoffs
+
+- [ ] **I1 — Reviewed ordinary branch integration.** Integrate the reviewed product domain, shared task builder,
+  evaluator and canonical model config into the agreed checkout. They are currently
+  exercised through selected local-ref sources in disposable assembly; that does
+  not complete integration. Close with integrated revision and successful normal
+  three-domain commands outside assembly.
+- [ ] **I2 — Canonical shared experiment harness and agreed schema.** `typedflow/eval/run.py`, `eval/systems.py` and
+  frozen experiment configs are not present in this checkout; the available team
+  ref used for Phase 6 lacked the canonical runner. Integrate/finish the team-owned
+  harness rather than promoting the dev-only pilot into a competing full runner.
+  Wire the implemented systems, shared initial plans, repetitions, faults, oracle and report
+  outputs. Close with a reviewed schema and non-interactive integration run.
+- [ ] **I3 — Verify the integrated record contract.**
+  Check run/condition IDs and no collisions; initial-plan sharing and independent
+  reps; prompt/task/source/model hashes; workflow versions/diffs and timestamps;
+  realised/rejected faults and recovery denominators; generation plus recovery
+  costs, logical versus fresh-inference usage and missing usage. No silent invalid
+  row dropping. Rebuild reports from the emitted JSONL and preserve raw failures.
+- [ ] **I4 — Amended Gap 1 diagnostic interface coordination.** The team harness must implement
+  G1-U2/G1-V2 with an identical cached first graph, exactly one second attempt per
+  arm, no extra format repair, at most 15 validator issues, first contract-valid
+  candidate selection without oracle access, and paired token/statistical logs.
+  Confirm the provider/cache interface works with it; do not claim these runs exist.
+- [ ] **I5 — Scheduling integration regression.** After integration, recheck 25 scheduling / 75 total cases,
+  5 dev + 20 test per domain, 2 infeasible test cases per domain, 15 manual
+  workflows and exact outputs/side effects/abstentions with pinned timezone data.
+  Prior isolated checks passed; this closes the ordinary-checkout integration.
+
+## 5. L — pending real Ollama tests (both profiles)
+
+Blocked until models are available and live access is authorized.
+Run profiles sequentially, unload between them, preserve all failures and use
+separate caches/output paths. Never silently truncate prompts or download a model
+as an incidental smoke-test step.
+
+- [ ] **L1 — Pinned identity/environment.** Verify native local endpoint, Ollama
+  version `0.40.4`, Q4_K_M, configured full digest for each tag and actual hardware.
+  Recheck against the canonical file; do not silently substitute another model.
+- [ ] **L2 — JSON and text compatibility.** Run both modes on `qwen35` and
+  `qwen3`; inspect real responses and parsing. Confirm thinking disabled,
+  temperature 0, seed `4015 + rep`, 1,500 output cap and no silent context shifting/
+  truncation. Save request/settings and response evidence.
+- [ ] **L3 — Actual usage and failure accounting.** Verify reported input/output
+  tokens, complete versus incomplete responses, latency including model load,
+  purpose totals and cache flags. Missing counts remain unknown, not measured
+  zeros. Confirm provider errors do not become cached successful completions.
+- [ ] **L4 — Real context limits/overflow.** Measure representative and largest
+  dev generation, regeneration, repair and replan prompts across all domains.
+  Check primary 8,192 and especially secondary 4,096 context with output allowance.
+  Verify actual overflow is explicit. If required prompts cannot fit, revise the
+  profile/context strategy on dev, verify memory, retest and document before freeze.
+- [ ] **L5 — Live generation → validation → Sherpa execution.** Exercise dev
+  tasks across CRM/product/scheduling, including branches, infeasibility and
+  writes. Use the shared oracle and side-effect comparison, not terminal success
+  alone. Preserve actual invalid plans/abstentions; do not tune on held-out tasks.
+- [ ] **L6 — Live repair/replan acceptance.** Verify persistent drift reference
+  repair, retry/fallback, replan, guided rejection and budget/context boundaries
+  with real responses. Record schemas, versions, invalidations/resume and actual
+  usage. Existing scripted acceptance is not evidence of model repair quality.
+- [ ] **L7 — Live-derived SQLite replay.** Replay identical generation and repair/
+  replan requests without provider access. Check outcomes/versions and original
+  logical usage, with zero new-inference tokens. Verify offline misses fail
+  explicitly and repetitions/model settings/cache scopes remain separate.
+- [ ] **L8 — Supervised live acceptance and rejection.** Verify both decisions
+  after a real validated recovery proposal, including fallback/replan changes.
+  Rejection must retain the installed version, withhold the answer and stop later
+  tools. Confirm EOF/callback failure safety and replay with matching approvals.
+
+Exact first smoke commands, **only when authorized and models are available**:
+
+```powershell
+New-Item -ItemType Directory -Force tmp | Out-Null
+git show origin/dev-raahim:configs/models.yaml | Set-Content -LiteralPath tmp/pending-models.yaml -Encoding utf8
+tmp/python313/python.exe -m typedflow.llm.smoke --config tmp/pending-models.yaml --profile qwen35 --mode json
+tmp/python313/python.exe -m typedflow.llm.smoke --config tmp/pending-models.yaml --profile qwen35 --mode text
+tmp/python313/python.exe -m typedflow.llm.smoke --config tmp/pending-models.yaml --profile qwen3 --mode json
+tmp/python313/python.exe -m typedflow.llm.smoke --config tmp/pending-models.yaml --profile qwen3 --mode text
+```
+
+The scratch Python path is machine-specific. On a clean machine use an installed
+supported environment. Full live dev-pilot and supervised commands are in
+[EXPERIMENT_INTEGRATION.md](docs/EXPERIMENT_INTEGRATION.md) and
+[SUPERVISED_DEMO.md](docs/SUPERVISED_DEMO.md). Choose fresh assembly/output names.
+
+## 6. F/D — decisions, dev pilots and freeze gates
+
+- [ ] **F1 — Unsupported drift policy.** Confirm how
+  scheduled schema drift on a tool with no declared revision is treated. Current
+  safeguard fails explicitly, logs rejection and marks evidence invalid; it does
+  not resample or invent a schema. Record the agreed treatment/denominator.
+- [ ] **F2 — Shared schedule semantics.** Sign off on exact SHA-256
+  encoding, seed/rep/tool/invocation identity, class order, persistent-fault
+  precedence and recoverability definitions across systems. Byte-level tests
+  already exist; team agreement and integrated pairing still need closure.
+- [ ] **F3 — Cap-zero meaning.** Current behavior is
+  zero recovery LLM calls while deterministic retry/fallback remains allowed.
+  Approve this interpretation or revise/retest before freeze.
+- [ ] **F4 — G3 cap-10 reuse mismatch.** G2 E3 is
+  **10 LLM calls / 60 tools / 40,000 recovery tokens**. G3 TF cap 10 is
+  **10 / 20 / 4,000**. These are different conditions and cannot be pooled.
+  G3 cap 2 can reuse equivalent G2 TF. Unless the team approves a plan change, run
+  cap 10 separately: 4 additional caps × 60 tasks × 3 reps = **720** extra rows,
+  rather than the old 540. All five G3 caps from scratch would be 900 rows.
+- [ ] **F5 — Final fault-rate/run configuration.**
+  CONTEXT g2 has 0/.10/.25/.50. Current pilots use 0/.25 only; this is not approval
+  to cut .10/.50. Explicitly approve the cut order if needed, update final configs
+  and expected counts. Recalculate amended g1 counts as well.
+- [ ] **D1 — Live dev pilots and ceiling checks.** Validate the
+  models/runtime/repair/scheduling paths. Run small dev-only pilots per requested
+  experiment, inspect oracle validity, prompt fit, budgets, fault pairing and
+  usage. Apply the CONTEXT dev ceiling check (>80% executable G1-A triggers task
+  hardening). Retest after any dev-informed change.
+- [ ] **D2 — Hardware-based duration estimate.**
+  Measure uncached live generation/recovery/model-load timings and estimate each
+  final grid for sequential local inference, including failures/retries. Stub or
+  cache timing cannot establish a live estimate; current manifests leave it null.
+- [ ] **F6 — Reviewed v1 freeze and explicit run authorization.** Freeze integrated code and Sherpa pin, data/splits, prompts, schemas,
+  budgets/policies, model profiles/digests, seed/reps, final configs and counts.
+  Record the approved revision/tag/manifest through the team's authorized process.
+  Only then authorize full runs. This checklist does not create a freeze/tag.
+
+## 7. E — pending full experiments
+
+**None of the following is closed by the saved stub pilots.** Shared runner and
+freeze gates above must be satisfied. Use 60 held-out test tasks, 3 repetitions,
+fresh evidence directories, and no test-driven tuning.
+
+| ID | Required run | Expected count / caveat |
+| --- | --- | --- |
+| **E1** | g2: B0/E0/E1/E3/TF, primary | Four planned rates: 3,600 rows; two approved minimum rates would be 1,800. Record which plan is approved. |
+| **E2** | g3: TF caps 0/1/2/4/10 at .25, primary | Resolve F4. 720 additional rows if only equivalent G2 TF cap 2 is reused; 900 if all caps run fresh. |
+| **E3** | abl: TF-no-validator and TF-no-history at .25, primary | 360 rows. Runtime schema enforcement and repair safety remain enabled. |
+| **E4** | g2x: B0/E0/E1/E3/TF at 0/.25, secondary | 1,800 rows; verify primary/secondary condition and fault settings are comparable. |
+
+- [ ] **E5 — Save and audit all raw evidence.** For each completed experiment,
+  retain `runs.jsonl`, cache, source/model/data/prompt hashes, versions/traces,
+  realised/rejected faults, usage and run/failure counts. Check condition/task/rep
+  coverage and identity collisions. Report invalid runs explicitly; do not hide
+  them or treat replay duplicates as independent samples. Produce schema-compatible
+  summaries/tables with the team evaluator.
+- [ ] **E6 — Keep v2 separate.** Never overwrite frozen v1 or pool conditions
+  with changed settings/source/prompts. Save later revisions under new identities
+  and output paths with an explanation of what informed the change.
+
+No exact full-grid launch command is claimed yet: the agreed canonical runner/
+configs must exist first. The Phase 6 frontend accepts dev-only sampling and is
+not a full experiment runner.
+
+## 8. U/S — UI checks and intentional limitations
+
+- [ ] **U1 — Browser upload interaction.** Upload real JSON and
+  multi-run JSONL through the inspector; verify run selection, correct display,
+  malformed/empty file errors and that loading never executes a workflow/model.
+  Path loading and actual headless selection already passed; uploads remain open.
+- [ ] **U2 — Responsive/cross-browser review.** Check narrow/mobile
+  and other supported desktop browsers: diagrams, version columns, long JSON/diffs,
+  scrolling, selection and error messages. Current desktop browser layout passed.
+- [ ] **U3 — Confirm diagram presentation acceptance.** CONTEXT describes Mermaid diagrams. Current inspector renders local
+  Graphviz previews plus Mermaid source; CLI prints Mermaid source. Explicitly
+  accept this presentation or implement/test a local Mermaid renderer if literal
+  Mermaid rendering is required. This is a documented difference, not a claim
+  that current previews are broken.
+- [ ] **S1 — Upstream Sherpa import-time NLTK behavior.** Remove/defer the unused citation-resource
+  download or provision the optional resource explicitly. Verify imports with
+  network disabled and no downloader monkeypatch; update the reviewed pin if
+  required. Current CLI/test suppression is a workaround, not the upstream fix.
+- [ ] **S2 — Confirm conservative write-replay policy is sufficient.** Audited identical CRM writes and scheduling bookings
+  can retry safely. Unknown writes, changed completed writes, unsafe rewinds and
+  post-write replans are intentionally refused. Product/other write policies need
+  explicit audit if experiments require them. Add tests before granting more
+  replay trust; do not broadly allow writes merely to improve success rates.
+
+## 9. A — remaining analysis and course work
+
+- [ ] **A1 — Gap 2 analysis/plots.** After real frozen runs, report TF
+  versus E0/B0/fixed recovery, task success and conditional recovery, per-class
+  recoveries and realised counts, domain/difficulty/branch breakdowns, and success
+  versus fault rate. Use H2's declared criteria, including recovery rate ≥ .5.
+- [ ] **A2 — Gap 3 analysis/plots.** Compare TF/E3 and budget caps,
+  success/cost frontiers, recovery tokens/tool calls and abstention. Apply H3's
+  ≤5 percentage-point success difference and ≥20% mean recovery-token or tool-call
+  reduction criteria. Do not compare mismatched budgets as one reused condition.
+- [ ] **A3 — Statistics/report integration.** Use all 3 reps,
+  task-paired bootstrap with 10,000 resamples/seed 4015, effect sizes and 95% CIs,
+  exact McNemar on per-task majority success, and the declared recovery denominator.
+  Fill the Gap 2/3 rows in the team gap-resolution table and supply ablation,
+  per-fault-class and cross-model inputs. A one-rep pilot cannot establish these
+  significance results. Keep Track A/B separate and report local API charge zero
+  separately from hardware/electricity costs.
+- [ ] **A4 — Human failure labels.** Sample 10 failed runs each for TF/E0/B0/R-L, seeded and
+  domain-stratified; export objective, versions/diagrams, trace and decisions.
+  Humans apply the agreed taxonomy and retain `results/failure_labels.csv`.
+  Report insufficient available failures honestly rather than fabricating cases.
+- [ ] **A5 — Dev-informed v2 cycle.** After frozen g1/g2, analyse dev failures only, make targeted
+  reviewed fixes, record/tag v2 through the authorized process, run the specified
+  TF-v2 g2-at-.25 test evaluation, and report v1/v2 separately with disclosure.
+  Agree the final repetition/count configuration; do not interpret “once on test”
+  as permission for repeated test-set tuning.
+- [ ] **A6 — Student-authored paper contribution and viva.**
+  Write the paper material yourselves using verified tables/figures and
+  notes; explain model settings, runtime/repair, scheduling, budgets, limitations
+  and results. Do not treat generated paper prose as this deliverable. Prepare
+  to explain the full system and its reproducibility.
+- [ ] **A7 — Submission/demo packaging.** Rehearse
+  the documented offline demo from a clean supported setup and keep the recorded
+  recovery backup accessible. Coordinate any required presentation/video format,
+  student-run similarity/AI-writing reports, repository cleanup and final course
+  submission. Saved JSON demo evidence already exists; it is not a claim that
+  every submission-format requirement has been completed.
+
+## 10. R — reproducibility, CI and documentation closure
+
+- [ ] **R1 — Clean-environment install and CI.** This checkout has no `.github` workflow.
+  Provide the required no-API-key GitHub Actions checks with a Python version
+  compatible with the pinned Sherpa fork (the session used 3.13; existing 3.14 is
+  unsuitable). Install actual dependencies/pinned timezone data; do not rely on
+  ignored `tmp/`. Ensure required runtime tests execute rather than silently
+  skipping because Sherpa is absent. Exercise the optional UI checks separately.
+- [ ] **R2 — Integrated full reproduction commands.** CONTEXT's `make reproduce`/`make live EXP=g2`, shared
+  `typedflow.eval.run`, core experiment config and team table commands are not
+  demonstrated by this checkout. Finish/adapt them to the amended local-only plan,
+  then rebuild final tables offline from a clean clone with no model access.
+  Verify cache misses fail explicitly and all required artifacts are discoverable.
+- [ ] **R3 — Preserve/share the real experiment cache.** After authorized runs, retain the versioned cache used for final
+  results; follow CONTEXT's <100 MB repository / otherwise release-asset policy
+  through an explicitly authorized publication process. Keep stub and live caches
+  separate, record hashes and ensure the offline reproduction can locate them.
+- [ ] **R4 — Reconcile final docs/decisions.**
+  Update final docs/configs to the approved local model/concurrency setup, agreed
+  G3 reuse/counts, fault rates, policies, integrated commands and final environment.
+  Keep historical PROGRESS entries as history; update the current summary and
+  this checklist with evidence. Confirm CONTEXT §14 assumptions with the supervisor
+  through the team, and record any objections/approved changes.
+
+## 11. Optional work — not required to claim core implementation complete
+
+CONTEXT lists E2/full-replan comparison, secondary-model baselines, and
+`typedflow extend` as **stretch**. They are not implemented/validated as complete
+experiments by the current evidence. Do them only if the team elects them after
+the required work; then specify acceptance tests and extra run counts.
+Do not silently add them to the mandatory backlog or substitute them for core
+experiments. Track A/g1/baseline implementation and upstream PRs are separate
+workstreams; their shared integration dependencies are included above.
+
+## 12. Completion rule
+
+The current evidence supports **core implementation + offline/stubbed acceptance**.
+It does not yet support live model compatibility, full frozen experiment completion,
+final Gap 2/3 conclusions, integrated clean-clone reproduction or all course
+deliverables. Close the applicable IDs above with reviewable evidence before
+making those claims. Do not mark the unchecked Runs entry in `PROGRESS.md`
+complete because a dev pilot or selected demo succeeds.
