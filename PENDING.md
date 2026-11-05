@@ -1,6 +1,6 @@
 # TypedFlow — remaining work and acceptance checklist
 
-Last audited: **2026-11-05**, branch **`dev-moiz`**, HEAD
+Updated 2026-11-06 on `dev-basit` (see the closed items and status notes below; evidence in `results/pilot/README.md`). Last full audit: **2026-11-05**, branch **`dev-moiz`**, HEAD
 `2f449f5c09992c2e2b566be2179bb976b374cf6a` before this documentation change.
 
 ## 1. Read this first
@@ -74,32 +74,36 @@ the work itself.**
 
 ## 4. I — pending integration / implementation handoffs
 
-- [ ] **I1 — Reviewed ordinary branch integration.** Integrate the reviewed product domain, shared task builder,
+- [x] **I1 — Reviewed ordinary branch integration.** Integrate the reviewed product domain, shared task builder,
   evaluator and canonical model config into the agreed checkout. They are currently
   exercised through selected local-ref sources in disposable assembly; that does
   not complete integration. Close with integrated revision and successful normal
   three-domain commands outside assembly.
+  **Closed 2026-11-06 (`dev-basit`):** the product domain, shared task builder, oracle and model config are merged on `dev-basit`; `tests/test_three_domain_integration.py` runs all 75 tasks with their manual workflows through the real runtime and oracle with no assembly (75 pass).
 - [ ] **I2 — Canonical shared experiment harness and agreed schema.** `typedflow/eval/run.py`, `eval/systems.py` and
   frozen experiment configs are not present in this checkout; the available team
   ref used for Phase 6 lacked the canonical runner. Integrate/finish the team-owned
   harness rather than promoting the dev-only pilot into a competing full runner.
   Wire the implemented systems, shared initial plans, repetitions, faults, oracle and report
   outputs. Close with a reviewed schema and non-interactive integration run.
+  *Status 2026-11-06 (`dev-basit`), still open:* `typedflow/eval/run.py` now exists on `dev-basit` and ran live non-interactively for g1/g2/g3/abl/g2x (small dev pilots). The reviewed schema and team sign-off are still needed.
 - [ ] **I3 — Verify the integrated record contract.**
   Check run/condition IDs and no collisions; initial-plan sharing and independent
   reps; prompt/task/source/model hashes; workflow versions/diffs and timestamps;
   realised/rejected faults and recovery denominators; generation plus recovery
   costs, logical versus fresh-inference usage and missing usage. No silent invalid
   row dropping. Rebuild reports from the emitted JSONL and preserve raw failures.
+  *Status 2026-11-06 (`dev-basit`), still open:* `python -m typedflow.eval.audit runs.jsonl` checks identity, hashes, seeds, usage sums, unknown-vs-zero usage, plan sharing and counts invalid rows; 0 errors on all live pilots. Realised faults, recovery denominators and diffs were not exercised because no recovery ran (see `results/pilot/README.md`).
 - [ ] **I4 — Amended Gap 1 diagnostic interface coordination.** The team harness must implement
   G1-U2/G1-V2 with an identical cached first graph, exactly one second attempt per
   arm, no extra format repair, at most 15 validator issues, first contract-valid
   candidate selection without oracle access, and paired token/statistical logs.
   Confirm the provider/cache interface works with it; do not claim these runs exist.
-- [ ] **I5 — Scheduling integration regression.** After integration, recheck 25 scheduling / 75 total cases,
+- [x] **I5 — Scheduling integration regression.** After integration, recheck 25 scheduling / 75 total cases,
   5 dev + 20 test per domain, 2 infeasible test cases per domain, 15 manual
   workflows and exact outputs/side effects/abstentions with pinned timezone data.
   Prior isolated checks passed; this closes the ordinary-checkout integration.
+  **Closed 2026-11-06 (`dev-basit`):** same test: 25 tasks per domain, 5 dev + 20 test, 2 infeasible test tasks per domain, 15 manual workflows, 75/75 oracle passes in the ordinary checkout.
 
 ## 5. L — pending real Ollama tests (both profiles)
 
@@ -108,26 +112,31 @@ Run profiles sequentially, unload between them, preserve all failures and use
 separate caches/output paths. Never silently truncate prompts or download a model
 as an incidental smoke-test step.
 
-- [ ] **L1 — Pinned identity/environment.** Verify native local endpoint, Ollama
+- [x] **L1 — Pinned identity/environment.** Verify native local endpoint, Ollama
   version `0.40.4`, Q4_K_M, configured full digest for each tag and actual hardware.
   Recheck against the canonical file; do not silently substitute another model.
-- [ ] **L2 — JSON and text compatibility.** Run both modes on `qwen35` and
+  **Closed 2026-11-06 (`dev-basit`):** Ollama 0.40.4, both tags Q4_K_M, both full digests equal `configs/models.yaml`, RTX 3070 Laptop 8 GB. Evidence: `results/live_validation_20261106/smoke.json`.
+- [x] **L2 — JSON and text compatibility.** Run both modes on `qwen35` and
   `qwen3`; inspect real responses and parsing. Confirm thinking disabled,
   temperature 0, seed `4015 + rep`, 1,500 output cap and no silent context shifting/
   truncation. Save request/settings and response evidence.
+  **Closed 2026-11-06 (`dev-basit`):** JSON and text smoke passed on `qwen35` and `qwen3` (`smoke.json`); settings come from the pinned profile (thinking off, temperature 0, seed 4015+rep, 1,500 output cap) and the adapter sends `truncate:false, shift:false`, so overflow is an explicit error, never silent truncation.
 - [ ] **L3 — Actual usage and failure accounting.** Verify reported input/output
   tokens, complete versus incomplete responses, latency including model load,
   purpose totals and cache flags. Missing counts remain unknown, not measured
   zeros. Confirm provider errors do not become cached successful completions.
+  *Status 2026-11-06 (`dev-basit`), still open:* live runs report real token counts and latency (including model load) and the audit confirms usage sums and cache flags; the provider-error path was not triggered live.
 - [ ] **L4 — Real context limits/overflow.** Measure representative and largest
   dev generation, regeneration, repair and replan prompts across all domains.
   Check primary 8,192 and especially secondary 4,096 context with output allowance.
   Verify actual overflow is explicit. If required prompts cannot fit, revise the
   profile/context strategy on dev, verify memory, retest and document before freeze.
+  *Status 2026-11-06 (`dev-basit`), still open:* no overflow on the 8B 4,096 context in the pilots (largest prompt 3,230 tokens), but headroom is thin, and the estimate that reserves the full 1,500-token output cap flags 11/15 dev `tfsm` and 6/15 `tfdag` prompts (`python -m typedflow.experiments.prompt_budget`). Repair and replan prompts and larger tasks were not measured. No profile change was made: it needs the team's decision.
 - [ ] **L5 — Live generation → validation → Sherpa execution.** Exercise dev
   tasks across CRM/product/scheduling, including branches, infeasibility and
   writes. Use the shared oracle and side-effect comparison, not terminal success
   alone. Preserve actual invalid plans/abstentions; do not tune on held-out tasks.
+  *Status 2026-11-06 (`dev-basit`), still open:* live generation, validation, execution and the oracle ran for 3 dev tasks (one per domain) on both models. Branches, infeasible tasks and writes were not covered. 0 of 3 first-attempt `tfsm` plans were valid on either model; see `results/pilot/README.md`.
 - [ ] **L6 — Live repair/replan acceptance.** Verify persistent drift reference
   repair, retry/fallback, replan, guided rejection and budget/context boundaries
   with real responses. Record schemas, versions, invalidations/resume and actual
@@ -136,6 +145,7 @@ as an incidental smoke-test step.
   replan requests without provider access. Check outcomes/versions and original
   logical usage, with zero new-inference tokens. Verify offline misses fail
   explicitly and repetitions/model settings/cache scopes remain separate.
+  *Status 2026-11-06 (`dev-basit`), still open:* generation replay is verified (21/21 identical outcomes and versions, 0 fresh tokens, explicit failure on a cache miss). Repair and replan replay is untested because no repair ran live.
 - [ ] **L8 — Supervised live acceptance and rejection.** Verify both decisions
   after a real validated recovery proposal, including fallback/replan changes.
   Rejection must retain the installed version, withhold the answer and stop later
@@ -185,10 +195,12 @@ supported environment. Full live dev-pilot and supervised commands are in
   experiment, inspect oracle validity, prompt fit, budgets, fault pairing and
   usage. Apply the CONTEXT dev ceiling check (>80% executable G1-A triggers task
   hardening). Retest after any dev-informed change.
+  *Status 2026-11-06 (`dev-basit`), still open:* small dev pilots ran for g1, g2, g3, abl and g2x. The ceiling check was not triggered (0% executable, not >80%): the opposite floor effect. Every TF/E-series plan failed static validation in g2/g3/g2x, so faults and recovery were never exercised. A full 5-task-per-domain dev run was stopped by memory pressure after 27 of 105 rows and was not restarted. Prompt or format changes, made on dev only, are needed before the recovery experiments can produce data; that is a team decision.
 - [ ] **D2 — Hardware-based duration estimate.**
   Measure uncached live generation/recovery/model-load timings and estimate each
   final grid for sequential local inference, including failures/retries. Stub or
   cache timing cannot establish a live estimate; current manifests leave it null.
+  *Status 2026-11-06 (`dev-basit`), still open:* mean fresh call 13.4 s (4B), 15.1 s (8B), including reload (`keep_alive: 0`). A grid estimate needs runs where recovery actually happens.
 - [ ] **F6 — Reviewed v1 freeze and explicit run authorization.** Freeze integrated code and Sherpa pin, data/splits, prompts, schemas,
   budgets/policies, model profiles/digests, seed/reps, final configs and counts.
   Record the approved revision/tag/manifest through the team's authorized process.
@@ -223,10 +235,11 @@ not a full experiment runner.
 
 ## 8. U/S — UI checks and intentional limitations
 
-- [ ] **U1 — Browser upload interaction.** Upload real JSON and
+- [x] **U1 — Browser upload interaction.** Upload real JSON and
   multi-run JSONL through the inspector; verify run selection, correct display,
   malformed/empty file errors and that loading never executes a workflow/model.
   Path loading and actual headless selection already passed; uploads remain open.
+  **Closed 2026-11-06 (`dev-basit`):** `tests/test_inspector_streamlit.py` uploads real JSON and multi-run JSONL, a BOM file and seven kinds of bad file through the Streamlit upload widget (headless AppTest) with model and network calls patched to fail. Not a real-browser check; U2 stays open.
 - [ ] **U2 — Responsive/cross-browser review.** Check narrow/mobile
   and other supported desktop browsers: diagrams, version columns, long JSON/diffs,
   scrolling, selection and error messages. Current desktop browser layout passed.
@@ -235,15 +248,17 @@ not a full experiment runner.
   accept this presentation or implement/test a local Mermaid renderer if literal
   Mermaid rendering is required. This is a documented difference, not a claim
   that current previews are broken.
-- [ ] **S1 — Upstream Sherpa import-time NLTK behavior.** Remove/defer the unused citation-resource
+- [x] **S1 — Upstream Sherpa import-time NLTK behavior.** Remove/defer the unused citation-resource
   download or provision the optional resource explicitly. Verify imports with
   network disabled and no downloader monkeypatch; update the reviewed pin if
   required. Current CLI/test suppression is a workaround, not the upstream fix.
+  **Closed 2026-11-06 (`dev-basit`):** Sherpa fork commit `679f4fa` downloads NLTK punkt lazily; the pin is bumped and `import sherpa_ai` works with `nltk.download` disabled and no patching. The TypedFlow-side patches are harmless leftovers and can be removed later.
 - [ ] **S2 — Confirm conservative write-replay policy is sufficient.** Audited identical CRM writes and scheduling bookings
   can retry safely. Unknown writes, changed completed writes, unsafe rewinds and
   post-write replans are intentionally refused. Product/other write policies need
   explicit audit if experiments require them. Add tests before granting more
   replay trust; do not broadly allow writes merely to improve success rates.
+  *Status 2026-11-06 (`dev-basit`), still open:* audit pins added (`tests/test_write_safety_audit.py`): the trusted set is exactly the audited write tools `create_ticket`, `escalate_ticket`, `book_meeting`, the product domain has no write tools of its own, and unaudited tools are refused. Whether the policy is sufficient for the experiments is still the team's call.
 
 ## 9. A — remaining analysis and course work
 
@@ -291,6 +306,7 @@ not a full experiment runner.
   unsuitable). Install actual dependencies/pinned timezone data; do not rely on
   ignored `tmp/`. Ensure required runtime tests execute rather than silently
   skipping because Sherpa is absent. Exercise the optional UI checks separately.
+  *Status 2026-11-06 (`dev-basit`), still open:* `.github/workflows/tests.yml` (Python 3.12, pinned Sherpa extra, no API keys, fails if Sherpa tests are skipped, separate inspector job) is written but has not yet run on GitHub.
 - [ ] **R2 — Integrated full reproduction commands.** CONTEXT's `make reproduce`/`make live EXP=g2`, shared
   `typedflow.eval.run`, core experiment config and team table commands are not
   demonstrated by this checkout. Finish/adapt them to the amended local-only plan,
