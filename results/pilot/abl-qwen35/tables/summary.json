@@ -1,0 +1,100 @@
+{
+  "abl-683da2f6ed3e7f3b0ca64af3": {
+    "exp_id": "abl",
+    "system": "TF-no-validator",
+    "model": "qwen35",
+    "representation": "tfsm",
+    "fault_rate": 0.25,
+    "metrics": {
+      "runs": 3,
+      "parse_rate": 0.3333333333333333,
+      "contract_valid_rate": 0,
+      "regen_rate": 0,
+      "executable_rate": null,
+      "task_success": 0,
+      "recovery_rate": null,
+      "correct_abstention": null,
+      "false_abstention": 0.3333333333333333,
+      "unsafe_completion": 0,
+      "recovery_by_class": {},
+      "realised_fault_counts": {},
+      "mean_cost": {
+        "in_tokens": 2701,
+        "out_tokens": 690,
+        "usd": 0.0,
+        "tool_calls": 0.6666666666666666,
+        "repair_calls": 0.3333333333333333,
+        "recovery_tokens": 495.3333333333333,
+        "wall_ms": 18113.486133332724,
+        "patch_ops": 0,
+        "recomputed_transitions": 0,
+        "spec_versions": 1
+      },
+      "llm_calls_by_purpose": {
+        "format_repair": 0,
+        "generate": 3,
+        "regenerate": 0,
+        "repair": 1,
+        "replan": 0
+      }
+    },
+    "task_success_ci": {
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "tasks": 3,
+      "runs_per_condition": 3,
+      "resamples": 10000,
+      "seed": 4015
+    }
+  },
+  "abl-80aaa488586d49f750cf2e9d": {
+    "exp_id": "abl",
+    "system": "TF-no-history",
+    "model": "qwen35",
+    "representation": "tfsm",
+    "fault_rate": 0.25,
+    "metrics": {
+      "runs": 3,
+      "parse_rate": 0.3333333333333333,
+      "contract_valid_rate": 0,
+      "regen_rate": 1,
+      "executable_rate": null,
+      "task_success": 0,
+      "recovery_rate": null,
+      "correct_abstention": null,
+      "false_abstention": 0,
+      "unsafe_completion": 0,
+      "recovery_by_class": {},
+      "realised_fault_counts": {},
+      "mean_cost": {
+        "in_tokens": 5445,
+        "out_tokens": 954,
+        "usd": 0.0,
+        "tool_calls": 0,
+        "repair_calls": 0,
+        "recovery_tokens": 0,
+        "wall_ms": 13623.067066666408,
+        "patch_ops": 0,
+        "recomputed_transitions": 0,
+        "spec_versions": 2
+      },
+      "llm_calls_by_purpose": {
+        "format_repair": 0,
+        "generate": 3,
+        "regenerate": 3,
+        "repair": 0,
+        "replan": 0
+      }
+    },
+    "task_success_ci": {
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "tasks": 3,
+      "runs_per_condition": 3,
+      "resamples": 10000,
+      "seed": 4015
+    }
+  }
+}

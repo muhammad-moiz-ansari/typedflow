@@ -1,0 +1,247 @@
+{
+  "g3-193359e09fa3840167305ab5": {
+    "exp_id": "g3",
+    "system": "TF",
+    "model": "qwen35",
+    "representation": "tfsm",
+    "fault_rate": 0.25,
+    "metrics": {
+      "runs": 3,
+      "parse_rate": 0.3333333333333333,
+      "contract_valid_rate": 0,
+      "regen_rate": 1,
+      "executable_rate": null,
+      "task_success": 0,
+      "recovery_rate": null,
+      "correct_abstention": null,
+      "false_abstention": 0,
+      "unsafe_completion": 0,
+      "recovery_by_class": {},
+      "realised_fault_counts": {},
+      "mean_cost": {
+        "in_tokens": 5445,
+        "out_tokens": 954,
+        "usd": 0.0,
+        "tool_calls": 0,
+        "repair_calls": 0,
+        "recovery_tokens": 0,
+        "wall_ms": 1.0618000002674914,
+        "patch_ops": 0,
+        "recomputed_transitions": 0,
+        "spec_versions": 2
+      },
+      "llm_calls_by_purpose": {
+        "format_repair": 0,
+        "generate": 3,
+        "regenerate": 3,
+        "repair": 0,
+        "replan": 0
+      }
+    },
+    "task_success_ci": {
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "tasks": 3,
+      "runs_per_condition": 3,
+      "resamples": 10000,
+      "seed": 4015
+    }
+  },
+  "g3-76c32c6f0123d578c36dfc1d": {
+    "exp_id": "g3",
+    "system": "TF",
+    "model": "qwen35",
+    "representation": "tfsm",
+    "fault_rate": 0.25,
+    "metrics": {
+      "runs": 3,
+      "parse_rate": 0.3333333333333333,
+      "contract_valid_rate": 0,
+      "regen_rate": 1,
+      "executable_rate": null,
+      "task_success": 0,
+      "recovery_rate": null,
+      "correct_abstention": null,
+      "false_abstention": 0,
+      "unsafe_completion": 0,
+      "recovery_by_class": {},
+      "realised_fault_counts": {},
+      "mean_cost": {
+        "in_tokens": 5445,
+        "out_tokens": 954,
+        "usd": 0.0,
+        "tool_calls": 0,
+        "repair_calls": 0,
+        "recovery_tokens": 0,
+        "wall_ms": 27238.36573333392,
+        "patch_ops": 0,
+        "recomputed_transitions": 0,
+        "spec_versions": 2
+      },
+      "llm_calls_by_purpose": {
+        "format_repair": 0,
+        "generate": 3,
+        "regenerate": 3,
+        "repair": 0,
+        "replan": 0
+      }
+    },
+    "task_success_ci": {
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "tasks": 3,
+      "runs_per_condition": 3,
+      "resamples": 10000,
+      "seed": 4015
+    }
+  },
+  "g3-b090cd16dc294baa4c646243": {
+    "exp_id": "g3",
+    "system": "TF",
+    "model": "qwen35",
+    "representation": "tfsm",
+    "fault_rate": 0.25,
+    "metrics": {
+      "runs": 3,
+      "parse_rate": 0.3333333333333333,
+      "contract_valid_rate": 0,
+      "regen_rate": 1,
+      "executable_rate": null,
+      "task_success": 0,
+      "recovery_rate": null,
+      "correct_abstention": null,
+      "false_abstention": 0,
+      "unsafe_completion": 0,
+      "recovery_by_class": {},
+      "realised_fault_counts": {},
+      "mean_cost": {
+        "in_tokens": 5445,
+        "out_tokens": 954,
+        "usd": 0.0,
+        "tool_calls": 0,
+        "repair_calls": 0,
+        "recovery_tokens": 0,
+        "wall_ms": 0.8222666668492215,
+        "patch_ops": 0,
+        "recomputed_transitions": 0,
+        "spec_versions": 2
+      },
+      "llm_calls_by_purpose": {
+        "format_repair": 0,
+        "generate": 3,
+        "regenerate": 3,
+        "repair": 0,
+        "replan": 0
+      }
+    },
+    "task_success_ci": {
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "tasks": 3,
+      "runs_per_condition": 3,
+      "resamples": 10000,
+      "seed": 4015
+    }
+  },
+  "g3-df281e209b6317ca15f87054": {
+    "exp_id": "g3",
+    "system": "TF",
+    "model": "qwen35",
+    "representation": "tfsm",
+    "fault_rate": 0.25,
+    "metrics": {
+      "runs": 3,
+      "parse_rate": 0.3333333333333333,
+      "contract_valid_rate": 0,
+      "regen_rate": 1,
+      "executable_rate": null,
+      "task_success": 0,
+      "recovery_rate": null,
+      "correct_abstention": null,
+      "false_abstention": 0,
+      "unsafe_completion": 0,
+      "recovery_by_class": {},
+      "realised_fault_counts": {},
+      "mean_cost": {
+        "in_tokens": 5445,
+        "out_tokens": 954,
+        "usd": 0.0,
+        "tool_calls": 0,
+        "repair_calls": 0,
+        "recovery_tokens": 0,
+        "wall_ms": 0.8575666670367355,
+        "patch_ops": 0,
+        "recomputed_transitions": 0,
+        "spec_versions": 2
+      },
+      "llm_calls_by_purpose": {
+        "format_repair": 0,
+        "generate": 3,
+        "regenerate": 3,
+        "repair": 0,
+        "replan": 0
+      }
+    },
+    "task_success_ci": {
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "tasks": 3,
+      "runs_per_condition": 3,
+      "resamples": 10000,
+      "seed": 4015
+    }
+  },
+  "g3-fff05247548faf83fa54a852": {
+    "exp_id": "g3",
+    "system": "TF",
+    "model": "qwen35",
+    "representation": "tfsm",
+    "fault_rate": 0.25,
+    "metrics": {
+      "runs": 3,
+      "parse_rate": 0.3333333333333333,
+      "contract_valid_rate": 0,
+      "regen_rate": 1,
+      "executable_rate": null,
+      "task_success": 0,
+      "recovery_rate": null,
+      "correct_abstention": null,
+      "false_abstention": 0,
+      "unsafe_completion": 0,
+      "recovery_by_class": {},
+      "realised_fault_counts": {},
+      "mean_cost": {
+        "in_tokens": 5445,
+        "out_tokens": 954,
+        "usd": 0.0,
+        "tool_calls": 0,
+        "repair_calls": 0,
+        "recovery_tokens": 0,
+        "wall_ms": 1.027566666986483,
+        "patch_ops": 0,
+        "recomputed_transitions": 0,
+        "spec_versions": 2
+      },
+      "llm_calls_by_purpose": {
+        "format_repair": 0,
+        "generate": 3,
+        "regenerate": 3,
+        "repair": 0,
+        "replan": 0
+      }
+    },
+    "task_success_ci": {
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "tasks": 3,
+      "runs_per_condition": 3,
+      "resamples": 10000,
+      "seed": 4015
+    }
+  }
+}

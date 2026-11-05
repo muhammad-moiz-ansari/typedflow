@@ -1,0 +1,23 @@
+{
+  "evidence_kind": "live_local_model_smoke",
+  "recorded_on": "2026-11-06",
+  "command": "python -m typedflow.llm.smoke --config configs/models.yaml --profile <profile> --mode <json|text>",
+  "hardware": {"gpu": "NVIDIA GeForce RTX 3070 Laptop GPU, 8192 MiB, driver 610.74", "cpu": "AMD Ryzen 7 6800H",
+               "ram_gb": 15.2, "os": "Windows 11 Pro 10.0.26300"},
+  "software": {"ollama": "0.40.4", "python": "3.12.16", "models_dir": "D:\ollama\models"},
+  "results": [
+    {"profile": "qwen35", "mode": "json", "response": "{\"ok\": true}", "model": "qwen3.5:4b",
+     "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04", "quantization": "Q4_K_M",
+     "in_tokens": 23, "out_tokens": 6, "latency_ms": 108583.47, "note": "first call: includes model load while a download used disk and network", "error": null},
+    {"profile": "qwen35", "mode": "text", "response": "ready", "model": "qwen3.5:4b",
+     "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04", "quantization": "Q4_K_M",
+     "in_tokens": 26, "out_tokens": 2, "latency_ms": 8284.74, "error": null},
+    {"profile": "qwen3", "mode": "json", "response": "{\"ok\": true}", "model": "qwen3:8b",
+     "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41", "quantization": "Q4_K_M",
+     "in_tokens": 27, "out_tokens": 6, "latency_ms": 41652.15, "note": "first call includes model load", "error": null},
+    {"profile": "qwen3", "mode": "text", "response": "ready", "model": "qwen3:8b",
+     "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41", "quantization": "Q4_K_M",
+     "in_tokens": 30, "out_tokens": 2, "latency_ms": 8974.55, "error": null}
+  ],
+  "digest_check": "both installed digests equal configs/models.yaml; peak GPU temperature during smoke tests 57 C"
+}
