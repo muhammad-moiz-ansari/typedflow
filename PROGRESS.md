@@ -64,6 +64,7 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 - [x] Phase 4 implementation and stubbed acceptance: repair controller, all six patch ops, validated versioning/hot swap, invalidation/resume, run-wide budgets and conservative write replay (`repair/`). Real Sherpa execution verified; live model quality and experiment integration remain pending below.
 - [ ] Streamlit inspector, supervised mode, demo script
 - [ ] Runs: `g2`, `g3`, `abl`
+- [x] Phase 6 adapter and stubbed dev integration: E0/E1/E3/TF plus B0/ablations, g2/g3/abl/g2x conditions, joined generation/recovery provenance and usage, unchanged team oracle/reporting in isolated source assembly, saved dev pilots and offline replay. Live compatibility, wall-time estimates and full frozen runs remain pending; the Runs checkbox above is intentionally unchecked.
 
 ### Phase 0 and Phase 1 verification
 
@@ -197,3 +198,30 @@ Reproduction uses `python -m typedflow.tasks.scheduling_builder --out-dir tmp/re
 **Pending integration:** Moiz/team must integrate the reviewed Raahim product/shared-builder/oracle code before ordinary three-domain CLI use in this checkout; it remains only on the local ref. Scheduling already matches the shared `scheduling_builder.build_all()` discovery interface, verified above without changing Raahim's code. Run-writer/experiment orchestration is Phase 6.
 
 **Pending testing/decisions:** live dev generation, prompt-size/model compatibility and ceiling checks for both planned local profiles; broader fault/repair/budget grids and cross-domain recovery in Phase 6; pre-freeze cap-zero and fault-policy agreement; the existing upstream import-time NLTK issue. Booking replay beyond the audited same-argument idempotent case remains conservative. Test cases were used for required deterministic manual/solver sanity, not model tuning. Phase 6 work was not started.
+
+### Phase 6 — evaluation integration and stubbed dev pilots
+
+- Started from clean `dev-moiz` at `d6aadbcf557ea5c32444d21631873cece80a0684`; verified the local team ref `64e965c` and pinned sibling Sherpa `d51caa2`. Read the handoff, CONTEXT, existing progress and handover plus team model/amendment/evaluator sources without switching branches. Earlier code, tests and Phase 1 evidence were preserved. No staging, commits, pushes, PRs or merges.
+- Added `typedflow/experiments/{conditions,model_io,moiz}.py`: explicit g2/g3/abl/g2x settings and model/source-versioned condition/run IDs; shared initial generation per comparable system/task/repetition; separate B0 DAG path; static-validation and history ablations with runtime/repair safety retained. Initial and recovery prompts receive only objective/inputs/tool permissions/output schema, never expected answers or solver fields. Repetitions remain independently keyed.
+- Joins generation and recovery calls, original logical tokens versus fresh-inference tokens, per-call latency/cache/error metadata, full prompt hashes/messages, workflow versions/diffs, timed trace copies, recovery decisions, realised/rejected faults, conditional recoverability and oracle outcomes. Optional runtime trace observation keeps real timestamps out of model history so offline repair prompts remain reproducible. Unknown usage/provider errors/unsupported faults explicitly invalidate evidence and block pilot reporting without silently discarding rows.
+- Added a dev-only frontend and isolated source assembler. Selected exact product/shared-builder/oracle/metrics/stats/tables/model-profile files are read from the local team ref into fresh scratch alongside current Moiz code, with individual file/source/Sherpa hashes. No competing canonical `eval.run` or matched-attempt Gap 1 runner was created. Those team-owned interfaces and reviewed branch integration remain pending; they are absent from the available local ref. Stub and live caches are kept separate by explicit evidence/profile/fixture provenance.
+- **18 focused Phase 6 tests passed; 338 root tests passed; 4 archived baseline unittest tests passed.** Focused checks exercise real Sherpa with stub providers, plan sharing and seed isolation, no oracle leakage, static/history ablations, actual drift patch/version/token joins, provider/missing-usage/schema failures, unsupported-target reporting rejection, record-tamper guards, dev-only/fresh-output guards, end-to-end three-domain primary/secondary pilot CLI, offline replay and unchanged team reporting/statistics. One-repetition McNemar significance is correctly rejected.
+- Saved evidence at `results/phase6_stubbed_dev_20261105/`: **g2 30 rows / 7 oracle failures; g3 15 / 5; abl 6 / 2; g2x 30 / 7; zero invalid rows**. All zero-fault runs passed. These 81 dev rows use manual-fixture responses, synthetic token counts and explicit repair abstention, not real model quality. Another 81 rows under `replay/` are offline duplicates, not additional samples. The saved-evidence verifier confirms identical run/condition/initial-plan IDs, versions, outcomes, stores, realised/rejected faults and logical token totals, with all replay calls cached and zero new-inference tokens. g2/g2x fault schedules pair exactly. JSON/CSV reports were produced by unmodified team utilities.
+- Stub loop times were g2 1.931 s, g3 .831 s, abl .396 s and g2x 1.745 s, excluding startup. **No live full-grid wall-time estimate is justified** by stub/cache timings; manifests record it as null. The Phase 6 dev run-record/reporting exit check is demonstrated with the real runtime and stubbed model transport. Full experiment completion is not claimed.
+
+```powershell
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+tmp/python313/python.exe -m pytest -q tests/test_experiment_conditions.py tests/test_experiment_runtime.py tests/test_experiment_pilot.py --basetemp tmp/phase6-focused-final # 18 passed
+tmp/python313/python.exe -m pytest -q --basetemp tmp/phase6-suite-final # 338 passed
+Push-Location typedflow-baseline
+python -m unittest discover -s tests -v # 4 passed
+Pop-Location
+tmp/python313/python.exe results/phase6_stubbed_dev_20261105/verify.py # all four saved pilots/replays verified
+```
+
+Used the existing scratch Python 3.13.12/dependencies and actual pinned Sherpa source. Tests ran outside the sandbox for the existing Windows asyncio internal socket pair. Only the unused upstream NLTK import-time downloader was suppressed, not engine classes. No models were installed/downloaded, no live inference was attempted and no paid APIs were called.
+
+**Pending before freeze:** approved team branch integration/run schema/shared orchestration; agreed fault-policy and cap-zero semantics; resolve the G3 reuse mismatch. G2 E3 cap 10 has 60 tools/40,000 recovery tokens, while G3 TF cap 10 has 20/4,000. Their records cannot be pooled as one condition. G3 cap 2 can reuse equivalent G2 TF, but cap 10 needs its own runs unless the plan is changed by the owner. With 60 test tasks and three reps this means 720 additional G3 rows for caps 0/1/4/10, rather than 540 from also reusing E3. No full grid was launched.
+
+**Pending live testing:** pinned Ollama/model digest/version and JSON/text smoke checks for both profiles; prompt/context ceilings (especially secondary 4,096 context), actual usage/latency, model generation/patch/replan quality and live dev replay/pairing; hardware-based wall-time estimate. Exact smoke and dev pilot commands, fresh paths and the shared-runner boundary are in `docs/EXPERIMENT_INTEGRATION.md`. Full g2/g3/abl/g2x runs require separately authorized frozen code/data/prompts/budgets/models/seeds and all repetitions. Existing upstream import-time NLTK and conservative write-replay limitations remain. Phase 7 was not started.

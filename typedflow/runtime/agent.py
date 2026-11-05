@@ -32,6 +32,19 @@ from typedflow.repair.session import RecoverySession
 _RUN_LOCK = RLock()
 
 
+class EventTrace(list):
+    """Keep model-visible events deterministic; optionally observe timed copies."""
+
+    def __init__(self, listener=None):
+        super().__init__()
+        self.listener = listener
+
+    def append(self, event):
+        super().append(event)
+        if self.listener is not None:
+            self.listener(deepcopy(event))
+
+
 @dataclass
 class RunResult:
     """Runtime outcome, independent of oracle correctness; no answer on failure."""
@@ -95,6 +108,7 @@ class TypedFlowAgent(BaseAgent):
     budget_limits: BudgetLimits = Field(default_factory=BudgetLimits)
     trusted_write_tools: frozenset[str] = frozenset()
     recovery_session: Any = Field(default=None, exclude=True)
+    trace_callback: Any = Field(default=None, exclude=True)
     _run_started: float = PrivateAttr(default=0.0)
 
     def create_actions(self) -> list:
@@ -121,7 +135,7 @@ class TypedFlowAgent(BaseAgent):
         self.belief = Belief()
         self.policy = None
         self.recovery_session = None
-        trace: list[dict] = []
+        trace: list[dict] = EventTrace(self.trace_callback)
         transitions: dict[str, dict] = {}
         call_args: dict = {}
         call_start = 0
@@ -298,7 +312,7 @@ class TypedFlowAgent(BaseAgent):
             cost["wall_ms"] = (perf_counter() - self._run_started) * 1000
             cost["llm_calls"] = session.budget.repair_calls
         return RunResult(
-            terminal, output, state, reason, failed, trace,
+            terminal, output, state, reason, failed, list(trace),
             deepcopy(self.belief.get_dict()), deepcopy(store.STORE),
             failures=deepcopy(self.monitor.failures),
             faults_realised=[event.to_dict() for event in injector.events],
@@ -316,8 +330,9 @@ class TypedFlowAgent(BaseAgent):
 def run_workflow(spec: dict, inputs: dict, *, catalog: Catalog | None = None,
                  task: dict | None = None, fault_config: FaultConfig | None = None,
                  recovery_controller=None, budget_limits: BudgetLimits | None = None,
-                 trusted_write_tools: frozenset[str] = frozenset()) -> RunResult:
+                 trusted_write_tools: frozenset[str] = frozenset(), trace_callback=None) -> RunResult:
     """Run a TFSM or DAG with a fresh agent, returning an oracle-ready snapshot."""
     return TypedFlowAgent(spec=spec, inputs=inputs, catalog=catalog or load_domains(),
                          task=task, fault_config=fault_config, recovery_controller=recovery_controller,
-                         budget_limits=budget_limits or BudgetLimits(), trusted_write_tools=trusted_write_tools).run()
+                         budget_limits=budget_limits or BudgetLimits(), trusted_write_tools=trusted_write_tools,
+                         trace_callback=trace_callback).run()
