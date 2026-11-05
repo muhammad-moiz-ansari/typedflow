@@ -64,10 +64,202 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 - [ ] Runs: Track A, `base`
 
 # Moiz (`dev-moiz`) — add your progress here
-- [ ] LLM adapters (`llm/`: openai_compat for DeepSeek and local Qwen, cache, pricing, token accounting); make them satisfy `generator/llm_protocol.py`
-- [ ] Scheduling domain: tools, fixtures, 5 templates, manual SMs (follow CRM)
-- [ ] Compiler `compiler/tfsm_to_sherpa.py`, `runtime/policy.py` (GuardedPolicy), `runtime/agent.py` (TypedFlowAgent); Sherpa loader `sm_spec.py` in the fork can be reused
-- [ ] Fault injector (`runtime/faults.py`; exceptions are in `catalog/errors.py`, drift via `catalog/registry.apply_drift`) and monitor
-- [ ] Repair controller, patch ops, invalidation, budget (`repair/`)
-- [ ] Streamlit inspector, supervised mode, demo script
+- [x] Phase 0: confirmed a clean `dev-moiz` checkout at `c106938` (same as `main`) and read the approved amendments, profiles and integration notes from local `origin/dev-raahim` at `64e965c` without switching branches. The sibling Sherpa checkout's `main` ref matches the `d51caa2` pin; Sherpa is not installed in this Python environment and is not needed for Phase 1.
+- [x] Phase 1 implementation and stub verification: native Ollama adapter compatible with `generator/llm_protocol.py`, JSON by default and explicit `mode="text"` for Track A. Uses Qwen3.5 4B (`qwen3.5:4b`, primary, 8,192 context) and Qwen3 8B (`qwen3:8b`, secondary, 4,096 context), both Q4_K_M. On an inference miss it checks the configured server version, digest and quantization before chat; it passes `think=false`, `truncate=false`, `shift=false`, temperature 0, a 1,500-token output cap and seed `4015 + rep`. Requests are synchronous and `keep_alive=0` requests unloading after each call; chat wall time includes model load.
+- [x] SQLite stores normally finished responses and original usage. Offline misses fail explicitly. Repetition, mode, model/settings and optional `cache_scope` isolate requests; use the default scope and the same purpose to share the first generation across diagnostic arms. `adapter.calls` and `result.usage` expose purpose, model identity, token counts, chat latency, cache hit and zero API charges. Missing counts are `None` in usage records; legacy `LLMResult` numeric fields use zero when a count is missing. Filter out cache hits to total new inference. Electricity and hardware costs are unmeasured.
+- [ ] Live compatibility: no model was available or contacted. Pending: run the sequential smoke checks below for both models, then measure representative dev prompt fit before freeze, especially at 4,096 context. The canonical `configs/models.yaml` still lives on Raahim's ref; there is no duplicate tracked config on this branch.
+- [x] Phase 5 scheduling: typed local tools/fixtures, three alternates and decoy, five templates/reference solvers, 25 tasks and five manual TFSMs. Real Sherpa checks pass; the unchanged shared builder/oracle also pass in a disposable three-domain source assembly. Reviewed branch integration remains pending below.
+- [x] Phase 2: compiler `compiler/tfsm_to_sherpa.py`, strict refs/guards, `runtime/policy.py` (GuardedPolicy), `runtime/agent.py` (TypedFlowAgent). Real pinned Sherpa execution verified; see the Phase 2 entry below. Fault injection, monitoring and repair remain later phases.
+- [x] Phase 3 implementation and acceptance: deterministic fault injector (`runtime/faults.py`) and structured monitor (`runtime/monitor.py`), integrated with real Sherpa actions. See the Phase 3 verification and pending freeze decisions below.
+- [x] Phase 4 implementation and stubbed acceptance: repair controller, all six patch ops, validated versioning/hot swap, invalidation/resume, run-wide budgets and conservative write replay (`repair/`). Real Sherpa execution verified; live model quality and experiment integration remain pending below.
+- [x] Phase 7 implementation and offline acceptance: supervised CLI, recorded JSON/JSONL inspection, optional Streamlit viewer and reproducible drift demo. Real Sherpa approval/rejection and actual Streamlit headless/desktop checks passed; live local-model checks remain pending below.
 - [ ] Runs: `g2`, `g3`, `abl`
+- [x] Phase 6 adapter and stubbed dev integration: E0/E1/E3/TF plus B0/ablations, g2/g3/abl/g2x conditions, joined generation/recovery provenance and usage, unchanged team oracle/reporting in isolated source assembly, saved dev pilots and offline replay. Live compatibility, wall-time estimates and full frozen runs remain pending; the Runs checkbox above is intentionally unchecked.
+
+### Phase 0 and Phase 1 verification
+
+Python 3.14.3 with Pydantic and jsonschema installed. Pytest was added to ignored `tmp/phase1-test-deps` for these checks; the first two environment settings below reproduce this session's test setup.
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path tmp/phase1-test-deps).Path
+python -m pytest -q --basetemp tmp/phase1-baseline-pytest # before edits: 89 passed
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
+python -m pytest -q tests/test_ollama_adapter.py --basetemp tmp/phase1-focused-final # 22 passed
+python -m pytest -q --basetemp tmp/phase1-suite-final # 111 passed, including the 89 existing tests
+Push-Location typedflow-baseline
+$env:PYTHONDONTWRITEBYTECODE = '1'
+python -m unittest discover -s tests -v # 4 passed
+Pop-Location
+```
+
+The stubbed generator exercised initial generation, format repair and validation-guided regeneration, then reproduced the result from SQLite without invoking the transport. The stub also exercised both profiles, explicit text mode, error propagation and cache isolation. No live benchmark results were produced.
+
+### Pending local smoke checks (PowerShell, from the repo root)
+
+After both pinned models and the Ollama server version from the profiles are available, run these commands in order. Each command makes one uncached chat and prints the response and usage after checking them.
+
+```powershell
+New-Item -ItemType Directory -Force tmp | Out-Null
+git show origin/dev-raahim:configs/models.yaml | Set-Content -LiteralPath tmp/phase1-models.yaml -Encoding utf8
+python -m typedflow.llm.smoke --config tmp/phase1-models.yaml --profile qwen35
+python -m typedflow.llm.smoke --config tmp/phase1-models.yaml --profile qwen3
+```
+
+For the separate live text-mode check used by Track A:
+
+```powershell
+python -m typedflow.llm.smoke --config tmp/phase1-models.yaml --profile qwen35 --mode text
+python -m typedflow.llm.smoke --config tmp/phase1-models.yaml --profile qwen3 --mode text
+```
+
+### Phase 2 — compiler and real Sherpa execution
+
+- Started from clean `dev-moiz` at `77288b3` (Moiz's Phase 1 commit); sibling Sherpa `main` ref matches `d51caa2c50f98d70acab472951d7f2b0065fbd47`. No branch switching, staging, commits, pushes, merges or PRs in this session. Phase 1 code and evidence preserved.
+- Compiles TFSM declarations to actual Sherpa `BaseAction` callbacks, `Belief` and `SherpaStateMachine` events. Binds constants and `input.*`/output refs, including list indices. Evaluates declared guards with short circuiting. A `BasePolicy` subclass selects the first enabled exact-source transition; it avoids upstream `get_actions` prefix matching and eager evaluation of later guards.
+- A `BaseAgent` subclass runs both TFSM and the existing compiled DAG path. Supports initial terminals, actionless transitions and empty-DAG abstention. Runtime permissions, task/tool schemas, step/visit limits and reference checks apply independently of the optional static validator. Failed callbacks leave the native state at the source and publish no invalid tool output. Results expose terminal/output, state, failure reason, trace, belief and final store snapshots; success is independent of oracle correctness.
+- Fresh belief/machine/counters for each run; a lock serializes runs around the global catalog store. A failed write may already have changed that store before output validation; the snapshot preserves this fact. Rollback/retry/repair and safe replay are later-phase work.
+- Verification: **38 focused tests passed using the real pinned Sherpa source**, including all five manual CRM dev workflows (exact answers and final ticket/meeting side effects), a stub-generated TFSM, a DAG, both guard branches, all operators/combinators, limits/dead ends, permission/input/output errors, failed write handling, interleaved machine isolation and repeated runs. **149 root tests passed**, including the existing 111. The generation stub is not live model evidence; no models or paid APIs were called.
+- Used Python 3.13.12 with minimal runtime import/test dependencies under ignored `tmp/`; the installed Python 3.14 is excluded by Sherpa. Source loaded directly from the pinned sibling checkout, without changing it. Reproduction and API usage: `docs/SHERPA_RUNTIME.md`.
+
+```powershell
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+tmp/python313/python.exe -m pytest -q tests/test_sherpa_runtime.py --basetemp tmp/phase2-focused-final # 38 passed
+tmp/python313/python.exe -m pytest -q --basetemp tmp/phase2-suite-final # 149 passed
+```
+
+The Windows asyncio test initially hung in the sandbox's internal socket-pair creation; both final commands passed outside the sandbox. The pinned fork eagerly imports a citation validator that calls `nltk.download("punkt_tab")`; its first attempted fetch failed, and tests subsequently suppressed only that unused download during import. No runtime classes were mocked. Follow-up for the Sherpa owner: remove the import-time download or explicitly provision the optional citation resource; production imports can still attempt it. The sibling source remains unchanged.
+
+Pending integration checks: live local-model generation through this runtime (Phase 1 smoke checks remain pending), and Raahim's oracle/run-writer integration when that code is integrated. The Phase 2 real-runtime acceptance checks above passed; fault injection, drift recovery, repair/budgets and experiment grids belong to later phases.
+
+### Phase 3 — deterministic fault injection and monitoring
+
+- Started from a clean `dev-moiz` at `c67dca8` (Moiz's Phase 2 commit). Kept Phase 1 code/evidence and existing Phase 2 tests intact. No staging, commits, pushes, branch changes, merges or PRs in this session.
+- Added the run-local SHA-256 schedule over namespace, seed, task ID, repetition, tool and 1-based per-tool invocation index. Defaults to seed 4015 and zero faults. Uses distinct `fault`/`class` hashes, compact UTF-8 JSON encoding and the documented class order. Byte-level test vectors and system-independent pairing are verified. The first persistent class wins on a tool; subsequent invocations log reapplication with its original `trigger_k`.
+- Implemented timeout, malformed output, persistent schema drift, unavailable tool and persistent error using catalog exceptions, drift metadata and alternates. Logs realised effects separately from unsupported/rejected targets. Run results include invocation counts/records, effective schedule configuration and conditional recoverability (`None` with no realised fault or an unsupported target).
+- Added `FailureRecord` and declared-versus-live output validation. Declared-invalid/live-valid output is classified as drift; output invalid under both schemas is malformed. Tool errors, refs, dead ends, limits and externally supplied budget-exhaustion errors also have structured handoff records. No budget/controller behavior was implemented. Failed native actions retain their source state and never publish invalid output.
+- Captures write-tool store snapshots before and after a failure. Verified that injected malformed output can follow an actual CRM ticket write; an explicit retry through the same monitor respects the tool's existing idempotency and creates no duplicate. This does not establish general replay safety or automatic recovery, which remain Phase 4.
+- **52 focused Phase 3 tests passed; 201 root tests passed; 4 archived baseline unittest tests passed.** Includes all five CRM dev workflows unchanged at zero faults, deterministic schedule/repetition/isolation checks, all five fault effects, transient/persistent behavior and attribution, real Sherpa acceptance with scripted drift and transient failures at the intended transitions, real hash-driven faults in the native engine, and unsupported-target rejection. Labeled scripted acceptance JSON is saved beneath `tmp/phase3-focused-final/`. These are tests, not benchmark runs or live-model evidence.
+
+```powershell
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+tmp/python313/python.exe -m pytest -q tests/test_faults.py tests/test_fault_runtime.py --basetemp tmp/phase3-focused-final # 52 passed
+tmp/python313/python.exe -m pytest -q --basetemp tmp/phase3-suite-final # 201 passed
+Push-Location typedflow-baseline
+python -m unittest discover -s tests -v # 4 passed
+Pop-Location
+```
+
+Used the Phase 2 Python 3.13.12 scratch environment and actual pinned sibling Sherpa source. The final root suite ran outside the sandbox for Windows asyncio's internal socket pair. Tests suppress only the fork's unused NLTK import-time download; no engine classes were mocked. No LLM inference, models or paid APIs were used.
+
+**Pending before freeze:** Raahim/Basit must confirm unsupported drift targets and align the exact schedule encoding, class order and persistence precedence across systems. Current defensive behavior fails explicitly without resampling or inventing a schema; records `faults_rejected`, `experiment_valid=False` and no fabricated realised fault. This is an interim safeguard, not a claim of team agreement. `docs/FAULTS_AND_MONITORING.md` documents the API and choices.
+
+**Pending later integration/testing:** Phase 4 controller recovery and resume with faults/budgets; oracle/run-writer and cross-system schedule integration; product/scheduling domain integration when available; live generation-to-faulted-runtime checks once models are installed. The upstream Sherpa import-time NLTK issue remains as recorded in Phase 2. No full experiment grid was run.
+
+### Phase 4 — repair, versioning, resume and budgets
+
+- Started from clean `dev-moiz` at `166f99d` (Moiz's Phase 3 commit). Preserved Phase 1 evidence/code and existing Phase 2/3 tests. No staging, commits, pushes, merges, branch changes or PRs in this session.
+- Added the JSON repair schema and pure `replace_action`, `replace_arg`, `set_guard`, `add_state`, `add_transition` and `remove_transition` operations. Candidates are applied to copies, validated against task permissions and per-tool live schemas, and compiled into a new actual Sherpa machine before installation. One validation-guided second model proposal is allowed within budget; failed proposals retain evidence while leaving the active spec intact.
+- Added opt-in no-repair, fixed retry/fallback and model-directed policies in the shared execution loop. Retry and compatible declared fallback make no LLM call. Model patch/replan/abstain decisions are parsed as data. Context contains the failure, relevant producer/downstream neighborhood, live schemas/alternates, last five trace events and remaining allowance; full specs are limited to 4,000 compact characters. Duplicate current failure records in history reference the full failure object. Failure-history ablation omits only history. Expected answers and solvers are not passed to the controller/replanner.
+- Patches invalidate changed/removed outputs and descendants and resume at the earliest affected executed step, preserving unaffected belief. Replans retain inputs only. Tool counters, active persistent faults, failures, write ledger, transition-attempt/visit limits and budget survive both paths. Initial safety ceilings cannot be enlarged/reset by a replacement spec. Results log versions/diffs/reports, decisions/rejections, purpose-specific usage/cache hits, actual recomputation and runtime cost totals.
+- Added `configs/budgets.yaml`: TF = 2 recovery LLM calls / 20 tool attempts / 4,000 recovery tokens; E3 = 10 / 60 / 40,000. Caps 0/1/2/4/10 override only the call cap. Calls count before invocation; tool/estimated-token preflights happen before use; actual usage (including overruns) is retained. Missing usage or an actual overrun stops further recovery. Offline replay uses original logical usage and labels cache hits. Runtime cost excludes externally performed initial generation, which the evaluator must join separately.
+- Implemented conservative safe replay: default trust is limited to actual CRM idempotent write functions by identity. Repeated writes require unchanged resolved args. Unknown writes cannot be replayed or rewound through, and patches cannot change/remove an already-written action. Replanning after writes abstains pending a domain replay policy. No rollback hides completed side effects. Verified malformed ticket output followed by safe retry leaves exactly the expected one ticket; unsafe/untrusted changed or replanned writes are refused.
+- **51 focused Phase 4 tests passed; 252 root tests passed; 4 archived baseline unittest tests passed.** The real Sherpa acceptance test repairs persistent CRM order-list drift using a stubbed proposal, resumes and matches the expected answer; a labeled JSON snapshot is under `tmp/phase4-focused-final/test_live_drift_patch_resume_p0/stubbed-drift-recovery.json`. Additional checks cover all ops, a five-state invalidation example, earliest rewind/recomputation, one guided retry/two rejected proposals, fixed controls, replanning/output rebinding, all zero-fault CRM dev workflows, cap-zero behavior, call/tool/token ceilings, missing usage/provider errors, history ablation, forbidden tools and write safety. A real OllamaAdapter with stub transport plus SQLite verifies offline repair replay and original usage. Default preflight settings also support the small CRM dev stub repair; this is not live tokenizer/model evidence.
+
+```powershell
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+tmp/python313/python.exe -m pytest -q tests/test_repair.py tests/test_repair_runtime.py --basetemp tmp/phase4-focused-final # 51 passed
+tmp/python313/python.exe -m pytest -q --basetemp tmp/phase4-suite-final # 252 passed
+Push-Location typedflow-baseline
+python -m unittest discover -s tests -v # 4 passed
+Pop-Location
+```
+
+Used the existing Python 3.13.12 scratch environment and pinned real Sherpa source. The full suite ran outside the sandbox for the existing Windows asyncio socket-pair test. Only the unused upstream NLTK import downloader was suppressed in tests. No live inference, model downloads or paid APIs were used. API/configuration/semantics are documented in `docs/RECOVERY.md`.
+
+**Pending before freeze:** confirm with the experiment owner that cap zero means zero recovery LLM calls while deterministic retry/fallback remains allowed; retain the Phase 3 pending agreement on unsupported drift targets and shared fault semantics. Explicit no-repair failures remain failures; fixed policy fails after retry/fallback exhaustion; budget/safety exhaustion and model abstention withhold an answer.
+
+**Pending testing/integration:** live model repair/replan quality and exact token/context estimates for both pinned profiles; broader product/scheduling replay policies and workflows; Raahim's oracle/run writer/orchestration (join initial generation provenance/usage with runtime recovery records); full frozen experiments when separately authorized. The upstream import-time NLTK issue remains. No full experiment grid was run; Phase 5 work was not started.
+
+### Phase 5 — scheduling domain and task suite
+
+- Started from clean `dev-moiz` at `08dd4c3` (Moiz's Phase 4 commit). Inspected the scheduling requirements, catalog/store/validator interfaces, shared sampler and local `origin/dev-raahim` at `64e965c`. No staging, commits, pushes, branch changes, merges or PRs in this session. Earlier model/runtime test files and Phase 1 evidence were preserved.
+- Added fixture-only timezone/calendar lookup, free-slot intersection, timezone conversion, room availability, booking and meeting lookup, plus a typed `combine_calendars` adapter required by whole-value TFSM refs. Added exactly three alternates and the incompatible `get_calendar_summary` decoy. All eight functional tools declare required-field drift revisions using the existing catalog conventions.
+- Fixtures cover eight people, three rooms and November 2–6, 2026, with the project fixed instant. Added pinned runtime dependency `tzdata==2026.1`; rules are loaded directly from the package on every OS. Explicit local/UTC date semantics, minute precision, half-open intervals and canonical timestamps are enforced. DST gaps/folds, invalid offsets, unsupported dates and calendar coverage errors fail explicitly. No host clock or external calendar is used.
+- Booking checks room capacity, fixture/current room conflicts and attendee conflicts before its atomic write. Normalized identical requests have a deterministic ID and one stored record; concurrent conflicting bookings have one winner. Returned values are copied. Audited the actual scheduling `book_meeting` function for Phase 4 same-argument idempotent retry by function identity; wrappers remain untrusted and post-write replanning remains refused.
+- Added one easy, two medium and two hard templates, with two branching templates. Independent Python solvers do not load a workflow/interpreter; slot expectations do not call the intersection tool. Reused the shared seed-4015 stratum sampler. The standalone/discovery-compatible builder writes **25 tasks: 5 dev, 20 test, 2 infeasible test cases** and restores caller store state after isolated solver execution. The two infeasible booking cases have no allowed write capability. Five parameterized manual TFSMs plus capability-selected abstention controls validate without using expected answers or the feasible flag to select a plan.
+- **68 focused Phase 5 tests passed; 320 root tests passed; 4 archived baseline unittest tests passed.** All 25 scheduling cases execute in real pinned Sherpa with exact reference answers/final side effects or correct abstention. Both sampled room-selection branch outcomes are exercised. Checks also cover contracts/drift, three alternates, DST, input/date validation, conflicts/capacity, adjacent intervals, independent references, reproducible files, solver/runtime isolation, simultaneous bookings, guarded empty/no-second-slot/no-room abstention, and malformed-booking recovery without a duplicate write.
+- **Three-domain assembled-source sanity check passed:** copied the current package only into disposable test scratch, then added selected unmodified product/shared-builder/oracle files read from the local Raahim ref. The unchanged shared CLI discovery produced **75 tasks / 60 test tasks / 15 manual workflows**, and the unchanged oracle passed **all 75** actual Sherpa manual/control runs, including six capability abstentions. Source/ref hashes and run snapshots are in `tmp/phase5-focused-final/test_shared_builder_and_oracle0/integration-evidence.json`. This is local integration test evidence, not a merged branch, live model result or experiment grid. No competing canonical shared builder was added to this branch.
+
+```powershell
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+tmp/python313/python.exe -m pytest -q tests/test_scheduling_tools.py tests/test_scheduling_tasks.py tests/test_scheduling_runtime.py tests/test_scheduling_integration.py --basetemp tmp/phase5-focused-final # 68 passed
+tmp/python313/python.exe -m pytest -q --basetemp tmp/phase5-suite-final # 320 passed
+Push-Location typedflow-baseline
+python -m unittest discover -s tests -v # 4 passed
+Pop-Location
+```
+
+Reproduction uses `python -m typedflow.tasks.scheduling_builder --out-dir tmp/rebuilt-scheduling` and `python -m typedflow.baselines.manual.build_scheduling --out-dir tmp/rebuilt-scheduling-manual`. API/time/conflict semantics and the eventual shared CLI command are documented in `docs/SCHEDULING.md`. Added only timezone data to the existing scratch Python 3.13 environment; no AI models were downloaded. Tests suppress only the unused Sherpa NLTK import downloader. The full suite ran outside the sandbox for the existing Windows asyncio socket-pair test. No live inference, paid APIs or external calendar calls were made.
+
+**Pending integration:** Moiz/team must integrate the reviewed Raahim product/shared-builder/oracle code before ordinary three-domain CLI use in this checkout; it remains only on the local ref. Scheduling already matches the shared `scheduling_builder.build_all()` discovery interface, verified above without changing Raahim's code. Run-writer/experiment orchestration is Phase 6.
+
+**Pending testing/decisions:** live dev generation, prompt-size/model compatibility and ceiling checks for both planned local profiles; broader fault/repair/budget grids and cross-domain recovery in Phase 6; pre-freeze cap-zero and fault-policy agreement; the existing upstream import-time NLTK issue. Booking replay beyond the audited same-argument idempotent case remains conservative. Test cases were used for required deterministic manual/solver sanity, not model tuning. Phase 6 work was not started.
+
+### Phase 6 — evaluation integration and stubbed dev pilots
+
+- Started from clean `dev-moiz` at `d6aadbcf557ea5c32444d21631873cece80a0684`; verified the local team ref `64e965c` and pinned sibling Sherpa `d51caa2`. Read the handoff, CONTEXT, existing progress and handover plus team model/amendment/evaluator sources without switching branches. Earlier code, tests and Phase 1 evidence were preserved. No staging, commits, pushes, PRs or merges.
+- Added `typedflow/experiments/{conditions,model_io,moiz}.py`: explicit g2/g3/abl/g2x settings and model/source-versioned condition/run IDs; shared initial generation per comparable system/task/repetition; separate B0 DAG path; static-validation and history ablations with runtime/repair safety retained. Initial and recovery prompts receive only objective/inputs/tool permissions/output schema, never expected answers or solver fields. Repetitions remain independently keyed.
+- Joins generation and recovery calls, original logical tokens versus fresh-inference tokens, per-call latency/cache/error metadata, full prompt hashes/messages, workflow versions/diffs, timed trace copies, recovery decisions, realised/rejected faults, conditional recoverability and oracle outcomes. Optional runtime trace observation keeps real timestamps out of model history so offline repair prompts remain reproducible. Unknown usage/provider errors/unsupported faults explicitly invalidate evidence and block pilot reporting without silently discarding rows.
+- Added a dev-only frontend and isolated source assembler. Selected exact product/shared-builder/oracle/metrics/stats/tables/model-profile files are read from the local team ref into fresh scratch alongside current Moiz code, with individual file/source/Sherpa hashes. No competing canonical `eval.run` or matched-attempt Gap 1 runner was created. Those team-owned interfaces and reviewed branch integration remain pending; they are absent from the available local ref. Stub and live caches are kept separate by explicit evidence/profile/fixture provenance.
+- **18 focused Phase 6 tests passed; 338 root tests passed; 4 archived baseline unittest tests passed.** Focused checks exercise real Sherpa with stub providers, plan sharing and seed isolation, no oracle leakage, static/history ablations, actual drift patch/version/token joins, provider/missing-usage/schema failures, unsupported-target reporting rejection, record-tamper guards, dev-only/fresh-output guards, end-to-end three-domain primary/secondary pilot CLI, offline replay and unchanged team reporting/statistics. One-repetition McNemar significance is correctly rejected.
+- Saved evidence at `results/phase6_stubbed_dev_20261105/`: **g2 30 rows / 7 oracle failures; g3 15 / 5; abl 6 / 2; g2x 30 / 7; zero invalid rows**. All zero-fault runs passed. These 81 dev rows use manual-fixture responses, synthetic token counts and explicit repair abstention, not real model quality. Another 81 rows under `replay/` are offline duplicates, not additional samples. The saved-evidence verifier confirms identical run/condition/initial-plan IDs, versions, outcomes, stores, realised/rejected faults and logical token totals, with all replay calls cached and zero new-inference tokens. g2/g2x fault schedules pair exactly. JSON/CSV reports were produced by unmodified team utilities.
+- Stub loop times were g2 1.931 s, g3 .831 s, abl .396 s and g2x 1.745 s, excluding startup. **No live full-grid wall-time estimate is justified** by stub/cache timings; manifests record it as null. The Phase 6 dev run-record/reporting exit check is demonstrated with the real runtime and stubbed model transport. Full experiment completion is not claimed.
+
+```powershell
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+tmp/python313/python.exe -m pytest -q tests/test_experiment_conditions.py tests/test_experiment_runtime.py tests/test_experiment_pilot.py --basetemp tmp/phase6-focused-final # 18 passed
+tmp/python313/python.exe -m pytest -q --basetemp tmp/phase6-suite-final # 338 passed
+Push-Location typedflow-baseline
+python -m unittest discover -s tests -v # 4 passed
+Pop-Location
+tmp/python313/python.exe results/phase6_stubbed_dev_20261105/verify.py # all four saved pilots/replays verified
+```
+
+Used the existing scratch Python 3.13.12/dependencies and actual pinned Sherpa source. Tests ran outside the sandbox for the existing Windows asyncio internal socket pair. Only the unused upstream NLTK import-time downloader was suppressed, not engine classes. No models were installed/downloaded, no live inference was attempted and no paid APIs were called.
+
+**Pending before freeze:** approved team branch integration/run schema/shared orchestration; agreed fault-policy and cap-zero semantics; resolve the G3 reuse mismatch. G2 E3 cap 10 has 60 tools/40,000 recovery tokens, while G3 TF cap 10 has 20/4,000. Their records cannot be pooled as one condition. G3 cap 2 can reuse equivalent G2 TF, but cap 10 needs its own runs unless the plan is changed by the owner. With 60 test tasks and three reps this means 720 additional G3 rows for caps 0/1/4/10, rather than 540 from also reusing E3. No full grid was launched.
+
+**Pending live testing:** pinned Ollama/model digest/version and JSON/text smoke checks for both profiles; prompt/context ceilings (especially secondary 4,096 context), actual usage/latency, model generation/patch/replan quality and live dev replay/pairing; hardware-based wall-time estimate. Exact smoke and dev pilot commands, fresh paths and the shared-runner boundary are in `docs/EXPERIMENT_INTEGRATION.md`. Full g2/g3/abl/g2x runs require separately authorized frozen code/data/prompts/budgets/models/seeds and all repetitions. Existing upstream import-time NLTK and conservative write-replay limitations remain. Phase 7 was not started.
+
+### Phase 7 — supervised CLI, inspector and offline demo
+
+- Started from clean `dev-moiz` at `18eb8baf44cc5e458ec6ed4275c25355b7acd8fe` (Phase 6 committed by the user before this session). Read the handoff, CONTEXT 9.7, existing progress and handover. Preserved earlier evidence and team-owned code. No staging, commits, pushes, branch changes, merges or PRs.
+- Extended the existing CLI with `run` and `inspect`. Runs accept task JSON or explicit objective/inputs/tool capabilities/output schema, optionally a provided spec, model profile, cache, fault rate/repetition, recovery mode, supervision and a fresh recording path. Output includes validation reports, Mermaid source for every workflow version, structural diffs, live trace events, usage and final outcome; `--show` adds full specs. The existing `validate` command remains compatible. Model requests default to offline cache-only; `--allow-live` explicitly enables local Ollama. Interactive requests use a separate cache namespace from experiment/stub entries. Task oracle/solution fields are excluded from prompts and saved interactive task data.
+- Added the injectable approval gate after live/static validation, replay safety, native compilation and run-wide limit checks, immediately before changing the active machine/belief. Shows the validated candidate, diff and resume information. Only literal callback `True` approves. Console `y`/`yes` approves; rejection, EOF, interruption or callback error abstains without installing the candidate or executing later tools. Changed fallback and replanning are also gated; same-spec deterministic retry is not. This does not approve every initial tool call or roll back earlier side effects. Default experiment controllers remain non-interactive.
+- Added offline record normalization/loading/selection for current JSON/JSONL and earlier wrapped runtime evidence. The optional `app/inspector.py` shows versions side by side, local Graphviz previews with Mermaid source, validation/diffs/full specs, trace/failures, recovery decisions/approvals, usage/outcome and provenance. It does not execute loaded recordings or contact providers. Missing optional data is labeled; malformed records and missing files produce errors. Streamlit is an optional `[inspector]` dependency, not a mandatory runtime dependency.
+- Saved `results/phase7_demo/{approved,rejected}.json`, safe task JSON and manifest. The actual pinned Sherpa engine and real hash schedule reproduce persistent order-list drift (seed 4015, dev task `crm_order_count_01`, repetition 28, rate .25). A clearly labeled scripted provider supplies the manual plan and downstream reference patch. Scripted approval installs version 1 and returns `{"count": 4}`; scripted rejection keeps version 0, stops after two tool attempts and abstains with null output. Both preserve the proposed patch, validation, decisions, synthetic usage and trace. The selected demonstration repetition is not experimental sampling; the reference comparison is not the team oracle. Package and actual Sherpa source hashes are retained.
+- **36 focused core Phase 7 tests passed; 374 root tests passed with one optional Streamlit module skipped in the ordinary environment; 2 actual Streamlit AppTest checks passed separately; 4 archived baseline unittest tests passed.** Covers approval/rejection/error/mutation isolation, invalid/uncompiled proposals never prompting, replan/fallback gating and retry exemption, unchanged non-interactive execution, CLI objective and provided-spec paths, no oracle leakage, real OllamaAdapter with stub transport/scoped SQLite/offline replay and misses, malformed/missing/partial records, Phase 6 record loading, fresh output guards and the documented offline demo. The actual optional Streamlit tests cover side-by-side diagrams/Mermaid source, multi-run selection, usage and missing/malformed/partial data. Desktop browser verification also showed the saved successful outcome, two rendered workflow graphs, source, validation and diffs correctly. The temporary local server was stopped afterward.
+
+```powershell
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+tmp/python313/python.exe -m pytest -q tests/test_inspection.py tests/test_supervised_runtime.py --basetemp tmp/phase7-focused-final # 36 passed
+tmp/python313/python.exe -m pytest -q --basetemp tmp/phase7-suite-final # 374 passed, 1 optional module skipped
+# With the optional extra installed: python -m pytest -q tests/test_inspector_streamlit.py
+# This session used isolated scratch UI dependencies:
+tmp/python313/python.exe -c "import sys; sys.path.insert(0, 'tmp/phase7-ui-deps'); import pytest; raise SystemExit(pytest.main(['-q','tests/test_inspector_streamlit.py','--basetemp','tmp/phase7-streamlit-tests-final']))" # 2 passed
+Push-Location typedflow-baseline
+python -m unittest discover -s tests -v # 4 passed
+Pop-Location
+tmp/python313/python.exe -m typedflow.cli inspect results/phase7_demo/approved.json --show
+tmp/python313/python.exe -m typedflow.cli inspect results/phase7_demo/rejected.json --show
+```
+
+The full suite and actual Streamlit headless checks ran outside the sandbox because their Windows asyncio internal socket pairs hang inside it. Streamlit 1.66.1 and its dependencies were installed only in ignored `tmp/phase7-ui-deps`; the existing runtime environment and pinned timezone data were not changed. UI dependency paths were used only by the isolated UI checks/server, not the workflow suite. The CLI/demo narrowly suppress the unused upstream Sherpa citation NLTK downloader; no engine classes are mocked. No models were installed/downloaded, no live inference was attempted and no paid APIs were called. `.gitignore` was reviewed: all new environment/test scratch remains under already-ignored `tmp/`; reviewable demo evidence stays visible. No ignore changes were needed.
+
+**Pending testing:** both pinned local models' JSON/text compatibility, prompt/context fit, real generation/repair/replan behavior, usage/latency, supervised live drift acceptance/rejection and interactive-cache replay. Browser file-upload interaction and responsive/cross-browser layout checks remain manual follow-ups; desktop rendering and headless path selection were verified here. Exact offline demo, console approval, inspector installation and future live commands are in `docs/SUPERVISED_DEMO.md`. The Phase 7 exit check is demonstrated with real Sherpa and scripted model/approval inputs, not live model evidence. Phase 6's reviewed team integration/shared runner, budget/fault-policy agreement, freeze and full experiment authorization remain pending; this phase does not complete those experiments. Existing conservative write replay and upstream NLTK limitations remain.

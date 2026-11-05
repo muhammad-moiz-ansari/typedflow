@@ -1,0 +1,73 @@
+{
+  "spec_version": "tfsm/1",
+  "name": "scheduling_local_time",
+  "inputs": {
+    "person": {
+      "type": "string"
+    },
+    "time": {
+      "type": "string"
+    },
+    "from_tz": {
+      "type": "string"
+    }
+  },
+  "initial": "start",
+  "states": [
+    {
+      "name": "start"
+    },
+    {
+      "name": "have_zone"
+    },
+    {
+      "name": "done",
+      "terminal": "success"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "timezone",
+      "trigger": "timezone",
+      "source": "start",
+      "dest": "have_zone",
+      "action": {
+        "tool": "get_timezone",
+        "args": {
+          "person": {
+            "ref": "input.person"
+          }
+        },
+        "output_key": "timezone"
+      }
+    },
+    {
+      "id": "convert",
+      "trigger": "convert",
+      "source": "have_zone",
+      "dest": "done",
+      "action": {
+        "tool": "convert_timezone",
+        "args": {
+          "time": {
+            "ref": "input.time"
+          },
+          "from_tz": {
+            "ref": "input.from_tz"
+          },
+          "to_tz": {
+            "ref": "timezone.timezone"
+          }
+        },
+        "output_key": "result"
+      }
+    }
+  ],
+  "output": {
+    "ref": "result"
+  },
+  "limits": {
+    "max_steps": 30,
+    "max_visits_per_state": 3
+  }
+}

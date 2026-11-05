@@ -1,0 +1,379 @@
+{
+  "spec_version": "tfsm/1",
+  "name": "scheduling_book_preferred_room",
+  "inputs": {
+    "person_a": {
+      "type": "string"
+    },
+    "person_b": {
+      "type": "string"
+    },
+    "attendees": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "date": {
+      "type": "string"
+    },
+    "duration_min": {
+      "type": "integer"
+    },
+    "work_start": {
+      "type": "string"
+    },
+    "work_end": {
+      "type": "string"
+    },
+    "preferred_room": {
+      "type": "string"
+    }
+  },
+  "initial": "start",
+  "states": [
+    {
+      "name": "start"
+    },
+    {
+      "name": "have_a"
+    },
+    {
+      "name": "have_b"
+    },
+    {
+      "name": "combined"
+    },
+    {
+      "name": "slots_ready"
+    },
+    {
+      "name": "first_checked"
+    },
+    {
+      "name": "abstain",
+      "terminal": "abstained"
+    },
+    {
+      "name": "choose_room"
+    },
+    {
+      "name": "second_checked"
+    },
+    {
+      "name": "preferred_filtered"
+    },
+    {
+      "name": "preference_checked"
+    },
+    {
+      "name": "booked"
+    },
+    {
+      "name": "done",
+      "terminal": "success"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "calendar_a",
+      "trigger": "calendar_a",
+      "source": "start",
+      "dest": "have_a",
+      "action": {
+        "tool": "get_calendar",
+        "args": {
+          "person": {
+            "ref": "input.person_a"
+          },
+          "date": {
+            "ref": "input.date"
+          }
+        },
+        "output_key": "calendar_a"
+      }
+    },
+    {
+      "id": "calendar_b",
+      "trigger": "calendar_b",
+      "source": "have_a",
+      "dest": "have_b",
+      "action": {
+        "tool": "get_calendar",
+        "args": {
+          "person": {
+            "ref": "input.person_b"
+          },
+          "date": {
+            "ref": "input.date"
+          }
+        },
+        "output_key": "calendar_b"
+      }
+    },
+    {
+      "id": "combine",
+      "trigger": "combine",
+      "source": "have_b",
+      "dest": "combined",
+      "action": {
+        "tool": "combine_calendars",
+        "args": {
+          "first": {
+            "ref": "calendar_a"
+          },
+          "second": {
+            "ref": "calendar_b"
+          }
+        },
+        "output_key": "calendars"
+      }
+    },
+    {
+      "id": "intersect",
+      "trigger": "intersect",
+      "source": "combined",
+      "dest": "slots_ready",
+      "action": {
+        "tool": "intersect_free_slots",
+        "args": {
+          "calendars": {
+            "ref": "calendars.calendars"
+          },
+          "duration_min": {
+            "ref": "input.duration_min"
+          },
+          "work_start": {
+            "ref": "input.work_start"
+          },
+          "work_end": {
+            "ref": "input.work_end"
+          }
+        },
+        "output_key": "slots"
+      }
+    },
+    {
+      "id": "first_room",
+      "trigger": "first_room",
+      "source": "slots_ready",
+      "dest": "first_checked",
+      "action": {
+        "tool": "get_room_availability",
+        "args": {
+          "date": {
+            "ref": "input.date"
+          },
+          "start": {
+            "ref": "slots.slots.0.start"
+          },
+          "duration_min": {
+            "ref": "input.duration_min"
+          }
+        },
+        "output_key": "availability"
+      },
+      "guard": {
+        "ref": "slots.count",
+        "op": ">",
+        "value": {
+          "const": 0
+        }
+      }
+    },
+    {
+      "id": "no_slots",
+      "trigger": "no_slots",
+      "source": "slots_ready",
+      "dest": "abstain"
+    },
+    {
+      "id": "use_first",
+      "trigger": "use_first",
+      "source": "first_checked",
+      "dest": "choose_room",
+      "guard": {
+        "ref": "availability.count",
+        "op": ">",
+        "value": {
+          "const": 0
+        }
+      }
+    },
+    {
+      "id": "second_room",
+      "trigger": "second_room",
+      "source": "first_checked",
+      "dest": "second_checked",
+      "action": {
+        "tool": "get_room_availability",
+        "args": {
+          "date": {
+            "ref": "input.date"
+          },
+          "start": {
+            "ref": "slots.slots.1.start"
+          },
+          "duration_min": {
+            "ref": "input.duration_min"
+          }
+        },
+        "output_key": "availability"
+      },
+      "guard": {
+        "ref": "slots.slots",
+        "op": "len>",
+        "value": {
+          "const": 1
+        }
+      }
+    },
+    {
+      "id": "no_second",
+      "trigger": "no_second",
+      "source": "first_checked",
+      "dest": "abstain"
+    },
+    {
+      "id": "use_second",
+      "trigger": "use_second",
+      "source": "second_checked",
+      "dest": "choose_room",
+      "guard": {
+        "ref": "availability.count",
+        "op": ">",
+        "value": {
+          "const": 0
+        }
+      }
+    },
+    {
+      "id": "no_rooms",
+      "trigger": "no_rooms",
+      "source": "second_checked",
+      "dest": "abstain"
+    },
+    {
+      "id": "preferred",
+      "trigger": "preferred",
+      "source": "choose_room",
+      "dest": "preferred_filtered",
+      "action": {
+        "tool": "filter_items",
+        "args": {
+          "items": {
+            "ref": "availability.rooms"
+          },
+          "field": {
+            "const": "room_id"
+          },
+          "op": {
+            "const": "=="
+          },
+          "value": {
+            "ref": "input.preferred_room"
+          }
+        },
+        "output_key": "preferred"
+      }
+    },
+    {
+      "id": "preferred_ids",
+      "trigger": "preferred_ids",
+      "source": "preferred_filtered",
+      "dest": "preference_checked",
+      "action": {
+        "tool": "pluck",
+        "args": {
+          "items": {
+            "ref": "preferred.items"
+          },
+          "field": {
+            "const": "room_id"
+          }
+        },
+        "output_key": "preferred_ids"
+      }
+    },
+    {
+      "id": "book_preferred",
+      "trigger": "book_preferred",
+      "source": "preference_checked",
+      "dest": "booked",
+      "action": {
+        "tool": "book_meeting",
+        "args": {
+          "attendees": {
+            "ref": "input.attendees"
+          },
+          "start": {
+            "ref": "availability.start"
+          },
+          "duration_min": {
+            "ref": "input.duration_min"
+          },
+          "room": {
+            "ref": "preferred_ids.values.0"
+          }
+        },
+        "output_key": "booking"
+      },
+      "guard": {
+        "ref": "preferred_ids.values",
+        "op": "len>",
+        "value": {
+          "const": 0
+        }
+      }
+    },
+    {
+      "id": "book_fallback",
+      "trigger": "book_fallback",
+      "source": "preference_checked",
+      "dest": "booked",
+      "action": {
+        "tool": "book_meeting",
+        "args": {
+          "attendees": {
+            "ref": "input.attendees"
+          },
+          "start": {
+            "ref": "availability.start"
+          },
+          "duration_min": {
+            "ref": "input.duration_min"
+          },
+          "room": {
+            "ref": "availability.rooms.0.room_id"
+          }
+        },
+        "output_key": "booking"
+      }
+    },
+    {
+      "id": "list",
+      "trigger": "list",
+      "source": "booked",
+      "dest": "done",
+      "action": {
+        "tool": "list_meetings",
+        "args": {
+          "person": {
+            "ref": "input.person_a"
+          },
+          "date": {
+            "ref": "input.date"
+          }
+        },
+        "output_key": "result"
+      }
+    }
+  ],
+  "output": {
+    "ref": "result"
+  },
+  "limits": {
+    "max_steps": 30,
+    "max_visits_per_state": 3
+  }
+}

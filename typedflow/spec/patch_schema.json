@@ -1,0 +1,421 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TypedFlow repair decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision",
+    "reason"
+  ],
+  "properties": {
+    "decision": {
+      "enum": [
+        "retry",
+        "fallback",
+        "patch",
+        "replan",
+        "abstain"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "patch": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "replace_action"
+              },
+              "transition_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "action": {
+                "$ref": "#/$defs/action"
+              }
+            },
+            "required": [
+              "op",
+              "transition_id",
+              "action"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "replace_arg"
+              },
+              "transition_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "arg": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "$ref": "#/$defs/value"
+              }
+            },
+            "required": [
+              "op",
+              "transition_id",
+              "arg",
+              "value"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "set_guard"
+              },
+              "transition_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "guard": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/guard"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "op",
+              "transition_id",
+              "guard"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "add_state"
+              },
+              "state": {
+                "$ref": "#/$defs/state"
+              }
+            },
+            "required": [
+              "op",
+              "state"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "add_transition"
+              },
+              "after_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "transition": {
+                "$ref": "#/$defs/transition"
+              }
+            },
+            "required": [
+              "op",
+              "after_id",
+              "transition"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "remove_transition"
+              },
+              "transition_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "op",
+              "transition_id"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "patch"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "patch"
+        ],
+        "properties": {
+          "patch": {
+            "minItems": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "patch": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "typeDecl": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "string",
+            "number",
+            "integer",
+            "boolean",
+            "array",
+            "object"
+          ]
+        }
+      }
+    },
+    "ref": {
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "const"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "const": {}
+          }
+        },
+        {
+          "$ref": "#/$defs/ref"
+        }
+      ]
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "terminal": {
+          "enum": [
+            "success",
+            "failed",
+            "abstained"
+          ]
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": [
+        "tool",
+        "args",
+        "output_key"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/value"
+          }
+        },
+        "output_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        }
+      }
+    },
+    "guard": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "all"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "all": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/guard"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "any"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "any": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/guard"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "not"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/guard"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "ref",
+            "op"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "op": {
+              "enum": [
+                "==",
+                "!=",
+                "<",
+                "<=",
+                ">",
+                ">=",
+                "exists",
+                "not_exists",
+                "len==",
+                "len>",
+                "len<"
+              ]
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            }
+          }
+        }
+      ]
+    },
+    "transition": {
+      "type": "object",
+      "required": [
+        "id",
+        "trigger",
+        "source",
+        "dest"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string"
+        },
+        "dest": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "guard": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/guard"
+            }
+          ]
+        },
+        "action": {
+          "$ref": "#/$defs/action"
+        },
+        "recovery": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "retryable": {
+              "type": "boolean"
+            },
+            "fallback_tool": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

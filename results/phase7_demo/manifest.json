@@ -1,0 +1,37 @@
+{
+  "evidence_kind": "scripted_stub_drift_demo",
+  "fault_config": {
+    "task_id": "crm_order_count_01",
+    "rate": 0.25,
+    "seed": 4015,
+    "rep": 28,
+    "schedule_version": "sha256-json-v1"
+  },
+  "synthetic_usage": true,
+  "live_inference": false,
+  "outputs": {
+    "approved": {
+      "run_id": "interactive-e9bf9527b08349d49d70a916a999cd96",
+      "outcome": {
+        "terminal": "success",
+        "final_output": {
+          "count": 4
+        },
+        "end_reason": "success",
+        "runtime_failure": false
+      }
+    },
+    "rejected": {
+      "run_id": "interactive-14080da47a8e4b04a89d6a9d00e8a4d0",
+      "outcome": {
+        "terminal": "abstained",
+        "final_output": null,
+        "end_reason": "approval_rejected",
+        "runtime_failure": true
+      }
+    }
+  },
+  "base_git_sha": "18eb8baf44cc5e458ec6ed4275c25355b7acd8fe",
+  "source_sha256": "0f85f1165c52865ddfc348f1e19c476a209b362e9efe815b737da0f697e0a18e",
+  "sherpa_source_sha256": "09ab3c2b45cb5cd271030ea7796b0dc6596cbddc2ede4b10dfac76ad44db2758"
+}

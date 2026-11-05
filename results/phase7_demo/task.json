@@ -1,0 +1,25 @@
+{
+  "objective": "How many orders has the customer with email gus@example.com placed?",
+  "inputs": {
+    "email": "gus@example.com"
+  },
+  "allowed_tools": [
+    "get_customer",
+    "list_orders",
+    "count_items",
+    "get_order_summary",
+    "filter_items"
+  ],
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "count"
+    ],
+    "properties": {
+      "count": {
+        "type": "integer"
+      }
+    }
+  },
+  "task_id": "crm_order_count_01"
+}

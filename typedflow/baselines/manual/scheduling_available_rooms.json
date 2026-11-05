@@ -1,0 +1,118 @@
+{
+  "spec_version": "tfsm/1",
+  "name": "scheduling_available_rooms",
+  "inputs": {
+    "person": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "duration_min": {
+      "type": "integer"
+    },
+    "time": {
+      "type": "string"
+    }
+  },
+  "initial": "start",
+  "states": [
+    {
+      "name": "start"
+    },
+    {
+      "name": "have_zone"
+    },
+    {
+      "name": "utc"
+    },
+    {
+      "name": "have_rooms"
+    },
+    {
+      "name": "done",
+      "terminal": "success"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "timezone",
+      "trigger": "timezone",
+      "source": "start",
+      "dest": "have_zone",
+      "action": {
+        "tool": "get_timezone",
+        "args": {
+          "person": {
+            "ref": "input.person"
+          }
+        },
+        "output_key": "timezone"
+      }
+    },
+    {
+      "id": "convert",
+      "trigger": "convert",
+      "source": "have_zone",
+      "dest": "utc",
+      "action": {
+        "tool": "convert_timezone",
+        "args": {
+          "time": {
+            "ref": "input.time"
+          },
+          "from_tz": {
+            "ref": "timezone.timezone"
+          },
+          "to_tz": {
+            "const": "UTC"
+          }
+        },
+        "output_key": "instant"
+      }
+    },
+    {
+      "id": "rooms",
+      "trigger": "rooms",
+      "source": "utc",
+      "dest": "have_rooms",
+      "action": {
+        "tool": "get_room_availability",
+        "args": {
+          "date": {
+            "ref": "input.date"
+          },
+          "start": {
+            "ref": "instant.time"
+          },
+          "duration_min": {
+            "ref": "input.duration_min"
+          }
+        },
+        "output_key": "availability"
+      }
+    },
+    {
+      "id": "count",
+      "trigger": "count",
+      "source": "have_rooms",
+      "dest": "done",
+      "action": {
+        "tool": "count_items",
+        "args": {
+          "items": {
+            "ref": "availability.rooms"
+          }
+        },
+        "output_key": "result"
+      }
+    }
+  ],
+  "output": {
+    "ref": "result"
+  },
+  "limits": {
+    "max_steps": 30,
+    "max_visits_per_state": 3
+  }
+}

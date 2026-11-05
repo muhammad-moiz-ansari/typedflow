@@ -1,0 +1,73 @@
+{
+  "evidence_kind": "stubbed_dev_pilot",
+  "split": "dev",
+  "repetitions": [
+    0
+  ],
+  "model_profile": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3.5:4b",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.4",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "num_ctx": 8192,
+    "thinking": false,
+    "json_mode": true,
+    "seed_base": 4015,
+    "input_usd_per_million": 0,
+    "output_usd_per_million": 0,
+    "openai_base_url": "http://127.0.0.1:11434/v1",
+    "recorded_on": "2026-11-03"
+  },
+  "provenance": {
+    "git_sha": "d6aadbcf557ea5c32444d21631873cece80a0684",
+    "source_mode": "isolated_worktree_assembly",
+    "team_ref": "origin/dev-raahim",
+    "team_sha": "64e965c3508cea3b72fb3e6f6b84d4a6cc684cba",
+    "team_file_sha256": {
+      "configs/models.yaml": "31e32fe69e47becb99cb0b4def6d6d4061ba4dffe8d0c79b0b0c07210d9be008",
+      "typedflow/baselines/manual/product_budget_shortlist.json": "559478db2d8c86d8568efd5cc6c3b4e6cc91319bff8a2186435c1128cf95a9c9",
+      "typedflow/baselines/manual/product_currency_quote.json": "0074c91bf80faed3e9fcdd997e4887765933f40a0508f22457f38abc8ecb3134",
+      "typedflow/baselines/manual/product_multicity_choice.json": "cc9cec7315fdfb3f8da8bfc02e39dc7622ae570cca392d9e38e9ee3370f869c5",
+      "typedflow/baselines/manual/product_ram_shortlist.json": "c2862955288cbe7dac26d26cd13db2463ab94cf6b0c24eb8973569a3342bf926",
+      "typedflow/baselines/manual/product_reviewed_choice.json": "a7fc276d3062c9878ac39aa672873372739d38133229a33d9aa45b68a9b3f19d",
+      "typedflow/catalog/domains/product/__init__.py": "c04c0b9aaec453803fc12ebac53b71107664694082391a279bf6a585e48ec322",
+      "typedflow/catalog/domains/product/fixtures.json": "a9d1fdff16b14cc15590438faa45cdfe7f1d9183efad6efc891f50c200f19004",
+      "typedflow/catalog/domains/product/tools.py": "a64b2d3b4951c1caec6aab7e22b407f0f071c6239dc21f03ecb3557f98db3eb3",
+      "typedflow/eval/__init__.py": "6b4c961c18f4c2e3ec6c2dcf31e8873fdabc9b81da1535864923a76441c90e19",
+      "typedflow/eval/metrics.py": "7d6413e006e08548be1d61981d51efe60e08805e9afa57e4bcc654e81f7647bd",
+      "typedflow/eval/oracle.py": "474d9a46f400dd54543a476b2028fd49b96052a4d385b965e558506336cff9ae",
+      "typedflow/eval/stats.py": "9e6f16f2beb431e1ed482c09f32865e034944f97d4708a27b55f36064ba74da2",
+      "typedflow/eval/tables.py": "43d8ceb3a903c4581353d8298f4ef829d9450e4aecffd99d667d6dd44409d463",
+      "typedflow/tasks/build_tasks.py": "b92f02cd674686ecfe02d5ea992a1253982fe944bcb056340ae292cd38a492bb",
+      "typedflow/tasks/product_builder.py": "23d6796207687bd919c7d54075320817247955c2ba5b2c91559e235646754933",
+      "typedflow/tasks/templates/product_budget_shortlist.py": "8ab82b3d48f68f5258f3055a6e0268954c4cbbeb1486597c44b370283023cadf",
+      "typedflow/tasks/templates/product_common.py": "7b43eded6952c2d3a744aa416cc52c14e41763264539bb59c06a417ab804206c",
+      "typedflow/tasks/templates/product_currency_quote.py": "a9a29da376169ea3357eed3c883f687c951b66195a9b04e7d3c1008a66441494",
+      "typedflow/tasks/templates/product_multicity_choice.py": "ce8c9fccd53c1e3706ff8931c46be8011352718f01ffbdfa22a810ccd142113d",
+      "typedflow/tasks/templates/product_ram_shortlist.py": "c8b0adb088b3cb4cc13f304394b62ac1f96b52fc3863527339277addcc8845e7",
+      "typedflow/tasks/templates/product_reviewed_choice.py": "053e52c2af43733bf455992c6c7464c8a23e39601cbad2bbdae53488b978bf58"
+    },
+    "sherpa_sha": "d51caa2c50f98d70acab472951d7f2b0065fbd47",
+    "source_sha256": "b80e8257b99d932968e6a707f0595466f99e7d6147dcc798ec06c4b62aef112b",
+    "sherpa_source_sha256": "09ab3c2b45cb5cd271030ea7796b0dc6596cbddc2ede4b10dfac76ad44db2758"
+  },
+  "metadata": {
+    "access_mode": "offline-stub",
+    "nltk_download_suppressed": true,
+    "sampling": "first declared dev case per selected domain",
+    "freeze_confirmed": false
+  },
+  "live_grid_wall_time_estimate": null,
+  "timing_note": "Stub/cache timings cannot estimate live model grid duration",
+  "full_grid_executed": false,
+  "status": "complete",
+  "runs": 6,
+  "conditions": 2,
+  "elapsed_ms": 234.05060000368394,
+  "oracle_failures": 2,
+  "invalid_runs": 0
+}
