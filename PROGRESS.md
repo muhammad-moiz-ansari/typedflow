@@ -54,10 +54,49 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 - [ ] Runs: Track A, `base`
 
 # Moiz (`dev-moiz`) — add your progress here
-- [ ] LLM adapters (`llm/`: openai_compat for DeepSeek and local Qwen, cache, pricing, token accounting); make them satisfy `generator/llm_protocol.py`
+- [x] Phase 0: confirmed a clean `dev-moiz` checkout at `c106938` (same as `main`) and read the approved amendments, profiles and integration notes from local `origin/dev-raahim` at `64e965c` without switching branches. The sibling Sherpa checkout's `main` ref matches the `d51caa2` pin; Sherpa is not installed in this Python environment and is not needed for Phase 1.
+- [x] Phase 1 implementation and stub verification: native Ollama adapter compatible with `generator/llm_protocol.py`, JSON by default and explicit `mode="text"` for Track A. Uses Qwen3.5 4B (`qwen3.5:4b`, primary, 8,192 context) and Qwen3 8B (`qwen3:8b`, secondary, 4,096 context), both Q4_K_M. On an inference miss it checks the configured server version, digest and quantization before chat; it passes `think=false`, `truncate=false`, `shift=false`, temperature 0, a 1,500-token output cap and seed `4015 + rep`. Requests are synchronous and `keep_alive=0` requests unloading after each call; chat wall time includes model load.
+- [x] SQLite stores normally finished responses and original usage. Offline misses fail explicitly. Repetition, mode, model/settings and optional `cache_scope` isolate requests; use the default scope and the same purpose to share the first generation across diagnostic arms. `adapter.calls` and `result.usage` expose purpose, model identity, token counts, chat latency, cache hit and zero API charges. Missing counts are `None` in usage records; legacy `LLMResult` numeric fields use zero when a count is missing. Filter out cache hits to total new inference. Electricity and hardware costs are unmeasured.
+- [ ] Live compatibility: no model was available or contacted. Pending: run the sequential smoke checks below for both models, then measure representative dev prompt fit before freeze, especially at 4,096 context. The canonical `configs/models.yaml` still lives on Raahim's ref; there is no duplicate tracked config on this branch.
 - [ ] Scheduling domain: tools, fixtures, 5 templates, manual SMs (follow CRM)
 - [ ] Compiler `compiler/tfsm_to_sherpa.py`, `runtime/policy.py` (GuardedPolicy), `runtime/agent.py` (TypedFlowAgent); Sherpa loader `sm_spec.py` in the fork can be reused
 - [ ] Fault injector (`runtime/faults.py`; exceptions are in `catalog/errors.py`, drift via `catalog/registry.apply_drift`) and monitor
 - [ ] Repair controller, patch ops, invalidation, budget (`repair/`)
 - [ ] Streamlit inspector, supervised mode, demo script
 - [ ] Runs: `g2`, `g3`, `abl`
+
+### Phase 0 and Phase 1 verification
+
+Python 3.14.3 with Pydantic and jsonschema installed. Pytest was added to ignored `tmp/phase1-test-deps` for these checks; the first two environment settings below reproduce this session's test setup.
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path tmp/phase1-test-deps).Path
+python -m pytest -q --basetemp tmp/phase1-baseline-pytest # before edits: 89 passed
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
+python -m pytest -q tests/test_ollama_adapter.py --basetemp tmp/phase1-focused-final # 22 passed
+python -m pytest -q --basetemp tmp/phase1-suite-final # 111 passed, including the 89 existing tests
+Push-Location typedflow-baseline
+$env:PYTHONDONTWRITEBYTECODE = '1'
+python -m unittest discover -s tests -v # 4 passed
+Pop-Location
+```
+
+The stubbed generator exercised initial generation, format repair and validation-guided regeneration, then reproduced the result from SQLite without invoking the transport. The stub also exercised both profiles, explicit text mode, error propagation and cache isolation. No live benchmark results were produced.
+
+### Pending local smoke checks (PowerShell, from the repo root)
+
+After both pinned models and the Ollama server version from the profiles are available, run these commands in order. Each command makes one uncached chat and prints the response and usage after checking them.
+
+```powershell
+New-Item -ItemType Directory -Force tmp | Out-Null
+git show origin/dev-raahim:configs/models.yaml | Set-Content -LiteralPath tmp/phase1-models.yaml -Encoding utf8
+python -m typedflow.llm.smoke --config tmp/phase1-models.yaml --profile qwen35
+python -m typedflow.llm.smoke --config tmp/phase1-models.yaml --profile qwen3
+```
+
+For the separate live text-mode check used by Track A:
+
+```powershell
+python -m typedflow.llm.smoke --config tmp/phase1-models.yaml --profile qwen35 --mode text
+python -m typedflow.llm.smoke --config tmp/phase1-models.yaml --profile qwen3 --mode text
+```
