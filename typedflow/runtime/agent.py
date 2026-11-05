@@ -258,6 +258,7 @@ class TypedFlowAgent(BaseAgent):
                             if visits[plan.state] >= next_visits or attempts >= next_steps:
                                 raise RuntimeFailure("loop_limit" if visits[plan.state] >= next_visits else "step_limit",
                                                      "Recovery cannot reset run-wide transition limits")
+                            session.approve(plan)
                             self.belief, machine = new_belief, new_machine
                             spec = deepcopy(plan.spec)
                             max_steps, max_visits = next_steps, next_visits

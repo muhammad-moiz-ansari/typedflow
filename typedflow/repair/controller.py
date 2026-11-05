@@ -42,7 +42,7 @@ class RepairController:
     """Policy configuration; mutable counters belong to each recovery session."""
 
     def __init__(self, llm=None, *, mode: str = "model", include_history: bool = True,
-                 output_tokens: int | None = None, estimator=None):
+                 output_tokens: int | None = None, estimator=None, approval_callback=None):
         if mode not in ("none", "fixed", "model"):
             raise ValueError("Unknown recovery policy")
         self.llm, self.mode, self.include_history = llm, mode, include_history
@@ -51,6 +51,7 @@ class RepairController:
         if type(self.output_tokens) is not int or self.output_tokens <= 0:
             raise ValueError("Estimated output cap must be a positive integer")
         self.estimator = estimator
+        self.approval_callback = approval_callback
 
     def context(self, spec, failure, trace, budget, tool_calls, catalog, feedback=None) -> dict:
         """Build only runtime evidence; never include oracle answers or solvers."""

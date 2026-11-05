@@ -10,6 +10,7 @@ typedflow = "typedflow.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest"]
+inspector = ["streamlit>=1.40,<2"]
 # Sherpa fork, pinned. For local work: pip install -e ../sherpa/src
 sherpa = ["sherpa-ai @ git+https://github.com/basitkhvn/sherpa@d51caa2c50f98d70acab472951d7f2b0065fbd47#subdirectory=src"]
 

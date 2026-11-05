@@ -167,6 +167,27 @@ class RecoverySession:
                     raise RuntimeFailure("repair_rejected", "No validated recovery candidate") from exc
         raise RuntimeFailure("repair_rejected", "No validated recovery candidate")
 
+    def approve(self, plan: RecoveryPlan):
+        """Ask only about compiled, safe changes; approval cannot mutate the plan."""
+        callback = self.controller.approval_callback
+        if callback is None or plan.decision == "retry":
+            return
+        decision = self.decisions[plan.decision_index]
+        payload = {"decision": plan.decision, "reason": decision["reason"],
+                   "proposal": deepcopy(decision.get("proposal")),
+                   "original_spec": deepcopy(self.spec), "candidate": deepcopy(plan.spec),
+                   "diff": diff(self.spec, plan.spec), "validation_report": deepcopy(plan.report),
+                   "resume_state": plan.state, "invalidated": sorted(plan.invalidated)}
+        decision["approval"] = "pending"
+        try:
+            approved = callback(payload) is True
+        except (Exception, KeyboardInterrupt) as exc:
+            decision.update(approval="error", approval_error=str(exc))
+            raise RuntimeFailure("approval_error", "Approval unavailable; candidate was not installed") from exc
+        decision["approval"] = "approved" if approved else "rejected"
+        if not approved:
+            raise RuntimeFailure("approval_rejected", "User rejected recovery; candidate was not installed")
+
     def accept(self, plan: RecoveryPlan):
         """Commit only after native compilation and replay checks have succeeded."""
         self.decisions[plan.decision_index]["installed"] = True
