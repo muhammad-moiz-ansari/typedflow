@@ -69,3 +69,18 @@ def test_cli_guards_before_any_model_access(tmp_path, capsys):
     with pytest.raises(SystemExit):  # g2x must use the secondary profile
         grid.main(["--exp", "g2x", "--model", "qwen35", *base[2:]])
     assert not (tmp_path / "o").exists()
+
+
+def test_g1_grid_runs_all_generation_systems_end_to_end(tmp_path):
+    tasks = [t for t in build_domains(["crm"])["crm"] if t["split"] == "dev"][:1]
+    adapter, _ = make_adapter(tmp_path, tasks)
+    out = tmp_path / "g1"
+    manifest = grid.run_grid(adapter, tasks, grid.select_conditions("g1", "qwen35"), out, [0], build_tables)
+    assert manifest["status"] == "complete" and manifest["runs"] == 7 and manifest["invalid_runs"] == 0
+    rows = {r["system"]: r for r in map(json.loads, (out / "runs.jsonl").read_text().splitlines())}
+    assert set(rows) == {"B0", "G1-A", "G1-A-dag", "G1-B-dag", "E0", "G1-U2", "G1-V2"}
+    assert all(r["outcome"]["oracle_pass"] and r["fault_rate"] == 0 and r["cost"]["repair_calls"] == 0 for r in rows.values())
+    for arm in ("G1-U2", "G1-V2"):  # exactly two generation calls, no format repair
+        assert [c["purpose"] for c in rows[arm]["llm_calls"]] == ["generate", "regenerate"]
+    assert rows["G1-U2"]["llm_calls"][0]["messages_sha256"] == rows["G1-V2"]["llm_calls"][0]["messages_sha256"]
+    assert rows["G1-A"]["llm_calls"][0]["messages_sha256"] == rows["G1-U2"]["llm_calls"][0]["messages_sha256"]

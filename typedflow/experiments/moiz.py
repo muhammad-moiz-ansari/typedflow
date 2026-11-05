@@ -5,7 +5,8 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from time import perf_counter
 
-from typedflow.experiments.conditions import Condition, fingerprint
+from typedflow.experiments.conditions import NO_RECOVERY_SYSTEMS, Condition, fingerprint
+from typedflow.experiments.gap1 import Gap1Pool
 from typedflow.experiments.model_io import CapturedLLM, logical_totals
 from typedflow.generator.generator import Generator
 from typedflow.repair.controller import RepairController
@@ -72,6 +73,7 @@ class MoizSystems:
         self.oracle, self.provenance = oracle, deepcopy(provenance)
         self.evidence_kind, self.controller_factory = evidence_kind, controller_factory
         self.initial = InitialPlanPool(llm, self.profile, catalog)
+        self.matched = Gap1Pool(llm, self.profile, catalog)
 
     def behavior(self, condition):
         """Version each condition by actual source provenance as well as settings."""
@@ -85,7 +87,7 @@ class MoizSystems:
         if condition.model != self.model_key or type(rep) is not int or rep < 0:
             raise ValueError("Condition model/repetition does not match this adapter")
         started = perf_counter()
-        plan = self.initial.prepare(task, condition, rep)
+        plan = (self.matched if condition.system in {"G1-U2", "G1-V2"} else self.initial).prepare(task, condition, rep)
         recovery_io = CapturedLLM(self.llm, self.profile)
         timed_trace = []
         def observe(event):
@@ -93,7 +95,7 @@ class MoizSystems:
             timed_trace.append(event)
         runtime = None
         if plan["spec"] is not None and plan["status"] == "ok":
-            mode = "none" if condition.system in {"B0", "E0"} else "fixed" if condition.system == "E1" else "model"
+            mode = "none" if condition.system in NO_RECOVERY_SYSTEMS else "fixed" if condition.system == "E1" else "model"
             controller = self.controller_factory(recovery_io, mode=mode, include_history=condition.include_history)
             runtime = run_workflow(plan["spec"], task["inputs"], task=safe_task(task), catalog=self.catalog,
                                    fault_config=FaultConfig(task_id=task["task_id"], rate=condition.fault_rate, rep=rep),
