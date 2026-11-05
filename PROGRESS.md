@@ -34,8 +34,15 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 - Sherpa is pinned in `pyproject.toml` extra `sherpa` to the fork commit; bump the sha after new Sherpa commits.
 - Remaining Basit work depends on others: ceiling check (needs the real LLM adapters), g1 runs (D7), representation analysis (D9), failure labelling (D10), paper (D13-14).
 
+## Integration (2026-11-05)
+- [x] Merged PR #1 (Raahim: product domain + eval stack) and PR #2 (Moiz: Ollama adapters, Sherpa runtime, faults, repair, scheduling, inspector) into `main`; `dev-basit` synced. Stale `test_task_builder` case fixed (scheduling now exists).
+- [x] PENDING.md I2: `typedflow/eval/run.py`, a resumable grid runner for g2/g2x/g3/abl. Replay-only unless `--allow-live`; test split needs the `v1-freeze` tag at HEAD; refuses a dirty tree, mixed splits, duplicate conditions, and the wrong model for g2x. Stub-tested only; no live model has run.
+- [ ] Waiting on Raahim for live Ollama results (PENDING.md L1-L8, then D1 dev pilots) on both models before the ceiling check and `g1`.
+- [ ] Sherpa upstream PRs: #1 (`explicit_transitions` fix) and #2 (`sm_spec.py`) are ready in the fork; #3 needs `GuardedPolicy` ported from `typedflow/runtime/policy.py`; S1 (import-time NLTK download).
+- [ ] `g1` runner (B0, G1-A, G1-A-dag, G1-B-dag, E0), `base` runs, representation analysis.
+
 ## Testing
-`.venv/bin/pytest` → 89 passing (spec, validator, DAG, catalog tools, manual SMs, generator, CLI).
+`.venv/bin/pytest` -> 474 passing, 1 skipped (optional Streamlit UI). Install the local Sherpa fork (`uv pip install -e ../sherpa/src`) or the runtime tests are skipped.
 
 ## Notes
 - Python env: `uv venv --python 3.11 .venv && uv pip install -e ".[dev]"`
