@@ -18,7 +18,7 @@ print(result.terminal, result.final_output, result.final_store)
 ```
 
 Use Python 3.11–3.13: the pinned Sherpa package excludes Python 3.14. With the
-sibling checkout at `d51caa2c50f98d70acab472951d7f2b0065fbd47`, the documented
+sibling checkout at `679f4fabd706cff1e4e2455807d0540b55d6f6b8`, the documented
 local dependency installation is `python -m pip install -e ../sherpa/src`.
 Alternatively, install the root package's pinned `sherpa` extra.
 
