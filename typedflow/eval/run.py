@@ -1,4 +1,4 @@
-"""Canonical resumable runner for the executable-track grids (g2, g2x, g3, abl).
+"""Canonical resumable runner for the executable-track grids (g1, g2, g2x, g3, abl).
 
 Safe by default: without ``--allow-live`` the model is replayed from the SQLite
 cache only, so a cache miss fails explicitly instead of calling Ollama. Runs are
@@ -102,7 +102,7 @@ def run_grid(adapter, tasks, selected, out_dir: Path, reps, reporting, metadata=
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--exp", choices=("g2", "g2x", "g3", "abl"), required=True)
+    parser.add_argument("--exp", choices=("g1", "g2", "g2x", "g3", "abl"), required=True)
     parser.add_argument("--models", type=Path, default=ROOT / "configs/models.yaml")
     parser.add_argument("--model", help="Profile key; defaults to primary (secondary for g2x)")
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
@@ -119,8 +119,8 @@ def main(argv=None) -> int:
 
     config = json.loads(args.models.read_text(encoding="utf-8-sig"))
     model = args.model or (config["secondary"] if args.exp == "g2x" else config["primary"])
-    if (args.exp == "g2x") != (model == config["secondary"]):
-        parser.error("g2x runs the secondary profile; every other experiment runs the primary (one model at a time)")
+    if args.exp != "g1" and (args.exp == "g2x") != (model == config["secondary"]):
+        parser.error("g2x runs the secondary profile; g2/g3/abl run the primary (g1 runs either, one model at a time)")
     if args.split == "test" and not (frozen() or args.allow_unfrozen):
         parser.error(f"Test split requires tag {FREEZE_TAG} at HEAD (never tune on test); --allow-unfrozen overrides")
     provenance = collect_provenance()

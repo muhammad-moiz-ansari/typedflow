@@ -15,6 +15,13 @@ def fingerprint(value) -> str:
                                      ensure_ascii=False, allow_nan=False).encode()).hexdigest()
 
 
+# Gap 1 generation-only systems (CONTEXT 9.6 plus the matched-attempt amendment).
+GAP1_SYSTEMS = ("G1-A", "G1-A-dag", "G1-B-dag", "G1-U2", "G1-V2")
+DAG_SYSTEMS = {"B0", "G1-A-dag", "G1-B-dag"}
+NO_VALIDATION_SYSTEMS = {"B0", "TF-no-validator", "G1-A", "G1-A-dag", "G1-U2", "G1-V2"}
+NO_RECOVERY_SYSTEMS = {"B0", "E0", *GAP1_SYSTEMS}
+
+
 @dataclass(frozen=True)
 class Condition:
     """Behavior settings, independent of task/repetition and display labels."""
@@ -29,9 +36,9 @@ class Condition:
     include_history: bool = True
 
     def __post_init__(self):
-        if self.exp_id not in {"g2", "g2x", "g3", "abl"}:
-            raise ValueError("Moiz adapter supports g2, g2x, g3 and abl only")
-        if self.system not in {"B0", "E0", "E1", "E3", "TF", "TF-no-validator", "TF-no-history"}:
+        if self.exp_id not in {"g1", "g2", "g2x", "g3", "abl"}:
+            raise ValueError("Adapter supports g1, g2, g2x, g3 and abl only")
+        if self.system not in {"B0", "E0", "E1", "E3", "TF", "TF-no-validator", "TF-no-history", *GAP1_SYSTEMS}:
             raise ValueError("Unsupported system adapter")
         if not math.isfinite(self.fault_rate) or not 0 <= self.fault_rate <= 1:
             raise ValueError("Invalid fault rate")
@@ -39,10 +46,14 @@ class Condition:
             raise ValueError("Unknown representation")
         if self.system == "B0" and (self.representation != "tfdag" or self.static_validation):
             raise ValueError("B0 requires the existing unvalidated DAG generation path")
-        if self.system != "B0" and self.representation != "tfsm":
-            raise ValueError("These Moiz system conditions use TFSM")
-        if (not self.static_validation) != (self.system in {"B0", "TF-no-validator"}):
+        if (self.representation == "tfdag") != (self.system in DAG_SYSTEMS):
+            raise ValueError("Representation disagrees with system")
+        if (not self.static_validation) != (self.system in NO_VALIDATION_SYSTEMS):
             raise ValueError("Static-validation flag disagrees with system")
+        if self.exp_id == "g1" and self.system not in {"B0", "E0", *GAP1_SYSTEMS}:
+            raise ValueError("g1 contains only generation systems (no recovery)")
+        if self.system in GAP1_SYSTEMS and (self.exp_id != "g1" or self.fault_rate != 0 or self.budgets.repair_calls):
+            raise ValueError("Gap 1 systems run only in g1, without faults or recovery")
         if (not self.include_history) != (self.system == "TF-no-history"):
             raise ValueError("History flag disagrees with system")
 
@@ -72,6 +83,12 @@ def conditions(exp_id: str, model: str, *, rates=None) -> list[Condition]:
                 result.append(Condition(exp_id, system, model, rate, limits,
                                         "tfdag" if system == "B0" else "tfsm", system != "B0"))
         return result
+    if exp_id == "g1":
+        none = BudgetLimits(0, 20, 4000)
+        specs = [("B0", "tfdag", False), ("G1-A", "tfsm", False), ("G1-A-dag", "tfdag", False),
+                 ("G1-B-dag", "tfdag", True), ("E0", "tfsm", True),
+                 ("G1-U2", "tfsm", False), ("G1-V2", "tfsm", False)]
+        return [Condition(exp_id, system, model, 0, none, rep, validated) for system, rep, validated in specs]
     if exp_id == "g3":
         return [Condition(exp_id, "TF", model, .25, BudgetLimits(cap, 20, 4000)) for cap in (0, 1, 2, 4, 10)]
     if exp_id == "abl":
