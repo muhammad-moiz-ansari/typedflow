@@ -1,0 +1,6 @@
+{
+  "config_version": 1,
+  "TF": {"repair_calls": 2, "tool_calls": 20, "recovery_tokens": 4000},
+  "E3": {"repair_calls": 10, "tool_calls": 60, "recovery_tokens": 40000},
+  "repair_call_caps": [0, 1, 2, 4, 10]
+}

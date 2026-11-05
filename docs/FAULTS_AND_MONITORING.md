@@ -1,8 +1,8 @@
 # Phase 3: deterministic faults and monitoring
 
 Fault injection runs locally at the real Sherpa tool-call boundary. It requires
-no LLM, model downloads or paid APIs. Execution still stops on its first failure;
-the controller and automatic recovery belong to Phase 4.
+no LLM, model downloads or paid APIs. By default execution stops on its first
+failure. Optional Phase 4 recovery is documented in `RECOVERY.md`.
 
 ```python
 from typedflow.runtime.agent import run_workflow

@@ -61,7 +61,7 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 - [ ] Scheduling domain: tools, fixtures, 5 templates, manual SMs (follow CRM)
 - [x] Phase 2: compiler `compiler/tfsm_to_sherpa.py`, strict refs/guards, `runtime/policy.py` (GuardedPolicy), `runtime/agent.py` (TypedFlowAgent). Real pinned Sherpa execution verified; see the Phase 2 entry below. Fault injection, monitoring and repair remain later phases.
 - [x] Phase 3 implementation and acceptance: deterministic fault injector (`runtime/faults.py`) and structured monitor (`runtime/monitor.py`), integrated with real Sherpa actions. See the Phase 3 verification and pending freeze decisions below.
-- [ ] Repair controller, patch ops, invalidation, budget (`repair/`)
+- [x] Phase 4 implementation and stubbed acceptance: repair controller, all six patch ops, validated versioning/hot swap, invalidation/resume, run-wide budgets and conservative write replay (`repair/`). Real Sherpa execution verified; live model quality and experiment integration remain pending below.
 - [ ] Streamlit inspector, supervised mode, demo script
 - [ ] Runs: `g2`, `g3`, `abl`
 
@@ -145,3 +145,29 @@ Used the Phase 2 Python 3.13.12 scratch environment and actual pinned sibling Sh
 **Pending before freeze:** Raahim/Basit must confirm unsupported drift targets and align the exact schedule encoding, class order and persistence precedence across systems. Current defensive behavior fails explicitly without resampling or inventing a schema; records `faults_rejected`, `experiment_valid=False` and no fabricated realised fault. This is an interim safeguard, not a claim of team agreement. `docs/FAULTS_AND_MONITORING.md` documents the API and choices.
 
 **Pending later integration/testing:** Phase 4 controller recovery and resume with faults/budgets; oracle/run-writer and cross-system schedule integration; product/scheduling domain integration when available; live generation-to-faulted-runtime checks once models are installed. The upstream Sherpa import-time NLTK issue remains as recorded in Phase 2. No full experiment grid was run.
+
+### Phase 4 — repair, versioning, resume and budgets
+
+- Started from clean `dev-moiz` at `166f99d` (Moiz's Phase 3 commit). Preserved Phase 1 evidence/code and existing Phase 2/3 tests. No staging, commits, pushes, merges, branch changes or PRs in this session.
+- Added the JSON repair schema and pure `replace_action`, `replace_arg`, `set_guard`, `add_state`, `add_transition` and `remove_transition` operations. Candidates are applied to copies, validated against task permissions and per-tool live schemas, and compiled into a new actual Sherpa machine before installation. One validation-guided second model proposal is allowed within budget; failed proposals retain evidence while leaving the active spec intact.
+- Added opt-in no-repair, fixed retry/fallback and model-directed policies in the shared execution loop. Retry and compatible declared fallback make no LLM call. Model patch/replan/abstain decisions are parsed as data. Context contains the failure, relevant producer/downstream neighborhood, live schemas/alternates, last five trace events and remaining allowance; full specs are limited to 4,000 compact characters. Duplicate current failure records in history reference the full failure object. Failure-history ablation omits only history. Expected answers and solvers are not passed to the controller/replanner.
+- Patches invalidate changed/removed outputs and descendants and resume at the earliest affected executed step, preserving unaffected belief. Replans retain inputs only. Tool counters, active persistent faults, failures, write ledger, transition-attempt/visit limits and budget survive both paths. Initial safety ceilings cannot be enlarged/reset by a replacement spec. Results log versions/diffs/reports, decisions/rejections, purpose-specific usage/cache hits, actual recomputation and runtime cost totals.
+- Added `configs/budgets.yaml`: TF = 2 recovery LLM calls / 20 tool attempts / 4,000 recovery tokens; E3 = 10 / 60 / 40,000. Caps 0/1/2/4/10 override only the call cap. Calls count before invocation; tool/estimated-token preflights happen before use; actual usage (including overruns) is retained. Missing usage or an actual overrun stops further recovery. Offline replay uses original logical usage and labels cache hits. Runtime cost excludes externally performed initial generation, which the evaluator must join separately.
+- Implemented conservative safe replay: default trust is limited to actual CRM idempotent write functions by identity. Repeated writes require unchanged resolved args. Unknown writes cannot be replayed or rewound through, and patches cannot change/remove an already-written action. Replanning after writes abstains pending a domain replay policy. No rollback hides completed side effects. Verified malformed ticket output followed by safe retry leaves exactly the expected one ticket; unsafe/untrusted changed or replanned writes are refused.
+- **51 focused Phase 4 tests passed; 252 root tests passed; 4 archived baseline unittest tests passed.** The real Sherpa acceptance test repairs persistent CRM order-list drift using a stubbed proposal, resumes and matches the expected answer; a labeled JSON snapshot is under `tmp/phase4-focused-final/test_live_drift_patch_resume_p0/stubbed-drift-recovery.json`. Additional checks cover all ops, a five-state invalidation example, earliest rewind/recomputation, one guided retry/two rejected proposals, fixed controls, replanning/output rebinding, all zero-fault CRM dev workflows, cap-zero behavior, call/tool/token ceilings, missing usage/provider errors, history ablation, forbidden tools and write safety. A real OllamaAdapter with stub transport plus SQLite verifies offline repair replay and original usage. Default preflight settings also support the small CRM dev stub repair; this is not live tokenizer/model evidence.
+
+```powershell
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+tmp/python313/python.exe -m pytest -q tests/test_repair.py tests/test_repair_runtime.py --basetemp tmp/phase4-focused-final # 51 passed
+tmp/python313/python.exe -m pytest -q --basetemp tmp/phase4-suite-final # 252 passed
+Push-Location typedflow-baseline
+python -m unittest discover -s tests -v # 4 passed
+Pop-Location
+```
+
+Used the existing Python 3.13.12 scratch environment and pinned real Sherpa source. The full suite ran outside the sandbox for the existing Windows asyncio socket-pair test. Only the unused upstream NLTK import downloader was suppressed in tests. No live inference, model downloads or paid APIs were used. API/configuration/semantics are documented in `docs/RECOVERY.md`.
+
+**Pending before freeze:** confirm with the experiment owner that cap zero means zero recovery LLM calls while deterministic retry/fallback remains allowed; retain the Phase 3 pending agreement on unsupported drift targets and shared fault semantics. Explicit no-repair failures remain failures; fixed policy fails after retry/fallback exhaustion; budget/safety exhaustion and model abstention withhold an answer.
+
+**Pending testing/integration:** live model repair/replan quality and exact token/context estimates for both pinned profiles; broader product/scheduling replay policies and workflows; Raahim's oracle/run writer/orchestration (join initial generation provenance/usage with runtime recovery records); full frozen experiments when separately authorized. The upstream import-time NLTK issue remains. No full experiment grid was run; Phase 5 work was not started.

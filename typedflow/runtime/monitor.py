@@ -54,6 +54,8 @@ class ExecutionMonitor:
         self.injector = FaultInjector(catalog, config)
         self.failures: list[FailureRecord] = []
         self.calls: list[dict] = []
+        self.budget = None
+        self.write_safety = None
 
     def live_schema(self, tool: str | None) -> dict | None:
         """Snapshot this run's live output contract."""
@@ -97,6 +99,10 @@ class ExecutionMonitor:
                 Draft202012Validator(contract["input_schema"]).validate(args)
             except ValidationError as exc:
                 raise RuntimeFailure("input_schema_violation", exc.message) from exc
+            if self.budget is not None:
+                self.budget.check_tool(sum(self.injector.counts.values()))
+            if contract["side_effect"] and self.write_safety is not None:
+                self.write_safety.check_call(transition_id, tool, args)
             if contract["side_effect"]:
                 before = deepcopy(store.STORE)
             first_event = len(self.injector.events)
@@ -135,4 +141,7 @@ class ExecutionMonitor:
                     call["observed_output"] = deepcopy(output)
                 if before is not None:
                     call.update(store_before=before, store_after=deepcopy(store.STORE))
+                    blocked = any(event["class"] in ("timeout", "unavailable", "persistent_error") for event in events)
+                    if self.write_safety is not None and not blocked and call.get("failure_class") != "unsupported_fault_target":
+                        self.write_safety.remember(transition_id, tool, args)
                 self.calls.append(call)
