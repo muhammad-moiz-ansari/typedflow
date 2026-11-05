@@ -114,9 +114,11 @@ evaluation harness rather than inferred as zero usage.
 
 ## Safe write replay
 
-The write ledger survives recovery. By default only the actual CRM
-`create_ticket`/`escalate_ticket` functions are trusted as idempotent, verified by
-function identity, not just tool names. Explicit `trusted_write_tools` is an
+The write ledger survives recovery. By default the actual CRM
+`create_ticket`/`escalate_ticket` and scheduling `book_meeting` functions are
+trusted as idempotent, verified by function identity, not just tool names.
+Scheduling booking trust was added with its Phase 5 conflict/idempotency tests.
+Explicit `trusted_write_tools` is an
 integration hook for other audited domain implementations.
 
 - A repeated write must retain the same tool and resolved arguments.

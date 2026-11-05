@@ -1,0 +1,136 @@
+{
+  "spec_version": "tfsm/1",
+  "name": "scheduling_common_slots",
+  "inputs": {
+    "person_a": {
+      "type": "string"
+    },
+    "person_b": {
+      "type": "string"
+    },
+    "attendees": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "date": {
+      "type": "string"
+    },
+    "duration_min": {
+      "type": "integer"
+    },
+    "work_start": {
+      "type": "string"
+    },
+    "work_end": {
+      "type": "string"
+    }
+  },
+  "initial": "start",
+  "states": [
+    {
+      "name": "start"
+    },
+    {
+      "name": "have_a"
+    },
+    {
+      "name": "have_b"
+    },
+    {
+      "name": "combined"
+    },
+    {
+      "name": "done",
+      "terminal": "success"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "calendar_a",
+      "trigger": "calendar_a",
+      "source": "start",
+      "dest": "have_a",
+      "action": {
+        "tool": "get_calendar",
+        "args": {
+          "person": {
+            "ref": "input.person_a"
+          },
+          "date": {
+            "ref": "input.date"
+          }
+        },
+        "output_key": "calendar_a"
+      }
+    },
+    {
+      "id": "calendar_b",
+      "trigger": "calendar_b",
+      "source": "have_a",
+      "dest": "have_b",
+      "action": {
+        "tool": "get_calendar",
+        "args": {
+          "person": {
+            "ref": "input.person_b"
+          },
+          "date": {
+            "ref": "input.date"
+          }
+        },
+        "output_key": "calendar_b"
+      }
+    },
+    {
+      "id": "combine",
+      "trigger": "combine",
+      "source": "have_b",
+      "dest": "combined",
+      "action": {
+        "tool": "combine_calendars",
+        "args": {
+          "first": {
+            "ref": "calendar_a"
+          },
+          "second": {
+            "ref": "calendar_b"
+          }
+        },
+        "output_key": "calendars"
+      }
+    },
+    {
+      "id": "intersect",
+      "trigger": "intersect",
+      "source": "combined",
+      "dest": "done",
+      "action": {
+        "tool": "intersect_free_slots",
+        "args": {
+          "calendars": {
+            "ref": "calendars.calendars"
+          },
+          "duration_min": {
+            "ref": "input.duration_min"
+          },
+          "work_start": {
+            "ref": "input.work_start"
+          },
+          "work_end": {
+            "ref": "input.work_end"
+          }
+        },
+        "output_key": "result"
+      }
+    }
+  ],
+  "output": {
+    "ref": "result"
+  },
+  "limits": {
+    "max_steps": 30,
+    "max_visits_per_state": 3
+  }
+}

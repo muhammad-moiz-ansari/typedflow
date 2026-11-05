@@ -3,7 +3,7 @@ name = "typedflow"
 version = "0.2.0"
 description = "TypedFlow: typed, validated, repairable workflow generation for Sherpa agents"
 requires-python = ">=3.11"
-dependencies = ["pydantic>=2", "jsonschema>=4.18"]
+dependencies = ["pydantic>=2", "jsonschema>=4.18", "tzdata==2026.1"]
 
 [project.scripts]
 typedflow = "typedflow.cli:main"

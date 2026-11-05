@@ -9,7 +9,7 @@ from typedflow.runtime.errors import RuntimeFailure
 class WriteSafety:
     """Permit repeated writes only for an explicitly trusted idempotent function.
 
-    Default trust is limited to the actual CRM functions, not just their names.
+    Default trust is limited to audited CRM/scheduling functions, not their names.
     Changed arguments at an already-written transition are refused. Replanning
     after an executed write is refused because old effects cannot be undone.
     """
@@ -22,6 +22,10 @@ class WriteSafety:
             spec = catalog.get(name)
             if spec is not None and spec.fn is getattr(tools, name):
                 self.trusted.add(name)
+        if catalog.get("book_meeting") is not None:
+            from typedflow.catalog.domains.scheduling.tools import book_meeting
+            if catalog.get("book_meeting").fn is book_meeting:
+                self.trusted.add("book_meeting")
         self.writes: dict[str, tuple[str, dict]] = {}
 
     def check_call(self, transition_id: str, tool: str, args: dict) -> None:
