@@ -39,10 +39,11 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 - [x] PENDING.md I2: `typedflow/eval/run.py`, a resumable grid runner for g2/g2x/g3/abl. Replay-only unless `--allow-live`; test split needs the `v1-freeze` tag at HEAD; refuses a dirty tree, mixed splits, duplicate conditions, and the wrong model for g2x. Stub-tested only; no live model has run.
 - [ ] Waiting on Raahim for live Ollama results (PENDING.md L1-L8, then D1 dev pilots) on both models before the ceiling check and `g1`.
 - [ ] Sherpa upstream PRs: #1 (`explicit_transitions` fix) and #2 (`sm_spec.py`) are ready in the fork; #3 needs `GuardedPolicy` ported from `typedflow/runtime/policy.py`; S1 (import-time NLTK download).
-- [ ] `g1` runner (B0, G1-A, G1-A-dag, G1-B-dag, E0), `base` runs, representation analysis.
+- [x] `g1` grid in `eval/run.py --exp g1` (B0, G1-A, G1-A-dag, G1-B-dag, E0 plus matched-attempt G1-U2/G1-V2 from `experiments/gap1.py`: shared first graph, exactly one second attempt, no format repair, first contract-valid candidate wins). Stub-tested only; per-model count is now 60 tasks x 7 systems x 3 reps = 1,260, so 2,520 for both models (recalculate before freeze).
+- [ ] `base` runs (M0, M1, R-S, R-L), representation analysis.
 
 ## Testing
-`.venv/bin/pytest` -> 474 passing, 1 skipped (optional Streamlit UI). Install the local Sherpa fork (`uv pip install -e ../sherpa/src`) or the runtime tests are skipped.
+`.venv/bin/pytest` -> 479 passing, 1 skipped (optional Streamlit UI). Install the local Sherpa fork (`uv pip install -e ../sherpa/src`) or the runtime tests are skipped.
 
 ## Notes
 - Python env: `uv venv --python 3.11 .venv && uv pip install -e ".[dev]"`
