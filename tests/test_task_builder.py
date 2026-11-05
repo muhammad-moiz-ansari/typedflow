@@ -17,7 +17,7 @@ def test_existing_domain_records_and_determinism(tmp_path):
     assert first=={str(p.relative_to(tmp_path)):p.read_bytes() for p in tmp_path.rglob('*.jsonl')}
 
 
-@pytest.mark.parametrize('domains',[[],['product','product'],['unknown'],['crm','scheduling']])
+@pytest.mark.parametrize('domains',[[],['product','product'],['unknown'],['crm','unknown']])
 def test_invalid_or_missing_domain_writes_nothing(domains,tmp_path):
     with pytest.raises(ValueError):write_domains(domains,tmp_path)
     assert list(tmp_path.iterdir())==[]
