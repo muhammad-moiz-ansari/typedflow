@@ -5,16 +5,15 @@ import json
 from pathlib import Path
 from typing import Any
 
-from jsonschema import Draft202012Validator, ValidationError
+from jsonschema import Draft202012Validator
 from sherpa_ai.actions.base import ActionArgument, BaseAction
 from sherpa_ai.memory.belief import Belief
 from sherpa_ai.memory.state_machine import SherpaStateMachine
 
-from typedflow.catalog.errors import ToolTimeout, ToolUnavailable
 from typedflow.catalog.registry import Catalog
 from typedflow.compiler.guards import evaluate_guard
 from typedflow.compiler.refs import bind
-from typedflow.runtime.errors import RuntimeFailure
+from typedflow.runtime.monitor import ExecutionMonitor
 
 SCHEMA = json.loads((Path(__file__).parents[1] / "spec/tfsm_schema.json").read_text())
 
@@ -26,6 +25,9 @@ class BoundToolAction(BaseAction):
     tool_name: str
     bindings: dict
     allowed_tools: set[str]
+    transition_id: str
+    monitor: Any
+    declared_contract: dict | None
 
     def input_validation(self, **kwargs) -> dict:
         """Resolve refs strictly and bind literals before calling the tool."""
@@ -33,30 +35,14 @@ class BoundToolAction(BaseAction):
 
     def execute(self, **kwargs) -> Any:
         """Check permission and both contracts before BaseAction publishes output."""
-        if self.tool_name not in self.allowed_tools or self.tool_name not in self.catalog:
-            raise RuntimeFailure("tool_unavailable", f"Tool not allowed or registered: {self.tool_name}")
-        contract = self.catalog.describe(self.tool_name)
-        try:
-            Draft202012Validator(contract["input_schema"]).validate(kwargs)
-        except ValidationError as exc:
-            raise RuntimeFailure("input_schema_violation", exc.message) from exc
-        try:
-            result = self.catalog.call(self.tool_name, **kwargs)
-        except ToolTimeout as exc:
-            raise RuntimeFailure("tool_timeout", str(exc)) from exc
-        except ToolUnavailable as exc:
-            raise RuntimeFailure("tool_unavailable", str(exc)) from exc
-        except Exception as exc:
-            raise RuntimeFailure("tool_error", str(exc)) from exc
-        try:
-            Draft202012Validator(contract["output_schema"]).validate(result)
-        except ValidationError as exc:
-            raise RuntimeFailure("output_schema_violation", exc.message) from exc
-        return deepcopy(result)
+        return self.monitor.invoke(self.tool_name, kwargs, transition_id=self.transition_id,
+                                   state=self.belief.state_machine.state, allowed_tools=self.allowed_tools,
+                                   declared_contract=self.declared_contract)
 
 
 def compile_tfsm(spec: dict, belief: Belief, catalog: Catalog,
-                 allowed_tools: set[str] | None = None) -> SherpaStateMachine:
+                 allowed_tools: set[str] | None = None,
+                 monitor: ExecutionMonitor | None = None) -> SherpaStateMachine:
     """Compile a structurally safe TFSM without invoking the static validator.
 
     Static validity is the caller's decision; runtime tool checks always apply.
@@ -79,6 +65,7 @@ def compile_tfsm(spec: dict, belief: Belief, catalog: Catalog,
         pairs.add(pair)
         ids.add(t["id"])
     permitted = set(catalog.registry) if allowed_tools is None else set(allowed_tools)
+    monitor = monitor or ExecutionMonitor(catalog)
     actions = {}
     for t in spec["transitions"]:
         if a := t.get("action"):
@@ -90,6 +77,8 @@ def compile_tfsm(spec: dict, belief: Belief, catalog: Catalog,
                 name=f"act_{t['id']}", args=args, usage=t.get("description", ""), belief=belief,
                 output_key=a["output_key"], tool_name=a["tool"], bindings=a["args"],
                 catalog=catalog, allowed_tools=permitted,
+                transition_id=t["id"], monitor=monitor,
+                declared_contract=deepcopy(catalog.describe(a["tool"])) if a["tool"] in catalog else None,
             )
     machine = SherpaStateMachine(name=spec.get("name", "typedflow"),
                                  states=[{"name": s["name"], "description": s.get("description", "")}

@@ -60,7 +60,7 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 - [ ] Live compatibility: no model was available or contacted. Pending: run the sequential smoke checks below for both models, then measure representative dev prompt fit before freeze, especially at 4,096 context. The canonical `configs/models.yaml` still lives on Raahim's ref; there is no duplicate tracked config on this branch.
 - [ ] Scheduling domain: tools, fixtures, 5 templates, manual SMs (follow CRM)
 - [x] Phase 2: compiler `compiler/tfsm_to_sherpa.py`, strict refs/guards, `runtime/policy.py` (GuardedPolicy), `runtime/agent.py` (TypedFlowAgent). Real pinned Sherpa execution verified; see the Phase 2 entry below. Fault injection, monitoring and repair remain later phases.
-- [ ] Fault injector (`runtime/faults.py`; exceptions are in `catalog/errors.py`, drift via `catalog/registry.apply_drift`) and monitor
+- [x] Phase 3 implementation and acceptance: deterministic fault injector (`runtime/faults.py`) and structured monitor (`runtime/monitor.py`), integrated with real Sherpa actions. See the Phase 3 verification and pending freeze decisions below.
 - [ ] Repair controller, patch ops, invalidation, budget (`repair/`)
 - [ ] Streamlit inspector, supervised mode, demo script
 - [ ] Runs: `g2`, `g3`, `abl`
@@ -120,3 +120,28 @@ tmp/python313/python.exe -m pytest -q --basetemp tmp/phase2-suite-final # 149 pa
 The Windows asyncio test initially hung in the sandbox's internal socket-pair creation; both final commands passed outside the sandbox. The pinned fork eagerly imports a citation validator that calls `nltk.download("punkt_tab")`; its first attempted fetch failed, and tests subsequently suppressed only that unused download during import. No runtime classes were mocked. Follow-up for the Sherpa owner: remove the import-time download or explicitly provision the optional citation resource; production imports can still attempt it. The sibling source remains unchanged.
 
 Pending integration checks: live local-model generation through this runtime (Phase 1 smoke checks remain pending), and Raahim's oracle/run-writer integration when that code is integrated. The Phase 2 real-runtime acceptance checks above passed; fault injection, drift recovery, repair/budgets and experiment grids belong to later phases.
+
+### Phase 3 — deterministic fault injection and monitoring
+
+- Started from a clean `dev-moiz` at `c67dca8` (Moiz's Phase 2 commit). Kept Phase 1 code/evidence and existing Phase 2 tests intact. No staging, commits, pushes, branch changes, merges or PRs in this session.
+- Added the run-local SHA-256 schedule over namespace, seed, task ID, repetition, tool and 1-based per-tool invocation index. Defaults to seed 4015 and zero faults. Uses distinct `fault`/`class` hashes, compact UTF-8 JSON encoding and the documented class order. Byte-level test vectors and system-independent pairing are verified. The first persistent class wins on a tool; subsequent invocations log reapplication with its original `trigger_k`.
+- Implemented timeout, malformed output, persistent schema drift, unavailable tool and persistent error using catalog exceptions, drift metadata and alternates. Logs realised effects separately from unsupported/rejected targets. Run results include invocation counts/records, effective schedule configuration and conditional recoverability (`None` with no realised fault or an unsupported target).
+- Added `FailureRecord` and declared-versus-live output validation. Declared-invalid/live-valid output is classified as drift; output invalid under both schemas is malformed. Tool errors, refs, dead ends, limits and externally supplied budget-exhaustion errors also have structured handoff records. No budget/controller behavior was implemented. Failed native actions retain their source state and never publish invalid output.
+- Captures write-tool store snapshots before and after a failure. Verified that injected malformed output can follow an actual CRM ticket write; an explicit retry through the same monitor respects the tool's existing idempotency and creates no duplicate. This does not establish general replay safety or automatic recovery, which remain Phase 4.
+- **52 focused Phase 3 tests passed; 201 root tests passed; 4 archived baseline unittest tests passed.** Includes all five CRM dev workflows unchanged at zero faults, deterministic schedule/repetition/isolation checks, all five fault effects, transient/persistent behavior and attribution, real Sherpa acceptance with scripted drift and transient failures at the intended transitions, real hash-driven faults in the native engine, and unsupported-target rejection. Labeled scripted acceptance JSON is saved beneath `tmp/phase3-focused-final/`. These are tests, not benchmark runs or live-model evidence.
+
+```powershell
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+tmp/python313/python.exe -m pytest -q tests/test_faults.py tests/test_fault_runtime.py --basetemp tmp/phase3-focused-final # 52 passed
+tmp/python313/python.exe -m pytest -q --basetemp tmp/phase3-suite-final # 201 passed
+Push-Location typedflow-baseline
+python -m unittest discover -s tests -v # 4 passed
+Pop-Location
+```
+
+Used the Phase 2 Python 3.13.12 scratch environment and actual pinned sibling Sherpa source. The final root suite ran outside the sandbox for Windows asyncio's internal socket pair. Tests suppress only the fork's unused NLTK import-time download; no engine classes were mocked. No LLM inference, models or paid APIs were used.
+
+**Pending before freeze:** Raahim/Basit must confirm unsupported drift targets and align the exact schedule encoding, class order and persistence precedence across systems. Current defensive behavior fails explicitly without resampling or inventing a schema; records `faults_rejected`, `experiment_valid=False` and no fabricated realised fault. This is an interim safeguard, not a claim of team agreement. `docs/FAULTS_AND_MONITORING.md` documents the API and choices.
+
+**Pending later integration/testing:** Phase 4 controller recovery and resume with faults/budgets; oracle/run-writer and cross-system schedule integration; product/scheduling domain integration when available; live generation-to-faulted-runtime checks once models are installed. The upstream Sherpa import-time NLTK issue remains as recorded in Phase 2. No full experiment grid was run.

@@ -8,3 +8,4 @@ class RuntimeFailure(RuntimeError):
         super().__init__(message)
         self.kind = kind
         self.transition_id: str | None = None
+        self.failure_record = None
