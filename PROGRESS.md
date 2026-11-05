@@ -59,7 +59,7 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 - [x] SQLite stores normally finished responses and original usage. Offline misses fail explicitly. Repetition, mode, model/settings and optional `cache_scope` isolate requests; use the default scope and the same purpose to share the first generation across diagnostic arms. `adapter.calls` and `result.usage` expose purpose, model identity, token counts, chat latency, cache hit and zero API charges. Missing counts are `None` in usage records; legacy `LLMResult` numeric fields use zero when a count is missing. Filter out cache hits to total new inference. Electricity and hardware costs are unmeasured.
 - [ ] Live compatibility: no model was available or contacted. Pending: run the sequential smoke checks below for both models, then measure representative dev prompt fit before freeze, especially at 4,096 context. The canonical `configs/models.yaml` still lives on Raahim's ref; there is no duplicate tracked config on this branch.
 - [ ] Scheduling domain: tools, fixtures, 5 templates, manual SMs (follow CRM)
-- [ ] Compiler `compiler/tfsm_to_sherpa.py`, `runtime/policy.py` (GuardedPolicy), `runtime/agent.py` (TypedFlowAgent); Sherpa loader `sm_spec.py` in the fork can be reused
+- [x] Phase 2: compiler `compiler/tfsm_to_sherpa.py`, strict refs/guards, `runtime/policy.py` (GuardedPolicy), `runtime/agent.py` (TypedFlowAgent). Real pinned Sherpa execution verified; see the Phase 2 entry below. Fault injection, monitoring and repair remain later phases.
 - [ ] Fault injector (`runtime/faults.py`; exceptions are in `catalog/errors.py`, drift via `catalog/registry.apply_drift`) and monitor
 - [ ] Repair controller, patch ops, invalidation, budget (`repair/`)
 - [ ] Streamlit inspector, supervised mode, demo script
@@ -100,3 +100,23 @@ For the separate live text-mode check used by Track A:
 python -m typedflow.llm.smoke --config tmp/phase1-models.yaml --profile qwen35 --mode text
 python -m typedflow.llm.smoke --config tmp/phase1-models.yaml --profile qwen3 --mode text
 ```
+
+### Phase 2 — compiler and real Sherpa execution
+
+- Started from clean `dev-moiz` at `77288b3` (Moiz's Phase 1 commit); sibling Sherpa `main` ref matches `d51caa2c50f98d70acab472951d7f2b0065fbd47`. No branch switching, staging, commits, pushes, merges or PRs in this session. Phase 1 code and evidence preserved.
+- Compiles TFSM declarations to actual Sherpa `BaseAction` callbacks, `Belief` and `SherpaStateMachine` events. Binds constants and `input.*`/output refs, including list indices. Evaluates declared guards with short circuiting. A `BasePolicy` subclass selects the first enabled exact-source transition; it avoids upstream `get_actions` prefix matching and eager evaluation of later guards.
+- A `BaseAgent` subclass runs both TFSM and the existing compiled DAG path. Supports initial terminals, actionless transitions and empty-DAG abstention. Runtime permissions, task/tool schemas, step/visit limits and reference checks apply independently of the optional static validator. Failed callbacks leave the native state at the source and publish no invalid tool output. Results expose terminal/output, state, failure reason, trace, belief and final store snapshots; success is independent of oracle correctness.
+- Fresh belief/machine/counters for each run; a lock serializes runs around the global catalog store. A failed write may already have changed that store before output validation; the snapshot preserves this fact. Rollback/retry/repair and safe replay are later-phase work.
+- Verification: **38 focused tests passed using the real pinned Sherpa source**, including all five manual CRM dev workflows (exact answers and final ticket/meeting side effects), a stub-generated TFSM, a DAG, both guard branches, all operators/combinators, limits/dead ends, permission/input/output errors, failed write handling, interleaved machine isolation and repeated runs. **149 root tests passed**, including the existing 111. The generation stub is not live model evidence; no models or paid APIs were called.
+- Used Python 3.13.12 with minimal runtime import/test dependencies under ignored `tmp/`; the installed Python 3.14 is excluded by Sherpa. Source loaded directly from the pinned sibling checkout, without changing it. Reproduction and API usage: `docs/SHERPA_RUNTIME.md`.
+
+```powershell
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+tmp/python313/python.exe -m pytest -q tests/test_sherpa_runtime.py --basetemp tmp/phase2-focused-final # 38 passed
+tmp/python313/python.exe -m pytest -q --basetemp tmp/phase2-suite-final # 149 passed
+```
+
+The Windows asyncio test initially hung in the sandbox's internal socket-pair creation; both final commands passed outside the sandbox. The pinned fork eagerly imports a citation validator that calls `nltk.download("punkt_tab")`; its first attempted fetch failed, and tests subsequently suppressed only that unused download during import. No runtime classes were mocked. Follow-up for the Sherpa owner: remove the import-time download or explicitly provision the optional citation resource; production imports can still attempt it. The sibling source remains unchanged.
+
+Pending integration checks: live local-model generation through this runtime (Phase 1 smoke checks remain pending), and Raahim's oracle/run-writer integration when that code is integrated. The Phase 2 real-runtime acceptance checks above passed; fault injection, drift recovery, repair/budgets and experiment grids belong to later phases.
