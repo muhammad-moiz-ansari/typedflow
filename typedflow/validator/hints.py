@@ -13,6 +13,9 @@ def schema_hint(pointer: str, fmt: str) -> str:
         return ('A guard atom is {"ref": "<path>", "op": "<op>", "value": {"const": <json>}}: '
                 '"value" must be wrapped in {"const": ...}, never a bare number or string, and '
                 'exists/not_exists take no "value".')
+    if pointer.endswith("/action"):
+        return ('"action" must be an object {"tool", "args", "output_key"} or be left out completely; '
+                'delete the "action" key instead of writing null.')
     if "/args" in pointer:
         return 'Every argument value must be exactly {"const": <json>} or {"ref": "<dot.path>"}.'
     if "output_key" in pointer or "/action" in pointer:

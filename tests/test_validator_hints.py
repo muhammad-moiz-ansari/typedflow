@@ -33,3 +33,8 @@ def test_validators_emit_the_specific_hints():
     report = tfdag.validate(spec, task, catalog=load_domains(("common", "crm")))
     hints = [i.hint for i in report.errors if i.code == "V060"]
     assert hints and all("WHOLE" in h for h in hints)
+
+
+def test_null_action_hint_says_delete_the_key():
+    assert "delete the" in schema_hint("/transitions/3/action", "tfsm/1")
+    assert "output_key" in schema_hint("/transitions/0/action/output_key", "tfsm/1")

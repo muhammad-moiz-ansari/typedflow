@@ -10,7 +10,7 @@ Return ONE JSON object with these fields:
   - Output keys are unique, except alternative branches may write the same key.
   - "guard" (optional): {"all":[...]}, {"any":[...]}, {"not": g}, or an atom {"ref": path, "op": OP, "value": VALUE} with OP in == != < <= > >= exists not_exists len== len> len<. exists/not_exists take no value. Ordering ops need numbers. "value" is always wrapped like an argument: {"ref": "orders.items", "op": "len>", "value": {"const": 0}}, never a bare 0 or string.
 - Transitions from a state are tried in declaration order; the first whose guard is true fires. Put unguarded transitions LAST. Every loop needs a guarded edge and an exit.
-- "output": {"ref": <path>}, the final answer, assigned on every path to each success state. It must point at ONE existing value whose type already equals the task's output schema: to answer with an object, reference the whole result of the step that returns that object (its output_key, e.g. {"ref": "result"}), not a field inside it. Use only allowed tools; when a transition needs no tool, leave out "action" (never invent a tool such as noop). "limits": {"max_visits_per_state": 1-10, "max_steps": 1-60}.
+- "output": {"ref": <path>}, the final answer, assigned on every path to each success state. It must point at ONE existing value whose type already equals the task's output schema: to answer with an object, reference the whole result of the step that returns that object (its output_key, e.g. {"ref": "result"}), not a field inside it. Use only allowed tools; when a transition needs no tool, leave out the "action" key entirely (never write "action": null, never invent a tool such as noop). "limits": {"max_visits_per_state": 1-10, "max_steps": 1-60}.
 
 ## Examples
 {{EXAMPLES}}
