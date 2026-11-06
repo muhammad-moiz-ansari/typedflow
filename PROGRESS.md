@@ -51,6 +51,7 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 
 # Raahim (`dev-raahim`) — add your progress here
+- 2026-11-06 dev-validation batch in progress: installed pinned Sherpa/dev/inspector dependencies; model digests match, D: storage verified. Revision 1 adds central rendered logic hints only (saved dev-plan validity/codes unchanged). GPU guard now refuses/terminates below 2 GiB available physical RAM, with 58/83 C defaults. Focused checks: 12 passed. Integrated baseline: 603 passed, one Windows assembly CRLF-only conflict identified and corrected; full rerun pending. No new live outcomes claimed yet.
 - [x] Offline condition summaries/CSV with task-cluster success CIs, and seeded domain-stratified failure review bundles with blank human labels. Specialised hypothesis tables/plots and real experiment results remain pending.
 - [x] Track A foundations: checked official frozen source; S0 official two-shot prompt constructor, S1 structural validation/one regeneration, frozen-input checksum verification and official scorer export/invocation. All 50 function-calling task tool lists parse from inputs. Live model/scorer runs still pending. See `docs/TRACK_A.md` for B0 differences and remaining prerequisites.
 - [x] Metrics and paired statistics: conditional recovery/abstention denominators, unsafe completion, cost and realised-fault totals; task-cluster bootstrap (10,000, seed 4015), exact McNemar on three-repetition majority outcomes. Real run integration remains pending.

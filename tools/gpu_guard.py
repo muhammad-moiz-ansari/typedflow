@@ -11,6 +11,29 @@ import os
 import subprocess
 import sys
 import time
+import ctypes
+
+
+def available_gib():
+    """Available physical RAM on Windows; failure refuses the run."""
+    class MemoryStatus(ctypes.Structure):
+        _fields_ = [("length", ctypes.c_ulong), ("load", ctypes.c_ulong)] + [
+            (name, ctypes.c_ulonglong) for name in (
+                "total_phys", "avail_phys", "total_page", "avail_page",
+                "total_virtual", "avail_virtual", "avail_extended")]
+    status = MemoryStatus()
+    status.length = ctypes.sizeof(status)
+    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+        raise OSError("Cannot measure available RAM")
+    return status.avail_phys / 1024 ** 3
+
+
+def require_memory(minimum):
+    available = available_gib()
+    if available < minimum:
+        print(f"[guard] Available RAM {available:.2f} GiB < {minimum:.2f} GiB; stopping", flush=True)
+        sys.exit(92)
+    return available
 
 OLLAMA = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "Ollama", "ollama.exe")
 
@@ -46,8 +69,9 @@ def wait_cool(limit, why):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--start-max", type=int, default=68)
-    p.add_argument("--kill-at", type=int, default=82)
+    p.add_argument("--start-max", type=int, default=58)
+    p.add_argument("--kill-at", type=int, default=83)
+    p.add_argument("--min-free-gib", type=float, default=2.0)
     p.add_argument("--cool-to", type=int, default=64)
     p.add_argument("cmd", nargs=argparse.REMAINDER)
     a = p.parse_args()
@@ -55,11 +79,13 @@ def main():
     if not cmd:
         sys.exit("no command")
     print(f"[guard] start temp {wait_cool(a.start_max, 'before start')}C", flush=True)
+    require_memory(a.min_free_gib)
     proc = subprocess.Popen(cmd)
     peak, last = 0, 0.0
     try:
         while proc.poll() is None:
             time.sleep(5)
+            require_memory(a.min_free_gib)
             t = temp()
             peak = max(peak, t)
             if time.time() - last > 60:
