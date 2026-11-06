@@ -41,7 +41,7 @@ OLLAMA = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "Ollama", 
 def temp():
     out = subprocess.run(["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader,nounits"],
                          capture_output=True, text=True, timeout=15).stdout.strip().splitlines()
-    return int(out[0])
+    return float(out[0])
 
 
 def unload():

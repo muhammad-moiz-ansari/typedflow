@@ -9,6 +9,11 @@ guard = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(guard)
 
 
+def test_decimal_temperature(monkeypatch):
+    monkeypatch.setattr(guard.subprocess, 'run', lambda *a, **k: Mock(stdout='46.44\n'))
+    assert guard.temp() == 46.44
+
+
 def test_refuse_low_memory(monkeypatch):
     monkeypatch.setattr(guard, "available_gib", lambda: 1.9)
     with pytest.raises(SystemExit) as error:
