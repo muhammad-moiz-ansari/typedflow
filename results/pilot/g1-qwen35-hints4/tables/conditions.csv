@@ -1,0 +1,8 @@
+condition_id,system,model,fault_rate,runs,task_success,ci_low,ci_high,recovery_rate,unsafe_completion,mean_tool_calls,mean_recovery_tokens
+g1-2a3a20d1dfe08576a29cacaa,G1-U2,qwen35,0,3,0,0.0,0.0,,0,0,0
+g1-80442ea65677bf1afe312027,G1-A,qwen35,0,3,0.3333333333333333,0.0,1.0,,0,1.6666666666666667,0
+g1-8991bec63af1a464ddf93992,G1-A-dag,qwen35,0,3,0,0.0,0.0,,0,0,0
+g1-93f091a5b235e379c8405f45,E0,qwen35,0,3,0,0.0,0.0,,0,0,0
+g1-cea43e09a228cf81fdc1a557,B0,qwen35,0,3,0,0.0,0.0,,0,0,0
+g1-cecf309c1a1625c7707d66d5,G1-V2,qwen35,0,3,0.3333333333333333,0.0,1.0,,0,0.6666666666666666,0
+g1-f8e78df2b1649388ec4c0675,G1-B-dag,qwen35,0,3,1,1.0,1.0,,0,2.6666666666666665,0
