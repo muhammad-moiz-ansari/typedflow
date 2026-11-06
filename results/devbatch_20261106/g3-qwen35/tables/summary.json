@@ -1,0 +1,247 @@
+{
+  "g3-948eb597362d0adc0636ab7b": {
+    "exp_id": "g3",
+    "system": "TF",
+    "model": "qwen35",
+    "representation": "tfsm",
+    "fault_rate": 0.25,
+    "metrics": {
+      "runs": 3,
+      "parse_rate": 1,
+      "contract_valid_rate": 0.3333333333333333,
+      "regen_rate": 1,
+      "executable_rate": null,
+      "task_success": 0.3333333333333333,
+      "recovery_rate": null,
+      "correct_abstention": null,
+      "false_abstention": 0,
+      "unsafe_completion": 0,
+      "recovery_by_class": {},
+      "realised_fault_counts": {},
+      "mean_cost": {
+        "in_tokens": 6086,
+        "out_tokens": 898.3333333333334,
+        "usd": 0.0,
+        "tool_calls": 0.6666666666666666,
+        "repair_calls": 0,
+        "recovery_tokens": 0,
+        "wall_ms": 2.4496666665072553,
+        "patch_ops": 0,
+        "recomputed_transitions": 0,
+        "spec_versions": 2
+      },
+      "llm_calls_by_purpose": {
+        "format_repair": 0,
+        "generate": 3,
+        "regenerate": 3,
+        "repair": 0,
+        "replan": 0
+      }
+    },
+    "task_success_ci": {
+      "difference": 0.3333333333333333,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "tasks": 3,
+      "runs_per_condition": 3,
+      "resamples": 10000,
+      "seed": 4015
+    }
+  },
+  "g3-af8012228bbbfe5d7254ad4c": {
+    "exp_id": "g3",
+    "system": "TF",
+    "model": "qwen35",
+    "representation": "tfsm",
+    "fault_rate": 0.25,
+    "metrics": {
+      "runs": 3,
+      "parse_rate": 1,
+      "contract_valid_rate": 0.3333333333333333,
+      "regen_rate": 1,
+      "executable_rate": null,
+      "task_success": 0.3333333333333333,
+      "recovery_rate": null,
+      "correct_abstention": null,
+      "false_abstention": 0,
+      "unsafe_completion": 0,
+      "recovery_by_class": {},
+      "realised_fault_counts": {},
+      "mean_cost": {
+        "in_tokens": 6086,
+        "out_tokens": 898.3333333333334,
+        "usd": 0.0,
+        "tool_calls": 0.6666666666666666,
+        "repair_calls": 0,
+        "recovery_tokens": 0,
+        "wall_ms": 2.4640666670165956,
+        "patch_ops": 0,
+        "recomputed_transitions": 0,
+        "spec_versions": 2
+      },
+      "llm_calls_by_purpose": {
+        "format_repair": 0,
+        "generate": 3,
+        "regenerate": 3,
+        "repair": 0,
+        "replan": 0
+      }
+    },
+    "task_success_ci": {
+      "difference": 0.3333333333333333,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "tasks": 3,
+      "runs_per_condition": 3,
+      "resamples": 10000,
+      "seed": 4015
+    }
+  },
+  "g3-be3462350f5f9c5d148a989d": {
+    "exp_id": "g3",
+    "system": "TF",
+    "model": "qwen35",
+    "representation": "tfsm",
+    "fault_rate": 0.25,
+    "metrics": {
+      "runs": 3,
+      "parse_rate": 1,
+      "contract_valid_rate": 0.3333333333333333,
+      "regen_rate": 1,
+      "executable_rate": null,
+      "task_success": 0.3333333333333333,
+      "recovery_rate": null,
+      "correct_abstention": null,
+      "false_abstention": 0,
+      "unsafe_completion": 0,
+      "recovery_by_class": {},
+      "realised_fault_counts": {},
+      "mean_cost": {
+        "in_tokens": 6086,
+        "out_tokens": 898.3333333333334,
+        "usd": 0.0,
+        "tool_calls": 0.6666666666666666,
+        "repair_calls": 0,
+        "recovery_tokens": 0,
+        "wall_ms": 16.10666666965699,
+        "patch_ops": 0,
+        "recomputed_transitions": 0,
+        "spec_versions": 2
+      },
+      "llm_calls_by_purpose": {
+        "format_repair": 0,
+        "generate": 3,
+        "regenerate": 3,
+        "repair": 0,
+        "replan": 0
+      }
+    },
+    "task_success_ci": {
+      "difference": 0.3333333333333333,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "tasks": 3,
+      "runs_per_condition": 3,
+      "resamples": 10000,
+      "seed": 4015
+    }
+  },
+  "g3-be4a28e78fc5aa7905b9c838": {
+    "exp_id": "g3",
+    "system": "TF",
+    "model": "qwen35",
+    "representation": "tfsm",
+    "fault_rate": 0.25,
+    "metrics": {
+      "runs": 3,
+      "parse_rate": 1,
+      "contract_valid_rate": 0.3333333333333333,
+      "regen_rate": 1,
+      "executable_rate": null,
+      "task_success": 0.3333333333333333,
+      "recovery_rate": null,
+      "correct_abstention": null,
+      "false_abstention": 0,
+      "unsafe_completion": 0,
+      "recovery_by_class": {},
+      "realised_fault_counts": {},
+      "mean_cost": {
+        "in_tokens": 6086,
+        "out_tokens": 898.3333333333334,
+        "usd": 0.0,
+        "tool_calls": 0.6666666666666666,
+        "repair_calls": 0,
+        "recovery_tokens": 0,
+        "wall_ms": 2.5230666675876514,
+        "patch_ops": 0,
+        "recomputed_transitions": 0,
+        "spec_versions": 2
+      },
+      "llm_calls_by_purpose": {
+        "format_repair": 0,
+        "generate": 3,
+        "regenerate": 3,
+        "repair": 0,
+        "replan": 0
+      }
+    },
+    "task_success_ci": {
+      "difference": 0.3333333333333333,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "tasks": 3,
+      "runs_per_condition": 3,
+      "resamples": 10000,
+      "seed": 4015
+    }
+  },
+  "g3-bec6167a2dc74bd538c01422": {
+    "exp_id": "g3",
+    "system": "TF",
+    "model": "qwen35",
+    "representation": "tfsm",
+    "fault_rate": 0.25,
+    "metrics": {
+      "runs": 3,
+      "parse_rate": 1,
+      "contract_valid_rate": 0.3333333333333333,
+      "regen_rate": 1,
+      "executable_rate": null,
+      "task_success": 0.3333333333333333,
+      "recovery_rate": null,
+      "correct_abstention": null,
+      "false_abstention": 0,
+      "unsafe_completion": 0,
+      "recovery_by_class": {},
+      "realised_fault_counts": {},
+      "mean_cost": {
+        "in_tokens": 6086,
+        "out_tokens": 898.3333333333334,
+        "usd": 0.0,
+        "tool_calls": 0.6666666666666666,
+        "repair_calls": 0,
+        "recovery_tokens": 0,
+        "wall_ms": 2.5149666665432355,
+        "patch_ops": 0,
+        "recomputed_transitions": 0,
+        "spec_versions": 2
+      },
+      "llm_calls_by_purpose": {
+        "format_repair": 0,
+        "generate": 3,
+        "regenerate": 3,
+        "repair": 0,
+        "replan": 0
+      }
+    },
+    "task_success_ci": {
+      "difference": 0.3333333333333333,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "tasks": 3,
+      "runs_per_condition": 3,
+      "resamples": 10000,
+      "seed": 4015
+    }
+  }
+}

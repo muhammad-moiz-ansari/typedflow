@@ -1,0 +1,3 @@
+condition_id,system,model,fault_rate,runs,task_success,ci_low,ci_high,recovery_rate,unsafe_completion,mean_tool_calls,mean_recovery_tokens
+abl-3eaa3c2665b31f8887b5d6fd,TF-no-history,qwen35,0.25,3,0.3333333333333333,0.0,1.0,,0,0.6666666666666666,0
+abl-7920a713192111a94447e8ad,TF-no-validator,qwen35,0.25,3,0.3333333333333333,0.0,1.0,,0,1,441.6666666666667

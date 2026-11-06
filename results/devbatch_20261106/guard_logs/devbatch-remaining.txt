@@ -1,0 +1,44 @@
+[guard] start temp 57.59C
+{"hardware_pacing": true, "fresh_start_max_c": 70, "cooling_poll_seconds": 5, "guard_sha256": "ccd80dc562e770db0761cca6d51b1198cebec2b7cec83919b1b8143fbbcd653c", "script_sha256": "21b5f1acfba45029736e4afd7c46ec21355a27e515f78ab786194fcd0c14b7ba"}
+2026-11-07 01:59:41.742 | WARNING  | sherpa_ai.config:<module>:128 - Config: OpenAI environment variables not set
+2026-11-07 01:59:41.742 | WARNING  | sherpa_ai.config:check_vectordb_setting:118 - Config: No vector database environment variables are set. Using in-memory Chroma database. This may not be what you intended.
+{"status": "complete", "runs": 30, "new_runs": 30, "planned_runs": 30, "oracle_failures": 30, "invalid_runs": 0}
+[guard] GPU 58.34C (peak 58.34C)
+30 rows, 30 experiment-valid, 0 errors, 0 warnings
+rows by system: {'B0': 6, 'E0': 6, 'E1': 6, 'E3': 6, 'TF': 6}
+{"accepted": false, "overflow_rejected": true}
+{"hardware_pacing": true, "fresh_start_max_c": 70, "cooling_poll_seconds": 5, "guard_sha256": "ccd80dc562e770db0761cca6d51b1198cebec2b7cec83919b1b8143fbbcd653c", "script_sha256": "21b5f1acfba45029736e4afd7c46ec21355a27e515f78ab786194fcd0c14b7ba"}
+2026-11-07 01:59:59.663 | WARNING  | sherpa_ai.config:<module>:128 - Config: OpenAI environment variables not set
+2026-11-07 01:59:59.663 | WARNING  | sherpa_ai.config:check_vectordb_setting:118 - Config: No vector database environment variables are set. Using in-memory Chroma database. This may not be what you intended.
+{"status": "complete", "runs": 30, "new_runs": 30, "planned_runs": 30, "oracle_failures": 22, "invalid_runs": 0}
+30 rows, 30 experiment-valid, 0 errors, 0 warnings
+rows by system: {'B0': 6, 'E0': 6, 'E1': 6, 'E3': 6, 'TF': 6}
+{"hardware_pacing": true, "fresh_start_max_c": 70, "cooling_poll_seconds": 5, "guard_sha256": "ccd80dc562e770db0761cca6d51b1198cebec2b7cec83919b1b8143fbbcd653c", "script_sha256": "21b5f1acfba45029736e4afd7c46ec21355a27e515f78ab786194fcd0c14b7ba"}
+2026-11-07 02:00:07.620 | WARNING  | sherpa_ai.config:<module>:128 - Config: OpenAI environment variables not set
+2026-11-07 02:00:07.620 | WARNING  | sherpa_ai.config:check_vectordb_setting:118 - Config: No vector database environment variables are set. Using in-memory Chroma database. This may not be what you intended.
+{"status": "complete", "runs": 15, "new_runs": 15, "planned_runs": 15, "oracle_failures": 10, "invalid_runs": 0}
+15 rows, 15 experiment-valid, 0 errors, 0 warnings
+rows by system: {'TF': 15}
+{"hardware_pacing": true, "fresh_start_max_c": 70, "cooling_poll_seconds": 5, "guard_sha256": "ccd80dc562e770db0761cca6d51b1198cebec2b7cec83919b1b8143fbbcd653c", "script_sha256": "21b5f1acfba45029736e4afd7c46ec21355a27e515f78ab786194fcd0c14b7ba"}
+2026-11-07 02:00:14.678 | WARNING  | sherpa_ai.config:<module>:128 - Config: OpenAI environment variables not set
+2026-11-07 02:00:14.678 | WARNING  | sherpa_ai.config:check_vectordb_setting:118 - Config: No vector database environment variables are set. Using in-memory Chroma database. This may not be what you intended.
+{"pacing_wait_ms": 1058.7860000014189, "fresh_start_max_c": 70}
+{"status": "complete", "runs": 6, "new_runs": 6, "planned_runs": 6, "oracle_failures": 4, "invalid_runs": 0}
+6 rows, 6 experiment-valid, 0 errors, 0 warnings
+rows by system: {'TF-no-validator': 3, 'TF-no-history': 3}
+2026-11-07 02:00:31.649 | WARNING  | sherpa_ai.config:<module>:128 - Config: OpenAI environment variables not set
+2026-11-07 02:00:31.649 | WARNING  | sherpa_ai.config:check_vectordb_setting:118 - Config: No vector database environment variables are set. Using in-memory Chroma database. This may not be what you intended.
+{"case": "retry", "oracle_pass": true, "terminal": "success", "acceptance_pass": true, "end_reason": "success", "model_calls": 0}
+{"case": "fallback", "oracle_pass": true, "terminal": "success", "acceptance_pass": true, "end_reason": "success", "model_calls": 0}
+{"case": "drift-approved", "oracle_pass": false, "terminal": "abstained", "acceptance_pass": false, "end_reason": "budget_exhausted", "model_calls": 1}
+{"case": "drift-rejected", "oracle_pass": false, "terminal": "abstained", "acceptance_pass": false, "end_reason": "budget_exhausted", "model_calls": 1}
+{"case": "budget-zero", "oracle_pass": false, "terminal": "abstained", "acceptance_pass": true, "end_reason": "budget_exhausted", "model_calls": 0}
+2026-11-07 02:00:44.098 | WARNING  | sherpa_ai.config:<module>:128 - Config: OpenAI environment variables not set
+2026-11-07 02:00:44.098 | WARNING  | sherpa_ai.config:check_vectordb_setting:118 - Config: No vector database environment variables are set. Using in-memory Chroma database. This may not be what you intended.
+{"case": "retry", "oracle_pass": true, "terminal": "success", "acceptance_pass": true, "end_reason": "success", "model_calls": 0}
+{"case": "fallback", "oracle_pass": true, "terminal": "success", "acceptance_pass": true, "end_reason": "success", "model_calls": 0}
+{"case": "drift-approved", "oracle_pass": false, "terminal": "abstained", "acceptance_pass": false, "end_reason": "budget_exhausted", "model_calls": 1}
+{"case": "drift-rejected", "oracle_pass": false, "terminal": "abstained", "acceptance_pass": false, "end_reason": "budget_exhausted", "model_calls": 1}
+{"case": "budget-zero", "oracle_pass": false, "terminal": "abstained", "acceptance_pass": true, "end_reason": "budget_exhausted", "model_calls": 0}
+[guard] GPU 61.5C (peak 66.62C)
+[guard] finished exit=0 peak=66.62C

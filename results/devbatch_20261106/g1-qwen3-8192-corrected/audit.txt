@@ -1,0 +1,17 @@
+105 rows, 90 experiment-valid, 0 errors, 15 warnings
+rows by system: {'B0': 15, 'G1-A': 15, 'G1-A-dag': 15, 'G1-B-dag': 15, 'E0': 15, 'G1-U2': 15, 'G1-V2': 15}
+  [warn] 29e8ea3eb4b3: experiment_valid is false (kept in the evidence, excluded from valid-run counts)
+  [warn] 1a9b6eae7017: experiment_valid is false (kept in the evidence, excluded from valid-run counts)
+  [warn] 1ba112586ab2: experiment_valid is false (kept in the evidence, excluded from valid-run counts)
+  [warn] fcd5766ef957: experiment_valid is false (kept in the evidence, excluded from valid-run counts)
+  [warn] 204918e37987: experiment_valid is false (kept in the evidence, excluded from valid-run counts)
+  [warn] bde0c08cdae7: experiment_valid is false (kept in the evidence, excluded from valid-run counts)
+  [warn] ae2c118677c0: experiment_valid is false (kept in the evidence, excluded from valid-run counts)
+  [warn] 29259dd2f319: experiment_valid is false (kept in the evidence, excluded from valid-run counts)
+  [warn] 7ff45d8219ba: experiment_valid is false (kept in the evidence, excluded from valid-run counts)
+  [warn] fa2afbe58960: experiment_valid is false (kept in the evidence, excluded from valid-run counts)
+  [warn] 9ed53b727c6c: experiment_valid is false (kept in the evidence, excluded from valid-run counts)
+  [warn] 39154618501a: experiment_valid is false (kept in the evidence, excluded from valid-run counts)
+  [warn] c5ea24a3cd40: experiment_valid is false (kept in the evidence, excluded from valid-run counts)
+  [warn] 05b32f6d77fa: experiment_valid is false (kept in the evidence, excluded from valid-run counts)
+  [warn] fa5a374d29ff: experiment_valid is false (kept in the evidence, excluded from valid-run counts)

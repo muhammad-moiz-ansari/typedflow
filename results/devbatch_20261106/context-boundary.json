@@ -1,0 +1,46 @@
+{
+  "evidence_kind": "controlled_context_boundary_probe",
+  "profile": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.4",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "num_ctx": 4096,
+    "thinking": false,
+    "json_mode": true,
+    "seed_base": 4015,
+    "input_usd_per_million": 0,
+    "output_usd_per_million": 0,
+    "openai_base_url": "http://127.0.0.1:11434/v1",
+    "recorded_on": "2026-11-03"
+  },
+  "recipe": "random.Random(4015), 20000 sequential getrandbits(64), 16-digit hex separated by spaces",
+  "messages_sha256": "0f1908c3a0759dd246fdf7d27761ecae685144c7c81365895fb08eb2b398e01c",
+  "input_chars": 340085,
+  "overflow_rejected": true,
+  "script_sha256": "2fc42dc2b04137c0ba8da3980be124ae4eb5c024364464677ec809c8d2d8d85a",
+  "accepted": false,
+  "error_type": "ContextOverflow",
+  "error": "Ollama context overflow: Ollama /api/chat HTTP 400: {\"error\":\"request (296913 tokens) exceeds the available context size (4096 tokens), try increasing it\"}",
+  "calls": [
+    {
+      "purpose": "generate",
+      "rep": 0,
+      "mode": "json",
+      "model": "qwen3:8b",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "quantization": "Q4_K_M",
+      "ollama_version": "0.40.4",
+      "in_tokens": null,
+      "out_tokens": null,
+      "latency_ms": 6005.023700003221,
+      "cache_hit": false,
+      "usd": 0.0,
+      "error": "Ollama context overflow: Ollama /api/chat HTTP 400: {\"error\":\"request (296913 tokens) exceeds the available context size (4096 tokens), try increasing it\"}"
+    }
+  ]
+}

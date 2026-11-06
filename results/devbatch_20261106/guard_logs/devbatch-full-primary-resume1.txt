@@ -1,0 +1,11 @@
+[guard] start temp 52.31C
+2026-11-07 00:22:43.498 | WARNING  | sherpa_ai.config:<module>:128 - Config: OpenAI environment variables not set
+2026-11-07 00:22:43.498 | WARNING  | sherpa_ai.config:check_vectordb_setting:118 - Config: No vector database environment variables are set. Using in-memory Chroma database. This may not be what you intended.
+[guard] GPU 53.16C (peak 53.16C)
+[guard] GPU 69.47C (peak 77.69C)
+[guard] GPU 77.47C (peak 83.88C)
+[guard] GPU 84.44C (peak 85.94C)
+[guard] OVERHEAT 86.56C >= 86C: killing run
+[guard] GPU 77.38C > 64C (after overheat); cooling...
+[guard] GPU 68.88C > 64C (after overheat); cooling...
+[guard] GPU 65.19C > 64C (after overheat); cooling...

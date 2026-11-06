@@ -1,5 +1,11 @@
 # TypedFlow — remaining work and acceptance checklist
 
+## Dev-validation update — 2026-11-07
+
+The bounded dev batch is recorded; see [the handoff](docs/DEV_VALIDATION_20261107.md). Both 105-row model grids and all four requested small pilots finished. A pre-existing DAG plan-pool collision and generation-policy metadata were corrected; strict recorded-error replay preserves logical usage without fresh inference. Final suite: 615 passed, no skips.
+
+This does **not** close freeze readiness. Both models retain provider-invalid observations and weak TFSM success. Controlled retry/fallback and zero-budget stopping passed; the live drift patch was invalid, so valid local repair and supervised acceptance/rejection remain open (L6/L8). The real oversized-input probe rejected overflow, and an 8,192-context secondary trial fit the laptop, but canonical context selection still needs team sign-off. D2 timing figures are qualified dev scenarios, not a final grid-duration commitment. F1–F6 and held-out experiments remain outstanding; no tags or main merges were made.
+
 Updated 2026-11-06 on `dev-basit`/`main` (see the closed items and status notes below; evidence in `results/pilot/README.md`). Last full audit: **2026-11-05**, branch **`dev-moiz`**, HEAD
 `2f449f5c09992c2e2b566be2179bb976b374cf6a` before this documentation change.
 

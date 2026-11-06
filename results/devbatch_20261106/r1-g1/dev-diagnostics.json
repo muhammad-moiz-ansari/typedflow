@@ -1,0 +1,426 @@
+{
+  "rows": 21,
+  "groups": {
+    "B0": {
+      "runs": 3,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 3,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "B0/domain/crm": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "B0/template/crm/order_count": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-A": {
+      "runs": 3,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 3,
+      "oracle_pass": 2,
+      "invalid_experiment": 0
+    },
+    "G1-A/domain/crm": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-A/template/crm/order_count": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-A-dag": {
+      "runs": 3,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 3,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-A-dag/domain/crm": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-A-dag/template/crm/order_count": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-B-dag": {
+      "runs": 3,
+      "initial_contract_valid": 2,
+      "final_contract_valid": 3,
+      "executed": 3,
+      "oracle_pass": 3,
+      "invalid_experiment": 0
+    },
+    "G1-B-dag/domain/crm": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 1,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    },
+    "G1-B-dag/template/crm/order_count": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 1,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    },
+    "E0": {
+      "runs": 3,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 1,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    },
+    "E0/domain/crm": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 0,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "E0/template/crm/order_count": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 0,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-U2": {
+      "runs": 3,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 0,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-U2/domain/crm": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 0,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-U2/template/crm/order_count": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 0,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-V2": {
+      "runs": 3,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 1,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    },
+    "G1-V2/domain/crm": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 0,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-V2/template/crm/order_count": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 0,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "B0/domain/product": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "B0/template/product/budget_shortlist": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-A/domain/product": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    },
+    "G1-A/template/product/budget_shortlist": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    },
+    "G1-A-dag/domain/product": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-A-dag/template/product/budget_shortlist": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-B-dag/domain/product": {
+      "runs": 1,
+      "initial_contract_valid": 1,
+      "final_contract_valid": 1,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    },
+    "G1-B-dag/template/product/budget_shortlist": {
+      "runs": 1,
+      "initial_contract_valid": 1,
+      "final_contract_valid": 1,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    },
+    "E0/domain/product": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 0,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "E0/template/product/budget_shortlist": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 0,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-U2/domain/product": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 0,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-U2/template/product/budget_shortlist": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 0,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-V2/domain/product": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 0,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-V2/template/product/budget_shortlist": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 0,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "B0/domain/scheduling": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "B0/template/scheduling/local_time": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-A/domain/scheduling": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    },
+    "G1-A/template/scheduling/local_time": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    },
+    "G1-A-dag/domain/scheduling": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-A-dag/template/scheduling/local_time": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-B-dag/domain/scheduling": {
+      "runs": 1,
+      "initial_contract_valid": 1,
+      "final_contract_valid": 1,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    },
+    "G1-B-dag/template/scheduling/local_time": {
+      "runs": 1,
+      "initial_contract_valid": 1,
+      "final_contract_valid": 1,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    },
+    "E0/domain/scheduling": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 1,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    },
+    "E0/template/scheduling/local_time": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 1,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    },
+    "G1-U2/domain/scheduling": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 0,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-U2/template/scheduling/local_time": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 0,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-V2/domain/scheduling": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 1,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    },
+    "G1-V2/template/scheduling/local_time": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 1,
+      "executed": 1,
+      "oracle_pass": 1,
+      "invalid_experiment": 0
+    }
+  },
+  "end_reasons": {
+    "invalid_spec": 4,
+    "ref_resolution_error": 1,
+    "success": 7,
+    "invalid_plan": 7,
+    "runtime_error": 2
+  },
+  "realised_faults": {},
+  "purposes": {
+    "generate": {
+      "fresh_calls": 9,
+      "cached_calls": 12,
+      "known_latency_calls": 9,
+      "latency_ms": 82016.1184000026,
+      "max_observed_prompt_tokens": 2966,
+      "max_prompt_chars": 10282,
+      "unknown_input_tokens": 0
+    },
+    "regenerate": {
+      "fresh_calls": 10,
+      "cached_calls": 0,
+      "known_latency_calls": 10,
+      "latency_ms": 106889.59360000445,
+      "max_observed_prompt_tokens": 4237,
+      "max_prompt_chars": 15201,
+      "unknown_input_tokens": 0
+    }
+  },
+  "note": "Initial validity recomputed with unchanged validators. Dev diagnostics, not held-out estimates."
+}

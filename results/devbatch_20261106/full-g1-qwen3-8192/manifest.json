@@ -1,0 +1,51 @@
+{
+  "evidence_kind": "local_model_run",
+  "split": "dev",
+  "repetitions": [
+    0
+  ],
+  "model_profile": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.4",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "num_ctx": 8192,
+    "thinking": false,
+    "json_mode": true,
+    "seed_base": 4015,
+    "input_usd_per_million": 0,
+    "output_usd_per_million": 0,
+    "openai_base_url": "http://127.0.0.1:11434/v1",
+    "recorded_on": "2026-11-03"
+  },
+  "provenance": {
+    "git_sha": "9dca2326a28398230ea99768fad9c1dd3e6bb6ce",
+    "git_dirty": false,
+    "sherpa_sha": "679f4fabd706cff1e4e2455807d0540b55d6f6b8",
+    "source_sha256": "e2e11e89e5274a7b27660a00e5f96f5fd33292a64294fd8daec7488c7832f8fa",
+    "sherpa_source_sha256": "15a10225d90fde49262ccae294fe3b191c185703b8d0ece437691337f89626e3",
+    "source_mode": "integrated_checkout"
+  },
+  "metadata": {
+    "access_mode": "live",
+    "frozen": false,
+    "domains": [
+      "crm",
+      "product",
+      "scheduling"
+    ],
+    "limit_tasks": 1
+  },
+  "planned_runs": 21,
+  "resumed_runs": 0,
+  "status": "complete",
+  "runs": 21,
+  "new_runs": 21,
+  "elapsed_ms": 560401.7225999996,
+  "oracle_failures": 18,
+  "invalid_runs": 0
+}
