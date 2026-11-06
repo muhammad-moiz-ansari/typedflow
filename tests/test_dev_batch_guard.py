@@ -14,6 +14,15 @@ def test_decimal_temperature(monkeypatch):
     assert guard.temp() == 46.44
 
 
+def test_finer_cooling_poll_keeps_same_temperature_limit(monkeypatch):
+    readings = iter([75, 72, 69])
+    monkeypatch.setattr(guard, 'temp', lambda: next(readings))
+    sleeps = []
+    monkeypatch.setattr(guard.time, 'sleep', sleeps.append)
+    assert guard.wait_cool(70, 'test', poll_seconds=5) == 69
+    assert sleeps == [5, 5]
+
+
 def test_refuse_low_memory(monkeypatch):
     monkeypatch.setattr(guard, "available_gib", lambda: 1.9)
     with pytest.raises(SystemExit) as error:

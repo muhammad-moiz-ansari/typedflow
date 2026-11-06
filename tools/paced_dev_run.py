@@ -20,13 +20,15 @@ def main():
     original = OllamaAdapter._verify_identity
     def paced(self):
         began = perf_counter()
-        wait_cool(70, 'before fresh inference')
+        wait_cool(70, 'before fresh inference', poll_seconds=5)
         require_memory(2)
         print(json.dumps({'pacing_wait_ms': (perf_counter() - began) * 1000,
                           'fresh_start_max_c': 70}), flush=True)
         return original(self)
     OllamaAdapter._verify_identity = paced
     print(json.dumps({'hardware_pacing': True, 'fresh_start_max_c': 70,
+                      'cooling_poll_seconds': 5,
+                      'guard_sha256': hashlib.sha256(Path(__file__).with_name('gpu_guard.py').read_bytes()).hexdigest(),
                       'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}), flush=True)
     try:
         runpy.run_module('typedflow.eval.run', run_name='__main__')

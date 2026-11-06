@@ -42,9 +42,12 @@ def main():
     parser.add_argument('--cache', type=Path, required=True)
     parser.add_argument('--out-dir', type=Path, required=True)
     parser.add_argument('--offline', action='store_true')
+    parser.add_argument('--source', type=Path, help='Original case records for exact offline failure/usage replay')
     args = parser.parse_args()
     if args.out_dir.exists():
         parser.error('Output directory must be fresh')
+    if args.source and not args.offline:
+        parser.error('--source is only for offline replay')
     profile = load_profile(ROOT / 'configs/models.yaml', 'qwen35')
     from typedflow.experiments.conditions import fingerprint
     cache = open_cache(args.cache, {'evidence_kind': 'controlled_live_dev_acceptance',
@@ -65,13 +68,41 @@ def main():
         def callback(proposal):
             approvals.append({'proposal': proposal, 'approved': approve, 'source': 'scripted_user_choice'})
             return approve
-        llm = CapturedLLM(OllamaAdapter(profile, cache=cache, offline=args.offline), profile.model_dump())
+        original_record = None
+        base = OllamaAdapter(profile, cache=cache, offline=args.offline)
+        if not args.offline:
+            from gpu_guard import wait_cool, require_memory
+            original_verify = base._verify_identity
+            def paced_verify(original=original_verify):
+                wait_cool(70, 'before controlled live inference', poll_seconds=5)
+                require_memory(2)
+                return original()
+            base._verify_identity = paced_verify
+        recorded = None
+        if args.source:
+            from replay_dev_records import RecordedLLM
+            original_record = json.loads((args.source / f'{name}.json').read_text(encoding='utf-8'))
+            if original_record['model_profile'] != profile.model_dump():
+                raise ValueError('Source model profile differs')
+            recorded = RecordedLLM(base)
+            recorded.bind(original_record['llm_calls'])
+        llm = CapturedLLM(recorded or base, profile.model_dump())
         config = schedule(task['task_id'], kind)
         controller = RepairController(llm, approval_callback=callback)
         result = run_workflow(spec, task['inputs'], catalog=catalog, task=task,
                               fault_config=config, recovery_controller=controller,
                               budget_limits=BudgetLimits(cap, 20, 4000))
         oracle = evaluate(task, result.terminal, result.final_output, result.final_store)
+        if recorded and recorded.unmatched:
+            raise ValueError(f'Unrecorded offline request: {recorded.unmatched}')
+        if original_record:
+            old = original_record['runtime']
+            if (result.terminal != old['terminal'] or result.final_output != old['final_output']
+                    or result.spec_versions != old['spec_versions']):
+                raise ValueError('Offline recovery outcome or versions differ')
+            for key in ('in_tokens', 'out_tokens', 'usage_complete'):
+                if logical_totals(llm.records)[key] != original_record['usage'][key]:
+                    raise ValueError('Offline logical recovery usage differs')
         installed = {d['decision'] for d in result.recovery_decisions if d.get('installed')}
         if name in ('retry', 'fallback'):
             accepted = oracle.passed and name in installed
@@ -92,6 +123,8 @@ def main():
                   'oracle': asdict(oracle), 'approvals': approvals, 'llm_calls': llm.records,
                   'usage': logical_totals(llm.records), 'offline': args.offline,
                   'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+        if args.source:
+            record['source_sha256'] = hashlib.sha256((args.source / f'{name}.json').read_bytes()).hexdigest()
         (args.out_dir / f'{name}.json').write_text(json.dumps(record, indent=2, allow_nan=False), encoding='utf-8')
         summary.append({'case': name, 'oracle_pass': oracle.passed, 'terminal': result.terminal,
                         'acceptance_pass': accepted,

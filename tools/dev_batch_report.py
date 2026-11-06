@@ -23,7 +23,9 @@ def report(folder):
     faults = defaultdict(int)
     purposes = defaultdict(lambda: {'fresh_calls': 0, 'cached_calls': 0, 'known_latency_calls': 0,
                                     'latency_ms': 0, 'max_observed_prompt_tokens': 0,
-                                    'max_prompt_chars': 0, 'unknown_input_tokens': 0})
+                                    'max_prompt_chars': 0, 'unknown_input_tokens': 0,
+                                    'max_observed_input_plus_output': 0,
+                                    'logical_calls_above_reserved_input_room': 0})
     for row in rows:
         if row['split'] != 'dev' or row['task_id'] not in tasks:
             raise ValueError('This report accepts dev records only')
@@ -54,13 +56,18 @@ def report(folder):
                 p['unknown_input_tokens'] += 1
             else:
                 p['max_observed_prompt_tokens'] = max(p['max_observed_prompt_tokens'], call['in_tokens'])
+                p['logical_calls_above_reserved_input_room'] += (
+                    call['in_tokens'] > row['model_profile']['num_ctx'] - row['model_profile']['max_output_tokens'])
+            if call['in_tokens'] is not None and call['out_tokens'] is not None:
+                p['max_observed_input_plus_output'] = max(
+                    p['max_observed_input_plus_output'], call['in_tokens'] + call['out_tokens'])
             p['max_prompt_chars'] = max(p['max_prompt_chars'], sum(len(m['content']) for m in call['messages']))
             if not cached and call['latency_ms'] is not None:
                 p['known_latency_calls'] += 1
                 p['latency_ms'] += call['latency_ms']
     return {'rows': len(rows), 'groups': dict(groups), 'end_reasons': dict(end_reasons),
             'realised_faults': dict(faults), 'purposes': dict(purposes),
-            'note': 'Initial validity recomputed with unchanged validators. Dev diagnostics, not held-out estimates.'}
+            'note': 'Initial means first recorded candidate (may include permitted format repair), recomputed with unchanged validators. Counts retain provider-invalid rows; these are dev diagnostics, not held-out estimates.'}
 
 
 if __name__ == '__main__':

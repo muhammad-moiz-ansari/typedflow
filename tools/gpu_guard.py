@@ -54,7 +54,7 @@ def unload():
         print(f"[guard] unload failed: {exc}", flush=True)
 
 
-def wait_cool(limit, why):
+def wait_cool(limit, why, poll_seconds=20):
     deadline = time.time() + 900
     while True:
         t = temp()
@@ -64,7 +64,7 @@ def wait_cool(limit, why):
             print(f"[guard] GPU still {t}C after 15 min ({why}); refusing to continue", flush=True)
             sys.exit(91)
         print(f"[guard] GPU {t}C > {limit}C ({why}); cooling...", flush=True)
-        time.sleep(20)
+        time.sleep(poll_seconds)
 
 
 def main():
