@@ -27,6 +27,10 @@ Each folder has `runs.jsonl`, `manifest.json` and `tables/`; each live run has i
 cache next to it (`*.sqlite`). `python -m typedflow.eval.audit <runs.jsonl>` reports 0 errors and
 0 warnings on every complete live folder.
 
+| `g1-qwen35-hints`, `-hints3`, `-hints4` | `--exp g1` after dev-only prompt/hint changes (same flags) | 21 each | complete; `hints4` is the latest prompts |
+
+The three `hints` rows are **dev-informed changes** (see `PROGRESS.md`): `tfdag` with validation 3/3 oracle passes, `tfsm` with validation 1/3 (was 0/3), no V001 errors left. The g2/g3/abl/g2x rows above used the earlier prompts. `g1-qwen35-hints2` was stopped by the temperature guard and is not included.
+
 A ninth run, `g1-qwen35-dev5` (all five dev tasks per domain, 105 planned rows), was **stopped
 after 27 rows** because the machine ran low on memory and Claude Code ended the background job.
 It is incomplete, is not included here and was not restarted. Its extra cache entries are in

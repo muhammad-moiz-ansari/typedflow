@@ -1,6 +1,6 @@
 # TypedFlow — remaining work and acceptance checklist
 
-Updated 2026-11-06 on `dev-basit` (see the closed items and status notes below; evidence in `results/pilot/README.md`). Last full audit: **2026-11-05**, branch **`dev-moiz`**, HEAD
+Updated 2026-11-06 on `dev-basit`/`main` (see the closed items and status notes below; evidence in `results/pilot/README.md`). Last full audit: **2026-11-05**, branch **`dev-moiz`**, HEAD
 `2f449f5c09992c2e2b566be2179bb976b374cf6a` before this documentation change.
 
 ## 1. Read this first
@@ -69,8 +69,9 @@ stub result. If a requirement is deliberately changed, link the team decision.
 5. Run analysis, failure labelling, v2, reproduction and submission work (A/R items).
 
 UI follow-ups and the upstream import fix can proceed independently.
-**This checklist assigns no work to individual developers. The team will divide
-the work itself.**
+**Update 2026-11-06: the next steps after Basit's Windows pilots are assigned to Raahim. See
+[docs/HANDOFF_RAAHIM.md](docs/HANDOFF_RAAHIM.md) (hints for the remaining `tfsm` logic errors, full dev run, re-run of
+the g2/g3/abl/g2x pilots, the 8B context decision, F1-F5 and the freeze). Everything else is still for the team to divide.**
 
 ## 4. I — pending integration / implementation handoffs
 
@@ -195,7 +196,7 @@ supported environment. Full live dev-pilot and supervised commands are in
   experiment, inspect oracle validity, prompt fit, budgets, fault pairing and
   usage. Apply the CONTEXT dev ceiling check (>80% executable G1-A triggers task
   hardening). Retest after any dev-informed change.
-  *Status 2026-11-06 (`dev-basit`), still open:* small dev pilots ran for g1, g2, g3, abl and g2x. The ceiling check was not triggered (0% executable, not >80%): the opposite floor effect. Every TF/E-series plan failed static validation in g2/g3/g2x, so faults and recovery were never exercised. A full 5-task-per-domain dev run was stopped by memory pressure after 27 of 105 rows and was not restarted. Prompt or format changes, made on dev only, are needed before the recovery experiments can produce data; that is a team decision.
+  *Status 2026-11-06 (`dev-basit`), still open:* small dev pilots ran for g1, g2, g3, abl and g2x. The ceiling check was not triggered (0% executable, not >80%): the opposite floor effect. Every TF/E-series plan failed static validation in g2/g3/g2x, so faults and recovery were never exercised. A full 5-task-per-domain dev run was stopped by memory pressure after 27 of 105 rows and was not restarted. **Later 2026-11-06:** prompts, retry hints and one example were changed on dev only (commits 438998c, 4cc7c03, 7c2d718; wording only, validator rules unchanged). Small g1 pilot, 4B, 3 tasks: `tfdag` oracle pass 2/3 -> 3/3, `tfsm` 0/3 -> 1/3, no V001 errors left; remaining failures are plan-logic errors (V022/V031/V033/V045/V046/V047/V050/V060). The g2/g3/abl/g2x pilots predate this change and must be re-run. **Assigned to Raahim**, see `docs/HANDOFF_RAAHIM.md`.
 - [ ] **D2 — Hardware-based duration estimate.**
   Measure uncached live generation/recovery/model-load timings and estimate each
   final grid for sequential local inference, including failures/retries. Stub or

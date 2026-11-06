@@ -7,6 +7,7 @@ baseline and feasibility evidence, not the complete proposed research system.
 
 ## Start here
 
+- [Current status and what is left](PENDING.md), [handoff to Raahim](docs/HANDOFF_RAAHIM.md), [progress log](PROGRESS.md)
 - [Baseline setup and reproduction](typedflow-baseline/README.md)
 - [Revised Phase 1 report](docs/TypedFlow_Phase1_Revised.docx)
 - [Primary Gemini 3.5 Flash-Lite run](typedflow-baseline/results/live_gemini_35.json)
