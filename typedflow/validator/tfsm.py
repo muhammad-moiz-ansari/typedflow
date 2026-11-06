@@ -280,7 +280,8 @@ def _semantic(spec: dict, task: dict, catalog: Catalog, rev: Any) -> list[Issue]
         if code:
             out.append(Issue(code="V060", json_pointer="/output",
                              message=f"output at success state '{s['name']}': {msg}",
-                             hint="The output ref must be assigned on every path to each success state."))
+                             hint=("The output ref must be assigned on every path to each success state: give the step "
+                                       "that produces the answer the SAME output_key in every branch that reaches it.")))
             continue
         for sch in schemas:
             if osch:
@@ -288,7 +289,7 @@ def _semantic(spec: dict, task: dict, catalog: Catalog, rev: Any) -> list[Issue]
                 if not ok:
                     out.append(Issue(code="V060", json_pointer="/output",
                                      message=f"output is incompatible with task.output_schema: {why}",
-                                     hint=output_hint(osch, "result")))
+                                     hint=output_hint(osch, "result", producers)))
                     break
     return out
 

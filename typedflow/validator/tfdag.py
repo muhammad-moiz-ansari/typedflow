@@ -114,5 +114,5 @@ def validate(spec: Any, task: dict | None = None, catalog_revision: Any = 1,
             ok, why = compatible(s, task["output_schema"])
             if not ok:
                 err("V060", "/output", f"output is incompatible with task.output_schema: {why}",
-                    output_hint(task["output_schema"], "n3"))
+                    output_hint(task["output_schema"], "n3", producers))
     return ValidationReport(valid=not errors, errors=errors)
