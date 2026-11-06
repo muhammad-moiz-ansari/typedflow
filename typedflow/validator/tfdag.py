@@ -6,6 +6,7 @@ from typing import Any
 
 from typedflow.catalog.registry import Catalog
 from typedflow.spec.models import schema_errors
+from typedflow.validator.hints import output_hint, schema_hint
 from typedflow.validator.codes import Issue, ValidationReport
 from typedflow.validator.common import check_tool_call, resolve_in_schemas
 from typedflow.validator.types import compatible
@@ -63,8 +64,8 @@ def validate(spec: Any, task: dict | None = None, catalog_revision: Any = 1,
         err("V001", "", "spec is not a JSON object", "Return a single JSON object.")
         return ValidationReport(valid=False, errors=errors)
     for e in schema_errors(spec, "tfdag"):
-        err("V001", "".join(f"/{p}" for p in e.absolute_path), e.message[:200],
-            "Fix the field so it matches the tfdag/1 schema.")
+        ptr = "".join(f"/{p}" for p in e.absolute_path)
+        err("V001", ptr, e.message[:200], schema_hint(ptr, "tfdag/1"))
     if errors:
         return ValidationReport(valid=False, errors=errors)
 
@@ -113,5 +114,5 @@ def validate(spec: Any, task: dict | None = None, catalog_revision: Any = 1,
             ok, why = compatible(s, task["output_schema"])
             if not ok:
                 err("V060", "/output", f"output is incompatible with task.output_schema: {why}",
-                    "Produce an output matching task.output_schema.")
+                    output_hint(task["output_schema"], "n3"))
     return ValidationReport(valid=not errors, errors=errors)

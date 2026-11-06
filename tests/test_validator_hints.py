@@ -1,0 +1,35 @@
+"""Specific regeneration hints for the most common generation mistakes (wording only)."""
+from typedflow.validator.hints import output_hint, schema_hint
+
+COUNT = {"type": "object", "required": ["count"], "properties": {"count": {"type": "integer"}}}
+
+
+def test_guard_hint_explains_const_wrapping():
+    assert '{"const"' in schema_hint("/transitions/2/guard", "tfsm/1")
+
+
+def test_args_and_action_hints():
+    assert "const" in schema_hint("/nodes/0/args/email", "tfdag/1")
+    assert "output_key" in schema_hint("/transitions/0/action", "tfsm/1")
+
+
+def test_other_schema_error_keeps_generic_hint():
+    assert schema_hint("/limits", "tfsm/1") == "Fix the field so it matches the tfsm/1 schema."
+
+
+def test_output_hint_names_shape_and_whole_result():
+    hint = output_hint(COUNT, "n3")
+    assert "object" in hint and "count" in hint and '"n3"' in hint and "WHOLE" in hint
+    assert output_hint(None, "n3") == "Produce an output matching task.output_schema."
+
+
+def test_validators_emit_the_specific_hints():
+    from typedflow.validator import tfdag
+    from typedflow.catalog import load_domains
+    spec = {"spec_version": "tfdag/1", "inputs": {"email": {"type": "string"}},
+            "nodes": [{"id": "n1", "tool": "get_customer", "args": {"email": {"ref": "input.email"}}, "deps": []}],
+            "output": {"ref": "n1.customer_id"}}
+    task = {"allowed_tools": ["get_customer"], "inputs": {"email": "a@b.c"}, "output_schema": COUNT}
+    report = tfdag.validate(spec, task, catalog=load_domains(("common", "crm")))
+    hints = [i.hint for i in report.errors if i.code == "V060"]
+    assert hints and all("WHOLE" in h for h in hints)

@@ -6,6 +6,7 @@ from typing import Any
 
 from typedflow.catalog.registry import Catalog
 from typedflow.spec.models import schema_errors
+from typedflow.validator.hints import output_hint, schema_hint
 from typedflow.validator.codes import Issue, ValidationReport
 from typedflow.validator.common import check_tool_call, resolve_in_schemas
 from typedflow.validator.dataflow import definite_assignment
@@ -81,7 +82,7 @@ def validate(spec: Any, task: dict | None = None, catalog_revision: Any = 1,
         return ValidationReport(valid=False, errors=errors)
     for e in schema_errors(spec, "tfsm"):
         err("V001", _ptr(*e.absolute_path), e.message[:200],
-            "Fix the field so it matches the tfsm/1 schema.")
+            schema_hint(_ptr(*e.absolute_path), "tfsm/1"))
     if errors:
         return ValidationReport(valid=False, errors=errors)
 
@@ -287,7 +288,7 @@ def _semantic(spec: dict, task: dict, catalog: Catalog, rev: Any) -> list[Issue]
                 if not ok:
                     out.append(Issue(code="V060", json_pointer="/output",
                                      message=f"output is incompatible with task.output_schema: {why}",
-                                     hint="Produce an output matching task.output_schema."))
+                                     hint=output_hint(osch, "result")))
                     break
     return out
 
