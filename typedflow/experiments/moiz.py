@@ -32,7 +32,8 @@ class InitialPlanPool:
     def prepare(self, task, condition, rep):
         safe = safe_task(task)
         contracts = [self.catalog.describe(name) for name in safe["allowed_tools"] if name in self.catalog]
-        key = fingerprint([safe, contracts, self.profile, rep, condition.representation, condition.static_validation])
+        template = "b0_dag.md" if condition.system == "B0" else f"generate_{condition.representation}.md"
+        key = fingerprint([safe, contracts, self.profile, rep, template, condition.representation, condition.static_validation])
         if key in self.plans:
             plan = deepcopy(self.plans[key])
             for call in plan["calls"]:

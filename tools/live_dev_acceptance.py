@@ -72,7 +72,19 @@ def main():
                               fault_config=config, recovery_controller=controller,
                               budget_limits=BudgetLimits(cap, 20, 4000))
         oracle = evaluate(task, result.terminal, result.final_output, result.final_store)
+        installed = {d['decision'] for d in result.recovery_decisions if d.get('installed')}
+        if name in ('retry', 'fallback'):
+            accepted = oracle.passed and name in installed
+        elif name == 'drift-approved':
+            accepted = oracle.passed and bool(approvals) and 'patch' in installed and len(result.spec_versions) > 1
+        elif name == 'drift-rejected':
+            accepted = (bool(approvals) and result.terminal == 'abstained'
+                        and result.final_output is None and len(result.spec_versions) == 1)
+        else:
+            accepted = (not llm.records and result.end_reason == 'budget_exhausted'
+                        and result.final_output is None and len(result.spec_versions) == 1)
         record = {'case': name, 'evidence_kind': 'controlled_live_dev_acceptance',
+                  'acceptance_pass': accepted,
                   'initial_plan_source': 'validated_manual_fixture', 'task_id': task['task_id'],
                   'model_profile': profile.model_dump(), 'provenance': provenance,
                   'fault_config': config.to_dict(), 'fault_selection': 'first matching isolated schedule, searched reps 0..9999',
@@ -82,6 +94,7 @@ def main():
                   'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
         (args.out_dir / f'{name}.json').write_text(json.dumps(record, indent=2, allow_nan=False), encoding='utf-8')
         summary.append({'case': name, 'oracle_pass': oracle.passed, 'terminal': result.terminal,
+                        'acceptance_pass': accepted,
                         'end_reason': result.end_reason, 'model_calls': len(llm.records)})
         print(json.dumps(summary[-1]), flush=True)
     (args.out_dir / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
