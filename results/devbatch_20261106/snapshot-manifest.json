@@ -1,0 +1,6 @@
+{
+  "archive": "raw-text-snapshots.zip",
+  "sha256": "5e094130bd9fa0ab6f5e07f89b1a94d2c96006c8d173fe1a474ee6c2022e893a",
+  "files": 75,
+  "purpose": "Original physical text bytes preserve checksum verification across Git line-ending conversion."
+}

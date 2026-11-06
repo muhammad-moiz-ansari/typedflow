@@ -25,3 +25,5 @@ Formal g1 tables are deliberately blocked by 15 provider-invalid observations in
 `replay-comparison.json` links derived rows to their source observations. The primary reconstruction restores the intended unvalidated DAG control using the first request already observed in the validated DAG arm; it never chooses a regenerated or oracle-passing candidate.
 
 Two superseded intermediate reconstructions remain locally under ignored `tmp/superseded-dev-replays`; the verified directories above are the review artifacts. Historical Phase 1 files are untouched.
+
+For byte-level checksums across operating systems, raw-text-snapshots.zip preserves the original physical text and execution scripts before Git line-ending conversion; see snapshot-manifest.json.
