@@ -19,4 +19,5 @@ Return ONE JSON object with these fields:
 {{TASK}}
 
 If the tools cannot achieve the objective, return a spec whose initial state transitions to an "abstained" terminal state.
+Before returning, check the graph: use a straight sequence when the task needs no branching. Do not add speculative not-found branches or loops. Every transition needs source and dest; every declared state must be used. Guards run BEFORE the transition's tool call, so checking its result needs a later state. At each branch, list guarded transitions first and at most one unguarded fallback last. Trace each success path from initial: every ref must come from input or an earlier action.output_key, every field must exist in that tool's output schema, and the final output must already be assigned on that path.
 Return only JSON.
