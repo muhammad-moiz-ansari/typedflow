@@ -1,0 +1,9 @@
+{
+  "rows": 90,
+  "errors": [],
+  "replay": {
+    "identical_observations": 90,
+    "fresh_inference_tokens": 0
+  },
+  "provider_or_target_invalid": 3
+}
