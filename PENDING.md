@@ -1,5 +1,24 @@
 # TypedFlow — remaining work and acceptance checklist
 
+## Bounded acceptance preparation — 2026-11-07 (remaining-work Phase 2)
+
+The existing five-case acceptance tool now requires explicit live permission,
+rejects missing offline caches and validates source case/task/profile/budget/
+schedule/initial-plan identities before replay. Every source replay request must
+have a matching recorded frame, including replan; unrelated cache hits cannot
+fill an evidence gap. Replay verifies state/belief/store, decisions/versions,
+faults, logical usage and zero fresh inference. Five live-derived cases replayed;
+retry/fallback/zero-budget safety pass, while both invalid drift proposals still
+fail acceptance. See [the review packet](docs/RECOVERY_ACCEPTANCE_REVIEW_20261107.md)
+and `results/recovery_acceptance_preparation_20261107/`.
+
+**L6/L8 remain open**: no successful live patch or live replan evidence was added.
+Models are absent here; bounded model-host checks require separate authorization.
+**F1–F5, secondary context and S2 remain proposed decisions**, not approvals.
+The packet records code/test consequences for alternatives and the exact guarded
+canonical-profile command; no experimental policy or write trust changed.
+Phase 3 UI/setup work has not started. Existing stable pending IDs are unchanged.
+
 ## Recovery diagnosis update — 2026-11-07 (remaining-work Phase 1)
 
 The saved compact-context failure was reproduced offline with real Sherpa,

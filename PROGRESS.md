@@ -96,6 +96,46 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 # Moiz (`dev-moiz`) — add your progress here
 
+### Current update — 2026-11-07 remaining-work Phase 2 only
+
+- Started clean on `dev-moiz` at `4e5fa85`, containing the committed Phase 1
+  diagnostics. Reused the existing `tools/live_dev_acceptance.py`, real pinned
+  Sherpa, canonical models config and recorded Nov 7 failures; no new harness.
+- Hardened the acceptance boundary: explicit `--allow-live`, mutually exclusive
+  offline mode, existing-cache/fresh-output guards, dev-only task metadata,
+  source task/profile/spec/budget/schedule validation, and exact source request
+  matching. Missing replan frames cannot fall back to an unrelated cached response;
+  unconsumed observations also fail. Replay checks state/belief/store, faults,
+  versions/decisions, original logical usage and zero fresh inference. Positive
+  patch/rejection gates now explicitly require the matching approval choice/reason.
+- All five final-source compact-context cases replayed from a copied cache with
+  provider access forbidden. Retry/fallback/zero-budget safety passed; both drift
+  acceptance cases still failed (no valid patch reached approval). Saved derived
+  replay evidence at `results/recovery_acceptance_preparation_20261107/` includes
+  source/script hashes and no new inference. The 512-output source profile was
+  reconstructed only in scratch for exact replay, never promoted to canonical.
+- **45 focused tests passed**, covering acceptance tool, source/replan matching,
+  existing real-Sherpa supervision gates/EOF/errors, write audit and Phase 1
+  refusal diagnostics. The matching replan-frame test is scripted contract
+  evidence, not a successful live replan claim. Existing runtime regression
+  coverage exercises actual replan behavior and refusal after writes.
+- Full offline regression: **628 passed, 1 optional Streamlit module skipped**
+  (inspector extra absent in this Python 3.13 environment). Command:
+  `tmp/python313/python.exe -m pytest -q --basetemp tmp/nov7-phase2-regression`,
+  with plugin autoload and bytecode disabled; ran outside the Windows asyncio
+  sandbox restriction. No skipped UI result is claimed as verified in this phase.
+- `docs/RECOVERY_ACCEPTANCE_REVIEW_20261107.md` records F1–F5, secondary context
+  and S2 alternatives, required code/test changes, actual audited task writes and
+  a five-case future live command with canonical qwen35 config and existing
+  58 C launch / 86 C stop / 2 GiB RAM guards. No option was selected for the team;
+  trusted writes remain create_ticket/escalate_ticket/book_meeting by function
+  identity, with unsafe rewind/changed writes/post-write replan still refused.
+- L6/L8 stay pending on an available model host, with separate authorization.
+  No live inference, model downloads, policy/budget/profile changes or held-out
+  tuning. No staging, commits, pushes, merges, tags or PRs. Phase 3 was not started.
+  `.gitignore` needs no update: scratch is ignored and derived evidence is visible.
+
+
 ### Current update — 2026-11-07 remaining-work Phase 1 only
 
 - Clean `dev-moiz` baseline `2a18f5c`; actual sibling Sherpa matches the reviewed
