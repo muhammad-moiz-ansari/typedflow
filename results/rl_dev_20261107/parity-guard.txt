@@ -1,0 +1,12 @@
+[guard] start temp 49.41C
+C:\Users\Raahim\Documents\7th Semester\Agentic AI\Project\tmp\typedflow-phase2\.venv\Lib\site-packages\langgraph\checkpoint\base\__init__.py:17: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+[guard] GPU 50.94C (peak 50.94C)
+{"completed": 1, "planned": 6, "task": "crm_order_count_01", "rate": 0.0, "oracle_pass": false}
+{"completed": 2, "planned": 6, "task": "crm_order_count_01", "rate": 0.25, "oracle_pass": false}
+{"completed": 3, "planned": 6, "task": "product_budget_shortlist_01", "rate": 0.0, "oracle_pass": false}
+{"completed": 4, "planned": 6, "task": "product_budget_shortlist_01", "rate": 0.25, "oracle_pass": false}
+{"completed": 5, "planned": 6, "task": "scheduling_local_time_01", "rate": 0.0, "oracle_pass": true}
+{"completed": 6, "planned": 6, "task": "scheduling_local_time_01", "rate": 0.25, "oracle_pass": true}
+{"rows": 6, "planned": 6, "oracle_pass": 2, "provider_or_target_invalid": 0, "offline": false}
+[guard] finished exit=0 peak=63.97C

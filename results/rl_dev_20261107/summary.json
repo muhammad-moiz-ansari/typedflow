@@ -1,0 +1,369 @@
+{
+  "evidence_kind": "dev_only_not_confirmatory",
+  "revisions": {
+    "live": {
+      "rows": 6,
+      "oracle_pass": 3,
+      "provider_or_target_invalid": 0,
+      "fresh_calls": 9,
+      "fresh_in_tokens": 10781,
+      "fresh_out_tokens": 247,
+      "fresh_latency_ms": 57671.70830000032,
+      "realised_faults": {
+        "persistent_error": 2
+      },
+      "groups": {
+        "crm/0.0": {
+          "attempted": 1,
+          "oracle_pass": 1,
+          "abstained": 0,
+          "logical_policy_calls": 3,
+          "tool_calls": 2
+        },
+        "crm/0.25": {
+          "attempted": 1,
+          "oracle_pass": 0,
+          "abstained": 1,
+          "logical_policy_calls": 3,
+          "tool_calls": 2
+        },
+        "product/0.0": {
+          "attempted": 1,
+          "oracle_pass": 0,
+          "abstained": 0,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "product/0.25": {
+          "attempted": 1,
+          "oracle_pass": 0,
+          "abstained": 1,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "scheduling/0.0": {
+          "attempted": 1,
+          "oracle_pass": 1,
+          "abstained": 0,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "scheduling/0.25": {
+          "attempted": 1,
+          "oracle_pass": 1,
+          "abstained": 0,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        }
+      },
+      "comparison_eligible": false,
+      "scope": "3-task dev pilot"
+    },
+    "replay": {
+      "rows": 6,
+      "oracle_pass": 3,
+      "provider_or_target_invalid": 0,
+      "fresh_calls": 0,
+      "fresh_in_tokens": 0,
+      "fresh_out_tokens": 0,
+      "fresh_latency_ms": 0,
+      "realised_faults": {
+        "persistent_error": 2
+      },
+      "groups": {
+        "crm/0.0": {
+          "attempted": 1,
+          "oracle_pass": 1,
+          "abstained": 0,
+          "logical_policy_calls": 3,
+          "tool_calls": 2
+        },
+        "crm/0.25": {
+          "attempted": 1,
+          "oracle_pass": 0,
+          "abstained": 1,
+          "logical_policy_calls": 3,
+          "tool_calls": 2
+        },
+        "product/0.0": {
+          "attempted": 1,
+          "oracle_pass": 0,
+          "abstained": 0,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "product/0.25": {
+          "attempted": 1,
+          "oracle_pass": 0,
+          "abstained": 1,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "scheduling/0.0": {
+          "attempted": 1,
+          "oracle_pass": 1,
+          "abstained": 0,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "scheduling/0.25": {
+          "attempted": 1,
+          "oracle_pass": 1,
+          "abstained": 0,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        }
+      },
+      "comparison_eligible": false,
+      "scope": "3-task dev pilot"
+    },
+    "parity-live": {
+      "rows": 6,
+      "oracle_pass": 2,
+      "provider_or_target_invalid": 0,
+      "fresh_calls": 7,
+      "fresh_in_tokens": 8870,
+      "fresh_out_tokens": 210,
+      "fresh_latency_ms": 49131.47480000407,
+      "realised_faults": {
+        "persistent_error": 1
+      },
+      "groups": {
+        "crm/0.0": {
+          "attempted": 1,
+          "oracle_pass": 0,
+          "abstained": 1,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "crm/0.25": {
+          "attempted": 1,
+          "oracle_pass": 0,
+          "abstained": 1,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "product/0.0": {
+          "attempted": 1,
+          "oracle_pass": 0,
+          "abstained": 0,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "product/0.25": {
+          "attempted": 1,
+          "oracle_pass": 0,
+          "abstained": 1,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "scheduling/0.0": {
+          "attempted": 1,
+          "oracle_pass": 1,
+          "abstained": 0,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "scheduling/0.25": {
+          "attempted": 1,
+          "oracle_pass": 1,
+          "abstained": 0,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        }
+      },
+      "comparison_eligible": true,
+      "scope": "3-task dev pilot"
+    },
+    "parity-replay": {
+      "rows": 6,
+      "oracle_pass": 2,
+      "provider_or_target_invalid": 0,
+      "fresh_calls": 0,
+      "fresh_in_tokens": 0,
+      "fresh_out_tokens": 0,
+      "fresh_latency_ms": 0,
+      "realised_faults": {
+        "persistent_error": 1
+      },
+      "groups": {
+        "crm/0.0": {
+          "attempted": 1,
+          "oracle_pass": 0,
+          "abstained": 1,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "crm/0.25": {
+          "attempted": 1,
+          "oracle_pass": 0,
+          "abstained": 1,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "product/0.0": {
+          "attempted": 1,
+          "oracle_pass": 0,
+          "abstained": 0,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "product/0.25": {
+          "attempted": 1,
+          "oracle_pass": 0,
+          "abstained": 1,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "scheduling/0.0": {
+          "attempted": 1,
+          "oracle_pass": 1,
+          "abstained": 0,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        },
+        "scheduling/0.25": {
+          "attempted": 1,
+          "oracle_pass": 1,
+          "abstained": 0,
+          "logical_policy_calls": 2,
+          "tool_calls": 1
+        }
+      },
+      "comparison_eligible": true,
+      "scope": "3-task dev pilot"
+    },
+    "full-dev": {
+      "rows": 30,
+      "oracle_pass": 3,
+      "provider_or_target_invalid": 3,
+      "fresh_calls": 42,
+      "fresh_in_tokens": 97834,
+      "fresh_out_tokens": 1769,
+      "fresh_latency_ms": 304363.63860002893,
+      "realised_faults": {
+        "malformed_output": 1,
+        "unavailable": 1,
+        "timeout": 1,
+        "persistent_error": 5,
+        "schema_drift": 3
+      },
+      "groups": {
+        "crm/0.0": {
+          "attempted": 5,
+          "oracle_pass": 1,
+          "abstained": 2,
+          "logical_policy_calls": 15,
+          "tool_calls": 10
+        },
+        "crm/0.25": {
+          "attempted": 5,
+          "oracle_pass": 0,
+          "abstained": 4,
+          "logical_policy_calls": 12,
+          "tool_calls": 7
+        },
+        "product/0.0": {
+          "attempted": 5,
+          "oracle_pass": 0,
+          "abstained": 4,
+          "logical_policy_calls": 12,
+          "tool_calls": 16
+        },
+        "product/0.25": {
+          "attempted": 5,
+          "oracle_pass": 0,
+          "abstained": 5,
+          "logical_policy_calls": 10,
+          "tool_calls": 13
+        },
+        "scheduling/0.0": {
+          "attempted": 5,
+          "oracle_pass": 1,
+          "abstained": 3,
+          "logical_policy_calls": 13,
+          "tool_calls": 11
+        },
+        "scheduling/0.25": {
+          "attempted": 5,
+          "oracle_pass": 1,
+          "abstained": 2,
+          "logical_policy_calls": 11,
+          "tool_calls": 9
+        }
+      },
+      "comparison_eligible": true,
+      "scope": "full 15-task dev grid"
+    },
+    "full-dev-replay": {
+      "rows": 30,
+      "oracle_pass": 3,
+      "provider_or_target_invalid": 3,
+      "fresh_calls": 0,
+      "fresh_in_tokens": 0,
+      "fresh_out_tokens": 0,
+      "fresh_latency_ms": 0,
+      "realised_faults": {
+        "malformed_output": 1,
+        "unavailable": 1,
+        "timeout": 1,
+        "persistent_error": 5,
+        "schema_drift": 3
+      },
+      "groups": {
+        "crm/0.0": {
+          "attempted": 5,
+          "oracle_pass": 1,
+          "abstained": 2,
+          "logical_policy_calls": 15,
+          "tool_calls": 10
+        },
+        "crm/0.25": {
+          "attempted": 5,
+          "oracle_pass": 0,
+          "abstained": 4,
+          "logical_policy_calls": 12,
+          "tool_calls": 7
+        },
+        "product/0.0": {
+          "attempted": 5,
+          "oracle_pass": 0,
+          "abstained": 4,
+          "logical_policy_calls": 12,
+          "tool_calls": 16
+        },
+        "product/0.25": {
+          "attempted": 5,
+          "oracle_pass": 0,
+          "abstained": 5,
+          "logical_policy_calls": 10,
+          "tool_calls": 13
+        },
+        "scheduling/0.0": {
+          "attempted": 5,
+          "oracle_pass": 1,
+          "abstained": 3,
+          "logical_policy_calls": 13,
+          "tool_calls": 11
+        },
+        "scheduling/0.25": {
+          "attempted": 5,
+          "oracle_pass": 1,
+          "abstained": 2,
+          "logical_policy_calls": 11,
+          "tool_calls": 9
+        }
+      },
+      "comparison_eligible": true,
+      "scope": "full 15-task dev grid"
+    }
+  },
+  "implementation_commit": "d8e31623711b6e0106529ea54b7a6a986f7cf6e2",
+  "framework_versions": {
+    "langgraph": "1.0.5",
+    "langgraph-prebuilt": "1.0.5",
+    "langgraph-checkpoint": "3.0.1",
+    "langgraph-sdk": "0.3.15",
+    "langchain-core": "1.7.6"
+  }
+}
