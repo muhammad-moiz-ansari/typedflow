@@ -45,23 +45,29 @@ def assemble(repo: Path, destination: Path, ref: str = "origin/dev-raahim") -> d
     shutil.copytree(repo / "configs", destination / "configs")
     manifest = {"git_sha": head, "source_mode": "isolated_worktree_assembly", "team_ref": ref, "team_sha": sha,
                 "team_file_sha256": {}, "sherpa_sha": None}
+    integrated = (repo / 'typedflow/eval/run.py').is_file()
     for name, content in contents.items():
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
         if target.exists() and target.read_bytes().replace(b"\r\n", b"\n") != content.replace(b"\r\n", b"\n"):
+            if integrated:
+                # Integration is already present: the current checkout, not a
+                # historical teammate ref, is authoritative for existing files.
+                manifest['source_mode'] = 'integrated_checkout_copy'
+                manifest.setdefault('integrated_overrides', {})[name] = {
+                    'reference_sha256': hashlib.sha256(content).hexdigest(),
+                    'copied_sha256': hashlib.sha256(target.read_bytes()).hexdigest()}
+                continue
             raise ValueError(f"Ref file conflicts with current local source: {name}")
         target.write_bytes(content)
         manifest["team_file_sha256"][name] = hashlib.sha256(content).hexdigest()
-    # The local fork pin is read without editing/querying its Git working tree.
-    git_dir = repo.parent / "sherpa/.git"
-    if git_dir.is_dir():
-        value = (git_dir / "HEAD").read_text().strip()
-        if value.startswith("ref: "):
-            path = git_dir / value[5:]
-            value = path.read_text().strip() if path.exists() else None
-        manifest["sherpa_sha"] = value
+    # Use the same installed-package provenance as the canonical runner. CI
+    # installs the pinned Git dependency without a sibling Sherpa checkout.
+    from typedflow.eval.run import collect_provenance
+    runtime_provenance = collect_provenance()
+    manifest["sherpa_sha"] = runtime_provenance["sherpa_sha"]
     manifest["source_sha256"] = tree_hash(destination / "typedflow")
-    manifest["sherpa_source_sha256"] = tree_hash(repo.parent / "sherpa/src/sherpa_ai")
+    manifest["sherpa_source_sha256"] = runtime_provenance["sherpa_source_sha256"]
     (destination / "integration-provenance.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (destination / "run_pilot.py").write_text(
         "from pathlib import Path\nimport sys\nsys.path.insert(0,str(Path(__file__).resolve().parent))\n"

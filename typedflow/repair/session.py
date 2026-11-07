@@ -222,4 +222,5 @@ class RecoverySession:
                 "usage_known": self.budget.usage_known, "usd": 0.0, "tool_calls": tool_calls,
                 "repair_calls": self.budget.repair_calls, "patch_ops": self.patch_ops,
                 "recomputed_transitions": self.recomputed_transitions,
-                "limits": asdict(self.budget.limits)}
+                "limits": asdict(self.budget.limits),
+                "recovery_preflights": deepcopy(self.budget.preflights)}

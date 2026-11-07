@@ -1,0 +1,8 @@
+{
+  "new_model_inference": false,
+  "synthetic_rows": 81,
+  "synthetic_label": "fabricated test fixture, not Sherpa/model observations",
+  "dev_source": "results\\devbatch_20261106\\g2-qwen35\\runs.jsonl",
+  "dev_sha256": "77462080c40c7693f85032260706be30b982b9ec38930e34e0a99d9aa7fc2bf8",
+  "synthetic_sha256": "7c665b4b63d9599e46695c9534c6261b7e35f512bb5b217a97bbc459e5d5d692"
+}

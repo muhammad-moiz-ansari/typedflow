@@ -6,7 +6,6 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 from time import perf_counter
-from unittest.mock import patch
 from uuid import uuid4
 
 from jsonschema import Draft202012Validator, SchemaError
@@ -87,9 +86,7 @@ def execute(task, *, spec=None, llm=None, profile=None, catalog=None, supervised
         if on_trace:
             on_trace(deepcopy(event))
     if status == "ok" and spec is not None:
-        # Citation validation is unused here; suppress only Sherpa's eager NLTK fetch.
-        with patch("nltk.download", return_value=False):
-            from typedflow.runtime.agent import run_workflow
+        from typedflow.runtime.agent import run_workflow
         controller = RepairController(capture, mode=mode,
                                       approval_callback=approval_callback if supervised else None)
         result = run_workflow(spec, safe["inputs"], task=safe, catalog=catalog,

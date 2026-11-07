@@ -13,7 +13,6 @@ import re
 import subprocess
 from pathlib import Path
 from time import perf_counter
-from unittest.mock import patch
 
 from typedflow.experiments.conditions import conditions, fingerprint, validate_record
 
@@ -29,8 +28,7 @@ def _git(*args: str) -> str:
 def collect_provenance() -> dict:
     """Identify the exact source that produced a run (code, Sherpa pin, Sherpa source)."""
     from typedflow.experiments.assemble import tree_hash
-    with patch("nltk.download", return_value=False):  # Sherpa downloads NLTK data on import
-        import sherpa_ai
+    import sherpa_ai
     pin = re.search(r"sherpa@([0-9a-f]{40})", (ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     return {"git_sha": _git("rev-parse", "HEAD"), "git_dirty": bool(_git("status", "--porcelain", "--", "typedflow", "configs", "data")),
             "sherpa_sha": pin.group(1) if pin else None,
@@ -54,6 +52,8 @@ def select_conditions(exp: str, model: str, rates=None):
 def run_grid(adapter, tasks, selected, out_dir: Path, reps, reporting, metadata=None) -> dict:
     """Run every (rep, task, condition) not already on disk and append it to runs.jsonl."""
     tasks, selected, reps = list(tasks), list(selected), list(reps)
+    if not reps or len(set(reps)) != len(reps) or any(type(rep) is not int or rep < 0 for rep in reps):
+        raise ValueError('Expected distinct nonnegative repetitions')
     ids = [adapter.condition_id(c) for c in selected]
     if not tasks or not selected or len(set(ids)) != len(ids):
         raise ValueError("Expected tasks and distinct, nonempty conditions")
@@ -65,12 +65,20 @@ def run_grid(adapter, tasks, selected, out_dir: Path, reps, reporting, metadata=
     done = {row["run_id"] for row in rows}
     planned = {fingerprint([adapter.condition_id(c), fingerprint(t), rep, adapter.provenance])[:32]
                for t in tasks for c in selected for rep in reps}
+    plan_hash = fingerprint(sorted(planned))
+    old_manifest = out_dir / 'manifest.json'
+    if old_manifest.exists():
+        previous = json.loads(old_manifest.read_text(encoding='utf-8'))
+        if previous.get('planned_run_ids_sha256') != plan_hash:
+            raise ValueError('Resume requires the same source, tasks, conditions, model profile and repetitions; '
+                             'plan manifest differs or is legacy; use a fresh output directory')
     if len(done) != len(rows) or not done <= planned:
         raise ValueError("Resume requires the same source, tasks, conditions, model profile and repetitions; use a fresh output directory")
     for row in rows:
         validate_record(row)
     resumed, began = len(rows), perf_counter()
     manifest = {"evidence_kind": adapter.evidence_kind, "split": tasks[0]["split"], "repetitions": reps,
+                "planned_run_ids_sha256": plan_hash,
                 "model_profile": adapter.profile, "provenance": adapter.provenance, "metadata": metadata or {},
                 "planned_runs": len(tasks) * len(selected) * len(reps), "resumed_runs": resumed, "status": "running"}
     try:
@@ -140,8 +148,7 @@ def main(argv=None) -> int:
     from typedflow.llm.ollama import OllamaAdapter
     from typedflow.llm.profiles import load_profile
     from typedflow.tasks.build_tasks import build_domains
-    with patch("nltk.download", return_value=False):
-        from typedflow.experiments.moiz import MoizSystems
+    from typedflow.experiments.moiz import MoizSystems
 
     profile = load_profile(args.models, model)
     built = build_domains(args.domains)

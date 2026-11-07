@@ -1,0 +1,10 @@
+condition_id,fault_class,eligible_runs,recovery_rate,realised_faults
+abl-53493b62a2606497205d0651,schema_drift,9,1,9
+abl-6d42c270660c7015f038a39c,schema_drift,9,1,9
+g2-bbb3ba3470703aa0cd8d485d,schema_drift,9,1,9
+g2-d8ac0306ade6deedd1a51513,schema_drift,9,0,9
+g2-f74a2718b34d31229032ba56,schema_drift,9,1,9
+g3-2565cdeaa4a7aa13f1097017,schema_drift,9,1,9
+g3-5285e788ed1dc8d37f08ee93,schema_drift,9,1,9
+g3-978dd27655823b9c20f4298d,schema_drift,9,1,9
+g3-aa253002f2fe4215cef92201,schema_drift,9,1,9

@@ -1,0 +1,79 @@
+{
+  "H2": {
+    "status": "computed",
+    "interpretation": "synthetic",
+    "success_difference": {
+      "difference": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "tasks": 3,
+      "runs_per_condition": 9,
+      "resamples": 10000,
+      "seed": 4015
+    },
+    "success_difference_pp": 100.0,
+    "majority_mcnemar": {
+      "left_only": 3,
+      "right_only": 0,
+      "both": 0,
+      "neither": 0,
+      "p_value": 0.25,
+      "majority_difference": 1.0
+    },
+    "recovery_rate": 1,
+    "gain_threshold_pp": 15,
+    "recovery_threshold": 0.5,
+    "criteria_met": true
+  },
+  "H3": {
+    "status": "computed",
+    "interpretation": "synthetic",
+    "success_difference": {
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "tasks": 3,
+      "runs_per_condition": 9,
+      "resamples": 10000,
+      "seed": 4015
+    },
+    "success_difference_pp": 0.0,
+    "majority_mcnemar": {
+      "left_only": 0,
+      "right_only": 0,
+      "both": 3,
+      "neither": 0,
+      "p_value": 1.0,
+      "majority_difference": 0.0
+    },
+    "costs": {
+      "recovery_tokens": {
+        "difference_ci": {
+          "difference": -20.0,
+          "ci_low": -20.0,
+          "ci_high": -20.0,
+          "tasks": 3,
+          "runs_per_condition": 9,
+          "resamples": 10000,
+          "seed": 4015
+        },
+        "relative_reduction": 0.19999999999999996
+      },
+      "tool_calls": {
+        "difference_ci": {
+          "difference": -1.0,
+          "ci_low": -1.0,
+          "ci_high": -1.0,
+          "tasks": 3,
+          "runs_per_condition": 9,
+          "resamples": 10000,
+          "seed": 4015
+        },
+        "relative_reduction": 0.19999999999999996
+      }
+    },
+    "success_tolerance_pp": 5,
+    "cost_reduction_threshold": 0.2,
+    "criteria_met": true
+  }
+}

@@ -95,6 +95,228 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 - [ ] Runs: Track A, `base`
 
 # Moiz (`dev-moiz`) — add your progress here
+
+### Mermaid and browser upload follow-up — 2026-11-07
+
+- Started clean at `b1f5ed5` on `dev-moiz`. Added native offline Mermaid diagrams,
+  expandable Graphviz alternative and retained copyable source. Inspector minimum
+  Streamlit is now 1.67, matching the installed/bundled renderer. U3 closed.
+- Real-browser malformed-file upload now verified: expected parsing error, no
+  crash. Mermaid desktop 1280×900 and narrow 390×844 screenshots saved under
+  `results/mermaid_review_20261107/`. Prior successful JSON/JSONL upload/selection
+  evidence remains valid; browser upload follow-up closed.
+- U2 second-browser/physical-device check remains inaccessible. R1 hosted result
+  still inaccessible: browser is signed out and repository Actions returns 404.
+  No model use, push, dispatch or Git writes. Details: `docs/MERMAID_REVIEW_20261107.md`.
+- Final inspector/upload/pilot/import regression: **24 passed**, no skips or
+  warnings. Local server stopped and temporary viewport override reset.
+
+
+### Hosted CI follow-up — 2026-11-07
+
+- Diagnosed user-supplied run #29: inspector passed; core failed only the scripted
+  pilot provenance check (648 passed, 2 optional skips). The assembler assumed
+  `../sherpa`; hosted installation has the package without that sibling checkout.
+- Reused canonical installed-package provenance and added installed-pin/hash
+  assertions to the pilot integration test. Strict provenance comparison retained.
+  Focused pilot/runner/no-download import regression: **11 passed, 2 upstream
+  docstring warnings**. R1 still needs a hosted rerun after this fix.
+- No model use, staging, commits, pushes or workflow dispatch. Existing evidence
+  and caches preserved; no `.gitignore` update needed.
+
+### Current update — 2026-11-07 pending browser/setup steps 1–2
+
+- Started clean on `dev-moiz` at `74ffb93`. Real in-app browser uploads passed
+  for saved single JSON and multi-run JSONL, including selecting the rejected run
+  and verifying `approval_rejected`, null output and version 0. Browser automation
+  then lost its connection: malformed-upload browser follow-up and fresh screenshots
+  are not claimed. Other-browser/physical-device checks remain unavailable (U2).
+- Explained Mermaid's presentation requirement; kept Graphviz previews plus
+  Mermaid source pending an explicit presentation decision (U3). No layout or
+  renderer defect was demonstrated; no speculative UI rewrite.
+- Created a fresh isolated Python 3.13.12 environment with no inherited project
+  dependencies and installed `.[dev,sherpa,inspector,analysis]`: exact pinned Git
+  Sherpa and tzdata included. All 130 packages pass dependency compatibility checks.
+  All 7 focused Streamlit/no-download import tests passed in that environment.
+  Full fresh-environment regression: **656 passed, no skips, 2 Sherpa docstring
+  escape warnings**. Test logs are saved alongside the dependency inventory.
+- Hosted CI remains unverified (R1): unauthenticated read-only Actions request
+  returned 404, not a job result. No workflow dispatch or push. Review details,
+  commands and final regression outcome: `docs/PENDING_UI_SETUP_20261107.md`;
+  resolved package inventory: `results/pending_ui_setup_20261107/dependencies.txt`.
+- Existing results/caches preserved; no model downloads/inference, policy changes,
+  staging, commits, pushes, merges, tags or PRs. No `.gitignore` change needed:
+  environment/cache/upload scratch is already ignored under `tmp/`.
+
+### Current update — 2026-11-07 remaining-work Phase 4 only
+
+- Started clean on `dev-moiz` at `8b7f324`. Reused the canonical runner, audit,
+  metrics/statistics and reporting stack. Added `eval/gaps.py` through the existing
+  tables CLI (`--gap-analysis`), leaving normal table behavior unchanged. No
+  alternate experiment runner, model tuning or policy change.
+- Reports include per-condition/domain/difficulty/branch/model summaries,
+  recoverable-fault denominators and realised event counts, abstention, observed
+  recovery counts, token/tool cost frontiers and five labelled standalone SVG/PNG
+  figures. A1–A3 remain open for actual frozen findings. Missing recovery remains
+  undefined/unobserved, not zero-cost success; the current dev G2 frontier is
+  explicitly empty and its one-repetition H2/H3 comparisons are not assessed.
+- Paired inference checks tasks/reps 0/1/2, profile/source/initial plan and relevant
+  policies before shared 10,000-resample seed-4015 task bootstrap and majority
+  McNemar. H2 tests ≥15 pp success gain and ≥.5 recovery; H3 tests success within
+  5 pp and ≥20% recovery-token or tool-call reduction. Raw effects/CIs and unknown
+  denominators are retained; threshold diagnostics alone do not assign formal
+  gap-resolution labels. Frozen mode needs a reviewed complete-grid manifest and
+  exact 60-task/20-per-domain/three-rep identities, clean provenance and profiles.
+- Strict reports keep all rows/audit findings and block invalid/unknown usage,
+  altered identities, mixed profiles/source, Track A/g1 input, replay/effective
+  duplicates and incomplete frozen data. Partial failures are never labelled
+  complete. Explicit equivalent G2 cap-2 sweep projection does not add samples;
+  E3 10/60/40000 cannot be reused as TF cap 10/20/4000.
+- Fixed a readiness gap: runner resume now fingerprints the entire planned run-ID
+  set and refuses changed/extended profile/task/condition/repetition sets before
+  writes/provider access. Same-grid interruption resumes; legacy manifests need
+  fresh destinations. Regression also found the legacy assembler's stale-ref
+  conflict with updated tables: integrated checkouts now preserve current files
+  and disclose reference/copied hashes instead of overwriting or rejecting them.
+- Saved 81 explicitly fabricated synthetic fixture rows/reports and a separate
+  descriptive analysis of the unchanged 30-row recorded G2 dev pilot at
+  `results/gap_analysis_preparation_20261107/`, with input inventory hashes.
+  Plots are visibly labelled SYNTHETIC or DEV; no new model observations or
+  held-out evaluation. Original records/caches and Phase 1 evidence preserved.
+- Verification: **649 full core tests passed, 2 optional modules skipped**
+  (UI/plot extras absent from the ordinary Python 3.13 test path); **1 actual
+  plotting test passed separately** with scratch Matplotlib dependencies. Final
+  targeted report/runner/condition guards: **30 passed**; legacy assembly/report/
+  resume integration: **25 passed**. Plots inspected, including the explicitly
+  unobserved dev frontier. The initial regression's stale-ref assembly failure
+  was corrected and the full suite passed on rerun.
+- `docs/GAP_ANALYSIS_READINESS_20261107.md` supplies evidence inventory, exact
+  future guarded grid/cache-replay/audit/report commands, current config/CLI
+  limits and a manual R2/R3 cache-publication plan. Default G3 CLI runs all five
+  caps (900); 720 additional needs approved cap selection/reuse, not a fictitious
+  `--caps` flag. Frozen provider-error reconstruction is not claimed by dev-only
+  replay tools. A4 human labels, A5 separate v2, A6 student paper/viva and A7
+  submission remain human/team tasks; no new assignments were made.
+- No models downloaded/called, paid APIs, held-out tuning, altered policies,
+  staging, commits, pushes, merges, tags or publication. Optional plotting packages
+  installed only under ignored scratch; runtime timezone/profile pins unchanged.
+  `.gitignore` needs no update: generated reports/plots are reviewable evidence.
+  L6/L8, F1–F6, full experiments, valid A1–A3 conclusions, hosted CI and final
+  clean-clone reproduction remain pending. Stop at Phase 4.
+
+
+### Current update — 2026-11-07 remaining-work Phase 3 only
+
+- Started clean on `dev-moiz` at `35b9d06`. Inspected existing inspector, saved
+  recovery evidence, dependency pin and CI workflow before edits. Fixed the
+  demonstrated load failure for current acceptance/diagnosis records nested
+  under `runtime`; normalization preserves metadata/oracle outcomes and leaves
+  files unchanged. Viewer identifies case names, offline replays and acceptance
+  status, retaining failed live-model results as failures.
+- In-app browser checks at **1280×900** and **390×844** passed: side-by-side
+  desktop/stacked narrow versions, diagrams/Mermaid source, validation/diffs,
+  scrolling, approved/rejected scripted demo, current failed-patch replay labels
+  and missing-file error. No responsive layout defect was found, so no CSS rewrite.
+  Screenshots saved under `results/inspector_review_20261107/`. No second desktop
+  browser was available; physical-device/browser-upload checks remain unclaimed.
+- Direct fresh-process real-Sherpa imports passed with downloads/connections
+  forbidden at the reviewed `679f4fa` pin. Removed redundant production NLTK
+  suppression from interactive CLI, evaluator and dev pilot, retaining accurate
+  pilot metadata. Historical test-local patches were not mass-edited.
+- **76 focused tests passed; 630 full core tests passed, 1 optional Streamlit
+  module skipped** in ordinary Python 3.13. **All 6 actual Streamlit AppTest checks
+  passed separately**, including uploads, long/inert text, multiple runs and
+  current wrappers. Windows asyncio checks ran outside the sandbox; no providers
+  were called. Commands and evidence: `docs/INSPECTOR_SETUP_REVIEW_20261107.md`.
+- Built/installed a scratch source copy as typedflow 0.2.0, then used **Python
+  3.13.12** with existing pinned dependencies and actual Sherpa to verify installed
+  package imports, manual runtime output `{"count":4}` and failed-record loading.
+  The no-isolation build initially lacked wheel tooling; an isolated build with
+  build tooling only succeeded. This is not a clean-clone dependency install or
+  evidence of Sherpa compatibility with the system Python 3.14 builder.
+- Reviewed the existing Python 3.12 GitHub workflow; added pipefail so pytest
+  failures cannot be masked by tee. Hosted CI was not triggered/verified. U2/R1
+  remain partially open; U3 is still the reviewer's Graphviz+Mermaid-source versus
+  rendered-Mermaid decision. No renderer change was authorized or implemented.
+- Updated practical demo/setup documentation and pending IDs. No model downloads,
+  live inference, experimental policy changes, staging, commits, pushes, merges,
+  tags or PRs. Phase 4 was not started. Temporary loopback server stopped and
+  viewport reset. `.gitignore` needs no update: build/test scratch is in `tmp/`;
+  screenshots are intentional review evidence. L6/L8 and freeze gates remain open.
+
+
+### Current update — 2026-11-07 remaining-work Phase 2 only
+
+- Started clean on `dev-moiz` at `4e5fa85`, containing the committed Phase 1
+  diagnostics. Reused the existing `tools/live_dev_acceptance.py`, real pinned
+  Sherpa, canonical models config and recorded Nov 7 failures; no new harness.
+- Hardened the acceptance boundary: explicit `--allow-live`, mutually exclusive
+  offline mode, existing-cache/fresh-output guards, dev-only task metadata,
+  source task/profile/spec/budget/schedule validation, and exact source request
+  matching. Missing replan frames cannot fall back to an unrelated cached response;
+  unconsumed observations also fail. Replay checks state/belief/store, faults,
+  versions/decisions, original logical usage and zero fresh inference. Positive
+  patch/rejection gates now explicitly require the matching approval choice/reason.
+- All five final-source compact-context cases replayed from a copied cache with
+  provider access forbidden. Retry/fallback/zero-budget safety passed; both drift
+  acceptance cases still failed (no valid patch reached approval). Saved derived
+  replay evidence at `results/recovery_acceptance_preparation_20261107/` includes
+  source/script hashes and no new inference. The 512-output source profile was
+  reconstructed only in scratch for exact replay, never promoted to canonical.
+- **45 focused tests passed**, covering acceptance tool, source/replan matching,
+  existing real-Sherpa supervision gates/EOF/errors, write audit and Phase 1
+  refusal diagnostics. The matching replan-frame test is scripted contract
+  evidence, not a successful live replan claim. Existing runtime regression
+  coverage exercises actual replan behavior and refusal after writes.
+- Full offline regression: **628 passed, 1 optional Streamlit module skipped**
+  (inspector extra absent in this Python 3.13 environment). Command:
+  `tmp/python313/python.exe -m pytest -q --basetemp tmp/nov7-phase2-regression`,
+  with plugin autoload and bytecode disabled; ran outside the Windows asyncio
+  sandbox restriction. No skipped UI result is claimed as verified in this phase.
+- `docs/RECOVERY_ACCEPTANCE_REVIEW_20261107.md` records F1–F5, secondary context
+  and S2 alternatives, required code/test changes, actual audited task writes and
+  a five-case future live command with canonical qwen35 config and existing
+  58 C launch / 86 C stop / 2 GiB RAM guards. No option was selected for the team;
+  trusted writes remain create_ticket/escalate_ticket/book_meeting by function
+  identity, with unsafe rewind/changed writes/post-write replan still refused.
+- L6/L8 stay pending on an available model host, with separate authorization.
+  No live inference, model downloads, policy/budget/profile changes or held-out
+  tuning. No staging, commits, pushes, merges, tags or PRs. Phase 3 was not started.
+  `.gitignore` needs no update: scratch is ignored and derived evidence is visible.
+
+
+### Current update — 2026-11-07 remaining-work Phase 1 only
+
+- Clean `dev-moiz` baseline `2a18f5c`; actual sibling Sherpa matches the reviewed
+  `679f4fa` pin. Used supported scratch Python 3.13. Reviewed current code, Nov 7
+  validation/follow-up/freeze packet and original saved refusal. No behavioral
+  defect was demonstrated in the investigated rejection/budget path.
+- Added only missing diagnostics: `cost.recovery_preflights` records estimated
+  input, effective output reserve, actual tokens already used, remaining tokens,
+  call count and allowed/refused reason. No estimator, prompts, validators,
+  budgets, write trust, experimental policies or canonical profiles changed.
+- Exact offline reconstruction of the compact-context failure preserves its
+  decisions, versions and logical usage: producer-key edit triggers V045; state
+  remains s1/version 0; 1,759 actual tokens leave 2,241. Next estimate is
+  2,366 + 512 reserve = 2,878, correctly refused before a second provider call.
+  Original source/cache untouched; a copy was used for replay. See
+  `docs/RECOVERY_DIAGNOSIS_20261107.md` and derived snapshot under
+  `results/recovery_diagnosis_20261107/`.
+- Baseline focused recovery/adapter/audit/integration: **103 passed**. Added
+  **6 passing** focused cases for exact second-call boundary, profile reserve,
+  invalid producer/invented-argument rejection, valid consumer repair, retained
+  belief/version/write safety, unknown usage and recorded offline failure replay.
+- L6/L8 remain pending on an available model host; this machine has no models.
+  No model downloads, live inference, paid APIs or held-out tuning. No staging,
+  commits, pushes, merges, tags or PRs. Phase 2 was not started. `.gitignore`
+  needs no update: scratch is under ignored `tmp/`, evidence remains reviewable.
+- Final regression: **619 passed, 1 optional Streamlit module skipped** in this
+  Python 3.13 environment (inspector extra is not installed on this interpreter).
+  All six new real-Sherpa tests also passed on confirmation. The earlier recorded
+  618/no-skip total used a different dependency setup; no skipped UI claim is
+  presented as verified here. Full command: `tmp/python313/python.exe -m pytest
+  -q --basetemp tmp/nov7-phase1-regression` with plugin autoload/bytecode disabled.
+
 - [x] Phase 0: confirmed a clean `dev-moiz` checkout at `c106938` (same as `main`) and read the approved amendments, profiles and integration notes from local `origin/dev-raahim` at `64e965c` without switching branches. The sibling Sherpa checkout's `main` ref matches the `d51caa2` pin; Sherpa is not installed in this Python environment and is not needed for Phase 1.
 - [x] Phase 1 implementation and stub verification: native Ollama adapter compatible with `generator/llm_protocol.py`, JSON by default and explicit `mode="text"` for Track A. Uses Qwen3.5 4B (`qwen3.5:4b`, primary, 8,192 context) and Qwen3 8B (`qwen3:8b`, secondary, 4,096 context), both Q4_K_M. On an inference miss it checks the configured server version, digest and quantization before chat; it passes `think=false`, `truncate=false`, `shift=false`, temperature 0, a 1,500-token output cap and seed `4015 + rep`. Requests are synchronous and `keep_alive=0` requests unloading after each call; chat wall time includes model load.
 - [x] SQLite stores normally finished responses and original usage. Offline misses fail explicitly. Repetition, mode, model/settings and optional `cache_scope` isolate requests; use the default scope and the same purpose to share the first generation across diagnostic arms. `adapter.calls` and `result.usage` expose purpose, model identity, token counts, chat latency, cache hit and zero API charges. Missing counts are `None` in usage records; legacy `LLMResult` numeric fields use zero when a count is missing. Filter out cache hits to total new inference. Electricity and hardware costs are unmeasured.
