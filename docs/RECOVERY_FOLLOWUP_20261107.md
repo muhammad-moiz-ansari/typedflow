@@ -1,5 +1,12 @@
 # Recovery follow-up — 7 November 2026
 
+**Later update:** the authorized GPU-only 3,000-token pilot is now complete:
+21 observations, 9 correct, zero provider errors, identical matching-baseline
+success counts and exact offline replay. See
+`../results/recovery_followup_20261107/COMPLETED_PILOT.md` for the fresh valid
+directory and preserved connection-failure resume. The account below describes
+the earlier interrupted attempts; canonical profiles and code are unchanged.
+
 This is a separately labelled, dev-informed follow-up to the completed bounded
 batch. It does not extend the original two generation-tuning rounds or change
 held-out data, validator decisions, patch schemas, recovery budgets or attempts.

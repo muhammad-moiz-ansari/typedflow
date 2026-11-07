@@ -1,0 +1,55 @@
+{
+  "evidence_kind": "completed_dev_output_cap_diagnostic",
+  "rows": 21,
+  "baseline_output_cap": 1500,
+  "trial_output_cap": 3000,
+  "groups": {
+    "B0": {
+      "attempted": 3,
+      "old_correct": 0,
+      "new_correct": 0
+    },
+    "G1-A": {
+      "attempted": 3,
+      "old_correct": 2,
+      "new_correct": 2
+    },
+    "G1-A-dag": {
+      "attempted": 3,
+      "old_correct": 2,
+      "new_correct": 2
+    },
+    "G1-B-dag": {
+      "attempted": 3,
+      "old_correct": 3,
+      "new_correct": 3
+    },
+    "E0": {
+      "attempted": 3,
+      "old_correct": 1,
+      "new_correct": 1
+    },
+    "G1-U2": {
+      "attempted": 3,
+      "old_correct": 0,
+      "new_correct": 0
+    },
+    "G1-V2": {
+      "attempted": 3,
+      "old_correct": 1,
+      "new_correct": 1
+    }
+  },
+  "changed_oracle_outcomes": 0,
+  "provider_invalid": 0,
+  "canonical_profile_changed": false,
+  "research_source_changed": false,
+  "replay_identical_rows": 21,
+  "replay_fresh_inference_tokens": 0,
+  "gpu_guard_peak_c": 75.47,
+  "hardware_limits": {
+    "start_c": 58,
+    "stop_c": 86,
+    "minimum_available_ram_gib": 2
+  }
+}

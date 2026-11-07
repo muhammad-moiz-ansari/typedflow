@@ -1,0 +1,34 @@
+[guard] start temp 45.19C
+2026-11-07 17:54:37.276 | WARNING  | sherpa_ai.config:<module>:128 - Config: OpenAI environment variables not set
+2026-11-07 17:54:37.277 | WARNING  | sherpa_ai.config:check_vectordb_setting:118 - Config: No vector database environment variables are set. Using in-memory Chroma database. This may not be what you intended.
+{"pacing_wait_ms": 1049.923900001886}
+[guard] GPU 45.62C (peak 45.62C)
+{"pacing_wait_ms": 115.798700000596}
+{"pacing_wait_ms": 103.05389999848558}
+{"pacing_wait_ms": 110.30650000247988}
+{"pacing_wait_ms": 151.67719999953988}
+{"pacing_wait_ms": 117.7836999995634}
+{"pacing_wait_ms": 85.58199999970384}
+[guard] GPU 66.03C (peak 66.03C)
+{"pacing_wait_ms": 64.77079999967827}
+[guard] GPU 70.19C > 70C (before resumed fresh inference); cooling...
+{"pacing_wait_ms": 5148.231600000145}
+[guard] GPU 72.66C > 70C (before resumed fresh inference); cooling...
+{"pacing_wait_ms": 6209.113200002321}
+[guard] GPU 74.25C > 70C (before resumed fresh inference); cooling...
+{"pacing_wait_ms": 5139.010599999892}
+[guard] GPU 63.59C (peak 73.44C)
+[guard] GPU 75.62C > 70C (before resumed fresh inference); cooling...
+{"pacing_wait_ms": 5140.5556999998225}
+{"pacing_wait_ms": 191.48190000123577}
+[guard] GPU 74.59C > 70C (before resumed fresh inference); cooling...
+{"pacing_wait_ms": 5150.025700000697}
+[guard] GPU 73.75C > 70C (before resumed fresh inference); cooling...
+{"pacing_wait_ms": 5151.348600000347}
+[guard] GPU 74.44C > 70C (before resumed fresh inference); cooling...
+[guard] GPU 66.72C (peak 75.47C)
+{"pacing_wait_ms": 5143.974499998876}
+[guard] GPU 73.97C > 70C (before resumed fresh inference); cooling...
+{"pacing_wait_ms": 5146.963099999994}
+{"status": "complete", "runs": 21, "new_runs": 21, "planned_runs": 21, "oracle_failures": 12, "invalid_runs": 0}
+[guard] finished exit=0 peak=75.47C

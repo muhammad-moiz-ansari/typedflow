@@ -1,0 +1,17 @@
+{
+  "rows": 21,
+  "valid_rows": 21,
+  "invalid_rows": [],
+  "rows_by_condition": {
+    "B0": 3,
+    "G1-A": 3,
+    "G1-A-dag": 3,
+    "G1-B-dag": 3,
+    "E0": 3,
+    "G1-U2": 3,
+    "G1-V2": 3
+  },
+  "errors": 0,
+  "warnings": 0,
+  "findings": []
+}
