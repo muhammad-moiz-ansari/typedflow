@@ -1,0 +1,6 @@
+{
+  "utc": "2026-11-07T20:06:59.559487+00:00",
+  "approval": "Operator \"A then B\" (2026-11-08); group head: 450 first, then the rest if time allows.",
+  "scope": "repetition 2 only; no task/prompt/model/oracle/fault/budget changes; no test-based tuning",
+  "note": "Rep 0 rows are never pooled into this directory."
+}
