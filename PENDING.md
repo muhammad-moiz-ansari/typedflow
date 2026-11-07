@@ -240,6 +240,7 @@ stub result. If a requirement is deliberately changed, link the team decision.
 5. Run analysis, failure labelling, v2, reproduction and submission work (A/R items).
 
 UI follow-ups and the upstream import fix can proceed independently.
+**Update 2026-11-08 (Basit): the held-out LangGraph baseline (`results/heldout_rl_20261108`, 30 rows) and held-out repetition 1 (`results/heldout_rep1_20261108`, 360 model rows + 60 manual controls) were run on the unchanged `v1-freeze` sources and replayed exactly. Not done: repetition 2, held-out R-L for repetition 1, the 8B model on held-out tasks, the other 45 test tasks. The paper and README still describe one repetition (full TF 0/15); they need the repetition-1 results (full TF 1/15 at each rate, first held-out fault-and-recovery success) before submission.**
 **Update 2026-11-06: the next steps after Basit's Windows pilots are assigned to Raahim. See
 [docs/HANDOFF_RAAHIM.md](docs/HANDOFF_RAAHIM.md) (hints for the remaining `tfsm` logic errors, full dev run, re-run of
 the g2/g3/abl/g2x pilots, the 8B context decision, F1-F5 and the freeze). Everything else is still for the team to divide.**

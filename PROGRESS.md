@@ -543,6 +543,13 @@ The full suite and actual Streamlit headless checks ran outside the sandbox beca
 - No push to `main`, no tag, no merge, no freeze. Commits are small and on `dev-basit`.
 
 
+### Basit - held-out R-L baseline and repetition 1 (2026-11-08)
+
+- Set up a separate checkout at `v1-freeze` (`839b8ca`) and restored the frozen product test file byte-for-byte from `raw-snapshots.zip`. All runs used the guard (`tools/gpu_guard.py`), canonical Qwen3.5 4B, no paid API, no tuning.
+- **A, R-L on the 15 held-out tasks, rep 0** (`results/heldout_rl_20261108`, 30 rows): 4/15 at rate 0, 2/15 at .25; 3 retained provider/format/safety failures; exact replay with 0 fresh calls.
+- **B, repetition 1, seed 4016** (`results/heldout_rep1_20261108`): g1 105, g2 150, ablation 30, g3 75 plus 60 manual controls; audits 0 errors; exact replay with 0 new inference tokens. Full TF 1/15 at each rate (was 0/15): `scheduling_local_time_02` passed validation, met an injected fault at .25, took a recovery decision and succeeded. Best generation arm G1-B-dag 5/15 (was 6/15); manual M0 3/15 and M1 8/15 at .25 (was 3 and 5). Outcomes differ from rep 0 on 85/105 g1 and 143/150 g2 comparisons.
+- Open: repetition 2, R-L repetition 1, secondary-model held-out replication; update the paper and README with these numbers (two repetitions, not three); Turnitin; `phase2-final` release.
+
 ### Basit - dev-only prompt and hint changes, handoff to Raahim (2026-11-06, evening)
 
 - **Why:** the first live pilots showed every first-attempt `tfsm` plan failing static validation, mostly V001 (schema), so faults and recovery were never exercised. A real example: for `crm_order_count_01` the model's `tfdag` plan had the right steps but pointed `output` at `n3.count` (an integer) when the task wants an object; the generic retry hint did not tell it how to fix that.

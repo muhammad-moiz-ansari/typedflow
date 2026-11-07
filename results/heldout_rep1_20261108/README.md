@@ -21,7 +21,7 @@ Experiment-invalid rows are the same as repetition 0 (g1 9, g2 16, ablation 5, g
 
 - Outcomes differ on 85/105 (g1), 143/150 (g2), 28/30 (ablation), 70/75 (g3) comparisons, so a different seed does change plans. With only two repetitions and 15 tasks this is variability, not an estimate of it.
 - In g2, full TF now passes **1/15 at each rate (`scheduling_local_time_02`, both rates)**. At rate .25 this run realised one injected fault, took one recovery decision and finished correctly. That is the first held-out example of a generated plan that passes validation, meets a fault and recovers. It is one task in one repetition: it does not show general repair effectiveness. The other 14 tasks fail before execution (invalid plan or provider error), as in repetition 0.
-- Across g2, ablation and g3 only 13 observations realised any fault (rep 0 had almost none), so recovery is still barely exercised.
+- Across g2, ablation and g3 only 13 observations realised any fault (repetition 0: none in g2 and two in the ablation), so recovery is still barely exercised.
 - Manual M1 passes 8/15 at .25 versus 5/15 in repetition 0; the manual plans are fixed, so the difference comes only from the different fault schedule for repetition 1.
 
 ## Verification

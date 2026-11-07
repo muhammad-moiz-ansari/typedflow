@@ -2,6 +2,10 @@
 
 Source: supplied seven-page Phase 2 brief. Deadline: **Sunday, 8 November 2026, 11:55 PM PKT**, not 11:59. The user reports updated permission for AI assistance; drafting proceeds under that permission. Actual Turnitin reports must still cover the exact final PDF.
 
+## 8 November update
+
+Two further held-out runs were added on the unchanged freeze: the LangGraph R-L baseline (`results/heldout_rl_20261108`: 4/15 at rate 0, 2/15 at .25) and repetition 1 of the 15-task design (`results/heldout_rep1_20261108`). In repetition 1 full TF passes 1/15 at each rate, including one held-out generated plan that met an injected fault, recovered and passed. The paper's "0/15" statements and the single-repetition wording must be updated to two repetitions.
+
 ## Completed deadline-reduced evaluation update
 
 The approved 1,350-row plan was reduced first to 450, then to **420 Qwen-only observations**. All 15 predeclared tasks remain. g1/g2/abl/g3 and M0/M1 controls are complete; held-out R-L and two extra repetitions are omitted. All 420 replay with zero fresh inference. The generated records have zero contract errors and 40 retained experiment-invalid observations. No paid DeepSeek inference occurred. The updated eight-page IEEE draft now includes the held-out results. Historical requirement/plan descriptions below predate this completion; repeated/full-coverage and effectiveness limitations remain.
