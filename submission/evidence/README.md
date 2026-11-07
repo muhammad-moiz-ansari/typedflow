@@ -41,3 +41,5 @@ No successful-repair frontier or three-repeat compliance is established. Held-ou
 ## Added 8 November 2026
 
 `heldout_rep1.csv` (420 observations: 360 model rows and 60 manual controls, repetition 1, seed 4016) and `heldout_rl.csv` (30 held-out LangGraph R-L observations, repetition 0) are produced by `tools/build_heldout_rep1_evidence.py` from `results/heldout_rep1_20261108` and `results/heldout_rl_20261108`. `heldout.csv` remains the repetition-0 table. Do not pool repetitions into one interval.
+
+`heldout_rep2.csv` (repetition 2, seed 4017, 420 observations) and `heldout_rl_rep0.csv`, `heldout_rl_rep1.csv`, `heldout_rl_rep2.csv` (R-L, 30 observations each) come from `tools/build_heldout_rep2_evidence.py`. `heldout_rl.csv` is the original repetition-0 R-L evidence.

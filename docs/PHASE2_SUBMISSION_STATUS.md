@@ -4,7 +4,7 @@ Source: supplied seven-page Phase 2 brief. Deadline: **Sunday, 8 November 2026, 
 
 ## 8 November update
 
-Two further held-out runs were added on the unchanged freeze: the LangGraph R-L baseline (`results/heldout_rl_20261108`: 4/15 at rate 0, 2/15 at .25) and repetition 1 of the 15-task design (`results/heldout_rep1_20261108`). In repetition 1 full TF passes 1/15 at each rate, including one held-out generated plan that met an injected fault, recovered by a deterministic retry (not a model patch) and passed. The paper's "0/15" statements and the single-repetition wording must be updated to two repetitions.
+Further held-out runs were added on the unchanged freeze: repetitions 1 and 2 of the 15-task design (`results/heldout_rep1_20261108`, `results/heldout_rep2_20261108`) and the LangGraph R-L baseline for three repetitions (`results/heldout_rl_20261108`, `results/heldout_rl_reps_20261108`: 4/15 at rate 0 and 2/15 at .25 every time). Full TF passes 0, 1 and 1 of 15 at each rate (always `scheduling_local_time_02`); in repetition 1 that plan met an injected fault, recovered by a deterministic retry (not a model patch) and passed. The three-repeat design is complete for the 15-task subset; the other 45 test tasks and the secondary model were not run. The paper source and README are updated; the PDF must be rebuilt and Turnitin re-run.
 
 ## Completed deadline-reduced evaluation update
 
