@@ -1,0 +1,244 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\tf}{TypedFlow}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{G2-03: TypedFlow---Typed Validation and Budgeted Recovery for Generated Agent Workflows}
+\author{\IEEEauthorblockN{Raahim Ibrar (23i-0612), Abdul Basit (23i-0820), Moiz Ansari (23i-0523)}
+\IEEEauthorblockA{National University of Computer and Emerging Sciences, Islamabad, Pakistan\\
+i230612@isb.nu.edu.pk, i230820@isb.nu.edu.pk, i230523@isb.nu.edu.pk}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Generating a plausible workflow does not establish that an agent can execute it, recover from tool failures, or respect a repair budget. We present TypedFlow, a system that represents workflows as typed state machines or directed acyclic graphs, checks structural and dataflow contracts, executes them through Sherpa, and records bounded recovery decisions. We evaluate the implementation using a fixed 200-task WorfBench selection and separate three-domain development tasks. On the complete Qwen3 8B WorfBench comparison, one feedback-based regeneration raises structural validity from 110/200 to 137/200, while official node F1 changes from 0.627167 to 0.625649 and graph F1 from 0.459567 to 0.454224. Thus improved structural validity does not imply improved semantic matching. Local executable generation is substantially weaker: the E0 and G1-V2 state-machine conditions each solve one of fifteen development tasks per model. Manual workflows establish that the runtime can solve all fifteen fault-free development tasks; fixed recovery improves their faulted count from four to seven. Controlled retry, fallback and budget exhaustion work, but valid live model patches remain unproven. These single-repetition development and benchmark observations support an auditable implementation and a negative finding about current model adequacy, rather than confirmatory claims of gap resolution.
+\end{abstract}
+\begin{IEEEkeywords}
+agent workflows, typed contracts, workflow validation, runtime recovery, reproducibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+Language-model agents combine decisions with external actions, making their errors consequential beyond the generated text. A workflow can name sensible tools but reference a value before any tool creates it. A well-formed branch can omit a required output on one success path. An otherwise correct plan can fail after a tool changes its response schema. These cases require different checks, and a single final success number obscures where the system fails.
+
+WorfBench provides a useful starting point by evaluating workflow generation across multiple scenarios with node and graph matching \cite{worf}. Its workflow-level metrics do not, by themselves, establish execution against a typed tool interface or successful recovery after a controlled fault. We retain WorfBench as the Phase 1 base paper and keep three original gaps: typed executability, runtime recovery and budget-aware repair. We do not interpret those gaps as an assertion that the base paper attempted to solve every runtime problem. Rather, they define an extension from workflow representation to executable, failure-aware operation.
+
+TypedFlow separates generation, validation, execution, repair and post-run evaluation. Its validator produces actionable feedback without rewriting the graph automatically. Its runtime records the actual tool arguments, observed outputs, faults and side effects. Repair candidates are versioned and checked before use; optional supervision can reject a candidate. Model-call, token and tool budgets make exhaustion explicit. An independent task oracle evaluates the result after execution and is never used to select a candidate during a run.
+
+The implemented system enables experiments, but implementation is not proof that a model can use it effectively. Our measured local models frequently fail before meaningful tool execution. The larger WorfBench comparison also overturns the positive direction seen in a small pilot: structural validity improves, but official matching scores do not. We therefore report the negative findings and distinguish engineering acceptance checks from research effectiveness.
+
+Our contributions are an executable typed-workflow implementation with bounded recovery, auditable experiments retaining failures and exact replay, and a two-track empirical account of where the current models fail. The evidence does not include a completed frozen held-out executable study or three independent repetitions. Consequently, we make descriptive claims about the recorded samples, not population-level superiority or confirmed success-cost improvements.
+
+\section{Related Work}
+\subsection{Workflow generation and explicit planning}
+WorfBench evaluates generated workflow sequences and graphs through WorfEval \cite{worf,worfcode}. We reproduce its official prompting and scoring for the selected data instead of replacing graph matching with our own structural checker. AFlow searches over code-represented workflows and uses execution feedback to refine them \cite{aflow}. That optimization setting differs from our bounded generation and recovery policies: we do not train a workflow search procedure or optimize on held-out answers. These distinctions matter when attributing an improvement to feedback rather than additional search.
+
+Chain-of-thought prompting makes intermediate reasoning explicit, and Plan-and-Solve separates planning from solution execution \cite{cot,plansolve}. Tree of Thoughts explores alternative reasoning paths, while self-consistency aggregates sampled reasoning trajectories \cite{tot,selfconsistency}. Our attempt-matched controls address a related experimental concern: a feedback condition should not receive credit merely because it is allowed more model calls. Unlike a search method, the current implementation permits a bounded regeneration and does not select its candidate using the task oracle.
+
+\subsection{Tool use and feedback}
+ReAct interleaves reasoning with actions and observations \cite{react}; Toolformer and ToolLLM study how models acquire tool-use capabilities \cite{toolformer,toolllm}. TypedFlow instead constrains the workflow artifact around declared tool interfaces. A tool name alone is insufficient: its argument fields, output fields and availability along each path must agree with the execution contract. Our free-form R-L control uses the actual LangGraph agent implementation \cite{langgraph}, with a disclosed JSON policy bridge to the local model rather than native function-calling claims.
+
+Self-Refine and Reflexion use feedback to revise outputs or subsequent behavior \cite{selfrefine,reflexion}. Voyager combines environment feedback with executable skills \cite{voyager}. These studies motivate feedback-driven adaptation, but they do not imply that a compact local model will produce a valid patch under our schemas. Our live repair failures illustrate the need to measure that capability separately. AutoGen provides multi-agent conversational orchestration \cite{autogen}; TypedFlow focuses on a typed artifact and monitored state transition rather than multi-agent collaboration as the experimental intervention.
+
+\subsection{Evaluation and interfaces}
+AgentBench and AgentBoard evaluate interactive agents and expose limitations that a final outcome alone may hide \cite{agentbench,agentboard}. The repeated interactions in $\tau$-bench further motivate separating occasional success from reliable operation \cite{tau}. SWE-bench and SWE-agent show the importance of executable evaluation and the agent-computer interface in software tasks \cite{swebench,sweagent}. Their task distributions and reported results are not directly comparable to our synthetic tool environments. The broader agent survey organizes the planning, memory and action components that make such comparisons difficult \cite{survey}.
+
+Long context capacity also should not be treated as reliable use of every supplied detail \cite{longcontext}. We record context profiles and overflow failures rather than silently truncating prompts. Qwen3 supplies the secondary model family \cite{qwen}; the exact local model artifact is identified by digest. JSON Schema and Pydantic support the implementation of document and runtime contracts \cite{jsonschema,pydantic}. They enforce specified constraints, not the truth of a plan's intended answer.
+
+\section{Problem Formulation}
+A task is $T=(x,\mathcal{A},\Sigma_y,g)$, where $x$ contains inputs, $\mathcal{A}$ is the allowed tool set, $\Sigma_y$ is the output schema and $g$ is the objective. Each tool declares input and output schemas and any relevant side-effect constraints. The model produces a workflow $W$. In the state-machine representation, $W$ contains states, transitions, guards, actions, an initial state and terminal states. The DAG representation contains tool nodes, dependencies and output references, and is compiled to a state machine for execution.
+
+We distinguish document validity, graph validity, dataflow validity and task correctness. Document validity checks the representation schema. Graph validity checks properties such as endpoints, reachable states and terminal paths. Dataflow validity checks whether referenced fields can be available before their use and whether required outputs are assigned on every relevant success path. Task correctness is determined by an independent oracle after execution. No implication from structural validity to task correctness is assumed.
+
+Execution produces a trajectory $\tau$ and a final result $y$, or an explicit failure/abstention. A fault schedule $F$ can perturb tool behavior. Recovery is bounded by $B=(b_m,b_t,b_k)$ for model calls, tool calls and recovery tokens. A proposed patch produces $W_{v+1}$ from $W_v$ only after the relevant checks and approval policy. Rejection retains the prior version. Failure of the model to propose a valid patch is an observed result, not a reason to substitute a reference workflow.
+
+The retained research questions ask whether typed validation improves executability under matched attempts; whether localized recovery improves correctness under faults; and whether budget-aware repair improves the success-cost trade-off. The present evidence permits partial answers only. In particular, enforcing a budget is a safety property of the implementation, whereas improving a success-cost frontier is an empirical claim requiring effective repair over sufficiently many tasks and budgets.
+
+\section{Method}
+\subsection{Typed generation and validation}
+The generator receives task inputs, the permitted catalog and output contract. Weather examples are used as generation examples; executable evaluation uses separate CRM, product and scheduling tasks. The system supports \code{tfsm/1} and \code{tfdag/1}. The latter is compiled to the common runtime representation. We retain invalid plans and their issue codes instead of automatically repairing graph structure outside the model.
+
+Validation feedback centralizes actionable hints: remove unused states, supply outgoing transitions, ensure terminal reachability, place guarded branches before unguarded fallbacks, create every referenced value through a tool call, and assign complete outputs along all success paths. These changes modify feedback wording without changing schemas or acceptance rules. A compact self-check prompt was tested in the second bounded development revision; its poorer pilot outcomes led to reverting that paragraph. Subsequent reporting retains that history rather than choosing a test-favorable prompt.
+
+The generation controls distinguish representation, static validation and attempt policy. E0 bundles state-machine validation with the existing generator's conditional regeneration; it is not a one-call control. G1-U2 and G1-V2 are the matched two-attempt diagnostic conditions, with unguided review and validation feedback respectively. The first compatible request is shared across matched conditions, while independent repetitions use separate seeds. DAG controls and the adapted B0 prompt remain separately identified. The runtime still enforces its interfaces when static validation is disabled: removing a generation-time component does not justify executing an unsafe tool call.
+
+\subsection{Execution and recovery}
+Validated workflows run through a pinned Sherpa fork with the same domain tools used by the controls. The monitor records state/transition identity, arguments, outputs, failure classes and store changes. Recovery can retry, invoke a declared compatible fallback, request a localized patch, or replan under the configured policy. Repair feedback includes failure context and applicable contract information. A candidate is validated before replacement, and a supervised mode requires an explicit decision.
+
+The implementation avoids treating an external write as freely repeatable. Recovery observes side effects and applies conservative write safety. Successful runtime termination remains separate from oracle success. A workflow that returns a schema-conforming but wrong answer is not credited by the task oracle. Conversely, an exhausted repair budget is recorded as an abstention or failure according to the actual terminal outcome rather than recoded as a correct answer.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=4mm, every node/.style={draw,rounded corners,align=center,font=\footnotesize,minimum width=5.6cm,minimum height=6mm}, >={Stealth}]
+\node (g) {Task and catalog $\rightarrow$ local generation};
+\node[below=of g] (v) {Typed schema, graph and dataflow validation};
+\node[below=of v] (s) {Compilation $\rightarrow$ Sherpa execution and monitor};
+\node[below=of s] (r) {Failure $\rightarrow$ bounded recovery $\rightarrow$ checked version};
+\node[below=of r] (o) {Output, trajectory and post-run independent oracle};
+\draw[->] (g)--(v);\draw[->] (v)--(s);\draw[->] (s)--(r);\draw[->] (r)--(o);
+\end{tikzpicture}
+\caption{Implemented pipeline. Recovery candidates return to validation and execution; the independent oracle is used only after the run. The diagram describes capabilities, not a claim that live model repairs succeeded.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Evidence preservation}
+Each run records task/profile/source identities, prompts, model usage, validation, versions, faults, decisions and outcomes. Rows are flushed individually, and incompatible resume is rejected. Successful cached responses and recorded provider errors are distinct. Offline replay reconstructs failures as failures, preserving unknown usage rather than treating it as zero. Source snapshots support reconstruction after implementation changes. No replay duplicate is counted as a new model observation.
+
+\section{Experimental Setup}
+\subsection{Data and tracks}
+Track A uses the frozen 200-task WorfBench selection: 50 tasks per scenario family, seed 4015, upstream revision \code{38a6455}. The task-file hash and selected IDs are committed. S0 uses the official prompt and examples. S1 shares that first attempt and allows one regeneration with structural feedback. Reference workflows are used only by scoring. The official node/graph evaluator and matching threshold 0.6 are unchanged; the sentence-matching model snapshot is pinned and CPU-scored.
+
+The executable track contains CRM, product and scheduling tasks with fixed development and test splits. The reported full development generation grid has fifteen tasks, five per domain, seven conditions and one repetition per model. The separate manual/LangGraph comparison uses those fifteen development tasks at fault rates 0 and .25. These are development observations, not held-out estimates. No test-set prompt or threshold tuning is reported because no final held-out evaluation was run.
+
+\subsection{Models and hardware}
+The primary local profile is Qwen3.5 4B with an 8192-token context. The secondary is Qwen3 8B; its canonical 4096-context profile is retained, while the reported trial and Track A use an explicitly labelled 8192-context setting. Both use temperature zero, thinking disabled, a 1500-token output allowance and recorded model digests. Generation uses native Ollama integration \cite{ollama}. Track A text output is intentionally separate from the executable track's JSON mode.
+
+Models ran sequentially on an RTX 3070 Ti laptop GPU with 8 GB VRAM. Large model caches reside on D:. The original development guard launched below 58\,$^\circ$C; the later user-approved Track A threshold was 70\,$^\circ$C, with an 86\,$^\circ$C stop and 2 GiB available-host-memory floor. Cooling and interruptions affect wall time and are not hidden inside reported model-request latency. No paid API inference was used for these Phase 2 observations.
+
+\subsection{Controls and scope reductions}
+M0 executes existing manually authored graphs without recovery. M1 executes the identical graphs with fixed retry/fallback and zero model repair calls. R-L uses the pinned real LangGraph agent and the same catalog, monitor, fault schedule, output oracle and write safety. Its JSON decision bridge is disclosed because this is not a native function-calling comparison. Manual graph-authoring time is not measured.
+
+The original Track A grid required three repetitions. Under the deadline reduction, all 200 tasks, both systems and both models were retained but only one repetition was completed: 800 observations. The interrupted larger run and the twelve-task pilot remain separate. The executable development grids are also single-repetition. We do not fabricate a standard deviation or treat exact replay as meeting the three-repeat requirement. A frozen executable study and the final release remain outstanding.
+
+\subsection{Condition and budget identities}
+The internal experiment identifiers name implementation grids rather than the course's E1--E6 assessment categories. The generation grid contains seven conditions. B0 uses the adapted baseline DAG prompt without static validation. G1-A uses the TypedFlow state-machine prompt without static validation, and G1-A-dag changes that representation to a DAG. G1-B-dag adds validation to that DAG path. E0 uses the validated state-machine generation path. The existing generator may make a format-repair call and, when validation is enabled, a conditional regeneration. Consequently, these bundled controls do not have an identical inference budget.
+
+The two diagnostic arms remove that confound more directly. G1-U2 and G1-V2 receive the same first output and exactly one additional generation opportunity, with no separate format-repair call. The unguided arm receives the task and prior output without validator messages; the guided arm additionally receives bounded deterministic issues or an explicit no-errors report. Both select the first contract-valid candidate in attempt order. A valid first candidate can therefore remain selected even if the second candidate is worse. This selection rule is fixed and oracle-free; it is not best-of-two selection using the answer key. Actual token consumption can differ between arms even with equal call counts, so calls alone are insufficient as the efficiency denominator.
+
+For the runtime grids, the normal budget is two model recovery calls, twenty tool calls and 4000 recovery tokens. The E3 replanning comparison instead permits ten model calls, sixty tools and 40,000 recovery tokens. The cap sweep uses zero, one, two, four and ten model calls while retaining twenty tools and 4000 recovery tokens. Thus E3 and cap-ten TF are different conditions and cannot be reused as identical observations. At cap zero, fixed deterministic retry/fallback can remain enabled: the zero refers to model recovery calls, not all possible recovery actions. These distinctions are encoded in condition fingerprints and are essential for interpreting an eventual success-cost plot.
+
+The reported ordinary recovery pilots use one development task per domain and the selected rates zero and .25; the cap and ablation pilots likewise use that small domain coverage. Their row counts establish that the runner exercised the requested condition grids, not that the original full evaluation was completed. The full design also considered additional fault rates and three repetitions. Omitting them narrows what can be concluded about robustness as fault intensity rises. No missing rate is interpolated from the two available settings.
+
+\subsection{Reproduction procedure}
+A reviewer can first install the project with its development and pinned Sherpa extras, then add the separate pinned LangGraph requirements for R-L. Official WorfEval uses its isolated CPU dependency environment and the recorded matching-model snapshot. This separation avoids changing the runtime environment merely to score textual workflows. The source snapshot manifests identify the physical files used; line-ending conversion in a new checkout can alter byte hashes even when the text looks equivalent.
+
+For a fresh model run, the reviewer selects the recorded profile, task split, repetition set and output directory before launching under the resource guard. For exact reconstruction, the reviewer instead supplies the corresponding successful-response cache and error ledger with live inference disabled. A missing cached observation stops rather than contacting a provider. Existing completed rows may be resumed only under the same source and effective settings. Scoring and post-run oracles are then run on the preserved predictions and tool outcomes, not on regenerated answers selected for agreement.
+
+The submission evidence exporter provides a lighter CPU-only route to verify the paper tables. It reads the final combined baseline records, both verified generation grids, the two Track A grids and their official summary. It checks expected row counts, writes per-condition CSVs and records the SHA-256 of every input. Repeated execution leaves the original records unchanged. Its failure-issue export deliberately retains multi-label semantics rather than implying a hand-coded causal classification. This workflow distinguishes three reproducibility claims: rebuilding a descriptive table, replaying an exact recorded model observation and obtaining a genuinely new independent repetition. Only the last can supply new model variability evidence.
+
+\section{Evaluation Methodology}
+Official Track A node and graph F1 are computed by the upstream implementation. Structural validity is a separate binary measure from our checker; it checks formatting, IDs, endpoints, cycles, coverage and permitted tool names but does not prove semantic correctness. Scores are not assigned to a provider-invalid grid by dropping observations or inventing zero predictions. The primary Track A official score is therefore blocked.
+
+Executable correctness requires the independent oracle to accept the final result. We report attempted tasks and provider/experiment-invalid observations separately. Initial generation, final validated generation, runtime execution and oracle correctness are distinct stages. Conditional recovery is meaningful only when eligible faults were actually realized; a fault-rate setting alone does not imply a recovery event. Unsupported drift targets remain explicit invalid observations and are not silently resampled.
+
+The deterministic fault schedule is shared through task, seed, repetition, tool and invocation identity. The available classes include timeout, malformed output, schema drift, unavailability and persistent error. Realized faults can differ across systems because their actual tool calls differ. Thus matching the schedule defines a controlled opportunity for faults, not identical realized trajectories. We retain that difference in the evidence.
+
+Efficiency records include model calls, tool calls, observed tokens, unknown usage and latency. Local API charges are zero, which does not mean hardware, electricity or human authoring is free. Cached replay consumes no fresh inference but still represents the logical calls of the source observation. Formal reporting remains blocked where invalid observations violate the reporting contract. The tables below are descriptive counts over all attempts, with no significance or superiority claim.
+
+\section{Results by Research Gap}
+\subsection{Gap 1: typed executability}
+Table~\ref{tab:track} gives the complete Track A point estimates. In the 8B comparison, S1 raises structural validity by 27 tasks, or 13.5 percentage points. Official node F1 decreases by approximately .001518 and graph F1 by .005344. Structural repair therefore did not improve the official semantic matching measures on this sample. The positive direction observed in the twelve-task pilot did not generalize to the full 200-task selection.
+
+\begin{table}[t]
+\caption{Track A: 200 tasks per condition, one repetition. ``Blocked'' preserves provider-invalid observations instead of filtering them.}
+\label{tab:track}\centering\footnotesize
+\begin{tabular}{llrrrr}\toprule
+Model & System & Valid & Invalid & Node F1 & Graph F1\\\midrule
+4B & S0 &132&2&blocked&blocked\\
+4B & S1 &169&2&blocked&blocked\\
+8B & S0 &110&0&.627167&.459567\\
+8B & S1 &137&0&.625649&.454224\\\bottomrule
+\end{tabular}
+\end{table}
+
+The 4B grid contains four provider-invalid length-ending observations across its two conditions. Although its structural-valid counts can be described, its official grid is not reported as a valid completed comparison. All 800 observations passed record audits, and their offline reconstruction reproduced outcomes and logical usage without fresh inference. Audit success establishes record consistency rather than model quality.
+
+Table~\ref{tab:generation} shows executable development correctness. The typed state-machine conditions E0 and G1-V2 each solve only one of fifteen tasks for either model. The strongest displayed DAG condition solves five tasks with 4B and six with 8B. Each 105-row model grid has fifteen provider-invalid observations; the counts are retained in the evidence export. These findings do not support the hypothesis that the current feedback policy makes local generated workflows reliably executable.
+
+\begin{table}[t]
+\caption{Executable generation: correct / 15 dev tasks, one repetition. Parentheses show provider-invalid observations.}
+\label{tab:generation}\centering\footnotesize
+\begin{tabular}{lrr}\toprule
+Condition & Qwen3.5 4B & Qwen3 8B, 8192\\\midrule
+B0 &0 (0)&0 (1)\\
+G1-A &3 (3)&1 (2)\\
+G1-A-dag &4 (0)&4 (3)\\
+G1-B-dag &5 (0)&6 (3)\\
+E0 &1 (4)&1 (2)\\
+G1-U2 &0 (4)&1 (2)\\
+G1-V2 &1 (4)&1 (2)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Gap 2: runtime recovery}
+The manual controls solve every fault-free development task, establishing that the catalog and runtime can support the intended solutions. Under .25 faults, fixed recovery raises the manual-control count from four to seven (Table~\ref{tab:base}). This is a descriptive check of deterministic recovery on authored plans. It does not establish a benefit for generated TypedFlow workflows, nor does it measure model-generated graph repair.
+
+The ordinary small pilots contain 30 recovery, 15 cap-sweep, six ablation and 30 secondary-recovery observations. Most fail to produce an executable initial plan; only one ablation observation realizes a scheduled fault. Consequently, absence of observed repairs cannot be interpreted as perfect recovery or zero recovery cost. Separately labelled controlled cases exercise retry, fallback and budget exhaustion through the real runtime.
+
+Live model schema-drift repair remains unsuccessful. One proposal used \code{patch\_operations} instead of the required \code{patch}; a later proposal failed required producer-field constraints. Rejection is correct contract enforcement, but it is not repair success. No valid live proposal reached both supervised acceptance and rejection checks. The scripted demonstration proves the approval path can operate with a valid supplied candidate, and is not substituted for that missing live-model evidence.
+
+\begin{table}[t]
+\caption{Manual/LangGraph development comparison: correct / 15. Same catalog and schedule policy, one repetition.}
+\label{tab:base}\centering\footnotesize
+\begin{tabular}{lrrr}\toprule
+System & Rate 0 & Rate .25 & Invalid total\\\midrule
+M0: manual, no recovery &15&4&0\\
+M1: manual, fixed recovery &15&7&0\\
+R-L: LangGraph &2&1&3\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Gap 3: budget-aware repair}
+Controlled zero-call-budget checks stop without a model repair call while preserving the configured deterministic recovery policy. This confirms a budget boundary, not an efficiency advantage. The cap pilots do not supply enough effective live repairs to estimate a success-cost frontier. We therefore leave the budget-effectiveness hypothesis unresolved.
+
+Measured fresh development requests averaged 13.40 seconds for 4B and 17.61 seconds for 8B, including model loading in the recorded batches. These are model-request measurements; cooling and interruption add wall time. The final R-L development evidence contains 73 logical policy calls, of which 42 additional fresh calls were required after reuse of its capability-parity pilot cache. Those additional calls record 97,834 input tokens, 1,769 output tokens and 304.36 seconds of request time. They must not be misreported as the total logical token cost of every R-L observation, particularly where provider failures leave usage unknown.
+
+\section{Ablation and Base-Paper Comparison}
+The same-data base-paper comparison is Track A S0 versus S1 with the official evaluator. These are reproduced local-model results, not the base paper's published model leaderboard numbers. The selected 200-task subset and local profile define the comparison population. No published GPT result is imported as though measured under our environment. WorfBench does not supply directly comparable fault-recovery or repair-budget results; these cells are explicitly not applicable in Table~\ref{tab:gaps}.
+
+Attempt matching is necessary because extra generation opportunities can masquerade as validator benefits. The matched G1-U2/G1-V2 development counts are zero versus one correct task for 4B, and one versus one for 8B. E0 also solves one task per model, but it is a bundled condition and cannot isolate the effect of feedback. The small sample and invalid observations preclude a strong equivalence or superiority claim. The six-row ablation pilot is useful for exercising switches, but is insufficient to infer the contribution of every component. A full frozen one-component-at-a-time study remains incomplete.
+
+The M0/M1 comparison isolates fixed recovery on the same authored graphs, while R-L provides an implemented free-form control. These development counts cannot be pooled with the historical TF pilot as a single coherent frozen-system comparison: revisions, task coverage and condition settings differ. Capability parity was corrected before the final R-L grid; its earlier pilot is retained as a diagnostic rather than included in the fair comparison. All 90 combined observations replay exactly, including failed outcomes, with zero fresh inference.
+
+\begin{table*}[t]
+\caption{Gap resolution from current evidence. Implementation and empirical effectiveness are assessed separately.}
+\label{tab:gaps}\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.12\textwidth}>{\raggedright\arraybackslash}p{.18\textwidth}>{\raggedright\arraybackslash}p{.16\textwidth}>{\raggedright\arraybackslash}p{.18\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.07\textwidth}}\toprule
+Gap & Method & Metric & Base-paper comparison & TypedFlow evidence & Addressed\\\midrule
+Typed executability & Typed contracts, graph/dataflow checks, bounded feedback & Structural validity, official node/graph F1, executable correctness & Reproduced S0: 110/200 valid, graph F1 .459567, same 200 tasks and 8B profile & S1: 137/200 valid, graph F1 .454224; G1-V2 dev correct 1/15 per model & Partially\\
+Runtime recovery & Monitor, retry/fallback, checked versioned patch/replan and approval & Correctness under faults, conditional recovery, valid live patch & N/A: no comparable executable fault-recovery result & Manual M0/M1 at .25: 4/15 versus 7/15; live model patches invalid & Partially\\
+Budget-aware repair & Model/tool/token limits and explicit exhaustion & Budget compliance and success-cost frontier & N/A: no comparable runtime-repair budget result & Controlled zero-call stop demonstrated; effective repair frontier unproven & Partially\\\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Failure Analysis}
+\subsection{Observed categories and frequencies}
+The corrected primary development generation grid contains eleven length endings and four token-repeat HTTP 500 failures; the secondary contains nine length endings and six token-repeat failures. These are provider-invalid observations, totaling fifteen per 105-row grid. The full Track A primary grid has four length-ending failures, whereas its secondary grid has none. The final R-L grid contains three token-repeat provider failures in thirty observations. These counts describe their own grids and must not be added as independent incidents when conditions share the same first attempt.
+
+Validation failures additionally include invalid representation fields, unavailable references, missing producers and incomplete output contracts. The exported issue counts are automatic multi-label counts per unsuccessful observation: several codes can occur together. They are not a mutually exclusive human-reviewed taxonomy, and no unreviewed label is presented as a completed manual failure study. Runtime and oracle failures are distinguished from provider errors so that a plausible wrong answer is not conflated with unavailable inference.
+
+\subsection{Representative trajectories}
+\textbf{Successful generated workflow.} In development task \code{scheduling\_local\_time\_01}, the TF run enters its start state, calls \code{get\_timezone} for Cora and receives \code{America/New\_York}. It then calls \code{convert\_timezone} for 13:00 UTC on 4 November 2026, returns 08:00 with offset -05:00 and the requested timezone, and passes the output oracle. No fault is realized. This demonstrates generation-to-tool-to-output operation for one task, not successful recovery.
+
+\textbf{Successful manual control.} M0 on \code{crm\_order\_count\_01} calls \code{get\_customer} for the supplied email, obtains customer C-1007, calls \code{list\_orders}, and passes the four returned orders to \code{count\_items}. The final object is \code{\{count:4\}}, accepted by the oracle. This is an authored control, not a second successful generated TF task. It isolates runtime viability from generation quality. The current ordinary TF recovery pilots do not provide two distinct successful task examples; that requirement remains a limitation of this submission evidence.
+
+\textbf{Failure before execution.} The TF attempt on \code{crm\_order\_count\_01} ends as \code{invalid\_plan}, with no runtime tool trace and no accepted output. Separately retained B0 candidates for the same task place concrete email strings where the input contract requires a type declaration. A tool sequence can look sensible while the enclosing workflow contract is invalid. Removing that validation would hide the representation problem, not make the workflow a demonstrated correct generated artifact.
+
+\textbf{Failure during repair proposal.} A controlled schema-drift attempt reaches the repair path, but the model proposes an object with the wrong patch field. Contract validation rejects it. The remaining token budget cannot accommodate the next feedback attempt in that recorded case, so no approved new workflow version is installed. This trajectory connects a proposal-format error to budget exhaustion and explains why a working deterministic fallback demo is insufficient evidence for live patching.
+
+The first two trajectories provide contrasting success mechanisms across a generated plan and an authored control; they are not presented as two independent proposed-system successes. The failure examples expose separate boundaries: initial artifact formation and runtime adaptation. Future work should first improve the valid-generation floor and patch-schema compliance before spending a large experiment budget measuring rare downstream recovery opportunities.
+
+\section{Limitations and Threats to Validity}
+\subsection{Evaluation completeness}
+The largest limitation is incomplete confirmatory evaluation. The fixed test splits exist, but the reported executable observations are development-only and single-repetition. Track A retains all selected tasks but also has one repetition. We therefore cannot supply a meaningful between-repetition standard deviation or validate the original three-repeat design. No claim that exact replay remedies this gap is made. Negative or partial findings are informative, but they do not fulfill missing held-out experiments.
+
+\subsection{Construct and internal validity}
+WorfEval matching and runtime correctness measure different constructs. The observed increase in structural validity alongside a graph-F1 decrease makes this distinction concrete. Our structural tool-name check can also miss an invented extra tool if a node mentions an allowed name. Typed contracts catch declared interface violations but do not establish intended semantics or correctness of the catalog itself. Synthetic task oracles simplify evaluation and may underrepresent ambiguous real requests.
+
+The shared schedule is deterministic but actual fault exposure depends on each system's actions. Most generated workflows fail before a tool call, reducing opportunities to estimate recovery. Conditional recovery without a realized eligible fault is undefined, not zero or one. Unsupported schema-drift targets remain invalid observations and can block formal reporting. Changing the fault eligibility policy would require a prospective amendment and fresh checks, not retrospective repair of an unfavorable grid.
+
+\subsection{Models, resources and generalization}
+The local quantized profiles represent a resource-constrained laptop setting. Their failures do not establish that all models or the overall architecture are inadequate. The 8192-context secondary trial is separate from its canonical profile and cannot be silently treated as the same condition. Larger output allowances were examined in a labelled development pilot without improvement on its matched selected tasks; this does not prove every output-budget change is ineffective. More capable models may improve generation, but provider and model changes require new identified observations.
+
+Context estimates differ from observed token counts, and hardware guards add variable waits. We record both rather than report optimistic throughput from a single fast request. Local zero-dollar API charges exclude electricity, hardware depreciation and human graph-authoring cost. The observed request times do not justify a precise end-to-end experiment completion promise. Effective repair timings remain poorly estimated because valid live proposals are absent.
+
+\subsection{Reproducibility and submission status}
+The repository preserves pinned source, model/task identities, raw failed rows and replay comparisons. The latest recorded offline suite passed 682 tests with one optional plotting test skipped because Matplotlib was absent. Tests establish covered implementation behavior, not research hypotheses. The paper source and evidence export allow review against committed measurements. The recorded evidence predates a final frozen executable evaluation. Source identity checks intentionally fail if a changed checkout is used with incompatible cached observations.
+
+\section{Conclusion}
+TypedFlow implements typed generation, validation, monitored execution and bounded recovery with evidence-preserving records. The completed WorfBench comparison demonstrates that more structurally valid workflows can still have slightly worse official semantic matching. Executable development results show a low generation floor, while authored controls demonstrate that the runtime itself can solve the tasks and benefit from fixed recovery under the recorded faults. Live model patching and budget-effectiveness claims remain unsupported. The present contribution is therefore an auditable system and a documented negative/partial evaluation. The next decisive step is effective valid generation and repair, followed by a prospectively frozen repeated held-out study, rather than a stronger claim from the existing development observations.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

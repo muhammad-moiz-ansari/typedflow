@@ -29,6 +29,15 @@ Before held-out inference, settle F1â€“F5 and freeze code/config/data/model
 
 A practical deadline alternative is a predeclared reduced executable evaluation with three independent seeds, covering all three domains and selected gap controls, alongside the existing full 200-task Track A point estimates. Fix task IDs, systems, rates and budgets before test outcomes. Report omitted conditions and narrower claims. This audit does not approve or launch a new grid. A smaller grid cannot establish learned repair if proposals remain invalid.
 
+The concrete [reduction proposal](../submission/heldout_reduction_proposal.json)
+selects the lexicographically first held-out task ID per domain/template, without
+filtering on expected answers or feasibility: 15 tasks, all 15 templates, three
+seeds. Primary-only g1/g2/base/abl/g3 totals 1,350 observations. It retains the
+existing invalid-drift, schedule, cap-zero and distinct cap-ten policies, while
+reducing task coverage, fault rates and secondary executable coverage. A rough
+2–5-hour model-time scenario plus cooling is provisional, not a measured promise.
+No held-out inference has started and this proposal is not an approved freeze.
+
 ## Assembly order
 
 1. Regenerate evidence tables and review representative trajectories.

@@ -1,0 +1,175 @@
+{
+  "status": "proposal_not_approved_not_run",
+  "selection_rule": "lexicographically first held-out task ID per domain/template; no filtering by expected answer or feasibility",
+  "tasks": [
+    {
+      "task_id": "crm_delivered_total_02",
+      "domain": "crm",
+      "template": "delivered_total"
+    },
+    {
+      "task_id": "crm_escalate_delayed_02",
+      "domain": "crm",
+      "template": "escalate_delayed"
+    },
+    {
+      "task_id": "crm_order_count_02",
+      "domain": "crm",
+      "template": "order_count"
+    },
+    {
+      "task_id": "crm_refund_eligibility_02",
+      "domain": "crm",
+      "template": "refund_eligibility"
+    },
+    {
+      "task_id": "crm_top_order_02",
+      "domain": "crm",
+      "template": "top_order"
+    },
+    {
+      "task_id": "product_budget_shortlist_02",
+      "domain": "product",
+      "template": "budget_shortlist"
+    },
+    {
+      "task_id": "product_currency_quote_02",
+      "domain": "product",
+      "template": "currency_quote"
+    },
+    {
+      "task_id": "product_multicity_choice_02",
+      "domain": "product",
+      "template": "multicity_choice"
+    },
+    {
+      "task_id": "product_ram_shortlist_02",
+      "domain": "product",
+      "template": "ram_shortlist"
+    },
+    {
+      "task_id": "product_reviewed_choice_02",
+      "domain": "product",
+      "template": "reviewed_choice"
+    },
+    {
+      "task_id": "scheduling_available_rooms_02",
+      "domain": "scheduling",
+      "template": "available_rooms"
+    },
+    {
+      "task_id": "scheduling_book_earliest_02",
+      "domain": "scheduling",
+      "template": "book_earliest"
+    },
+    {
+      "task_id": "scheduling_book_preferred_room_02",
+      "domain": "scheduling",
+      "template": "book_preferred_room"
+    },
+    {
+      "task_id": "scheduling_common_slots_02",
+      "domain": "scheduling",
+      "template": "common_slots"
+    },
+    {
+      "task_id": "scheduling_local_time_02",
+      "domain": "scheduling",
+      "template": "local_time"
+    }
+  ],
+  "task_sources": [
+    {
+      "path": "data/tasks/crm/test.jsonl",
+      "sha256": "8288b14e023d4b673ea70738e99d5e0d39be40c1e461f93e2d80ab03cb4ac44f"
+    },
+    {
+      "path": "data/tasks/product/test.jsonl",
+      "sha256": "b92ee18da4f29381c53188fb9ebbc73f9f86a0ac4e744c9008b8c7896a3363cf"
+    },
+    {
+      "path": "data/tasks/scheduling/test.jsonl",
+      "sha256": "5250ad9979541b0809e10d717231694b856301e3571e0af9e38dc0b0e601fc3e"
+    }
+  ],
+  "primary_profile": "qwen35 canonical 8192 context",
+  "repetitions": [
+    0,
+    1,
+    2
+  ],
+  "seeds": [
+    4015,
+    4016,
+    4017
+  ],
+  "grids": {
+    "g1": {
+      "conditions": 7,
+      "rows": 315
+    },
+    "g2": {
+      "systems": [
+        "B0",
+        "E0",
+        "E1",
+        "E3",
+        "TF"
+      ],
+      "rates": [
+        0,
+        0.25
+      ],
+      "rows": 450
+    },
+    "base": {
+      "systems": [
+        "M0",
+        "M1",
+        "R-L"
+      ],
+      "rates": [
+        0,
+        0.25
+      ],
+      "rows": 270
+    },
+    "abl": {
+      "systems": [
+        "TF-no-validator",
+        "TF-no-history"
+      ],
+      "rate": 0.25,
+      "rows": 90
+    },
+    "g3": {
+      "caps": [
+        0,
+        1,
+        2,
+        4,
+        10
+      ],
+      "rate": 0.25,
+      "rows": 225
+    }
+  },
+  "total_rows": 1350,
+  "policies": {
+    "unsupported_drift": "retain explicit invalid record, never resample",
+    "schedule": "unchanged sha256-json-v1 seed 4015",
+    "zero_model_call_cap": "fixed recovery allowed",
+    "cap10": "keep E3 distinct from TF cap10",
+    "prompt_changes": "none after freeze; no test feedback tuning",
+    "cache": "fresh frozen-revision scope; shared calls only where existing design permits",
+    "models": "primary executable grid only; secondary remains existing Track A/dev evidence"
+  },
+  "omissions": [
+    "45 of 60 held-out executable tasks",
+    "full executable secondary replication",
+    "recovery rates .10/.50",
+    "extra Track A repetitions"
+  ],
+  "duration": "provisional 2-5 hours plus cooling; not a measured final-grid timing; may increase after faults or interruptions",
+  "freeze": "requires recorded scope/policy decision and reviewed source/config/data identities before any test inference"
+}
