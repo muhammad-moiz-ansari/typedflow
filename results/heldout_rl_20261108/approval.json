@@ -1,0 +1,5 @@
+{
+  "utc": "2026-11-07T18:57:13.166064+00:00",
+  "approval": "Operator instruction \"A then B\" (2026-11-08) following the group head 450-first amendment; R-L was in the approved plan.",
+  "scope": "R-L only, 15 tasks x rates 0/.25 x rep 0 = 30 rows; no prompt/model/oracle/budget changes; no test-based tuning"
+}

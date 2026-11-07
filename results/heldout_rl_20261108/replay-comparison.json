@@ -1,0 +1,1 @@
+{"identical_observations": 30, "fresh_inference_calls": 0, "note": "Run via replay_rl.py in the v1-freeze checkout with replay_source set; the two provider-error rows replay as recorded errors."}
