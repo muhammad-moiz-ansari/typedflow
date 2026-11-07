@@ -3,6 +3,8 @@
 from copy import deepcopy
 from dataclasses import asdict, dataclass
 
+from jsonschema import ValidationError
+
 from typedflow.catalog.registry import Catalog
 from typedflow.repair.budget import BudgetLimits, RecoveryBudget
 from typedflow.repair.invalidation import plan_resume
@@ -10,6 +12,16 @@ from typedflow.repair.patch import apply_patch, diff
 from typedflow.repair.safety import WriteSafety
 from typedflow.runtime.errors import RuntimeFailure
 from typedflow.validator.tfsm import validate
+
+
+def proposal_feedback(exc: Exception) -> str:
+    """Send actionable diagnostics without embedding schemas or rejected payloads."""
+    if isinstance(exc, ValidationError):
+        path = "/" + "/".join(str(part) for part in exc.absolute_path)
+        message = f"Repair schema at {path}: {exc.message}"
+    else:
+        message = str(exc)
+    return message if len(message) <= 1200 else message[:1197] + "..."
 
 
 class LiveCatalog(Catalog):
@@ -158,7 +170,7 @@ class RecoverySession:
             except RuntimeFailure:
                 raise
             except Exception as exc:
-                feedback = [str(exc)]
+                feedback = [proposal_feedback(exc)]
                 if index is None:
                     index = self._decision("invalid_proposal", str(exc))
                 self.decisions[index]["error"] = str(exc)

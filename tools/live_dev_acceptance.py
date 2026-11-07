@@ -43,12 +43,14 @@ def main():
     parser.add_argument('--out-dir', type=Path, required=True)
     parser.add_argument('--offline', action='store_true')
     parser.add_argument('--source', type=Path, help='Original case records for exact offline failure/usage replay')
+    parser.add_argument('--models', type=Path, default=ROOT / 'configs/models.yaml')
+    parser.add_argument('--model', default='qwen35', help='Explicit dev profile; does not change canonical model roles')
     args = parser.parse_args()
     if args.out_dir.exists():
         parser.error('Output directory must be fresh')
     if args.source and not args.offline:
         parser.error('--source is only for offline replay')
-    profile = load_profile(ROOT / 'configs/models.yaml', 'qwen35')
+    profile = load_profile(args.models, args.model)
     from typedflow.experiments.conditions import fingerprint
     cache = open_cache(args.cache, {'evidence_kind': 'controlled_live_dev_acceptance',
                                    'profile_sha256': fingerprint(profile.model_dump()), 'fixture_sha256': None})

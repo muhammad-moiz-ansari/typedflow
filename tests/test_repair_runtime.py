@@ -107,6 +107,27 @@ def test_validation_guided_second_proposal_and_rejected_candidates(monkeypatch):
     assert twice_bad.cost["repair_calls"] == 2 and twice_bad.state == spec["transitions"][1]["source"]
 
 
+def test_wrong_patch_field_gets_compact_feedback_and_real_budget_retry(monkeypatch):
+    task = DEV[0]
+    spec = manual(task)
+    inject(monkeypatch)
+    bad = repair(spec)
+    bad["patch_operations"] = bad.pop("patch")
+    llm = Stub(bad, repair(spec))
+    # Use the production estimator and an explicit 512-token output reserve.
+    # The old full-schema dump exhausted even this small-response allowance.
+    # Canonical 1,500-token responses may still leave no room for two attempts.
+    result = run(task, RepairController(llm, output_tokens=512), limits=BudgetLimits(2, 20, 4000))
+    assert result.terminal == "success", result.to_dict()
+    assert result.cost["repair_calls"] == 2
+    feedback = json.loads(llm.requests[1][0][-1]["content"])["validation_errors"]
+    assert len(feedback) == 1 and len(feedback[0]) <= 1200
+    assert "patch_operations" in feedback[0] and "Failed validating" not in feedback[0]
+    assert result.recovery_decisions[0]["decision"] == "invalid_proposal"
+    assert not result.recovery_decisions[0]["installed"]
+    assert '"patch", a nonempty array' in llm.requests[0][0][0]["content"]
+
+
 @pytest.mark.parametrize("kind", ["timeout", "malformed_output"])
 def test_deterministic_retry_uses_no_model(monkeypatch, kind):
     task = DEV[0]
