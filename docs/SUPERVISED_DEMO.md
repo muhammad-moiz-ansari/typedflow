@@ -1,5 +1,13 @@
 # Phase 7: supervised runs and recorded inspection
 
+**Nov 7 setup update:** the pinned Sherpa now imports without NLTK downloads;
+production CLI/evaluator/pilot suppression has been removed after direct offline
+import tests. The viewer supports current `runtime`-wrapped acceptance/diagnosis
+records as well as the older formats. See
+[the Phase 3 review](INSPECTOR_SETUP_REVIEW_20261107.md) for supported setup,
+desktop/narrow evidence and the remaining Mermaid/browser/hosted-CI decisions.
+Earlier implementation notes below describe historical behavior where noted.
+
 Use a supported Python environment with this checkout and the pinned Sherpa extra
 for execution. Inspection alone needs no Sherpa, models, credentials or network.
 The examples below use the existing scratch Python 3.13.12 environment. Run from
@@ -139,6 +147,6 @@ Pending live tests are model compatibility/context ceilings, actual token/latenc
 measurements, repair/replan quality and supervised end-to-end live replay. Manually
 review the browser's layout/diagram rendering and file-upload interaction on the
 target machine. This phase does not authorize full experiments; Phase 6's team
-integration/freeze/budget/fault-policy decisions still apply. The unused Sherpa
-import-time NLTK downloader is narrowly suppressed by this CLI/demo, while the
-upstream import behavior remains an owner follow-up.
+integration/freeze/budget/fault-policy decisions still apply. The pinned Sherpa
+import-time NLTK issue is now fixed: direct offline imports pass and redundant
+production CLI/evaluator/pilot suppression has been removed.

@@ -13,7 +13,6 @@ import re
 import subprocess
 from pathlib import Path
 from time import perf_counter
-from unittest.mock import patch
 
 from typedflow.experiments.conditions import conditions, fingerprint, validate_record
 
@@ -29,8 +28,7 @@ def _git(*args: str) -> str:
 def collect_provenance() -> dict:
     """Identify the exact source that produced a run (code, Sherpa pin, Sherpa source)."""
     from typedflow.experiments.assemble import tree_hash
-    with patch("nltk.download", return_value=False):  # Sherpa downloads NLTK data on import
-        import sherpa_ai
+    import sherpa_ai
     pin = re.search(r"sherpa@([0-9a-f]{40})", (ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     return {"git_sha": _git("rev-parse", "HEAD"), "git_dirty": bool(_git("status", "--porcelain", "--", "typedflow", "configs", "data")),
             "sherpa_sha": pin.group(1) if pin else None,
@@ -140,8 +138,7 @@ def main(argv=None) -> int:
     from typedflow.llm.ollama import OllamaAdapter
     from typedflow.llm.profiles import load_profile
     from typedflow.tasks.build_tasks import build_domains
-    with patch("nltk.download", return_value=False):
-        from typedflow.experiments.moiz import MoizSystems
+    from typedflow.experiments.moiz import MoizSystems
 
     profile = load_profile(args.models, model)
     built = build_domains(args.domains)

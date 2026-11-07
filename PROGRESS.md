@@ -96,6 +96,46 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 # Moiz (`dev-moiz`) — add your progress here
 
+### Current update — 2026-11-07 remaining-work Phase 3 only
+
+- Started clean on `dev-moiz` at `35b9d06`. Inspected existing inspector, saved
+  recovery evidence, dependency pin and CI workflow before edits. Fixed the
+  demonstrated load failure for current acceptance/diagnosis records nested
+  under `runtime`; normalization preserves metadata/oracle outcomes and leaves
+  files unchanged. Viewer identifies case names, offline replays and acceptance
+  status, retaining failed live-model results as failures.
+- In-app browser checks at **1280×900** and **390×844** passed: side-by-side
+  desktop/stacked narrow versions, diagrams/Mermaid source, validation/diffs,
+  scrolling, approved/rejected scripted demo, current failed-patch replay labels
+  and missing-file error. No responsive layout defect was found, so no CSS rewrite.
+  Screenshots saved under `results/inspector_review_20261107/`. No second desktop
+  browser was available; physical-device/browser-upload checks remain unclaimed.
+- Direct fresh-process real-Sherpa imports passed with downloads/connections
+  forbidden at the reviewed `679f4fa` pin. Removed redundant production NLTK
+  suppression from interactive CLI, evaluator and dev pilot, retaining accurate
+  pilot metadata. Historical test-local patches were not mass-edited.
+- **76 focused tests passed; 630 full core tests passed, 1 optional Streamlit
+  module skipped** in ordinary Python 3.13. **All 6 actual Streamlit AppTest checks
+  passed separately**, including uploads, long/inert text, multiple runs and
+  current wrappers. Windows asyncio checks ran outside the sandbox; no providers
+  were called. Commands and evidence: `docs/INSPECTOR_SETUP_REVIEW_20261107.md`.
+- Built/installed a scratch source copy as typedflow 0.2.0, then used **Python
+  3.13.12** with existing pinned dependencies and actual Sherpa to verify installed
+  package imports, manual runtime output `{"count":4}` and failed-record loading.
+  The no-isolation build initially lacked wheel tooling; an isolated build with
+  build tooling only succeeded. This is not a clean-clone dependency install or
+  evidence of Sherpa compatibility with the system Python 3.14 builder.
+- Reviewed the existing Python 3.12 GitHub workflow; added pipefail so pytest
+  failures cannot be masked by tee. Hosted CI was not triggered/verified. U2/R1
+  remain partially open; U3 is still the reviewer's Graphviz+Mermaid-source versus
+  rendered-Mermaid decision. No renderer change was authorized or implemented.
+- Updated practical demo/setup documentation and pending IDs. No model downloads,
+  live inference, experimental policy changes, staging, commits, pushes, merges,
+  tags or PRs. Phase 4 was not started. Temporary loopback server stopped and
+  viewport reset. `.gitignore` needs no update: build/test scratch is in `tmp/`;
+  screenshots are intentional review evidence. L6/L8 and freeze gates remain open.
+
+
 ### Current update — 2026-11-07 remaining-work Phase 2 only
 
 - Started clean on `dev-moiz` at `4e5fa85`, containing the committed Phase 1

@@ -11,7 +11,11 @@ from typedflow.inspection import graphviz, load_records, mermaid, normalize_reco
 def render_record(st, record):
     """Pure presentation boundary, injectable for headless tests."""
     row = normalize_record(record)
-    st.caption(f"{row.get('evidence_kind', 'Unspecified evidence')} · {row.get('run_id', 'No run ID')}")
+    st.caption(f"{row.get('evidence_kind', 'Unspecified evidence')} · {row.get('run_id', row.get('case', 'No run ID'))}")
+    if row.get("offline"):
+        st.caption("Offline replay of recorded evidence; no new model observation.")
+    if "acceptance_pass" in row:
+        st.caption("Acceptance check: " + ("passed" if row["acceptance_pass"] else "not passed"))
     st.subheader("Final outcome")
     st.json(row["outcome"])
     st.subheader("Workflow versions")
@@ -55,7 +59,7 @@ def main():
     try:
         records = load_records(upload.getvalue().decode("utf-8-sig") if upload else Path(path))
         selected = st.selectbox("Run", range(len(records)), format_func=lambda i:
-                                f"{i+1}: {records[i].get('run_id', 'unnamed run')}")
+                                f"{i+1}: {records[i].get('run_id', records[i].get('case', 'unnamed run'))}")
         render_record(st, records[selected])
     except (OSError, ValueError, TypeError, KeyError, UnicodeError) as exc:
         st.error(f"Cannot load recording: {exc}")

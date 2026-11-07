@@ -1,5 +1,21 @@
 # TypedFlow — remaining work and acceptance checklist
 
+## Inspector/setup update — 2026-11-07 (remaining-work Phase 3)
+
+Current `runtime`-wrapped acceptance and diagnosis records now load in the
+inspector/CLI without changing evidence. Offline replay and acceptance status
+are explicit. Real imports passed with downloads forbidden; redundant production
+NLTK suppression was removed. Local package build/install smoke passed on Python
+3.13 with existing dependencies. Core regression: **630 passed, 1 optional UI
+module skipped**, with **all 6 actual Streamlit checks passed separately**.
+See [the setup review](docs/INSPECTOR_SETUP_REVIEW_20261107.md).
+U2 is partially verified at 1280×900 and 390×844 in the in-app browser; another
+browser/physical-device review is still unavailable. U3 remains an explicit
+presentation decision. R1 remains open for hosted CI and clean-environment
+dependency installation; the existing workflow was reviewed and pytest pipeline
+failure propagation hardened, not dispatched. No live model gates were closed;
+models remain absent here. Phase 4 was not started.
+
 ## Bounded acceptance preparation — 2026-11-07 (remaining-work Phase 2)
 
 The existing five-case acceptance tool now requires explicit live permission,
@@ -293,6 +309,11 @@ not a full experiment runner.
 - [ ] **U2 — Responsive/cross-browser review.** Check narrow/mobile
   and other supported desktop browsers: diagrams, version columns, long JSON/diffs,
   scrolling, selection and error messages. Current desktop browser layout passed.
+  **Partial 2026-11-07:** in-app browser at 1280×900 and 390×844 verified desktop
+  side-by-side / narrow stacked versions, scrolling, saved approval/rejection and
+  current model-failure replay labels, plus missing-file errors. Screenshots:
+  `results/inspector_review_20261107/`. Another browser/physical device and real
+  browser file-upload interaction are not claimed; headless upload tests pass.
 - [ ] **U3 — Confirm diagram presentation acceptance.** CONTEXT describes Mermaid diagrams. Current inspector renders local
   Graphviz previews plus Mermaid source; CLI prints Mermaid source. Explicitly
   accept this presentation or implement/test a local Mermaid renderer if literal
@@ -350,13 +371,18 @@ not a full experiment runner.
 
 ## 10. R — reproducibility, CI and documentation closure
 
-- [ ] **R1 — Clean-environment install and CI.** This checkout has no `.github` workflow.
+- [ ] **R1 — Clean-environment install and CI.** The existing `.github/workflows/tests.yml` still needs hosted execution evidence.
   Provide the required no-API-key GitHub Actions checks with a Python version
   compatible with the pinned Sherpa fork (the session used 3.13; existing 3.14 is
   unsuitable). Install actual dependencies/pinned timezone data; do not rely on
   ignored `tmp/`. Ensure required runtime tests execute rather than silently
   skipping because Sherpa is absent. Exercise the optional UI checks separately.
   *Status 2026-11-06 (`dev-basit`), still open:* `.github/workflows/tests.yml` (Python 3.12, pinned Sherpa extra, no API keys, fails if Sherpa tests are skipped, separate inspector job) is written but has not yet run on GitHub.
+  **Partial 2026-11-07:** supported Python 3.13 direct imports/core tests and
+  optional UI tests pass locally; a scratch-built installed package executes the
+  manual order-count workflow and loads current failure records. Existing runtime
+  dependencies were reused, so this is not a clean-machine dependency-resolution
+  claim. Added pipefail to the workflow's pytest/tee command; no push or CI dispatch.
 - [ ] **R2 — Integrated full reproduction commands.** CONTEXT's `make reproduce`/`make live EXP=g2`, shared
   `typedflow.eval.run`, core experiment config and team table commands are not
   demonstrated by this checkout. Finish/adapt them to the amended local-only plan,
