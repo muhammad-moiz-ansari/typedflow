@@ -96,6 +96,30 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 # Moiz (`dev-moiz`) — add your progress here
 
+### Current update — 2026-11-07 pending browser/setup steps 1–2
+
+- Started clean on `dev-moiz` at `74ffb93`. Real in-app browser uploads passed
+  for saved single JSON and multi-run JSONL, including selecting the rejected run
+  and verifying `approval_rejected`, null output and version 0. Browser automation
+  then lost its connection: malformed-upload browser follow-up and fresh screenshots
+  are not claimed. Other-browser/physical-device checks remain unavailable (U2).
+- Explained Mermaid's presentation requirement; kept Graphviz previews plus
+  Mermaid source pending an explicit presentation decision (U3). No layout or
+  renderer defect was demonstrated; no speculative UI rewrite.
+- Created a fresh isolated Python 3.13.12 environment with no inherited project
+  dependencies and installed `.[dev,sherpa,inspector,analysis]`: exact pinned Git
+  Sherpa and tzdata included. All 130 packages pass dependency compatibility checks.
+  All 7 focused Streamlit/no-download import tests passed in that environment.
+  Full fresh-environment regression: **656 passed, no skips, 2 Sherpa docstring
+  escape warnings**. Test logs are saved alongside the dependency inventory.
+- Hosted CI remains unverified (R1): unauthenticated read-only Actions request
+  returned 404, not a job result. No workflow dispatch or push. Review details,
+  commands and final regression outcome: `docs/PENDING_UI_SETUP_20261107.md`;
+  resolved package inventory: `results/pending_ui_setup_20261107/dependencies.txt`.
+- Existing results/caches preserved; no model downloads/inference, policy changes,
+  staging, commits, pushes, merges, tags or PRs. No `.gitignore` change needed:
+  environment/cache/upload scratch is already ignored under `tmp/`.
+
 ### Current update — 2026-11-07 remaining-work Phase 4 only
 
 - Started clean on `dev-moiz` at `8b7f324`. Reused the canonical runner, audit,

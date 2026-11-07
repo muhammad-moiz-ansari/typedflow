@@ -17,9 +17,9 @@ inference, experiments, publication or Git operations.
 | Final model-host duration/resource estimate | D2 | Representative successful recovery timing, model loads/cooling and RAM/thermal behavior for the approved grids. Existing timing figures are qualified dev extrapolations, not a final full-grid estimate. |
 | Team policy decisions and freeze | F1–F6, S2; secondary context | Recorded decisions for unsupported drift, schedule semantics, cap-zero, G3/E3 reuse, rates, write policy and secondary profile; then reviewed frozen identities and explicit execution authorization. Current proposals/tests are not approvals. |
 | Other-browser / physical-device inspection | U2 | Review another supported browser and a physical/narrow device where required. In-app desktop 1280×900 and narrow 390×844 checks passed; they do not establish cross-browser/device coverage. |
-| Real-browser upload interaction | U2 follow-up to U1 | Upload/select JSON and multi-run JSONL in the browser and verify errors/display without execution. U1's headless upload tests already pass and remain closed; this additional browser interaction is not yet verified. |
+| Real-browser upload errors | U2 follow-up to U1 | Single JSON and multi-run JSONL upload/selection were verified in the real in-app browser on 7 November; rejected run shows `approval_rejected`, null output and version 0. Malformed-upload browser follow-up remains: automation lost its connection before that check. U1's headless invalid-upload checks remain closed. See `docs/PENDING_UI_SETUP_20261107.md`. |
 | Mermaid presentation decision | U3 | Explicit acceptance of Graphviz previews plus Mermaid source, or an explicit request/decision followed by implementation/testing of local rendered Mermaid. No renderer change has been approved. |
-| Hosted CI and clean-environment dependencies | R1 | Actual GitHub Actions results plus supported clean-environment installation/dependency checks. The workflow exists and local tests/package smoke pass; hosted CI was not run, and the local smoke reused existing dependencies. |
+| Hosted CI | R1 | Fresh isolated Python 3.13.12 installation of all extras and dependency compatibility passed (130 packages, exact Sherpa pin and tzdata); full regression: 656 passed, no skips, 2 upstream docstring warnings. Local clean dependencies are verified; hosted CI still requires authenticated job evidence. The unauthenticated read-only API request returned 404, which is not a CI result. See `docs/PENDING_UI_SETUP_20261107.md`. |
 | Authorized full frozen grids | E1–E5 | Complete approved g2/g3/abl and cross-model evidence with all tasks/reps, preserved failures, audits and caches. Default G3 CLI runs 900 rows; the 720-additional plan still needs approved cap selection/reuse. No full grids were run in these phases. |
 | Actual Gap 2/3 analyses and conclusions | A1–A3 | Valid complete frozen data, declared paired statistics/CIs, final plots/tables and reviewed gap-resolution conclusions. The code and synthetic/descriptive-dev checks are ready; synthetic thresholds are not research findings. |
 | Complete frozen offline reproduction | R2 | Rebuild final reports from a clean clone and final cache/records with zero inference. Resolve any required frozen provider-error ledger replay; dev-only replay tools do not establish that general path. Missing cache entries must fail explicitly. |
@@ -380,7 +380,12 @@ not a full experiment runner.
   side-by-side / narrow stacked versions, scrolling, saved approval/rejection and
   current model-failure replay labels, plus missing-file errors. Screenshots:
   `results/inspector_review_20261107/`. Another browser/physical device and real
-  browser file-upload interaction are not claimed; headless upload tests pass.
+  browser file-upload interaction were not claimed in that earlier review.
+  **Follow-up 2026-11-07:** real-browser single JSON upload and multi-run JSONL
+  upload/selection now verified, including rejected-run null output/version 0.
+  Malformed-upload browser follow-up remains after automation connection loss;
+  another browser/physical-device coverage is still pending. See
+  `docs/PENDING_UI_SETUP_20261107.md`; headless invalid-upload tests remain separate.
 - [ ] **U3 — Confirm diagram presentation acceptance.** CONTEXT describes Mermaid diagrams. Current inspector renders local
   Graphviz previews plus Mermaid source; CLI prints Mermaid source. Explicitly
   accept this presentation or implement/test a local Mermaid renderer if literal
@@ -462,6 +467,14 @@ not a full experiment runner.
   manual order-count workflow and loads current failure records. Existing runtime
   dependencies were reused, so this is not a clean-machine dependency-resolution
   claim. Added pipefail to the workflow's pytest/tee command; no push or CI dispatch.
+  **Fresh-environment follow-up 2026-11-07:** installed all declared extras into
+  isolated Python 3.13.12 without inherited project dependencies; all 130 installed
+  packages pass dependency compatibility checks, including exact pinned Git Sherpa
+  and tzdata. Detailed regression outcome/commands and dependency inventory are in
+  `docs/PENDING_UI_SETUP_20261107.md`: **656 passed, no skips, 2 upstream docstring
+  warnings**; 7 focused UI/import checks also passed. Clean local dependencies are
+  verified. Hosted results remain unverified: the read-only
+  unauthenticated Actions API returned 404. No workflow was dispatched.
 - [ ] **R2 — Integrated full reproduction commands.** The canonical runner,
   audit and table commands exist and have offline integration coverage. CONTEXT's
   illustrative Makefile/core-config wrappers are absent. Finish the approved
