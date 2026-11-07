@@ -1,0 +1,152 @@
+[
+  {
+    "workflow": "Node:\n1: go to sidetable\n2: take alarmclock from sidetable\n3: go to desk\n4: put alarmclock in/on desk.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to sidetable\n2: take newspaper from sidetable\n3: go to ottoman\n4: put newspaper in/on ottoman.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to fridge\n2: open fridge\n3: take bread from fridge\n4: cool bread with sinkbasin\n5: go to countertop\n6: put bread in/on countertop.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to sinkbasin\n2: take egg from sinkbasin\n3: go to microwave\n4: clean egg with microwave\n5: put egg in/on microwave.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to drawer 1\n2: open drawer 1\n3: take plate from drawer 1\n4: go to drawer 2\n5: open drawer 2\n6: take plate from drawer 2\n7: go to coffeetable 1\n8: put plate in/on coffeetable 1\n9: go to coffeetable 1\n10: put plate in/on coffeetable 1.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,9) (9,10) (10,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to drawer\n2: open drawer\n3: take candle from drawer\n4: go to drawer\n5: take candle from drawer\n6: go to drawer\n7: put candle in/on drawer\n8: go to drawer\n9: put candle in/on drawer.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,9) (9,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to desk\n2: open desk\n3: take desklamp from desk\n4: go to drawer 1\n5: open drawer 1\n6: take pen from drawer 1\n7: examine pen with desklamp.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to fridge\n2: take potato from fridge\n3: cool potato with fridge\n4: go to microwave\n5: put cool potato in/on microwave.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to fridge\n2: task potato from fridge\n3: go to sinkbasin\n4: clean potato with sinkbasin\n5: go to garbagecan\n6: put potato in/on garbagecan.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to fridge\n2: take pan from fridge\n3: cool pan with sinkbasin\n4: go to stoveburner\n5: put pan in/on stoveburner.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to sinkbasin\n2: take plate from sinkbasin\n3: go to stoveburner 1\n4: heat plate with stoveburner 1\n5: go to countertop 1\n6: put plate in/on countertop 1.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to fridge\n2: take bread from fridge\n3: go to sinkbasin\n4: cool bread with sinkbasin\n5: go to countertop\n6: put bread in/on countertop.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to fridge\n2: open fridge\n3: take apple from fridge\n4: cool apple with fridge\n5: go to sidetable\n6: put apple in/on sidetable\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to fridge\n2: take mug from fridge\n3: go to stoveburner 1\n4: heat mug with stoveburner 1\n5: go to shelf 1\n6: put mug in/on shelf 1.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to sinkbasin\n2: take soapbottle from sinkbasin\n3: go to countertop\n4: put soapbottle in/on countertop\n5: go to cabinet 1\n6: open cabinet 1\n7: take soapbottle from cabinet 1\n8: go to countertop\n9: put soapbottle in/on countertop.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,9) (9,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to fridge\n2: open fridge\n3: task potato from fridge\n4: close fridge\n5: go to sinkbasin\n6: clean potato with sinkbasin\n7: go to sidetable\n8: put potato in/on sidetable.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to desk\n2: open desk\n3: take desklamp from desk\n4: go to shelf 1\n5: examine book with desklamp.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to fridge\n2: take egg from fridge\n3: go to stoveburner 1\n4: heat egg with stoveburner 1\n5: go to garbagecan\n6: put egg in/on garbagecan.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to sinkbasin\n2: clean knife with sinkbasin\n3: go to drawer\n4: open drawer\n5: put knife in/on drawer.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to where the kettle may be found\n2: take kettle from where you found it\n3: go to shelf\n4: put kettle in/on shelf.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to sinkbasin\n2: take soapbottle from sinkbasin\n3: go to cabinet\n4: put soapbottle in/on cabinet.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to drawer\n2: open drawer\n3: take pencil from drawer\n4: go to sidetable\n5: put pencil in/on sidetable.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to desk\n2: open desk\n3: go to desklamp\n4: toggle desklamp desk\n5: go to laptop\n6: look at laptop.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to sinkbasin\n2: clean bowl with sinkbasin\n3: go to fridge\n4: open fridge\n5: put bowl in/on fridge\n6: close fridge.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to shelf\n2: take candle from shelf\n3: go to shelf\n4: put candle in/on shelf\n5: go to shelf\n6: take candle from shelf\n7: go to shelf\n8: put candle in/on shelf.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to drawer 1\n2: open drawer 1\n3: take keychain from drawer 1\n4: go to sofa 1\n5: put keychain in/on sofa 1.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to shelf\n2: take cd from shelf\n3: go to desk\n4: put cd in/on desk\n5: go to drawer 1\n6: open drawer 1\n7: take cd from drawer 1\n8: go to desk\n9: put cd in/on desk.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,9) (9,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to sidetable 1\n2: task newspaper from sidetable 1\n3: go to sidetable 2\n4: task newspaper from sidetable 2\n5: go to armchair 1\n6: put newspaper in/on armchair 1\n7: go to armchair 2\n8: put newspaper in/on armchair 2.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to drawer 1\n2: open drawer 1\n3: take creditcard from drawer 1\n4: go to drawer 2\n5: open drawer 2\n6: take creditcard from drawer 2\n7: go to diningtable\n8: put creditcard in/on diningtable\n9: go to drawer 3\n10: open drawer 3\n11: take creditcard from drawer 3\n12: go to diningtable\n13: put creditcard in/on diningtable.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,9) (9,10) (10,11) (11,12) (12,13) (13,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to fridge\n2: open fridge\n3: take bowl from fridge\n4: go to sinkbasin\n5: cool bowl with sinkbasin\n6: go to countertop\n7: put bowl in/on countertop.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to sinkbasin\n2: take mug from sinkbasin\n3: go to fridge\n4: cool mug with fridge\n5: go to shelf\n6: put mug in/on shelf.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to shelf 1 to 14\n2: task vase from shelf\n3: go to coffeetable\n4: put vase in/on coffeetable.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to sinkbasin\n2: take saltshaker from sinkbasin\n3: go to drawer\n4: open drawer\n5: put saltshaker in/on drawer\n6: go to cabinet 1\n7: take saltshaker from cabinet 1\n8: go to drawer\n9: put saltshaker in/on drawer.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,9) (9,END)"
+  },
+  {
+    "workflow": "Node:\n1: execute bash code to find all .html files in the home directory\n2: execute bash code to calculate the total size of these files\n3: take answer action\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[long lasting jar candles]\n2: click on the appropriate product that is long lasting and priced under $30\n3: click[buy now] to purchase the candles.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[six by four foot backdrop high resolution light weight]\n2: click on the appropriate backdrop that is six by four feet, high resolution, lightweight, and priced under $100\n3: click[buy now] to purchase the backdrop.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[hair salon capacity spray bottle]\n2: click on the spray bottle that meets the requirements for a hair salon and is priced below $40\n3: click[buy now] to purchase the spray bottle.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[body brush with long handle]\n2: click on the body brush that has a long handle and is priced below $120\n3: click[buy now] to purchase the body brush.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[10 inch high quality hair extensions]\n2: click on the appropriate product that is high quality and priced under $80\n3: click[buy now] to purchase the hair extensions.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[non gmo five pound bag of seeds]\n2: click on the appropriate product that is non-GMO, comes in a five-pound bag, and is priced under $120\n3: click[buy now] to purchase the seeds.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[long lasting boat shoes synthetic sole brown varsity 8.5 x narrow]\n2: click on the appropriate product that is long lasting, has a synthetic sole, is in brown varsity color, 8.5 x narrow, and priced under $170\n3: click[buy now] to purchase the shoes.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[mesh laundry bags]\n2: click on the appropriate product that is a mesh laundry bag and priced under $30\n3: click[buy now] to purchase the bags.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[laundry bag]\n2: click on the laundry bag that meets the price requirement of less than $40\n3: click[buy now] to purchase the laundry bag.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[x-large handyulong women's high waisted ripped jeans]\n2: click on the appropriate product that is x-large, handyulong women's, high waisted, ripped jeans, and priced under $30\n3: click[buy now] to purchase the jeans.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[bpa free fine mist high quality case silver color 3.4 ounce]\n2: click on the appropriate product that is bpa free, fine mist, high quality, silver in color, 3.4 ounce in size, and priced under $30\n3: click[buy now] to purchase the case.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[toothpaste dental cleaning 60ml fresh breath free]\n2: click on the appropriate product that is suitable for dental cleaning, 60ml, fresh breath free, and priced under $40\n3: click[buy now] to purchase the toothpaste.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[wall mounted lights nickel finish satin nickel]\n2: click on the appropriate product that has a nickel finish and satin nickel color\n3: click[add to cart] to add one unit of the light to the cart\n4: click[checkout] to proceed with the purchase\n5: click[confirm purchase] to complete the purchase of 5 units\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[high-quality straw colored toothbrush for sensitive teeth 2-6 years]\n2: click on the appropriate product that is high-quality, straw-colored, suitable for sensitive teeth for children aged 2-6 years, and priced under $30\n3: click[buy now] to purchase the toothbrush.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[gluten free herb]\n2: click on the appropriate product that is gluten free and priced under $50\n3: click[buy now] to purchase the herb.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: search[leak proof bag]\n2: click on the appropriate product that is leak proof and priced under $70\n3: click[buy now] to purchase the bag.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  }
+]

@@ -1,0 +1,33 @@
+C:\Users\Raahim\Documents\7th Semester\Agentic AI\Project\tmp\typedflow-phase2\.venv\Lib\site-packages\langgraph\checkpoint\base\__init__.py:17: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+{"completed": 1, "planned": 30, "task": "crm_order_count_01", "rate": 0.0, "oracle_pass": false}
+{"completed": 2, "planned": 30, "task": "crm_order_count_01", "rate": 0.25, "oracle_pass": false}
+{"completed": 3, "planned": 30, "task": "crm_refund_eligibility_01", "rate": 0.0, "oracle_pass": false}
+{"completed": 4, "planned": 30, "task": "crm_refund_eligibility_01", "rate": 0.25, "oracle_pass": false}
+{"completed": 5, "planned": 30, "task": "crm_delivered_total_01", "rate": 0.0, "oracle_pass": false}
+{"completed": 6, "planned": 30, "task": "crm_delivered_total_01", "rate": 0.25, "oracle_pass": false}
+{"completed": 7, "planned": 30, "task": "crm_top_order_01", "rate": 0.0, "oracle_pass": true}
+{"completed": 8, "planned": 30, "task": "crm_top_order_01", "rate": 0.25, "oracle_pass": false}
+{"completed": 9, "planned": 30, "task": "crm_escalate_delayed_01", "rate": 0.0, "oracle_pass": false}
+{"completed": 10, "planned": 30, "task": "crm_escalate_delayed_01", "rate": 0.25, "oracle_pass": false}
+{"completed": 11, "planned": 30, "task": "product_budget_shortlist_01", "rate": 0.0, "oracle_pass": false}
+{"completed": 12, "planned": 30, "task": "product_budget_shortlist_01", "rate": 0.25, "oracle_pass": false}
+{"completed": 13, "planned": 30, "task": "product_ram_shortlist_01", "rate": 0.0, "oracle_pass": false}
+{"completed": 14, "planned": 30, "task": "product_ram_shortlist_01", "rate": 0.25, "oracle_pass": false}
+{"completed": 15, "planned": 30, "task": "product_currency_quote_01", "rate": 0.0, "oracle_pass": false}
+{"completed": 16, "planned": 30, "task": "product_currency_quote_01", "rate": 0.25, "oracle_pass": false}
+{"completed": 17, "planned": 30, "task": "product_reviewed_choice_01", "rate": 0.0, "oracle_pass": false}
+{"completed": 18, "planned": 30, "task": "product_reviewed_choice_01", "rate": 0.25, "oracle_pass": false}
+{"completed": 19, "planned": 30, "task": "product_multicity_choice_01", "rate": 0.0, "oracle_pass": false}
+{"completed": 20, "planned": 30, "task": "product_multicity_choice_01", "rate": 0.25, "oracle_pass": false}
+{"completed": 21, "planned": 30, "task": "scheduling_local_time_01", "rate": 0.0, "oracle_pass": true}
+{"completed": 22, "planned": 30, "task": "scheduling_local_time_01", "rate": 0.25, "oracle_pass": true}
+{"completed": 23, "planned": 30, "task": "scheduling_common_slots_01", "rate": 0.0, "oracle_pass": false}
+{"completed": 24, "planned": 30, "task": "scheduling_common_slots_01", "rate": 0.25, "oracle_pass": false}
+{"completed": 25, "planned": 30, "task": "scheduling_available_rooms_01", "rate": 0.0, "oracle_pass": false}
+{"completed": 26, "planned": 30, "task": "scheduling_available_rooms_01", "rate": 0.25, "oracle_pass": false}
+{"completed": 27, "planned": 30, "task": "scheduling_book_earliest_01", "rate": 0.0, "oracle_pass": false}
+{"completed": 28, "planned": 30, "task": "scheduling_book_earliest_01", "rate": 0.25, "oracle_pass": false}
+{"completed": 29, "planned": 30, "task": "scheduling_book_preferred_room_01", "rate": 0.0, "oracle_pass": false}
+{"completed": 30, "planned": 30, "task": "scheduling_book_preferred_room_01", "rate": 0.25, "oracle_pass": false}
+{"rows": 30, "planned": 30, "oracle_pass": 3, "provider_or_target_invalid": 3, "offline": true}

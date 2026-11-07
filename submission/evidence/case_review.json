@@ -1,0 +1,34 @@
+[
+  {
+    "source": "results/base_dev_20261107/comparison/runs.jsonl",
+    "run_id": "5ff7c08da2ed5027805bf394fe8eac11b6fda55f87eed0d04f58ff75f55188ec",
+    "task_id": "crm_order_count_01",
+    "system": "M0",
+    "oracle_pass": true,
+    "review_status": "unreviewed baseline case; not a TF success claim"
+  },
+  {
+    "source": "results/base_dev_20261107/comparison/runs.jsonl",
+    "run_id": "46d0a02bedba234acff988840a72e805d11711bf96f314c93e6886e4cd21b9dd",
+    "task_id": "crm_order_count_01",
+    "system": "M1",
+    "oracle_pass": true,
+    "review_status": "unreviewed baseline case; not a TF success claim"
+  },
+  {
+    "source": "results/base_dev_20261107/comparison/runs.jsonl",
+    "run_id": "386811ee1c3ff63eb787437e2805dd739db2dc0050fc21c6504f121cd2269a26",
+    "task_id": "crm_order_count_01",
+    "system": "R-L",
+    "oracle_pass": false,
+    "review_status": "unreviewed baseline case; not a TF success claim"
+  },
+  {
+    "source": "results/base_dev_20261107/comparison/runs.jsonl",
+    "run_id": "cd10a339b5c7eb4703e49a80e9d80418020e4dc1f4abee588fde5d26198f7e38",
+    "task_id": "crm_order_count_01",
+    "system": "M0",
+    "oracle_pass": false,
+    "review_status": "unreviewed baseline case; not a TF success claim"
+  }
+]

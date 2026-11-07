@@ -1,0 +1,7 @@
+system,fault_rate,attempts,correct,invalid,tool_calls,independent_repetitions,split
+M0,0.0,15,15,0,76,1,dev
+M0,0.25,15,4,0,39,1,dev
+M1,0.0,15,15,0,76,1,dev
+M1,0.25,15,7,0,58,1,dev
+R-L,0.0,15,2,1,37,1,dev
+R-L,0.25,15,1,2,29,1,dev

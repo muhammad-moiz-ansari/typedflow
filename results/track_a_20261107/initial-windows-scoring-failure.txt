@@ -1,0 +1,18 @@
+wikihow
+Traceback (most recent call last):
+  File "C:\Users\Raahim\Documents\7th Semester\Agentic AI\Project\tmp\typedflow-phase2\tmp\worfbench-upstream\node_eval.py", line 216, in <module>
+    main(args)
+  File "C:\Users\Raahim\Documents\7th Semester\Agentic AI\Project\tmp\typedflow-phase2\tmp\worfbench-upstream\node_eval.py", line 199, in main
+    eval_workflow(args.gold_path,args.pred_path,args.eval_model,args.eval_type,args.eval_output)
+  File "C:\Users\Raahim\Documents\7th Semester\Agentic AI\Project\tmp\typedflow-phase2\tmp\worfbench-upstream\node_eval.py", line 132, in eval_workflow
+    os.mkdir(eval_output_dir)
+FileNotFoundError: [WinError 3] The system cannot find the path specified: ''
+wikihow
+Traceback (most recent call last):
+  File "C:\Users\Raahim\Documents\7th Semester\Agentic AI\Project\tmp\typedflow-phase2\tmp\worfbench-upstream\node_eval.py", line 216, in <module>
+    main(args)
+  File "C:\Users\Raahim\Documents\7th Semester\Agentic AI\Project\tmp\typedflow-phase2\tmp\worfbench-upstream\node_eval.py", line 199, in main
+    eval_workflow(args.gold_path,args.pred_path,args.eval_model,args.eval_type,args.eval_output)
+  File "C:\Users\Raahim\Documents\7th Semester\Agentic AI\Project\tmp\typedflow-phase2\tmp\worfbench-upstream\node_eval.py", line 132, in eval_workflow
+    os.mkdir(eval_output_dir)
+FileNotFoundError: [WinError 3] The system cannot find the path specified: ''

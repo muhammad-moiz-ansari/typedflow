@@ -52,6 +52,20 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 # Raahim (`dev-raahim`) — add your progress here
 
+## Stop handoff — 7 November 2026
+
+Shortened held-out batch complete: 420 observations, exact replay for all 420, zero fresh inference in replay and zero generated-record contract errors. Forty invalid observations remain. Updated IEEE draft is eight pages with 26 references. No active experiments or paid DeepSeek inference. See docs/STOP_HANDOFF_20261107.md for limitations and next-person steps. Integration into main is explicitly authorized by the user; phase2-final and Turnitin remain outstanding.
+
+
+## Submission preparation — 7 November 2026
+
+- Replaced obsolete Phase 1 root README with implemented Phase 2 setup, architecture, reproduction links, current results and an honest gap-resolution table.
+- Added course E1–E6 evidence audit, corrected 11:55 PM deadline and remaining release/Turnitin/experiment obligations.
+- Added deterministic CPU-only submission export: baseline/generation/Track A CSVs, multi-label validation frequencies, source SHA-256 inventory and an explicitly unreviewed baseline case queue. Export preserves original observations.
+- Prepared IEEEtran review draft using saved evidence, 26 verified cited references and confirmed member metadata. It preserves negative findings and identifies missing frozen/repeated evaluation; it is not a final-submission declaration.
+- No prompts/runtime/task data changed; no fresh inference, paid calls, final tag or main merge. Existing recorded regression remains 682 passed / 1 optional plotting skip.
+
+
 ## 2026-11-07 follow-up (dev-informed)
 
 - Explicit repair JSON fields; compact schema feedback; full small spec with

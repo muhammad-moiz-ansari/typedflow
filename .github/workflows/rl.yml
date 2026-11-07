@@ -1,0 +1,12 @@
+name: R-L baseline
+on: [push, pull_request]
+jobs:
+  langgraph-baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e ".[dev,sherpa]" -r requirements-rl.txt
+      - run: python -m pytest tests/test_langgraph_baseline.py tests/test_rl_runner.py tests/test_base_runner.py -q

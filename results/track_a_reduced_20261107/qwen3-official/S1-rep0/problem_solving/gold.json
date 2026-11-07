@@ -1,0 +1,802 @@
+[
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What record label is the singer of Perfect Day part of?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the singer of \"Perfect Day\".\n2: Determine the record label of the singer.\n3: Confirm the record label of the singer of \"Perfect Day\".\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: When was the last earthquake in the country where Jiquilisco Bay is located?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Determine the country where Jiquilisco Bay is located.\n2: Determine when the last earthquake occurred in the country identified in Subgoal 1.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What county is Moran in the state Loomis-Parry Resident is located a part of?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Determine the state where Loomis-Parry Residence is located.\n2: Determine the county where Moran in the state of Kansas is located.\n3: Determine the county of Moran in the state where Loomis-Parry Residence is located.\nEdge: (START,1) (1,2) (1,3) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: When did the person who plays the receptionist in How I Met Your Mother release her first album?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the actress who plays the receptionist in How I Met Your Mother.\n2: Determine when the identified actress released her first album.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How many Grammy Awards does the singer of Whatchulookinat have?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the performer of \"Whatchulookinat\".\n2: Determine how many Grammy Awards Whitney Houston has.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: Who is the present food minister of the state where Kankumbi is located?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Determine the administrative territorial entity where Kankumbi is located.\n2: Identify the present food minister of the administrative territorial entity determined in Subgoal 1.\n3: Confirm the present food minister of the state where Kankumbi is located.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: Who is the operator of the embassy located in the birthplace of Bahri Tanr\u0131kulu ?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Obtain the birthplace of Bahri Tanr\u0131kulu.\n2: Identify the operator of the embassy located in Bahri Tanr\u0131kulu's birthplace.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: Could the members of The Police perform lawful arrests?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Answer who can perform lawful arrests.\n2: Answer if members of The Police are also law enforcement officers.\n3: Determine if the members of The Police can perform lawful arrests.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: Can pancreas removal cause bankruptcy?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Answer what medical procedures are involved when a pancreas is removed.\n2: Answer in what places are pancreas removal procedures sometimes directly paid for by the patient.\n3: Answer what consequences exist for medical debt in the places identified in Subgoal 2.\n4: Determine if bankruptcy is included in the consequences of medical debt.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: Should wool be hand washed only?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Answer what is felting.\n2: Answer if washing wool will cause felting.\n3: Determine if wool should be hand washed only.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: There were some snowflakes at first. It snowed an additional 4 snowflakes every 5 minutes. If there were 58 snowflakes after 1 hour, how many snowflakes were there at first?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'SetEquation(equation)': 'Set up an equation to be solved', 'SolveEquation(equation)': 'Solve the previous set equation', 'Count(list)': 'Count the number of elements in the given list', 'SolveInequality(inequality)': 'Solve the previous set inequality', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code', 'Define(variable/number)': 'Define a variable or a number for latter usage.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Calculate the number of 5-minute intervals in 1 hour.\n2: Calculate the total number of snowflakes that fell in 1 hour.\n3: Calculate the number of snowflakes that were there at first.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: It will cost $60 to rent a sailboat and $80 per hour to rent a ski boat. Ken rented a sailboat while Aldrich rented a ski boat. How much more did it cost Aldrich to rent the ski boat than Ken to rent a sailboat for three hours a day in two days?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'SetEquation(equation)': 'Set up an equation to be solved', 'SolveEquation(equation)': 'Solve the previous set equation', 'Count(list)': 'Count the number of elements in the given list', 'SolveInequality(inequality)': 'Solve the previous set inequality', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code', 'Define(variable/number)': 'Define a variable or a number for latter usage.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Calculate the cost for Ken to rent a sailboat for 3 hours in a day.\n2: Calculate the cost for Aldrich to rent a ski boat for 3 hours in a day.\n3: Calculate the difference in cost between Aldrich and Ken for one day.\n4: Calculate the difference in cost between Aldrich and Ken for two days.\nEdge: (START,1) (START,2) (1,3) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: Angela is 4 cm taller than Helen. Helen is 3 cm taller than Amy. If Amy is 150 cm tall, how many centimeters tall is Angela?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'SetEquation(equation)': 'Set up an equation to be solved', 'SolveEquation(equation)': 'Solve the previous set equation', 'Count(list)': 'Count the number of elements in the given list', 'SolveInequality(inequality)': 'Solve the previous set inequality', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code', 'Define(variable/number)': 'Define a variable or a number for latter usage.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Define Amy's height.\n2: Calculate Helen's height based on Amy's height.\n3: Calculate Angela's height based on Helen's height.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: Lana and Mike are taking their dog and renting a cabin in the mountains for 2 weeks.  The daily rate is $125.00  There is a $100.00 pet fee.  There is also a 20% service/cleaning fee for the rental.  They need to pay 50% of the entire bill as a security deposit.  How much is their security deposit?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'SetEquation(equation)': 'Set up an equation to be solved', 'SolveEquation(equation)': 'Solve the previous set equation', 'Count(list)': 'Count the number of elements in the given list', 'SolveInequality(inequality)': 'Solve the previous set inequality', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code', 'Define(variable/number)': 'Define a variable or a number for latter usage.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Calculate the total number of days they are going to stay.\n2: Calculate the total rental fee for the stay.\n3: Calculate the total fee including the pet fee.\n4: Calculate the service/cleaning fee.\n5: Calculate the total cost of the rental.\n6: Calculate the security deposit.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: A washing machine uses 20 gallons of water for a heavy wash, 10 gallons of water for a regular wash, and 2 gallons of water for a light wash per load of laundry. If bleach is used, there is an extra light wash cycle added to rinse the laundry thoroughly. There are two heavy washes, three regular washes, and one light wash to do. Two of the loads need to be bleached. How many gallons of water will be needed?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'SetEquation(equation)': 'Set up an equation to be solved', 'SolveEquation(equation)': 'Solve the previous set equation', 'Count(list)': 'Count the number of elements in the given list', 'SolveInequality(inequality)': 'Solve the previous set inequality', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code', 'Define(variable/number)': 'Define a variable or a number for latter usage.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Calculate the amount of water used for two heavy washes.\n2: Calculate the amount of water used for three regular washes.\n3: Calculate the amount of water used for one light wash.\n4: Calculate the amount of water used for two bleached loads.\n5: Calculate the total amount of water needed.\nEdge: (START,1) (START,2) (START,3) (3,4) (1,5) (2,5) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What county shares a border with another county, that in turn borders a third county, where Washburn Township is located?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Determine the administrative territorial entity where Washburn Township is located.\n2: Determine the county that shares a border with Barry County, Missouri.\n3: Determine the county that shares a border with Lawrence County, Missouri.\n4: Determine if Maury County, Tennessee is the county that shares a border with another county, that in turn borders a third county, where Washburn Township is located.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: In a grocery store, the daily salary of the manager is $5 and the clerk is $2. If there are currently 2 managers and 3 clerks employed in the grocery store, how much is the total daily salary of all the employees of the grocery store?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'SetEquation(equation)': 'Set up an equation to be solved', 'SolveEquation(equation)': 'Solve the previous set equation', 'Count(list)': 'Count the number of elements in the given list', 'SolveInequality(inequality)': 'Solve the previous set inequality', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code', 'Define(variable/number)': 'Define a variable or a number for latter usage.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Calculate the total daily salary of the managers.\n2: Calculate the total daily salary of the clerks.\n3: Calculate the total daily salary of all the employees of the grocery store.\nEdge: (START,1) (START,2) (1,3) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: A park has three colors of flowering crepe myrtle trees planted: red, white, and pink. When they bloom, a third of them are pink, but only two are red. Most of them are white. There are 42 crepe myrtle trees in the park. How many have white flowers when they bloom?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'SetEquation(equation)': 'Set up an equation to be solved', 'SolveEquation(equation)': 'Solve the previous set equation', 'Count(list)': 'Count the number of elements in the given list', 'SolveInequality(inequality)': 'Solve the previous set inequality', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code', 'Define(variable/number)': 'Define a variable or a number for latter usage.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Calculate the number of pink crepe myrtle trees in the park.\n2: Calculate the total number of pink and red crepe myrtle trees in the park.\n3: Calculate the number of white crepe myrtle trees in the park.\nEdge: (START,1) (1,2) (START,2) (2,3) (3,END)\n\nThis topology indicates that task begins by calculating the number of pink crepe myrtle trees in the park; we also have the initial information on red trees directly leading into the calculation of the total number of pink and red trees combined. Thereafter, the number of white crepe myrtle trees is calculated based on the results from the second node and the overall task ends. This sequence ensures all dependency requirements are met for accurate calculation and is reflected clearly in how the tasks are interconnected."
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: Matt spends 80 minutes washing the outside of his car and 1/4 that amount of time cleaning the inside. How long does he spend cleaning his car total?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'SetEquation(equation)': 'Set up an equation to be solved', 'SolveEquation(equation)': 'Solve the previous set equation', 'Count(list)': 'Count the number of elements in the given list', 'SolveInequality(inequality)': 'Solve the previous set inequality', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code', 'Define(variable/number)': 'Define a variable or a number for latter usage.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Calculate the time Matt spends cleaning the inside of his car.\n2: Calculate the total time Matt spends cleaning his car.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What is $(15x^2) \\cdot (6x) \\cdot \\left(\\frac{1}{(3x)^2}\\right)$?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'SetEquation(equation)': 'Set up an equation to be solved', 'SolveEquation(equation)': 'Solve the previous set equation', 'Count(list)': 'Count the number of elements in the given list', 'SolveInequality(inequality)': 'Solve the previous set inequality', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code', 'Define(variable/number)': 'Define a variable or a number for latter usage.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Simplify the expression by separating the coefficients and the variables.\n2: Combine the simplified parts into a single fraction.\n3: Simplify the fraction by reducing the coefficients and subtracting the exponents of x.\n4: Combine the simplified parts into the final answer.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What marked the end of Titus Lucretius Tricipitinus's country?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the country of citizenship of Titus Lucretius Tricipitinus.\n2: Determine what marked the end of the Roman Republic.\n3: Determine what marked the end of Titus Lucretius Tricipitinus's country.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: The points $(x, y)$ represented in this table lie on a straight line. The point $(28, t)$ lies on the same line. What is the value of $t?$ \\begin{tabular}{c|c}\nThe api list you can use: []",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Determine the rate of increase in y for every increase in x.\n2: Calculate the increase in y when x increases from 1 to 28.\n3: Calculate the value of y when x = 28.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: If 15 bahs are equal to 24 rahs, and 9 rahs are equal in value to 15 yahs, how many bahs are equal in value to 1000 yahs?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'SetEquation(equation)': 'Set up an equation to be solved', 'SolveEquation(equation)': 'Solve the previous set equation', 'Count(list)': 'Count the number of elements in the given list', 'SolveInequality(inequality)': 'Solve the previous set inequality', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code', 'Define(variable/number)': 'Define a variable or a number for latter usage.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Calculate the equivalent number of rahs for 1000 yahs.\n2: Calculate the equivalent number of bahs for the calculated rahs.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: Amy had 180 video games. If she placed the games into 9 different stacks, how many games would be in each stack?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'SetEquation(equation)': 'Set up an equation to be solved', 'SolveEquation(equation)': 'Solve the previous set equation', 'Count(list)': 'Count the number of elements in the given list', 'SolveInequality(inequality)': 'Solve the previous set inequality', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code', 'Define(variable/number)': 'Define a variable or a number for latter usage.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Calculate the number of games in each stack.\nEdge: (START,1) (1,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: what is the population of the area where Tom Purtzer was born?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Obtain the place of birth of Tom Purtzer.\n2: Obtain the population of the area where Tom Purtzer was born.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: Dave bought a new flat screen TV. The screen was 2 feet wide and 4 feet tall. What is the area of the screen?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'SetEquation(equation)': 'Set up an equation to be solved', 'SolveEquation(equation)': 'Solve the previous set equation', 'Count(list)': 'Count the number of elements in the given list', 'SolveInequality(inequality)': 'Solve the previous set inequality', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code', 'Define(variable/number)': 'Define a variable or a number for latter usage.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Calculate the area of the screen.\nEdge: (START,1) (1,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: Browse black strollers within $100 to $250.\nThe api list you can use: {'CLICK(Env, Query)': 'Click the relevant html region in Env according to Query', 'TYPE(Env, Query, Text)': 'Type Text into the relevant html region in Env according to Query', 'SELECT(Env, Query, Text)': 'Select the value Text of the relevant selection box in Env according to Query.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Type 'black stroller' in the search box.\n2: Submit the search query.\n3: Open the price filter.\n4: Select the price range $100 to $250.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What is the unique skill of this elephant? There're some choices: A. throwing, B. balancing, C. counting, D. painting. The image shows the following contents: The image features a large elephant standing next to a person who is painting a picture on a canvas. The elephant is positioned on the left side of the scene, while the person is on the right side. There are several other people in the background, some of them standing closer to the elephant and others further away.  In addition to the people and the elephant, there are two birds visible in the scene, one near the top left corner and the other near the top right corner. A chair can also be seen in the background, located near the center of the image.\nThe api list you can use: {'VQA(image_context, query)': 'Given image context, answer the given query', 'QA(context, query)': 'Given context, answer the given query.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify what the elephant is doing.\n2: Determine the unique skill of the elephant based on the activity it is performing.\n3: Select the choice from the four answer choices that matches the elephant's unique skill.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What is the circular object decorated with roman numerals used for? There're some choices: A. cooking, B. translating, C. telling time, D. imprinting. The image shows the following contents: The image depicts a bustling city street with a large clock tower prominently featured in the scene. The clock tower is situated on the side of a building, and it is surrounded by various people walking by. There are at least 13 people visible in the scene, some of them carrying backpacks and handbags.  In addition to the people and the clock tower, there are two umbrellas in the scene, one near the center and the other towards the right side. A bench can also be seen on the right side of the image, providing a place for people to sit and enjoy the city atmosphere.\nThe api list you can use: {'VQA(image_context, query)': 'Given image context, answer the given query', 'QA(context, query)': 'Given context, answer the given query.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the circular object with roman numerals.\n2: Answer what the clock is used for.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What is the man doing on the stage? There're some choices: A. spelling, B. dancing, C. stripping, D. speaking. The image shows the following contents: The image features a man standing on a stage, wearing a white shirt and holding a microphone. He appears to be giving a speech or presentation, possibly at a sports event. The man is the main focus of the scene, with his presence occupying a significant portion of the image.  In the background, there are several other people, likely spectators or participants in the event. Some of them are standing closer to the stage, while others are further away. The overall atmosphere suggests a lively and engaging event.\nThe api list you can use: {'VQA(image_context, query)': 'Given image context, answer the given query', 'QA(context, query)': 'Given context, answer the given query.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify what the man is holding.\n2: Describe the man's activity on the stage.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What type of transportation is this? There're some choices: A. sky, B. road, C. rail, D. water. The image shows the following contents: The image captures a train traveling down the tracks, with a train station visible in the background. The train is positioned in the middle of the scene, and it appears to be moving quickly.   There are several people in the image, with some standing near the train station and others scattered throughout the scene. A few individuals can be seen closer to the train, while others are further away. The presence of people suggests that the train station is a busy area, with passengers either waiting for the train or disembarking after their journey.\nThe api list you can use: {'VQA(image_context, query)': 'Given image context, answer the given query', 'QA(context, query)': 'Given context, answer the given query.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the type of transportation in the image.\n2: Answer what type of transportation a train is.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What temperatures are the persons walking experiencing? There're some choices: A. below average, B. hot, C. freezing, D. cold. The image shows the following contents: The image depicts a large group of people walking down a street, with many of them wearing bikinis. The crowd is diverse, with individuals of various ages and genders participating in the event. Some of the people are carrying backpacks, while others have handbags.  There are several bottles scattered throughout the scene, likely containing beverages for the participants. The atmosphere appears to be lively and fun, as the group of people enjoys their time together.\nThe api list you can use: {'VQA(image_context, query)': 'Given image context, answer the given query', 'QA(context, query)': 'Given context, answer the given query.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Describe the clothing of the people.\n2: Answer what the weather is like based on the clothing.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What type of utensil is resting in the middle of the bowl in the cup? There're some choices: A. fork, B. knife, C. spoon, D. chopsticks. The image shows the following contents: The image features a dining table with a large blue plate filled with a variety of vegetables. The plate contains several carrots, celery, and cucumbers, all cut into bite-sized pieces. There are also a few tomatoes on the plate, adding to the colorful assortment of vegetables.  In addition to the vegetables, there are two bowls on the table. One bowl is placed near the center of the table, while the other is located towards the right side. A fork can be seen on the right side of the table, ready to be used for enjoying the delicious vegetable platter.\nThe api list you can use: {'VQA(image_context, query)': 'Given image context, answer the given query', 'QA(context, query)': 'Given context, answer the given query.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the utensil in the middle of the bowl.\n2: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What type of coat does the sleeping cat have? There're some choices: A. calico, B. solid, C. tabby, D. brown mackerel. The image shows the following contents: The image features a cute cat lying down on a bed, possibly sleeping. The cat is positioned near the center of the bed, occupying a significant portion of the scene. The bed appears to be a comfortable place for the cat to rest.  In the background, there are several books scattered around, indicating that the bed might be in a living space where people read or relax. The books are of various sizes and are placed at different positions, adding a cozy atmosphere to the scene.\nThe api list you can use: {'VQA(image_context, query)': 'Given image context, answer the given query', 'QA(context, query)': 'Given context, answer the given query.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Describe the coat of the cat.\n2: Answer what term describes this kind of cat's coat.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: This room can be described as what? There're some choices: A. dilapidated, B. organized, C. haphazard, D. melting. The image shows the following contents: The image depicts a cozy living room with a fireplace as the focal point. The room is furnished with a couch, a chair, and a dining table. There are two potted plants in the room, one near the couch and the other near the dining table. A vase can also be seen on the dining table.  The living room is well-lit, with sunlight streaming through the windows, creating a warm and inviting atmosphere. The room is decorated with various items, such as a clock on the wall and a book placed on the couch.\nThe api list you can use: {'VQA(image_context, query)': 'Given image context, answer the given query', 'QA(context, query)': 'Given context, answer the given query.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Describe the state of the room.\n2: Answer which description fits the room best.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What is the woman using the brown object for? There're some choices: A. exercising, B. traveling, C. painting, D. resting. The image shows the following contents: The image features a woman sitting on a chair with her feet propped up on a suitcase. The suitcase is placed on the floor next to her, and it appears to be a brown leather bag. The woman is wearing black shoes, and her feet are positioned on the suitcase, creating a relaxed and comfortable atmosphere.\nThe api list you can use: {'VQA(image_context, query)': 'Given image context, answer the given query', 'QA(context, query)': 'Given context, answer the given query.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the brown object.\n2: Describe the setting.\n3: Determine the use of the suitcase.\n4: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What location is the train parked in? There're some choices: A. train depot, B. desert, C. horse stop, D. taxi station. The image shows the following contents: The image features a young boy standing on a train platform, looking at a large silver and blue train parked next to him. The train occupies a significant portion of the scene, stretching from the left side to the right side of the platform.  There are a few other people in the background, but they are not the main focus of the scene. The boy appears to be the central figure, capturing the viewer's attention as he gazes at the train.\nThe api list you can use: {'VQA(image_context, query)': 'Given image context, answer the given query', 'QA(context, query)': 'Given context, answer the given query.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the location where the train is parked.\n2: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What is the name of the birds pictured above? There're some choices: A. eagles, B. peacocks, C. flamingoes, D. ostriches. The image shows the following contents: The image features a large grey ostrich walking across a grassy field. The ostrich is the main focus of the scene, occupying a significant portion of the image. In the background, there is a fence, likely enclosing the area where the ostrich is walking.  Additionally, there are two other animals in the scene. One is located on the left side of the image, and the other is on the right side. Both animals appear to be smaller than the ostrich and are situated further back in the field.\nThe api list you can use: {'VQA(image_context, query)': 'Given image context, answer the given query', 'QA(context, query)': 'Given context, answer the given query.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the characteristics of the birds.\n2: Answer what is the name of the birds with these characteristics.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What is the snow ramp being used for? There're some choices: A. sitting, B. jumps, C. archway, D. shipping. The image shows the following contents: The image captures a thrilling moment of a man performing a jump on a snowboard. He is in mid-air, showcasing his skill and athleticism. The scene takes place on a snow-covered slope, with the snowboarder being the main focus of the picture.  In the background, there are two other people, possibly observing the snowboarder's performance or waiting for their turn to ride. The overall atmosphere of the image is energetic and exciting, as the snowboarder demonstrates his talent in the sport.\nThe api list you can use: {'VQA(image_context, query)': 'Given image context, answer the given query', 'QA(context, query)': 'Given context, answer the given query.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the activity taking place on the snow ramp.\n2: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What is on the rack sitting on the bathtub's edge? There're some choices: A. conditioner, B. soap, C. shampoo, D. wine. The image shows the following contents: The image depicts a clean and well-organized bathroom with a white toilet positioned in the center of the room. A sink is located on the left side of the bathroom, and a bathtub can be seen on the right side. The bathroom features a brown vanity and a mirror above the sink.  In addition to the essential bathroom fixtures, there are several towels and a bottle placed around the room. Two towels are hanging on a rack, while another towel is placed on the floor. A bottle is situated near the sink, and a wine glass is located on the right side of the bathroom. The overall atmosphere of the bathroom is tidy and inviting.\nThe api list you can use: {'VQA(image_context, query)': 'Given image context, answer the given query', 'QA(context, query)': 'Given context, answer the given query.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the item on the rack sitting on the bathtub's edge.\n2: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How many giraffes are standing behind the green fence where there is a dog barking at them? There're some choices: A. three, B. two, C. five, D. four. The image shows the following contents: The image features a small dog standing on a sidewalk, looking at a giraffe through a fence. The dog appears to be curious about the giraffe, which is located on the other side of the fence. There are two other giraffes in the scene, one standing closer to the dog and the other further away. The scene captures the interaction between the dog and the giraffes, creating a unique and interesting moment.\nThe api list you can use: {'VQA(image_context, query)': 'Given image context, answer the given query', 'QA(context, query)': 'Given context, answer the given query.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Count the number of giraffes behind the green fence.\n2: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What type of government is in the country that, out of all countries in the continent where the mouth of the Sao Lourenco River can be found, provided the most immigrants in 2013?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the location of the mouth of the Sao Lourenco River.\n2: Identify the continent where the Paraguay River is located.\n3: Identify the country from South America that provided the most immigrants in 2013.\n4: Identify the type of government in Ecuador.\nEdge: (START, 1) (1, 2) (2, 3) (3, 4) (4, END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: Which country hosted the 1920 Summer Olympics, where the country containing Roma metro station took part?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the city where Roma metro station is located.\n2: Identify the country of the city found in Subgoal 1.\n3: Identify the country that hosted the 1920 Summer Olympics where the country found in Subgoal 2 participated.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: Where did the German campaign occur in the country where Ecatepec is located?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the occupant of Ecatepec.\n2: Identify the country of the occupant identified in Subgoal 1.\n3: Identify the location of the German campaign in the country identified in Subgoal 2.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What country holds a Roman Catholic Archdiocese, in the city where Raja Chulan Monorail station is found?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Determine the city where Raja Chulan Monorail station is located.\n2: Determine the country of the Roman Catholic Archdiocese in the city found in Subgoal 1.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: The modern city that Khanbaliq became was captured on what date during the Qing dynasty?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the modern city that Khanbaliq became.\n2: Determine when the modern city that Khanbaliq became was captured during the Qing dynasty.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What is the rank among continents of the continent at the coldest pole?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Determine which of the poles is colder.\n2: Determine the ranking of Antarctica among the continents.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: Whose dad hold's the record for the best selling single of all time?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify who has the best selling single of all time.\n2: Identify the child of the person identified in Subgoal 1.\n3: Determine whose dad holds the record for the best selling single of all time.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: When was the city where the band Blue Cheer was from founded?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Determine where the band Blue Cheer was from.\n2: Determine when the city of San Francisco was founded.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: Who was in charge of the state where Narayan Hari Apte died?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Determine the location where Narayan Hari Apte died.\n2: Determine who was in charge of Maharashtra, India.\n3: Determine who was in charge of the state where Narayan Hari Apte died.\nEdge: (START,1) (1,2) (1,3) (2,3) (3,END)"
+      }
+    ]
+  }
+]

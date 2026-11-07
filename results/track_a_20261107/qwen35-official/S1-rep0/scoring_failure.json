@@ -1,0 +1,5 @@
+{
+  "condition": "S1-rep0",
+  "status": "failed",
+  "error": "Command '['D:\\\\TypedFlow\\\\venvs\\\\worfbench\\\\Scripts\\\\python.exe', 'C:\\\\Users\\\\Raahim\\\\Documents\\\\7th Semester\\\\Agentic AI\\\\Project\\\\tmp\\\\typedflow-phase2\\\\tmp\\\\worfbench-upstream\\\\node_eval.py', '--task', 'eval_workflow', '--gold_path', 'C:\\\\Users\\\\Raahim\\\\Documents\\\\7th Semester\\\\Agentic AI\\\\Project\\\\tmp\\\\typedflow-phase2\\\\results\\\\track_a_20261107\\\\qwen35-official\\\\S1-rep0\\\\gold.json', '--pred_path', 'C:\\\\Users\\\\Raahim\\\\Documents\\\\7th Semester\\\\Agentic AI\\\\Project\\\\tmp\\\\typedflow-phase2\\\\results\\\\track_a_20261107\\\\qwen35-official\\\\S1-rep0\\\\pred.json', '--eval_model', 'D:\\\\huggingface_cache\\\\hub\\\\models--sentence-transformers--all-mpnet-base-v2\\\\snapshots\\\\e8c3b32edf5434bc2275fc9bab85f82640a19130', '--eval_type', 'node', '--eval_output', 'C:\\\\Users\\\\Raahim\\\\Documents\\\\7th Semester\\\\Agentic AI\\\\Project\\\\tmp\\\\typedflow-phase2\\\\results\\\\track_a_20261107\\\\qwen35-official\\\\S1-rep0\\\\official_node.json']' returned non-zero exit status 1."
+}

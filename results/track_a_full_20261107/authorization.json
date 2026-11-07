@@ -1,0 +1,21 @@
+{
+  "user_authorization": "Run the full Track A grid",
+  "scope": "200 tasks x S0/S1 x two local models x three repetitions",
+  "secondary_context": 8192,
+  "canonical_config_unchanged": true,
+  "implementation_commit": "19ffd8d0b7379d27834c0b42af93652ca3bd8b6e",
+  "sources": {
+    "typedflow/eval/track_a.py": "6e9e5735cc172fb249f4ba6dedfa9a6dc2c9a7f9621804d7fa5a0de60f10d178",
+    "typedflow/eval/worfbench.py": "c7f3258a1bfb2cdab70aae67081792a750cdede24ccbecc2adecbdb581f84c86",
+    "typedflow/validator/worfbench.py": "d26a9532ed792c3dc08afe246ac27e31151ead1fdc17d2cfcb30561efc73b0ca",
+    "typedflow/llm/ollama.py": "97b856f5c4ca9a339c6b00259ef2fd8994984ca7fde7b3932e00c69b28312506",
+    "typedflow/llm/cache.py": "d798ed697028da386f89d55d8ea6efac4d89aa562b640326988038cbf6348441",
+    "typedflow/llm/profiles.py": "9c8c48dc6da2377e277f5e1182de2e1bbde220ed7e3d6dc0e492db798a697410"
+  },
+  "api_charges_usd": 0,
+  "hardware_limits": {
+    "start_c": 58,
+    "stop_c": 86,
+    "minimum_available_ram_gib": 2
+  }
+}

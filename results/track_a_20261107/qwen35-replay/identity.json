@@ -1,0 +1,51 @@
+{
+  "record_version": "track-a/1",
+  "task_sha256": "d36daa29bdae2c3cdb3ae369def846a0244ef2e303ee61b4395b2edf9ca3d032",
+  "task_ids": [
+    "alfworld_1034",
+    "alfworld_1073",
+    "alfworld_1135",
+    "toolalpaca_108",
+    "toolalpaca_12",
+    "toolalpaca_146",
+    "wikihow_101",
+    "wikihow_104",
+    "wikihow_105",
+    "lumos_11065",
+    "lumos_1117",
+    "lumos_11206"
+  ],
+  "model_profile": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3.5:4b",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.4",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "num_ctx": 8192,
+    "thinking": false,
+    "json_mode": true,
+    "seed_base": 4015,
+    "input_usd_per_million": 0,
+    "output_usd_per_million": 0,
+    "openai_base_url": "http://127.0.0.1:11434/v1",
+    "recorded_on": "2026-11-03"
+  },
+  "response_mode": "text",
+  "upstream_sha": "38a6455557128dffceae9a08ffd745f04a4a9d03",
+  "sources": {
+    "typedflow/eval/track_a.py": "6e9e5735cc172fb249f4ba6dedfa9a6dc2c9a7f9621804d7fa5a0de60f10d178",
+    "typedflow/eval/worfbench.py": "c7f3258a1bfb2cdab70aae67081792a750cdede24ccbecc2adecbdb581f84c86",
+    "typedflow/validator/worfbench.py": "d26a9532ed792c3dc08afe246ac27e31151ead1fdc17d2cfcb30561efc73b0ca",
+    "typedflow/llm/ollama.py": "97b856f5c4ca9a339c6b00259ef2fd8994984ca7fde7b3932e00c69b28312506",
+    "typedflow/llm/cache.py": "d798ed697028da386f89d55d8ea6efac4d89aa562b640326988038cbf6348441",
+    "typedflow/llm/profiles.py": "9c8c48dc6da2377e277f5e1182de2e1bbde220ed7e3d6dc0e492db798a697410"
+  },
+  "reps": 1,
+  "systems": [
+    "S0",
+    "S1"
+  ]
+}

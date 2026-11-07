@@ -1,0 +1,6 @@
+{
+  "model": "both",
+  "stage": "generation_and_checks_finished",
+  "utc": "2026-11-07T16:00:38.4599992Z",
+  "detail": "Inspect model manifests and score statuses; failures remain explicit"
+}

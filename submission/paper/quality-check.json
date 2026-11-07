@@ -1,0 +1,23 @@
+{
+  "status": "review_draft_not_final_submission",
+  "pages": 8,
+  "format": "IEEEtran conference, two columns",
+  "references": 26,
+  "abstract_words": 190,
+  "pdf_sha256": "c0439f2289667039bcf6a2fb3f32d4bdef12a265774be4e46a6f698aa0f1665d",
+  "checks": {
+    "overfull_boxes": 0,
+    "undefined_citations_or_references": 0,
+    "replacement_glyphs": 0,
+    "member_emails_confirmed": true,
+    "visual_review": "All eight latest rendered pages inspected; gap table fits and no almost-empty extra reference page"
+  },
+  "remaining": [
+    "Final review of scope, failure analysis and supervisor feedback",
+    "Original repeated/full-coverage and effective-live-repair requirements remain unmet",
+    "Actual Turnitin similarity and AI-writing reports for final PDF",
+    "Reviewed phase2-final release and group-head submission"
+  ],
+  "compiler": "Tectonic 0.17.0; official Windows archive SHA256 F61CE51F0B0ADE1015B7DE7EF368541C5424E9756ECBD0D7AF97D6D48030845F",
+  "notes": "Updated with all 420 shortened held-out observations and verified exact replay; no additional inference. Underfull paragraph warnings remain; no overfull boxes or unresolved citations."
+}

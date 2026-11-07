@@ -1,0 +1,8 @@
+{
+  "source": "C:\\Users\\Raahim\\Documents\\7th Semester\\Agentic AI\\Project\\tmp\\typedflow-phase2\\results\\heldout_reduced_20261107\\g1\\runs.jsonl",
+  "source_sha256": "ad49820fa05e664d0541c7aed21e292f0f3148b2c7376801de40e4ab0663d83f",
+  "source_rows": 315,
+  "reused_rep0_rows": 105,
+  "not_new_inference": true,
+  "other_repetition_rows_not_pooled": 210
+}

@@ -1,0 +1,70 @@
+{
+  "record_version": "rl/1",
+  "tasks_sha256": "43448ed03113ace9f8a387a3c087a826ac91f470bf2be61709b1bbc15a25d045",
+  "model_profile": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3.5:4b",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.4",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "num_ctx": 8192,
+    "thinking": false,
+    "json_mode": true,
+    "seed_base": 4015,
+    "input_usd_per_million": 0,
+    "output_usd_per_million": 0,
+    "openai_base_url": "http://127.0.0.1:11434/v1",
+    "recorded_on": "2026-11-03"
+  },
+  "sources": {
+    "typedflow/eval/rl_run.py": "432f83f1995afdb9c1f33a270788a79cc6e26fd790862e4325f3ad6f1d85bf19",
+    "typedflow/baselines/langgraph_react.py": "53eb44d21306df8a2751653c7019d95c2bf09a6fae99f49fb11228a6a3b4e8e6",
+    "typedflow/llm/ollama.py": "97b856f5c4ca9a339c6b00259ef2fd8994984ca7fde7b3932e00c69b28312506",
+    "typedflow/llm/cache.py": "d798ed697028da386f89d55d8ea6efac4d89aa562b640326988038cbf6348441",
+    "typedflow/runtime/monitor.py": "7749b2ffeda02ae13705443a4af37612b0db0b48c99e92e6e5ffb445b2e14cf7",
+    "typedflow/runtime/faults.py": "aeecf895a4ff2b9c50f667528aed070fbc81d2ffaa77db9580d07820d97c3f0a",
+    "typedflow/repair/safety.py": "b0f1b18628c4cb26ef6e2b89fadb9f4ba2cfd879731caed649694ae8fe680b77",
+    "typedflow/eval/oracle.py": "474d9a46f400dd54543a476b2028fd49b96052a4d385b965e558506336cff9ae",
+    "typedflow/llm/profiles.py": "9c8c48dc6da2377e277f5e1182de2e1bbde220ed7e3d6dc0e492db798a697410",
+    "typedflow/experiments/model_io.py": "1a834a61148bd98aec120796eafdcd9cafa49b80f7d094806a62b7b24c272084",
+    "typedflow/repair/budget.py": "b5c036f7f311e5c321019e23f5c06447bb9a05e1ebcf059c79ac36432ddc3416",
+    "typedflow/catalog/__init__.py": "d2c6180b32c7f3751e157bc6b9599edc8a7b55440d896b1f8b33bc15891f2b74",
+    "typedflow/catalog/common.py": "1fa31e6cf6357c504f3080de3c364db55c3c33b38046acee4d044d31e44bb9e2",
+    "typedflow/catalog/domains/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "typedflow/catalog/domains/crm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "typedflow/catalog/domains/crm/tools.py": "75409eca4b19d978a75c4879eb0ddc8f8b36730f312f24c59a63d08d8137f858",
+    "typedflow/catalog/domains/product/__init__.py": "c04c0b9aaec453803fc12ebac53b71107664694082391a279bf6a585e48ec322",
+    "typedflow/catalog/domains/product/tools.py": "a64b2d3b4951c1caec6aab7e22b407f0f071c6239dc21f03ecb3557f98db3eb3",
+    "typedflow/catalog/domains/scheduling/__init__.py": "cca057c816b0bfe99fe49901559b0c740a148cdf68c1c6fb5450836d681dc12f",
+    "typedflow/catalog/domains/scheduling/timeutils.py": "7b9b177d3474ceacb8ee49901524740411d400335908370648cad5bc6900bb0d",
+    "typedflow/catalog/domains/scheduling/tools.py": "e505e9e41c519bab63ae70209385d809503f36794a374b6e98da4020df56ea3e",
+    "typedflow/catalog/domains/toy_weather/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "typedflow/catalog/domains/toy_weather/tools.py": "2a7d0712db4632a9c4e931230920db0fbfb0373ac7afca284b16fcc07db95695",
+    "typedflow/catalog/errors.py": "a9375f6c7d3c7a55bd488c9c09d7d5c841680316d62d89ffa47814899c2f7326",
+    "typedflow/catalog/registry.py": "caa7e0193ea14e509ac1d720c558cc253624eaca66b4690745bed30194d6d411",
+    "typedflow/catalog/store.py": "43722a38f59b3ef0ecce8f285227c1f6aeba866317e08d149d7beff5a0d21952",
+    "typedflow/catalog/domains/crm/fixtures.json": "af0c0f82cae637a9c99226d1cbb88b950f39360b983768caeb31b341922c011c",
+    "typedflow/catalog/domains/product/fixtures.json": "a9d1fdff16b14cc15590438faa45cdfe7f1d9183efad6efc891f50c200f19004",
+    "typedflow/catalog/domains/scheduling/fixtures.json": "20447155027c22865606943c8be9007eb2755aec73b2798949cf28c03d2edb9a",
+    "typedflow/catalog/domains/toy_weather/fixtures.json": "324f5a2bf9cabc4a5bb13001aebab7d0b90eafa425046e767dd06443a010a9dc"
+  },
+  "framework_versions": {
+    "langgraph": "1.0.5",
+    "langgraph-prebuilt": "1.0.5",
+    "langgraph-checkpoint": "3.0.1",
+    "langchain-core": "1.7.6"
+  },
+  "reps": 1,
+  "rates": [
+    0.0,
+    0.25
+  ],
+  "limits": {
+    "policy_calls": 20,
+    "tool_calls": 20,
+    "recursion": 40
+  }
+}

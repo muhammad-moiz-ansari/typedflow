@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-07T17:54:07.356021+00:00",
+  "reason": "User requested a substantial runtime reduction; preserve all observations, one-repetition continuation planned",
+  "rows_saved": 145,
+  "repetitions": {
+    "0": 105,
+    "1": 40
+  }
+}

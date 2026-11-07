@@ -1,0 +1,14 @@
+{
+  "authorization": "User delegated experiment reduction",
+  "scope": "200 tasks x S0/S1 x two models x one repetition = 800 observations",
+  "original_evidence_preserved": "results/track_a_full_20261107",
+  "primary_cache_copied": true,
+  "selection": "all tasks, rep 0; no outcome-based filtering",
+  "limitation": "No three-repetition analyses; do not claim original full grid completed",
+  "hardware_limits": {
+    "start_c": 70,
+    "stop_c": 86,
+    "minimum_available_ram_gib": 2
+  },
+  "launch_threshold_authorization": "User requested less cooling before starting"
+}

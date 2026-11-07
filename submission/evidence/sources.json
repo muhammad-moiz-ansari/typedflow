@@ -1,0 +1,30 @@
+[
+  {
+    "path": "results/base_dev_20261107/comparison/runs.jsonl",
+    "sha256": "3335bb4bf5755b8b9e5a0d3c67c720e42000b7342da2fe3f76bac36fef42149d"
+  },
+  {
+    "path": "results/track_a_reduced_20261107/summary.json",
+    "sha256": "a27d24c0ac0adfbfcde2b3ca9928f7b870c079cd9823311cba243ab03fe6769e"
+  },
+  {
+    "path": "results/track_a_reduced_20261107/qwen3-runs/runs.jsonl",
+    "sha256": "87b965b2c325ca9c818fa732e5f05f3addcaf591bfd780cadb46420536087270"
+  },
+  {
+    "path": "results/track_a_reduced_20261107/qwen35-runs/runs.jsonl",
+    "sha256": "883625c2aae4b6e88fb8022d1e8eb0dcebcc2c81d775066197b26b3103afad47"
+  },
+  {
+    "path": "results/devbatch_20261106/g1-qwen35-verified-replay/runs.jsonl",
+    "sha256": "5ab72a41c4f429c44b8c192a569ca6f3a18cda72688a92ff1636c1beb4f7ff4f"
+  },
+  {
+    "path": "results/devbatch_20261106/g1-qwen3-8192-verified-replay/runs.jsonl",
+    "sha256": "3006f044ff4894d848cae5ebef04f18a264070dc12f1c34b0bcc269ab448fb5a"
+  },
+  {
+    "path": "results/heldout420_20261107/summary.json",
+    "sha256": "ba67cabe5db69cbc680178cfd190cc01a9f80c1d59a57ff2aeedc011e8d96d95"
+  }
+]

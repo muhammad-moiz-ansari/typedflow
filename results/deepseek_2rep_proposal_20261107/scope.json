@@ -1,0 +1,35 @@
+{
+  "status": "cancelled_by_user_before_paid_inference",
+  "approval": "For remaining 2x450 use DeepSeek API; current 450 remains Qwen",
+  "recorded_utc": "2026-11-07T18:04:31.369327+00:00",
+  "source_plan": "results/heldout450_20261107/identity.json",
+  "tasks": "same 15 task IDs and all five grids; no outcome-based selection",
+  "model": "separate DeepSeek profile; resolved identity/settings to be recorded before calls",
+  "repetitions": [
+    1,
+    2
+  ],
+  "planned_seeds": [
+    4016,
+    4017
+  ],
+  "rows": 900,
+  "per_grid": {
+    "g1": 210,
+    "g2": 300,
+    "abl": 60,
+    "g3": 150,
+    "base": 180
+  },
+  "reporting": "Qwen one repetition and DeepSeek two repetitions reported separately; not a pooled three-repetition configuration",
+  "spend_ceiling_usd": 1.5,
+  "gates": [
+    "key configured",
+    "balance verified",
+    "current prices verified",
+    "separate provider adapter and offline tests",
+    "bounded speed/cost pilot before full batch"
+  ],
+  "prompts": "retain frozen prompts and task subset; no test-result-driven tuning",
+  "paid_inference_calls": 0
+}

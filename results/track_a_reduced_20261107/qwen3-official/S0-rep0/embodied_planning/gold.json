@@ -1,0 +1,802 @@
+[
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the alarmclock may be placed\n2: take alarmclock from where you found it\n3: go to the place where desk is in\n4: put alarmclock in/on desk.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a armchair 1, a coffeetable 1, a diningtable 1, a drawer 7, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a ottoman 1, a sidetable 1, and a sofa 1.\n\nYour task is to: put a newspaper in ottoman.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to common places where the newspaper might be (sofa, sidetable, dining table, etc.)\n2: take newspaper from where you find it\n3: go to the location where ottoman is\n4: put newspaper in/on ottoman.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 2, a countertop 1, a diningtable 1, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a cool bread in countertop.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to places where bread might be stored (like microwave or fridge)\n2: if not found, continue to search typical storage or display areas (like countertops or dining tables)\n3: take bread from its location\n4: cool bread with fridge or similar cooling appliance\n5: go to the destination countertop\n6: put bread in/on countertop.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 2, a countertop 1, a fridge 1, a garbagecan 1, a microwave 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: clean some egg and put it in microwave.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to fridge\n2: open fridge\n3: take egg from fridge\n4: go to sinkbasin\n5: clean egg with sinkbasin\n6: go to microwave\n7: open microwave\n8: put egg in/on microwave.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a armchair 2, a armchair 1, a coffeetable 1, a diningtable 2, a diningtable 1, a drawer 2, a drawer 1, a garbagecan 1, a sidetable 2, a sidetable 1, a sofa 1, and a tvstand 1.\n\nYour task is to: find two plate and put them in coffeetable.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to diningtable\n2: take plate from diningtable\n3: go to coffeetable\n4: put plate in/on coffeetable\n5: go to diningtable\n6: take second plate from diningtable\n7: go to coffeetable\n8: put second plate in/on coffeetable.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a countertop 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, a towelholder 2, and a towelholder 1.\n\nYour task is to: find two candle and put them in drawer.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the candles may be located\n2: take candle from the location\n3: go to where the drawer is\n4: open drawer\n5: put candle in/on drawer\n6: close drawer\n7: repeat for the second candle if necessary.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 8, a drawer 7, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a dresser 1, a garbagecan 1, a shelf 5, a shelf 4, a shelf 3, a shelf 2, and a shelf 1.\n\nYour task is to: examine the pen with the desklamp.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to locations where the pen or desklamp might be found (e.g., desk, drawers, shelves, dresser)\n2: take pen from its location\n3: take desklamp from its location\n4: use desklamp to examine pen.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 1, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a cool potato in microwave.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the potato may be located\n2: take potato from where you found it\n3: go to where the microwave is located\n4: open microwave if needed\n5: put potato in/on microwave.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 21, a cabinet 20, a cabinet 19, a cabinet 18, a cabinet 17, a cabinet 16, a cabinet 15, a cabinet 14, a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 2, a countertop 1, a diningtable 1, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a clean potato in garbagecan.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to fridge\n2: open fridge\n3: take potato from fridge\n4: go to sinkbasin\n5: clean potato with sinkbasin\n6: go to garbagecan\n7: put potato in/on garbagecan.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 9, a drawer 8, a drawer 7, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a cool pan in stoveburner.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to stoveburner\n2: take pan from stoveburner\n3: go to fridge\n4: cool pan with fridge\n5: go to stoveburner\n6: put pan in/on stoveburner.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 2, a countertop 1, a diningtable 1, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: heat some plate and put it in countertop.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to fridge\n2: open fridge\n3: take plate from fridge\n4: go to microwave\n5: heat plate with microwave\n6: go to countertop\n7: put plate in/on countertop.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 27, a cabinet 26, a cabinet 25, a cabinet 24, a cabinet 23, a cabinet 22, a cabinet 21, a cabinet 20, a cabinet 19, a cabinet 18, a cabinet 17, a cabinet 16, a cabinet 15, a cabinet 14, a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 2, a countertop 1, a diningtable 1, a drawer 12, a drawer 11, a drawer 10, a drawer 9, a drawer 8, a drawer 7, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: cool some bread and put it in countertop.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to countertop\n2: take bread from countertop\n3: cool bread with fridge\n4: go to countertop\n5: put bread in/on countertop.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 1, a diningtable 3, a diningtable 2, a diningtable 1, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a sidetable 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a cool apple in sidetable.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the apple may be placed\n2: take apple from where you found it\n3: go to fridge\n4: open fridge\n5: cool apple with fridge\n6: go to the place where sidetable is in\n7: put apple in/on sidetable.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 1, a diningtable 1, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: heat some mug and put it in shelf.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the mug may be placed\n2: take mug from where you found it\n3: go to microwave\n4: heat mug with microwave\n5: go to where shelf is in\n6: put mug in/on shelf.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.\n\nYour task is to: find two soapbottle and put them in countertop.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to possible locations where soapbottle may be found\n2: take soapbottle from location\n3: go to countertop\n4: put soapbottle in/on countertop\n5: repeat process for the second soapbottle.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 1, a diningtable 3, a diningtable 2, a diningtable 1, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a sidetable 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: clean some potato and put it in sidetable.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the potato may be placed\n2: open receptacle if closed\n3: take potato from where you found it\n4: go to sinkbasin\n5: clean potato with sinkbasin\n6: go to where sidetable is in\n7: put potato in/on sidetable.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a safe 1, a shelf 5, a shelf 4, a shelf 3, a shelf 2, a shelf 1, a sidetable 2, and a sidetable 1.\n\nYour task is to: examine the book with the desklamp.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the book may be located\n2: take book from its location\n3: go to where the desklamp is located\n4: use desklamp to examine the book.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 18, a cabinet 17, a cabinet 16, a cabinet 15, a cabinet 14, a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 4, a countertop 3, a countertop 2, a countertop 1, a drawer 7, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: heat some egg and put it in garbagecan.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the egg may be located\n2: take egg from where you found it\n3: go to microwave or other heated tools\n4: open microwave\n5: heat egg with microwave\n6: close microwave\n7: go to where garbagecan is in\n8: put egg in/on garbagecan.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 1, a diningtable 3, a diningtable 2, a diningtable 1, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a sidetable 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a clean knife in drawer.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the knife may be placed\n2: take knife from where you found it\n3: go to sink to clean the knife\n4: clean knife with sinkbasin\n5: go to where drawer is in\n6: open drawer\n7: put knife in/on drawer.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a drawer 9, a drawer 8, a drawer 7, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a kettle in shelf.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where kettle might be placed (e.g., stoveburner or countertop)\n2: take kettle from its location\n3: go to where shelf is located\n4: put kettle in/on shelf.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a bathtubbasin 1, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 2, a countertop 1, a drawer 1, a garbagecan 1, a handtowelholder 1, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.\n\nYour task is to: put some soapbottle on cabinet.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the soapbottle may be located\n2: take soapbottle from its location\n3: go to the cabinet\n4: open cabinet\n5: put soapbottle in/on cabinet.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a armchair 1, a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a dresser 1, a garbagecan 1, a sidetable 2, and a sidetable 1.\n\nYour task is to: put some pencil on sidetable.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the pencil may be placed\n2: go to other possible locations to find a pencil (e.g., dresser, drawers, cabinets)\n3: take pencil from where you found it\n4: go to the place where sidetable is in\n5: put pencil in/on sidetable.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a laundryhamper 1, a shelf 1, and a sidetable 1.\n\nYour task is to: look at laptop under the desklamp.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to desk\n2: take laptop from desk\n3: toggle desklamp on desk\n4: look at laptop under desklamp.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a diningtable 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: clean some bowl and put it in fridge.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to fridge\n2: open fridge\n3: take bowl from fridge\n4: go to sinkbasin\n5: clean bowl with sinkbasin\n6: go to fridge\n7: put bowl in/on fridge.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a bathtubbasin 1, a garbagecan 1, a handtowelholder 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.\n\nYour task is to: put two candle in shelf.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where candles may be located\n2: take candle from location\n3: go to where shelf is\n4: put candle in/on shelf\n5: take another candle from location\n6: put second candle in/on shelf.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a armchair 1, a diningtable 1, a drawer 1, a garbagecan 1, a ottoman 1, a shelf 8, a shelf 7, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, a shelf 1, a sidetable 1, a sofa 1, and a tvstand 1.\n\nYour task is to: put a keychain in sofa.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the keychain may be placed (starting from the first likely location)\n2: take keychain from where you found it\n3: go to where the sofa is\n4: put keychain in/on sofa.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put two cd in desk.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the items (CDs) may be placed\n2: take CD from where you found it\n3: go to the place where desk is in\n4: put CD in/on desk\n5: repeat for the second CD.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a armchair 2, a armchair 1, a coffeetable 2, a coffeetable 1, a diningtable 1, a garbagecan 1, a sidetable 2, a sidetable 1, and a sofa 1.\n\nYour task is to: find two newspaper and put them in armchair.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to location likely to have newspapers (e.g., sofa, coffeetable)\n2: take newspaper from where you found it\n3: repeat the search and take steps until all required newspapers are obtained\n4: go to the target location (e.g., armchair)\n5: put newspaper in/on target location.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a diningtable 1, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a sidetable 2, and a sidetable 1.\n\nYour task is to: put two creditcard in diningtable.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to sidetable 1\n2: take creditcard from sidetable 1\n3: go to diningtable 1\n4: put creditcard in/on diningtable 1\n5: go to sidetable 2\n6: take creditcard from sidetable 2\n7: go to diningtable 1\n8: put creditcard in/on diningtable 1.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 2, a countertop 1, a diningtable 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a cool bowl in countertop.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to various locations to find a bowl\n2: take bowl from its location\n3: go to cooling appliance\n4: cool bowl with appliance\n5: go to the specified countertop\n6: put bowl in/on countertop.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 2, a countertop 1, a diningtable 1, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: cool some mug and put it in shelf.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the mug may be placed\n2: take mug from where you found it\n3: cool mug with fridge or other cooling methods\n4: go to the place where shelf is in\n5: put mug in/on shelf.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a armchair 1, a coffeetable 1, a garbagecan 1, a shelf 14, a shelf 13, a shelf 12, a shelf 11, a shelf 10, a shelf 9, a shelf 8, a shelf 7, a shelf 6, a shelf 5, a shelf 4, a shelf 3, a shelf 2, a shelf 1, a sofa 1, a tvstand 2, and a tvstand 1.\n\nYour task is to: put some vase on coffeetable.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the vase may be located\n2: take vase from where you found it\n3: go to where coffe\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 2, a countertop 1, a diningtable 1, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: find two saltshaker and put them in drawer.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the saltshakers may be placed\n2: take saltshaker from where you found it\n3: go to where the drawer is\n4: open drawer\n5: put saltshaker in/on drawer\n6: close drawer.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Now, I will start a new problem in a new OS. My problem is:\n\n \n\nYou need to determine the total amount of space occupied by HTML (\".html\") files in your home directory.The action list you can take: bash: execute some bash code, take bash action\nfinish: have finished the task, take finish action\nanswer: have got the answer to the question, take answer action",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: execute bash code to find the total size of all HTML files in the home directory\n2: take answer action\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] i'm looking for a long lasting jar candles, and price lower than 30.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: search[long lasting jar candles]\n2: click on the product that meets the requirements of being long lasting and priced lower than $30\n3: click on the \"Buy Now\" button to purchase the candles.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] i need a six by four foot backdrop for digital photography. it should be high resolution and light weight, and price lower than 100.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: search[six by four foot backdrop for digital photography]\n2: click on a backdrop that matches the size, resolution, and price requirements\n3: click on the \"Buy Now\" button to purchase the backdrop.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] i am looking for a hair salon capacity spray bottle, and price lower than 40.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: search[spray bottle hair salon capacity below $50]\n2: click on the suitable and affordable hair salon capacity spray bottle\n3: click on the \"Buy Now\" button to purchase the spray bottle.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] i am looking for a body brush that has a long handle, and price lower than 120.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: search[body brush long handle]\n2: click on the body brush that meets the requirements of having a long handle and is priced lower than $120\n3: click on the \"Buy Now\" button to purchase the brush.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] i would like some 10 inch high quality hair extensions, and price lower than 80.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: search[10 inch high quality hair extensions]\n2: click on the listing that offers various sizes and is priced below $80\n3: click[10 inch] to select the correct size\n4: click[Buy Now] to purchase the item.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] i would like a five pound bag of non gmo seeds, and price lower than 120.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: search[non gmo seeds]\n2: click on the closest matching product\n3: select the 5 pound option\n4: click on the \"Buy Now\" button to purchase the item.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] can you find me a pair of long lasting boat shoes with a synthetic sole?  get the ones in a brown varsity color and in 8.5 x narrow, and price lower than 170.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: search for a pair of long-lasting boat shoes\n2: click on the product with features matching the requirement (synthetic sole, appropriate price range)\n3: validate availability in the specified size (8.5 x narrow, select closest available size if exact match not found)\n4: confirm color availability (select closest match if exact color not available)\n5: click on \"Buy Now\" to proceed with the purchase.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] i am looking for 2 mesh laundry bags, and price lower than 30.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: search[mesh laundry bags]\n2: click on the set of 2 mesh laundry bags that matches the requirement of being under $30\n3: click on the \"Buy Now\" button to purchase the bags.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] i am interested in buying a bag which is a laundry bag, and price lower than 40.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: **Workflow:** search[laundry bag]\n2: click on the laundry bag that meets the requirement of being priced lower than $40\n3: click on the \"Buy Now\" button to purchase the laundry bag.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] i need x-large handyulong women's high waisted ripped jeans, and price lower than 30.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: search[x-large handyulong women's high waisted ripped jeans]\n2: click on the product that matches the description and falls within the price range\n3: click on the size 'x-large' from the available sizes\n4: click on \"Buy Now\" to purchase the item.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] i am looking bpa free fine mist high quality case color silver color size 3.4 ounce, and price lower than 30.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: search[silver fine mist bpa free 3.4oz]\n2: click on the product that matches the color, material, size, and price criteria\n3: verify the color by clicking on the silver frosted option\n4: click on \"buy now\" to purchase the product.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] toothpaste for dental cleaning - 60ml fresh breath freeorr, and price lower than 40.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: search[toothpaste dental cleaning 60ml fresh breath freeorr]\n2: click on the matching product that meets the requirements\n3: click on the \"Buy Now\" button to purchase the toothpaste.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] i am interested in buying wall mounted lights which have nickel finish and satin nickel color, and i want 5 of them, and price lower than 160.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: search for wall mounted lights with nickel finish and satin nickel color\n2: click on the item that suits the requirements\n3: click on \"4-light\" to select the desired quantity\n4: click on the \"Buy Now\" button to purchase the item.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] i'm looking for a high-quality toothbrush in straw color(for 2-6 years) for sensitive teeth, and price lower than 30.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: search for high-quality toothbrush straw color sensitive teeth 2-6 years\n2: click on the toothbrush that meets the requirements\n3: click on the \"Buy Now\" button to purchase the toothbrush.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] i'm looking for gluten free herb, and price lower than 50.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: search[gluten free herb]\n2: click on the product that meets the requirements of being gluten free and priced lower than $50\n3: click on the \"Buy Now\" button to purchase the product.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "WebShop [SEP] Instruction: [SEP] find a leak proof bag, and price lower than 70.00 dollars [SEP] SearchThe action list you can take: search[keywords]\nclick[value].",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: search[leak proof bag]\n2: click on the product that matches the criteria of being leak-proof and priced under $70\n3: click on \"Buy Now\" to purchase the item.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  }
+]

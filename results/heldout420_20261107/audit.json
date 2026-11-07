@@ -1,0 +1,305 @@
+{
+  "g1": {
+    "rows": 105,
+    "valid_rows": 96,
+    "invalid_rows": [
+      "e026e24d02344bfc7e25d719bf4d3caa",
+      "979a8fad24bdcb7d2bcb5923e4751738",
+      "fb0150a628781225b3646df4b98727e8",
+      "f069c8302c3f4b636b79cf9657aa9b20",
+      "ea4babfac43af5cbf7bc9e950a4fc485",
+      "ba2f1a5a579f343711a4c75ff2f4d222",
+      "873e2c0538b141227e13df7957b9bf86",
+      "d724843c38245844f77536c0f00a1020",
+      "69d4fbbb4719358f937163ee4e124273"
+    ],
+    "rows_by_condition": {
+      "B0": 15,
+      "G1-A": 15,
+      "G1-A-dag": 15,
+      "G1-B-dag": 15,
+      "E0": 15,
+      "G1-U2": 15,
+      "G1-V2": 15
+    },
+    "errors": 0,
+    "warnings": 9,
+    "findings": [
+      {
+        "severity": "warn",
+        "run_id": "e026e24d02344bfc7e25d719bf4d3caa",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "979a8fad24bdcb7d2bcb5923e4751738",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "fb0150a628781225b3646df4b98727e8",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "f069c8302c3f4b636b79cf9657aa9b20",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "ea4babfac43af5cbf7bc9e950a4fc485",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "ba2f1a5a579f343711a4c75ff2f4d222",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "873e2c0538b141227e13df7957b9bf86",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "d724843c38245844f77536c0f00a1020",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "69d4fbbb4719358f937163ee4e124273",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      }
+    ]
+  },
+  "g2": {
+    "rows": 150,
+    "valid_rows": 134,
+    "invalid_rows": [
+      "7e095d4070019faac477c82fcc5c7131",
+      "e87f84f4d9fa7457678b0f00d8be10de",
+      "6079fea255e9ab21070d695a236c3e79",
+      "00cc0c5f6cbfc1283efb639190b3090a",
+      "98667a609003034dd52a4bbe4853c4f5",
+      "c130225514e9da2cdae22393d6fa662a",
+      "bd2ecc40453892c9600335db11024b58",
+      "d97c45c15542ca5a896cab88795dc2a5",
+      "7c0d34723e159c6232f8de1a30e22225",
+      "964d73297715651c3527e388be7503bb",
+      "e2797edba3392818f42dd689f3be0416",
+      "6ecacd3d4dc3d5989aea694d501cf380",
+      "84b6ec948cfe9c227a7811b4176c8497",
+      "8bca5df79d2b6ff10f8c71f195b901b6",
+      "62e23f0b2ce4942b24718d4110f9d488",
+      "31bebc72cb9b8842a8a5d0b5560f8ec3"
+    ],
+    "rows_by_condition": {
+      "B0": 30,
+      "E0": 30,
+      "E1": 30,
+      "E3": 30,
+      "TF": 30
+    },
+    "errors": 0,
+    "warnings": 16,
+    "findings": [
+      {
+        "severity": "warn",
+        "run_id": "7e095d4070019faac477c82fcc5c7131",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "e87f84f4d9fa7457678b0f00d8be10de",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "6079fea255e9ab21070d695a236c3e79",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "00cc0c5f6cbfc1283efb639190b3090a",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "98667a609003034dd52a4bbe4853c4f5",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "c130225514e9da2cdae22393d6fa662a",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "bd2ecc40453892c9600335db11024b58",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "d97c45c15542ca5a896cab88795dc2a5",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "7c0d34723e159c6232f8de1a30e22225",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "964d73297715651c3527e388be7503bb",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "e2797edba3392818f42dd689f3be0416",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "6ecacd3d4dc3d5989aea694d501cf380",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "84b6ec948cfe9c227a7811b4176c8497",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "8bca5df79d2b6ff10f8c71f195b901b6",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "62e23f0b2ce4942b24718d4110f9d488",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "31bebc72cb9b8842a8a5d0b5560f8ec3",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      }
+    ]
+  },
+  "abl": {
+    "rows": 30,
+    "valid_rows": 25,
+    "invalid_rows": [
+      "aa4603ef65b37dd4de9e0b67f1d66127",
+      "2562b6fa5090c1ec2e4bd9dea2261b98",
+      "2d7baf0a647e3b1903082e9b229a65da",
+      "a2a0c1bb2293b5e5a0405894c64c1ba1",
+      "b8e3e4087b1c91a9dda89b824df294d4"
+    ],
+    "rows_by_condition": {
+      "TF-no-validator": 15,
+      "TF-no-history": 15
+    },
+    "errors": 0,
+    "warnings": 5,
+    "findings": [
+      {
+        "severity": "warn",
+        "run_id": "aa4603ef65b37dd4de9e0b67f1d66127",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "2562b6fa5090c1ec2e4bd9dea2261b98",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "2d7baf0a647e3b1903082e9b229a65da",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "a2a0c1bb2293b5e5a0405894c64c1ba1",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "b8e3e4087b1c91a9dda89b824df294d4",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      }
+    ]
+  },
+  "g3": {
+    "rows": 75,
+    "valid_rows": 65,
+    "invalid_rows": [
+      "e399294d301f6428bbb975c1fde57386",
+      "7c14c141b30ae2f95bb9bd46fc0205f4",
+      "aaeb64b844e70d4d178813dd5c8c725a",
+      "32e04e72b179991a3fd92e9eb1c4aaa2",
+      "1c778b66a86d970d6004795b7cccbfb4",
+      "91bc0856b497cb5fa876e9c73fcd175b",
+      "82cb062da31e10a042889bfbe17b73bd",
+      "edaa9b006950d59315c548c078a09962",
+      "2eb32c6f832f387c4e32b7335b361894",
+      "2253a674f43d5791b5cb8c04e309eb4f"
+    ],
+    "rows_by_condition": {
+      "TF": 75
+    },
+    "errors": 0,
+    "warnings": 10,
+    "findings": [
+      {
+        "severity": "warn",
+        "run_id": "e399294d301f6428bbb975c1fde57386",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "7c14c141b30ae2f95bb9bd46fc0205f4",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "aaeb64b844e70d4d178813dd5c8c725a",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "32e04e72b179991a3fd92e9eb1c4aaa2",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "1c778b66a86d970d6004795b7cccbfb4",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "91bc0856b497cb5fa876e9c73fcd175b",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "82cb062da31e10a042889bfbe17b73bd",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "edaa9b006950d59315c548c078a09962",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "2eb32c6f832f387c4e32b7335b361894",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      },
+      {
+        "severity": "warn",
+        "run_id": "2253a674f43d5791b5cb8c04e309eb4f",
+        "message": "experiment_valid is false (kept in the evidence, excluded from valid-run counts)"
+      }
+    ]
+  }
+}

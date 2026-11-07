@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "rows": 400,
+  "planned": 400,
+  "provider_invalid": 0,
+  "structurally_valid": 247,
+  "fresh_calls": 290,
+  "offline": false
+}

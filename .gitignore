@@ -15,3 +15,12 @@ tmp/
 ~$*
 *.log
 *.egg-info/
+
+# Paper build intermediates (review PDF is versioned under output/pdf/)
+submission/paper/main.pdf
+submission/paper/*.blg
+submission/paper/*.aux
+submission/paper/*.bbl
+submission/paper/*.out
+submission/paper/*.fls
+submission/paper/*.fdb_latexmk

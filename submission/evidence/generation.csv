@@ -1,0 +1,15 @@
+model,system,attempts,correct,provider_or_experiment_invalid,independent_repetitions,split
+qwen35,B0,15,0,0,1,dev
+qwen35,E0,15,1,4,1,dev
+qwen35,G1-A,15,3,3,1,dev
+qwen35,G1-A-dag,15,4,0,1,dev
+qwen35,G1-B-dag,15,5,0,1,dev
+qwen35,G1-U2,15,0,4,1,dev
+qwen35,G1-V2,15,1,4,1,dev
+qwen3-8192-trial,B0,15,0,1,1,dev
+qwen3-8192-trial,E0,15,1,2,1,dev
+qwen3-8192-trial,G1-A,15,1,2,1,dev
+qwen3-8192-trial,G1-A-dag,15,4,3,1,dev
+qwen3-8192-trial,G1-B-dag,15,6,3,1,dev
+qwen3-8192-trial,G1-U2,15,1,2,1,dev
+qwen3-8192-trial,G1-V2,15,1,2,1,dev
