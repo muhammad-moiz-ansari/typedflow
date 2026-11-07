@@ -1,0 +1,1425 @@
+{
+  "note": "Conservative character-based estimates, not observed token counts. No inference or truncation. S1 regeneration requires additional headroom.",
+  "chars_per_token": 3,
+  "message_allowance_tokens": 64,
+  "tasks": [
+    {
+      "task_id": "alfworld_1034",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3433,
+      "estimated_tokens": 1529
+    },
+    {
+      "task_id": "alfworld_1073",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3481,
+      "estimated_tokens": 1545
+    },
+    {
+      "task_id": "alfworld_1135",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3760,
+      "estimated_tokens": 1638
+    },
+    {
+      "task_id": "alfworld_1145",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3601,
+      "estimated_tokens": 1585
+    },
+    {
+      "task_id": "alfworld_1201",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3483,
+      "estimated_tokens": 1545
+    },
+    {
+      "task_id": "alfworld_1218",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3537,
+      "estimated_tokens": 1563
+    },
+    {
+      "task_id": "alfworld_1370",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3501,
+      "estimated_tokens": 1551
+    },
+    {
+      "task_id": "alfworld_160",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3706,
+      "estimated_tokens": 1620
+    },
+    {
+      "task_id": "alfworld_1604",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3853,
+      "estimated_tokens": 1669
+    },
+    {
+      "task_id": "alfworld_1605",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3762,
+      "estimated_tokens": 1638
+    },
+    {
+      "task_id": "alfworld_1623",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3770,
+      "estimated_tokens": 1641
+    },
+    {
+      "task_id": "alfworld_1656",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 4032,
+      "estimated_tokens": 1728
+    },
+    {
+      "task_id": "alfworld_1676",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3602,
+      "estimated_tokens": 1585
+    },
+    {
+      "task_id": "alfworld_1865",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3711,
+      "estimated_tokens": 1621
+    },
+    {
+      "task_id": "alfworld_2022",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3523,
+      "estimated_tokens": 1559
+    },
+    {
+      "task_id": "alfworld_2158",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3614,
+      "estimated_tokens": 1589
+    },
+    {
+      "task_id": "alfworld_2341",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3469,
+      "estimated_tokens": 1541
+    },
+    {
+      "task_id": "alfworld_2461",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3856,
+      "estimated_tokens": 1670
+    },
+    {
+      "task_id": "alfworld_2591",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3600,
+      "estimated_tokens": 1584
+    },
+    {
+      "task_id": "alfworld_2635",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3754,
+      "estimated_tokens": 1636
+    },
+    {
+      "task_id": "alfworld_2724",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3582,
+      "estimated_tokens": 1578
+    },
+    {
+      "task_id": "alfworld_2743",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3503,
+      "estimated_tokens": 1552
+    },
+    {
+      "task_id": "alfworld_280",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3442,
+      "estimated_tokens": 1532
+    },
+    {
+      "task_id": "alfworld_2882",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3626,
+      "estimated_tokens": 1593
+    },
+    {
+      "task_id": "alfworld_3116",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3447,
+      "estimated_tokens": 1533
+    },
+    {
+      "task_id": "alfworld_374",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3489,
+      "estimated_tokens": 1547
+    },
+    {
+      "task_id": "alfworld_527",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3372,
+      "estimated_tokens": 1508
+    },
+    {
+      "task_id": "alfworld_605",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3447,
+      "estimated_tokens": 1533
+    },
+    {
+      "task_id": "alfworld_828",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3422,
+      "estimated_tokens": 1525
+    },
+    {
+      "task_id": "alfworld_911",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3686,
+      "estimated_tokens": 1613
+    },
+    {
+      "task_id": "alfworld_957",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3763,
+      "estimated_tokens": 1639
+    },
+    {
+      "task_id": "alfworld_963",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3539,
+      "estimated_tokens": 1564
+    },
+    {
+      "task_id": "alfworld_972",
+      "family": "embodied_planning",
+      "source": "alfworld",
+      "prompt_chars": 3699,
+      "estimated_tokens": 1617
+    },
+    {
+      "task_id": "os_66",
+      "family": "embodied_planning",
+      "source": "os",
+      "prompt_chars": 2737,
+      "estimated_tokens": 1297
+    },
+    {
+      "task_id": "webshop_1101",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 1993,
+      "estimated_tokens": 1049
+    },
+    {
+      "task_id": "webshop_1115",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 2057,
+      "estimated_tokens": 1070
+    },
+    {
+      "task_id": "webshop_1156",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 2002,
+      "estimated_tokens": 1052
+    },
+    {
+      "task_id": "webshop_139",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 2004,
+      "estimated_tokens": 1052
+    },
+    {
+      "task_id": "webshop_1427",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 2005,
+      "estimated_tokens": 1053
+    },
+    {
+      "task_id": "webshop_1470",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 1998,
+      "estimated_tokens": 1050
+    },
+    {
+      "task_id": "webshop_1511",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 2083,
+      "estimated_tokens": 1079
+    },
+    {
+      "task_id": "webshop_1664",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 1987,
+      "estimated_tokens": 1047
+    },
+    {
+      "task_id": "webshop_174",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 2005,
+      "estimated_tokens": 1053
+    },
+    {
+      "task_id": "webshop_336",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 2010,
+      "estimated_tokens": 1054
+    },
+    {
+      "task_id": "webshop_368",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 2034,
+      "estimated_tokens": 1062
+    },
+    {
+      "task_id": "webshop_372",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 2009,
+      "estimated_tokens": 1054
+    },
+    {
+      "task_id": "webshop_539",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 2067,
+      "estimated_tokens": 1073
+    },
+    {
+      "task_id": "webshop_622",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 2042,
+      "estimated_tokens": 1065
+    },
+    {
+      "task_id": "webshop_746",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 1983,
+      "estimated_tokens": 1045
+    },
+    {
+      "task_id": "webshop_98",
+      "family": "embodied_planning",
+      "source": "webshop",
+      "prompt_chars": 1972,
+      "estimated_tokens": 1042
+    },
+    {
+      "task_id": "toolalpaca_108",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 10898,
+      "estimated_tokens": 4017
+    },
+    {
+      "task_id": "toolalpaca_12",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 9980,
+      "estimated_tokens": 3711
+    },
+    {
+      "task_id": "toolalpaca_146",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 10147,
+      "estimated_tokens": 3767
+    },
+    {
+      "task_id": "toolalpaca_226",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 9818,
+      "estimated_tokens": 3657
+    },
+    {
+      "task_id": "toolalpaca_244",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 8927,
+      "estimated_tokens": 3360
+    },
+    {
+      "task_id": "toolalpaca_306",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 10307,
+      "estimated_tokens": 3820
+    },
+    {
+      "task_id": "toolalpaca_335",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 10570,
+      "estimated_tokens": 3908
+    },
+    {
+      "task_id": "toolalpaca_362",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 9579,
+      "estimated_tokens": 3577
+    },
+    {
+      "task_id": "toolalpaca_364",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 8982,
+      "estimated_tokens": 3378
+    },
+    {
+      "task_id": "toolalpaca_395",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 9361,
+      "estimated_tokens": 3505
+    },
+    {
+      "task_id": "toolalpaca_403",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 10100,
+      "estimated_tokens": 3751
+    },
+    {
+      "task_id": "toolalpaca_502",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 9916,
+      "estimated_tokens": 3690
+    },
+    {
+      "task_id": "toolalpaca_514",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 9530,
+      "estimated_tokens": 3561
+    },
+    {
+      "task_id": "toolalpaca_598",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 9452,
+      "estimated_tokens": 3535
+    },
+    {
+      "task_id": "toolalpaca_72",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 9730,
+      "estimated_tokens": 3628
+    },
+    {
+      "task_id": "toolalpaca_732",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 9022,
+      "estimated_tokens": 3392
+    },
+    {
+      "task_id": "toolalpaca_81",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 9692,
+      "estimated_tokens": 3615
+    },
+    {
+      "task_id": "toolalpaca_835",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 8030,
+      "estimated_tokens": 3061
+    },
+    {
+      "task_id": "toolalpaca_907",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 9907,
+      "estimated_tokens": 3687
+    },
+    {
+      "task_id": "toolalpaca_912",
+      "family": "function_calling",
+      "source": "toolalpaca",
+      "prompt_chars": 9634,
+      "estimated_tokens": 3596
+    },
+    {
+      "task_id": "toolbench_10",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 16328,
+      "estimated_tokens": 5827
+    },
+    {
+      "task_id": "toolbench_100",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 12191,
+      "estimated_tokens": 4448
+    },
+    {
+      "task_id": "toolbench_105",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 10204,
+      "estimated_tokens": 3786
+    },
+    {
+      "task_id": "toolbench_107",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 20418,
+      "estimated_tokens": 7190
+    },
+    {
+      "task_id": "toolbench_109",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 10946,
+      "estimated_tokens": 4033
+    },
+    {
+      "task_id": "toolbench_111",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 12661,
+      "estimated_tokens": 4605
+    },
+    {
+      "task_id": "toolbench_113",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 11169,
+      "estimated_tokens": 4107
+    },
+    {
+      "task_id": "toolbench_14",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 13873,
+      "estimated_tokens": 5009
+    },
+    {
+      "task_id": "toolbench_22",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 10953,
+      "estimated_tokens": 4035
+    },
+    {
+      "task_id": "toolbench_25",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 9243,
+      "estimated_tokens": 3465
+    },
+    {
+      "task_id": "toolbench_28",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 9983,
+      "estimated_tokens": 3712
+    },
+    {
+      "task_id": "toolbench_30",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 9206,
+      "estimated_tokens": 3453
+    },
+    {
+      "task_id": "toolbench_31",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 13176,
+      "estimated_tokens": 4776
+    },
+    {
+      "task_id": "toolbench_32",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 13258,
+      "estimated_tokens": 4804
+    },
+    {
+      "task_id": "toolbench_40",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 9117,
+      "estimated_tokens": 3423
+    },
+    {
+      "task_id": "toolbench_47",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 10348,
+      "estimated_tokens": 3834
+    },
+    {
+      "task_id": "toolbench_48",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 9095,
+      "estimated_tokens": 3416
+    },
+    {
+      "task_id": "toolbench_49",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 12350,
+      "estimated_tokens": 4501
+    },
+    {
+      "task_id": "toolbench_5",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 11480,
+      "estimated_tokens": 4211
+    },
+    {
+      "task_id": "toolbench_52",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 9536,
+      "estimated_tokens": 3563
+    },
+    {
+      "task_id": "toolbench_57",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 9870,
+      "estimated_tokens": 3674
+    },
+    {
+      "task_id": "toolbench_60",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 9595,
+      "estimated_tokens": 3583
+    },
+    {
+      "task_id": "toolbench_63",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 15843,
+      "estimated_tokens": 5665
+    },
+    {
+      "task_id": "toolbench_67",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 9555,
+      "estimated_tokens": 3569
+    },
+    {
+      "task_id": "toolbench_74",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 9347,
+      "estimated_tokens": 3500
+    },
+    {
+      "task_id": "toolbench_76",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 10395,
+      "estimated_tokens": 3849
+    },
+    {
+      "task_id": "toolbench_79",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 10015,
+      "estimated_tokens": 3723
+    },
+    {
+      "task_id": "toolbench_80",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 11681,
+      "estimated_tokens": 4278
+    },
+    {
+      "task_id": "toolbench_86",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 9026,
+      "estimated_tokens": 3393
+    },
+    {
+      "task_id": "toolbench_99",
+      "family": "function_calling",
+      "source": "toolbench",
+      "prompt_chars": 10558,
+      "estimated_tokens": 3904
+    },
+    {
+      "task_id": "wikihow_101",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3668,
+      "estimated_tokens": 1607
+    },
+    {
+      "task_id": "wikihow_104",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3669,
+      "estimated_tokens": 1607
+    },
+    {
+      "task_id": "wikihow_105",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 4234,
+      "estimated_tokens": 1796
+    },
+    {
+      "task_id": "wikihow_110",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3641,
+      "estimated_tokens": 1598
+    },
+    {
+      "task_id": "wikihow_111",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3569,
+      "estimated_tokens": 1574
+    },
+    {
+      "task_id": "wikihow_112",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3718,
+      "estimated_tokens": 1624
+    },
+    {
+      "task_id": "wikihow_113",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3565,
+      "estimated_tokens": 1573
+    },
+    {
+      "task_id": "wikihow_121",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3455,
+      "estimated_tokens": 1536
+    },
+    {
+      "task_id": "wikihow_124",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3602,
+      "estimated_tokens": 1585
+    },
+    {
+      "task_id": "wikihow_130",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 4139,
+      "estimated_tokens": 1764
+    },
+    {
+      "task_id": "wikihow_133",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3800,
+      "estimated_tokens": 1651
+    },
+    {
+      "task_id": "wikihow_134",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3870,
+      "estimated_tokens": 1674
+    },
+    {
+      "task_id": "wikihow_140",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 4033,
+      "estimated_tokens": 1729
+    },
+    {
+      "task_id": "wikihow_144",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3946,
+      "estimated_tokens": 1700
+    },
+    {
+      "task_id": "wikihow_15",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 4202,
+      "estimated_tokens": 1785
+    },
+    {
+      "task_id": "wikihow_156",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3647,
+      "estimated_tokens": 1600
+    },
+    {
+      "task_id": "wikihow_16",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3649,
+      "estimated_tokens": 1601
+    },
+    {
+      "task_id": "wikihow_173",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3628,
+      "estimated_tokens": 1594
+    },
+    {
+      "task_id": "wikihow_175",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3792,
+      "estimated_tokens": 1648
+    },
+    {
+      "task_id": "wikihow_18",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3897,
+      "estimated_tokens": 1683
+    },
+    {
+      "task_id": "wikihow_183",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3712,
+      "estimated_tokens": 1622
+    },
+    {
+      "task_id": "wikihow_187",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3662,
+      "estimated_tokens": 1605
+    },
+    {
+      "task_id": "wikihow_189",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3475,
+      "estimated_tokens": 1543
+    },
+    {
+      "task_id": "wikihow_205",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3846,
+      "estimated_tokens": 1666
+    },
+    {
+      "task_id": "wikihow_208",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3422,
+      "estimated_tokens": 1525
+    },
+    {
+      "task_id": "wikihow_211",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3669,
+      "estimated_tokens": 1607
+    },
+    {
+      "task_id": "wikihow_222",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3731,
+      "estimated_tokens": 1628
+    },
+    {
+      "task_id": "wikihow_224",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3881,
+      "estimated_tokens": 1678
+    },
+    {
+      "task_id": "wikihow_226",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3629,
+      "estimated_tokens": 1594
+    },
+    {
+      "task_id": "wikihow_23",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3701,
+      "estimated_tokens": 1618
+    },
+    {
+      "task_id": "wikihow_240",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3472,
+      "estimated_tokens": 1542
+    },
+    {
+      "task_id": "wikihow_243",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3691,
+      "estimated_tokens": 1615
+    },
+    {
+      "task_id": "wikihow_247",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 6148,
+      "estimated_tokens": 2434
+    },
+    {
+      "task_id": "wikihow_250",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3626,
+      "estimated_tokens": 1593
+    },
+    {
+      "task_id": "wikihow_260",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3778,
+      "estimated_tokens": 1644
+    },
+    {
+      "task_id": "wikihow_27",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3485,
+      "estimated_tokens": 1546
+    },
+    {
+      "task_id": "wikihow_30",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3466,
+      "estimated_tokens": 1540
+    },
+    {
+      "task_id": "wikihow_34",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3607,
+      "estimated_tokens": 1587
+    },
+    {
+      "task_id": "wikihow_48",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3896,
+      "estimated_tokens": 1683
+    },
+    {
+      "task_id": "wikihow_49",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3631,
+      "estimated_tokens": 1595
+    },
+    {
+      "task_id": "wikihow_5",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3449,
+      "estimated_tokens": 1534
+    },
+    {
+      "task_id": "wikihow_6",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3877,
+      "estimated_tokens": 1677
+    },
+    {
+      "task_id": "wikihow_60",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3659,
+      "estimated_tokens": 1604
+    },
+    {
+      "task_id": "wikihow_61",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3520,
+      "estimated_tokens": 1558
+    },
+    {
+      "task_id": "wikihow_65",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3695,
+      "estimated_tokens": 1616
+    },
+    {
+      "task_id": "wikihow_66",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3564,
+      "estimated_tokens": 1572
+    },
+    {
+      "task_id": "wikihow_68",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 4012,
+      "estimated_tokens": 1722
+    },
+    {
+      "task_id": "wikihow_79",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3659,
+      "estimated_tokens": 1604
+    },
+    {
+      "task_id": "wikihow_84",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3651,
+      "estimated_tokens": 1601
+    },
+    {
+      "task_id": "wikihow_99",
+      "family": "open_grounded_planning",
+      "source": "wikihow",
+      "prompt_chars": 3692,
+      "estimated_tokens": 1615
+    },
+    {
+      "task_id": "lumos_11065",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3517,
+      "estimated_tokens": 1557
+    },
+    {
+      "task_id": "lumos_1117",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3538,
+      "estimated_tokens": 1564
+    },
+    {
+      "task_id": "lumos_11206",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3539,
+      "estimated_tokens": 1564
+    },
+    {
+      "task_id": "lumos_13814",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3558,
+      "estimated_tokens": 1570
+    },
+    {
+      "task_id": "lumos_14142",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3525,
+      "estimated_tokens": 1559
+    },
+    {
+      "task_id": "lumos_15059",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3534,
+      "estimated_tokens": 1562
+    },
+    {
+      "task_id": "lumos_15474",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3543,
+      "estimated_tokens": 1565
+    },
+    {
+      "task_id": "lumos_17639",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3517,
+      "estimated_tokens": 1557
+    },
+    {
+      "task_id": "lumos_17683",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3500,
+      "estimated_tokens": 1551
+    },
+    {
+      "task_id": "lumos_17827",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3494,
+      "estimated_tokens": 1549
+    },
+    {
+      "task_id": "lumos_18359",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3707,
+      "estimated_tokens": 1620
+    },
+    {
+      "task_id": "lumos_18446",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3779,
+      "estimated_tokens": 1644
+    },
+    {
+      "task_id": "lumos_19312",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3658,
+      "estimated_tokens": 1604
+    },
+    {
+      "task_id": "lumos_19975",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3833,
+      "estimated_tokens": 1662
+    },
+    {
+      "task_id": "lumos_22303",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3944,
+      "estimated_tokens": 1699
+    },
+    {
+      "task_id": "lumos_2243",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3583,
+      "estimated_tokens": 1579
+    },
+    {
+      "task_id": "lumos_22513",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3768,
+      "estimated_tokens": 1640
+    },
+    {
+      "task_id": "lumos_22986",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3799,
+      "estimated_tokens": 1651
+    },
+    {
+      "task_id": "lumos_23182",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3683,
+      "estimated_tokens": 1612
+    },
+    {
+      "task_id": "lumos_24151",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3599,
+      "estimated_tokens": 1584
+    },
+    {
+      "task_id": "lumos_2459",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3524,
+      "estimated_tokens": 1559
+    },
+    {
+      "task_id": "lumos_26560",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3221,
+      "estimated_tokens": 1458
+    },
+    {
+      "task_id": "lumos_26753",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3655,
+      "estimated_tokens": 1603
+    },
+    {
+      "task_id": "lumos_28994",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3646,
+      "estimated_tokens": 1600
+    },
+    {
+      "task_id": "lumos_2912",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3524,
+      "estimated_tokens": 1559
+    },
+    {
+      "task_id": "lumos_30333",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3643,
+      "estimated_tokens": 1599
+    },
+    {
+      "task_id": "lumos_30601",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3389,
+      "estimated_tokens": 1514
+    },
+    {
+      "task_id": "lumos_31353",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3915,
+      "estimated_tokens": 1689
+    },
+    {
+      "task_id": "lumos_33378",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3962,
+      "estimated_tokens": 1705
+    },
+    {
+      "task_id": "lumos_36507",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3865,
+      "estimated_tokens": 1673
+    },
+    {
+      "task_id": "lumos_36738",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3887,
+      "estimated_tokens": 1680
+    },
+    {
+      "task_id": "lumos_37550",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3837,
+      "estimated_tokens": 1663
+    },
+    {
+      "task_id": "lumos_37643",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3935,
+      "estimated_tokens": 1696
+    },
+    {
+      "task_id": "lumos_39760",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3837,
+      "estimated_tokens": 1663
+    },
+    {
+      "task_id": "lumos_40582",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3853,
+      "estimated_tokens": 1669
+    },
+    {
+      "task_id": "lumos_40720",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3665,
+      "estimated_tokens": 1606
+    },
+    {
+      "task_id": "lumos_40863",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3797,
+      "estimated_tokens": 1650
+    },
+    {
+      "task_id": "lumos_41783",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3849,
+      "estimated_tokens": 1667
+    },
+    {
+      "task_id": "lumos_43082",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3841,
+      "estimated_tokens": 1665
+    },
+    {
+      "task_id": "lumos_43592",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3983,
+      "estimated_tokens": 1712
+    },
+    {
+      "task_id": "lumos_45837",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3794,
+      "estimated_tokens": 1649
+    },
+    {
+      "task_id": "lumos_5458",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3641,
+      "estimated_tokens": 1598
+    },
+    {
+      "task_id": "lumos_5939",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3567,
+      "estimated_tokens": 1573
+    },
+    {
+      "task_id": "lumos_6729",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3539,
+      "estimated_tokens": 1564
+    },
+    {
+      "task_id": "lumos_6772",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3567,
+      "estimated_tokens": 1573
+    },
+    {
+      "task_id": "lumos_7843",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3550,
+      "estimated_tokens": 1568
+    },
+    {
+      "task_id": "lumos_8040",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3533,
+      "estimated_tokens": 1562
+    },
+    {
+      "task_id": "lumos_8579",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3530,
+      "estimated_tokens": 1561
+    },
+    {
+      "task_id": "lumos_9089",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3523,
+      "estimated_tokens": 1559
+    },
+    {
+      "task_id": "lumos_945",
+      "family": "problem_solving",
+      "source": "lumos",
+      "prompt_chars": 3522,
+      "estimated_tokens": 1558
+    }
+  ],
+  "profiles": {
+    "qwen35": {
+      "context": 8192,
+      "output_reserve": 1500,
+      "estimated_over_reserved_context": 1,
+      "families": {
+        "function_calling": 1
+      }
+    },
+    "qwen3": {
+      "context": 4096,
+      "output_reserve": 1500,
+      "estimated_over_reserved_context": 50,
+      "families": {
+        "function_calling": 50
+      }
+    }
+  }
+}

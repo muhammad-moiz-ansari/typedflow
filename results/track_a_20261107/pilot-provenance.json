@@ -1,0 +1,10 @@
+{
+  "implementation_commit": "19ffd8d0b7379d27834c0b42af93652ca3bd8b6e",
+  "pilot_observations": 48,
+  "replay_duplicates": 48,
+  "provider_invalid": 0,
+  "official_scoring": "unchanged pinned upstream CLI",
+  "full_grid": "separately authorized/running; not part of these pilot counts",
+  "canonical_models_unchanged": true,
+  "api_charges_usd": 0
+}

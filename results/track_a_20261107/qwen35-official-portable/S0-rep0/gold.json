@@ -1,0 +1,194 @@
+[
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a desk 1, a drawer 2, a drawer 1, a garbagecan 1, a shelf 1, and a sidetable 1.\n\nYour task is to: put some alarmclock on desk.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to where the alarmclock may be placed\n2: take alarmclock from where you found it\n3: go to the place where desk is in\n4: put alarmclock in/on desk.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a armchair 1, a coffeetable 1, a diningtable 1, a drawer 7, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a ottoman 1, a sidetable 1, and a sofa 1.\n\nYour task is to: put a newspaper in ottoman.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to common places where the newspaper might be (sofa, sidetable, dining table, etc.)\n2: take newspaper from where you find it\n3: go to the location where ottoman is\n4: put newspaper in/on ottoman.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 2, a countertop 1, a diningtable 1, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\n\nYour task is to: put a cool bread in countertop.The action list you can take: 1. go to {recep}\n2. task {obj} from {recep}\n3. put {obj} in/on {recep}\n4. open {recep}\n5. close {recep}\n6. toggle {obj} {recep}\n7. clean {obj} with {recep}\n8. heat {obj} with {recep}\n9. cool {obj} with {recep}\nwhere {obj} and {recep} correspond to objects and receptacles.",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: go to places where bread might be stored (like microwave or fridge)\n2: if not found, continue to search typical storage or display areas (like countertops or dining tables)\n3: take bread from its location\n4: cool bread with fridge or similar cooling appliance\n5: go to the destination countertop\n6: put bread in/on countertop.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: My friend told me about an interesting book called \"To Kill a Mockingbird.\" Can you find more information about the book, such as its author, publication date, and awards received, by searching for the book and then getting the item details?\nThe api list you can use: [{'name': 'searchItems', 'description': 'Search for and retrieve a list of items based on a given search term.', 'parameters': {'searchTerm': 'Required. string. The term to search for in the Wikidata knowledge base.', 'language': \"string. One of: [en, fr, de, es, it, pt, ru, zh, ja]. The language in which to return the results. Default is 'en' (English).\", 'limit': 'integer. The maximum number of results to return. Default is 10.'}, 'output': 'A list of items matching the search term, including their Wikidata IDs, labels, descriptions, and aliases.', 'format': 'application/json', 'path': '/searchItems', 'method': 'get'}, {'name': 'getItemDetails', 'description': 'Retrieve detailed information about a specific item using its Wikidata ID.', 'parameters': {'itemId': 'Required. string. The Wikidata ID of the item to retrieve information for.', 'language': \"string. One of: [en, fr, de, es, it, pt, ru, zh, ja]. The language in which to return the results. Default is 'en' (English).\"}, 'output': 'Detailed information about the specified item, including its label, aliases, description, properties, and associated values.', 'format': 'application/json', 'path': '/getItemDetails', 'method': 'get'}, {'name': 'listProperties', 'description': 'Retrieve a list of all properties in Wikidata and their associated values.', 'parameters': {'language': \"string. One of: [en, fr, de, es, it, pt, ru, zh, ja]. The language in which to return the results. Default is 'en' (English).\", 'limit': 'integer. The maximum number of properties to return. Default is 50.'}, 'output': 'A list of properties in Wikidata, including their IDs, labels, descriptions, and associated values.', 'format': 'application/json', 'path': '/listProperties', 'method': 'get'}, {'name': 'getPropertyDetails', 'description': 'Retrieve detailed information about a specific property using its Wikidata ID.', 'parameters': {'propertyId': 'Required. string. The Wikidata ID of the property to retrieve information for.', 'language': \"string. One of: [en, fr, de, es, it, pt, ru, zh, ja]. The language in which to return the results. Default is 'en' (English).\"}, 'output': 'Detailed information about the specified property, including its label, description, and associated values.', 'format': 'application/json', 'path': '/getPropertyDetails', 'method': 'get'}, {'name': 'queryRelations', 'description': \"Explore the network of relations between different items using the API's advanced query language.\", 'parameters': {'query': 'Required. string. The query to execute in the Wikidata query language (SPARQL).', 'language': \"string. One of: [en, fr, de, es, it, pt, ru, zh, ja]. The language in which to return the results. Default is 'en' (English).\"}, 'output': 'The results of the executed query, including the items, properties, and relations between them.', 'format': 'application/json', 'path': '/queryRelations', 'method': 'get'}, {'name': 'getAvailableLanguages', 'description': 'Retrieve a list of available languages for the Wikidata API.', 'parameters': {}, 'output': 'A list of available languages, including their language codes and names.', 'format': 'application/json', 'path': '/getAvailableLanguages', 'method': 'get'}]",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Search for information on the book \"To Kill a Mockingbird\" using the \"searchItems\" tool and then retrieve detailed information such as the author, publication date, and awards using the \"getItemDetails\" tool.\n2: Retrieve detailed information for the book \"To Kill a Mockingbird\" using the \"getItemDetails\" tool, focusing on the author, publication date, and any awards received by querying with the Wikidata ID obtained from the previous search.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: I need to know the weather conditions in London on July 14th, 2022. Can you find London's WOEID and provide me with historical weather data for that day?\nThe api list you can use: [{'name': 'searchLocation', 'description': 'Search for a location by its name or coordinates to retrieve its WOEID.', 'parameters': {'query': \"Required. string. The name of the location or its coordinates in the format 'latitude,longitude'.\"}, 'output': 'A list of matching locations with their WOEID, name, type, and coordinates.', 'format': 'application/json', 'path': '/location/search', 'method': 'get'}, {'name': 'getLocationWeather', 'description': 'Retrieve current weather information for a specific location using its WOEID.', 'parameters': {'woeid': 'Required. integer. The WOEID of the location.'}, 'output': 'Current weather information for the location, including temperature, humidity, wind speed and direction, visibility, atmospheric pressure, and more.', 'format': 'application/json', 'path': '/location/{woeid}', 'method': 'get'}, {'name': 'getHistoricalWeather', 'description': 'Fetch historical weather data for a specific location using its WOEID for the past 30 days.', 'parameters': {'woeid': 'Required. integer. The WOEID of the location.', 'date': \"Required. string. The date in the format 'YYYY-MM-DD'.\"}, 'output': 'Historical weather data for the specified date, including temperature, humidity, wind speed and direction, visibility, atmospheric pressure, and more.', 'format': 'application/json', 'path': '/location/{woeid}/{date}', 'method': 'get'}, {'name': 'getWeatherForecast', 'description': 'Explore weather forecasts for a specific location using its WOEID up to five days ahead.', 'parameters': {'woeid': 'Required. integer. The WOEID of the location.'}, 'output': 'A list of weather forecasts for the next five days, including date, temperature, humidity, wind speed and direction, visibility, atmospheric pressure, and more.', 'format': 'application/json', 'path': '/location/{woeid}/forecast', 'method': 'get'}, {'name': 'getDetailedWeatherInfo', 'description': 'Get detailed information about the weather conditions for a specific location using its WOEID, including sunrise and sunset times, air pressure, weather forecasts, and more.', 'parameters': {'woeid': 'Required. integer. The WOEID of the location.'}, 'output': 'Detailed weather information for the location, including sunrise and sunset times, air pressure, weather forecasts, and more.', 'format': 'application/json', 'path': '/location/{woeid}/detailed', 'method': 'get'}]",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Find the WOEID for London to use in querying its historical weather data for a specified date.\n2: Use the WOEID obtained for London to retrieve historical weather data for the specified date, July 14th, 2022.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: I'm writing a report on the Chinese economy and would like to include the historical exchange rate trend between the Chinese Yuan (CNY) and the US Dollar (USD). Can you give me the exchange rate for January 1, 2019, July 1, 2019, January 1, 2020, and July 1, 2020?\nThe api list you can use: [{'name': 'getLatestExchangeRates', 'description': 'Retrieve the latest exchange rates for over 179 currencies worldwide.', 'parameters': {'baseCurrency': 'string. Optional. String. The base currency code to retrieve exchange rates for. Default is USD.', 'targetCurrencies': 'Array[string].  Optional. Array of Strings. A list of target currency codes to filter the results. If not provided, all available currencies will be returned.'}, 'output': 'Successful response.', 'format': 'application/json', 'path': '/latest', 'method': 'get'}, {'name': 'getHistoricalExchangeRate', 'description': 'Get the historical exchange rate for any currency pair at any time in the past.', 'parameters': {'date': \"Required. string. Required. String. The date in the format 'YYYY-MM-DD' for which the historical exchange rate is required.\", 'baseCurrency': 'Required. string. Required. String. The base currency code.', 'targetCurrency': 'Required. string. Required. String. The target currency code.'}, 'output': 'Successful response.', 'format': 'application/json', 'path': '/historical', 'method': 'get'}, {'name': 'calculateCurrencyConversion', 'description': 'Calculate currency conversion rates for any amount.', 'parameters': {'amount': 'Required. number. Required. Float. The amount to be converted.', 'baseCurrency': 'Required. string. Required. String. The base currency code.', 'targetCurrency': 'Required. string. Required. String. The target currency code.'}, 'output': 'Successful response.', 'format': 'application/json', 'path': '/conversion', 'method': 'get'}, {'name': 'listAvailableCurrencySymbols', 'description': 'List all available currency symbols and retrieve their details, such as name, code, and symbol.', 'parameters': {}, 'output': 'Successful response.', 'format': 'application/json', 'path': '/symbols', 'method': 'get'}, {'name': 'manageCurrencyConversionRates', 'description': 'Manage currency conversion rates for multiple countries and timezones.', 'parameters': {'countries': 'Array[string].  Optional. Array of Strings. A list of country codes to filter the results. If not provided, all available countries will be returned.', 'timezones': 'Array[string].  Optional. Array of Strings. A list of timezone identifiers to filter the results. If not provided, all available timezones will be returned.'}, 'output': 'Successful response.', 'format': 'application/json', 'path': '/conversion-rates', 'method': 'get'}]",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Retrieve historical exchange rates between the Chinese Yuan (CNY) and the US Dollar (USD) for specific dates.\n2: Continue retrieving historical exchange rates for the specified dates, next for July 1, 2019.\n3: Proceed with obtaining historical exchange rates for the remaining dates, focusing next on January 1, 2020.\n4: Complete the retrieval of historical exchange rates by obtaining the rate for the last requested date, July 1, 2020.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Send an Anonymous Text\nThe action list you can take: ['Type false sender information if required.', 'Type your text message using the keypad of your phone.\\n', 'Choose an anonymous web-based texting site.', 'Press the right soft key to select \u201cSend.\u201d Your text message will now be sent to the recipient you selected.\\n', 'Search for a text bombing app for your phone.\\n', 'Enter your text in the body of the email.\\n', 'Double check the text before sending.\\n', 'Enter the phone number of the person you want to text.\\n', \"Type in the number of the person you're sending the message to.\\n\", \"Type the receiver's phone number.\", 'Send the text.\\n', 'Write and send your message.', 'Read the rules of the website you select.', 'Tap the Send button.\\n', 'Choose an anonymous web-based texting site.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Choose an anonymous web-based texting site.\n2: Read the rules of the website you select.\n3: Type false sender information if required.\n4: Type the receiver's phone number.\n5: Write and send your message.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Cut Long Bangs with a Middle Part\nThe action list you can take: ['Divide your bangs into three parts.\\n', 'Cut side swept bangs (optional).\\n', 'Repeat the process for the other side of your bangs.\\n', 'Use a comb to part your hair down the middle.\\n', 'Separate and clip off the top two-thirds of your bangs.\\n', 'Start cutting the middle of your bangs.\\n', 'Grab your bangs between 2 fingers near your eyebrows.', 'Cut along your bangs in a straight line.', 'Section the hair in the middle.\\n', 'Comb and part your bangs down the center.\\n', 'Let your hair down to see how your bangs fit in.', 'Twist your hair over itself once.', 'Position your shears at an angle pointing upwards under the twist.', 'Cut the bangs using a pair of blending shears.\\n', 'Cut along your bangs in a straight line.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Grab your bangs between 2 fingers near your eyebrows.\n2: Twist your hair over itself once.\n3: Position your shears at an angle pointing upwards under the twist.\n4: Cut along your bangs in a straight line.\n5: Let your hair down to see how your bangs fit in.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Paint Scary Trees by Blowing Through a Straw\nThe action list you can take: ['Paint the pine cones.\\n', 'Blow through a straw to disperse the black paint.', 'Paint the trunk and the main branches of the tree.\\n', 'To make trees, cut out the trunk from extra cardboard, paint it brown.\\n', 'Blow through a straw to disperse the black paint.\\n', 'Make a pine tree using a credit card or a piece of cardboard.', 'Make fence posts with a small brush.', 'Paint the trunk and the main branches of the tree.', 'Prepare your work space and paper.', 'Place paper in front of you in either a horizontal or vertical orientation.', 'Paint the background first.', 'Use crayons on mini pumpkins.\\n', 'Use a piece of sponge to make some dead foliage on a branch or two.', 'Wet the pads of color in your paint box.', 'Work on the foreground.', 'Paint around leaves on paper to create outlines instead of prints.\\n', 'Paint a crow in flight in black paint.', 'When your work is finished, step back and admire it.', 'Using the brown paint, paint a tree trunk and some bare branches along the length of the white paper background.\\n', 'Draw a swirling wind around the tree.\\n', 'Paint the path under the tree trunks.\\n', 'Draw rings and curves to the trunk to resemble woody texture to the trunk.\\n', 'Squeeze out half an inch of black watercolor paint into a cup or small container.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Prepare your work space and paper.\n2: Squeeze out half an inch of black watercolor paint into a cup or small container.\n3: Wet the pads of color in your paint box.\n4: Place paper in front of you in either a horizontal or vertical orientation.\n5: Paint the background first.\n6: Paint the trunk and the main branches of the tree.\n7: Blow through a straw to disperse the black paint.\n8: Make a pine tree using a credit card or a piece of cardboard.\n9: Use a piece of sponge to make some dead foliage on a branch or two.\n10: Paint a crow in flight in black paint.\n11: Make fence posts with a small brush.\n12: Work on the foreground.\n13: When your work is finished, step back and admire it.\nEdge: (START,1) (1,2) (1,3) (1,4) (4,5) (5,6) (6,7) (7,8) (7,9) (7,10) (7,11) (7,12) (12,13) (13,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What record label is the singer of Perfect Day part of?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Identify the singer of \"Perfect Day\".\n2: Determine the record label of the singer.\n3: Confirm the record label of the singer of \"Perfect Day\".\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: When was the last earthquake in the country where Jiquilisco Bay is located?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Determine the country where Jiquilisco Bay is located.\n2: Determine when the last earthquake occurred in the country identified in Subgoal 1.\nEdge: (START,1) (1,2) (2,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and tools list you can use to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can use the tools to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies. Please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: What county is Moran in the state Loomis-Parry Resident is located a part of?\nThe api list you can use: {'Calculator(formula)': 'Calculate the input formula', 'KnowledgeQuery(query)': 'Capture the relevant webpages according to the query', 'ParagraphRetrieve(context, query)': 'Given a query, retrieve the most relevant paragraphs from the given context', 'QA(context, query)': 'Given context, answer the given query', 'Code(pseudo_code)': 'Generate a Python function that corresponds to the pseudo code.'}",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Determine the state where Loomis-Parry Residence is located.\n2: Determine the county where Moran in the state of Kansas is located.\n3: Determine the county of Moran in the state where Loomis-Parry Residence is located.\nEdge: (START,1) (1,2) (1,3) (2,3) (3,END)"
+      }
+    ]
+  }
+]

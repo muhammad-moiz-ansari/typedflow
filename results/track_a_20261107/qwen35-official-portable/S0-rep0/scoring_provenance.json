@@ -1,0 +1,21 @@
+{
+  "upstream_sha": "38a6455557128dffceae9a08ffd745f04a4a9d03",
+  "matching_model": "D:\\huggingface_cache\\hub\\models--sentence-transformers--all-mpnet-base-v2\\snapshots\\e8c3b32edf5434bc2275fc9bab85f82640a19130",
+  "matching_threshold": 0.6,
+  "scores": {
+    "node": {
+      "precision": 0.6767543859649123,
+      "recall": 0.7694444444444444,
+      "f1_score": 0.7044513765102001
+    },
+    "graph": {
+      "precision": 0.5103174603174604,
+      "recall": 0.5518849206349207,
+      "f1_score": 0.5250562303193882
+    }
+  },
+  "input_sha256": {
+    "gold.json": "370b97f6e1f82c6d84cc9ea53e5bddb0543535ab97494bebf9680d16f1c82c85",
+    "pred.json": "f267d849d98a30b8855c40f2ad735227afa4e228c11d4bc6767201cbae9925a7"
+  }
+}

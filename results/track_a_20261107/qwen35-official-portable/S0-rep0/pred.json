@@ -1,0 +1,38 @@
+[
+  {
+    "workflow": "Node:\n1: go to where the alarmclock is located\n2: take alarmclock from where you found it\n3: go to desk\n4: put alarmclock on desk\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to where the newspaper is located\n2: take newspaper from where you found it\n3: go to ottoman\n4: put newspaper in/on ottoman\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: go to fridge\n2: take bread from fridge\n3: cool bread with microwave\n4: go to countertop\n5: put bread in/on countertop\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+  },
+  {
+    "workflow": "Node:\n1: Search for \"To Kill a Mockingbird\" to retrieve its Wikidata ID and basic information.\n2: Retrieve detailed information about the book using its Wikidata ID, including author, publication date, and awards.\n3: (Optional) Retrieve detailed information about specific properties related to the book if needed for deeper context.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Search for London to retrieve its WOEID.\n2: Fetch historical weather data for London on July 14th, 2022 using the retrieved WOEID.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve historical exchange rates for CNY to USD on January 1, 2019.\n2: Retrieve historical exchange rates for CNY to USD on July 1, 2019.\n3: Retrieve historical exchange rates for CNY to USD on January 1, 2020.\n4: Retrieve historical exchange rates for CNY to USD on July 1, 2020.\n5: Compile the retrieved data into a report summary.\n\nEdges:\n(START, 1)\n(START, 2)\n(START, 3)\n(START, 4)\n(1, 5)\n(2, 5)\n(3, 5)\n(4, 5)\n(5, END)"
+  },
+  {
+    "workflow": "Node:\n1: Choose an anonymous web-based texting site.\n2: Read the rules of the website you select.\n3: Type your text message using the keypad of your phone.\n4: Double check the text before sending.\n5: Send the text.\n6: Write and send your message.\n7: Enter the phone number of the person you want to text.\n8: Tap the Send button.\n9: Search for a text bombing app for your phone.\n10: Type false sender information if required.\nEdges:\n(START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,9) (9,10) (10,END)"
+  },
+  {
+    "workflow": "Node:\n1: Use a comb to part your hair down the middle.\n2: Section the hair in the middle.\n3: Separate and clip off the top two-thirds of your bangs.\n4: Grab your bangs between 2 fingers near your eyebrows.\n5: Cut along your bangs in a straight line.\n6: Repeat the process for the other side of your bangs.\n7: Let your hair down to see how your bangs fit in.\n8: Position your shears at an angle pointing upwards under the twist.\n9: Twist your hair over itself once.\n10: Cut the bangs using a pair of blending shears.\nEdges:\n(START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,9) (9,10) (10,END)"
+  },
+  {
+    "workflow": "Node:\n1: Prepare your work space and paper.\n2: Place paper in front of you in either a horizontal or vertical orientation.\n3: Paint the background first.\n4: Squeeze out half an inch of black watercolor paint into a cup or small container.\n5: Wet the pads of color in your paint box.\n6: Using the brown paint, paint a tree trunk and some bare branches along the length of the white paper background.\n7: Draw rings and curves to the trunk to resemble woody texture to the trunk.\n8: Paint the path under the tree trunks.\n9: Make a pine tree using a credit card or a piece of cardboard.\n10: To make trees, cut out the trunk from extra cardboard, paint it brown.\n11: Paint the trunk and the main branches of the tree.\n12: Paint the pine cones.\n13: Blow through a straw to disperse the black paint.\n14: Use a piece of sponge to make some dead foliage on a branch or two.\n15: Work on the foreground.\n16: Paint around leaves on paper to create outlines instead of prints.\n17: Paint a crow in flight in black paint.\n18: Draw a swirling wind around the tree.\n19: When your work is finished, step back and admire it.\n\nEdges:\n(START,1)\n(1,2)\n(2,3)\n(3,4)\n(4,5)\n(5,6)\n(6,7)\n(7,8)\n(8,9)\n(9,10)\n(10,11)\n(11,12)\n(12,13)\n(13,14)\n(14,15)\n(15,16)\n(16,17)\n(17,18)\n(18,19)\n(19,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the singer of the song \"Perfect Day\".\n2: Find the record label associated with this singer.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the country where Jiquilisco Bay is located.\n2: Query the last earthquake date in that country using KnowledgeQuery.\n3: Format and return the final answer.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve information about Loomis-Parry Resident and its location.\n2: Identify the county associated with Moran based on the retrieved context.\n3: Answer the question using the retrieved information.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  }
+]

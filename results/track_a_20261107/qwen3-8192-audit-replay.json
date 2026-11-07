@@ -1,0 +1,11 @@
+{
+  "rows": 24,
+  "expected_rows": 24,
+  "complete": true,
+  "errors": [],
+  "provider_invalid": 0,
+  "replay": {
+    "identical_observations": 24,
+    "fresh_inference_tokens": 0
+  }
+}

@@ -1,0 +1,29 @@
+[guard] start temp 41.12C
+[guard] GPU 42.75C (peak 42.75C)
+{"completed": 1, "planned": 24, "task": "alfworld_1034", "system": "S0", "experiment_valid": true}
+{"completed": 2, "planned": 24, "task": "alfworld_1034", "system": "S1", "experiment_valid": true}
+{"completed": 3, "planned": 24, "task": "alfworld_1073", "system": "S0", "experiment_valid": true}
+{"completed": 4, "planned": 24, "task": "alfworld_1073", "system": "S1", "experiment_valid": true}
+{"completed": 5, "planned": 24, "task": "alfworld_1135", "system": "S0", "experiment_valid": true}
+{"completed": 6, "planned": 24, "task": "alfworld_1135", "system": "S1", "experiment_valid": true}
+{"completed": 7, "planned": 24, "task": "toolalpaca_108", "system": "S0", "experiment_valid": true}
+{"completed": 8, "planned": 24, "task": "toolalpaca_108", "system": "S1", "experiment_valid": true}
+{"completed": 9, "planned": 24, "task": "toolalpaca_12", "system": "S0", "experiment_valid": true}
+{"completed": 10, "planned": 24, "task": "toolalpaca_12", "system": "S1", "experiment_valid": true}
+{"completed": 11, "planned": 24, "task": "toolalpaca_146", "system": "S0", "experiment_valid": true}
+[guard] GPU 55.41C (peak 60.5C)
+{"completed": 12, "planned": 24, "task": "toolalpaca_146", "system": "S1", "experiment_valid": true}
+{"completed": 13, "planned": 24, "task": "wikihow_101", "system": "S0", "experiment_valid": true}
+{"completed": 14, "planned": 24, "task": "wikihow_101", "system": "S1", "experiment_valid": true}
+{"completed": 15, "planned": 24, "task": "wikihow_104", "system": "S0", "experiment_valid": true}
+{"completed": 16, "planned": 24, "task": "wikihow_104", "system": "S1", "experiment_valid": true}
+{"completed": 17, "planned": 24, "task": "wikihow_105", "system": "S0", "experiment_valid": true}
+{"completed": 18, "planned": 24, "task": "wikihow_105", "system": "S1", "experiment_valid": true}
+{"completed": 19, "planned": 24, "task": "lumos_11065", "system": "S0", "experiment_valid": true}
+{"completed": 20, "planned": 24, "task": "lumos_11065", "system": "S1", "experiment_valid": true}
+{"completed": 21, "planned": 24, "task": "lumos_1117", "system": "S0", "experiment_valid": true}
+{"completed": 22, "planned": 24, "task": "lumos_1117", "system": "S1", "experiment_valid": true}
+{"completed": 23, "planned": 24, "task": "lumos_11206", "system": "S0", "experiment_valid": true}
+{"completed": 24, "planned": 24, "task": "lumos_11206", "system": "S1", "experiment_valid": true}
+{"status": "complete", "rows": 24, "planned": 24, "provider_invalid": 0, "structurally_valid": 19, "fresh_calls": 15, "offline": false}
+[guard] finished exit=0 peak=67.94C
