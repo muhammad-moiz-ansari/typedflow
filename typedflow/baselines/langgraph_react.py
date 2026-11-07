@@ -107,6 +107,16 @@ def run(task, catalog, llm, *, rep=0, fault_rate=0, policy_limit=20, tool_limit=
         monitor.budget = RecoveryBudget(BudgetLimits(0, tool_limit, 0))
         monitor.write_safety = WriteSafety(catalog)
         allowed = set(task['allowed_tools'])
+        # Match RecoverySession's compatible declared-alternate capability set.
+        for name in task['allowed_tools']:
+            original = catalog.get(name)
+            if original is None:
+                continue
+            for alternate in original.alternates:
+                backup = catalog.get(alternate)
+                if (backup is not None and original.input_schema == backup.input_schema
+                        and original.output_schema == backup.output_schema):
+                    allowed.add(alternate)
         fatal = []
         tools = []
         def wrap(name):

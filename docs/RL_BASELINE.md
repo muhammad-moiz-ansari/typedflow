@@ -25,6 +25,8 @@ not a claim that native Ollama function-calling was benchmarked.
 
 Tasks expose only objective, inputs and output schema, plus their actual allowed
 tool contracts. Reference fields are used only by the shared post-run oracle.
+Compatible declared alternates are exposed using the same schema-equality rule
+as `RecoverySession`, so free-form recovery is not deprived of TF's backup tools.
 Tools use the shared `ExecutionMonitor`, deterministic `FaultConfig`, catalog,
 schema checks and `WriteSafety`. Failure observations include actual observed
 output/live contracts, as available to TypedFlow recovery; the model can reason

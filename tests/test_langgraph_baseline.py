@@ -43,6 +43,8 @@ def test_real_langgraph_tool_loop_and_oracle_isolation():
     assert len(result['policy_responses']) == 2
     assert all(rep == 2 for _, rep in llm.calls)
     assert result['framework'] == 'langgraph.create_react_agent/v1'
+    names = {t['name'] for t in json.loads(llm.calls[0][0][-1]['content'])['tools']}
+    assert 'list_orders_backup' in names and 'get_customer_backup' in names
 
 
 def test_fault_observation_reaches_agent_and_retry_uses_shared_schedule(monkeypatch):
