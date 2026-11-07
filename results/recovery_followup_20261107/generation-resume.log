@@ -1,0 +1,25 @@
+[guard] start temp 40.31C
+[guard] GPU 41.12C (peak 41.12C)
+2026-11-07 17:52:43.225 | WARNING  | sherpa_ai.config:<module>:128 - Config: OpenAI environment variables not set
+2026-11-07 17:52:43.225 | WARNING  | sherpa_ai.config:check_vectordb_setting:118 - Config: No vector database environment variables are set. Using in-memory Chroma database. This may not be what you intended.
+{"pacing_wait_ms": 1037.5735999987228}
+{"pacing_wait_ms": 1027.256600002147}
+{"pacing_wait_ms": 1033.8193000025058}
+{"pacing_wait_ms": 908.4734000025492}
+{"pacing_wait_ms": 1037.068100002216}
+{"pacing_wait_ms": 899.1672999982256}
+{"pacing_wait_ms": 1025.9558999969158}
+{"pacing_wait_ms": 901.0680000028515}
+{"pacing_wait_ms": 1005.6217999990622}
+{"pacing_wait_ms": 934.1369000030681}
+{"pacing_wait_ms": 1025.3646000019216}
+{"pacing_wait_ms": 1038.677500000631}
+{"pacing_wait_ms": 1017.7782999999181}
+{"pacing_wait_ms": 902.9923999987659}
+{"pacing_wait_ms": 1023.0163000014727}
+{"pacing_wait_ms": 914.3643999996129}
+{"pacing_wait_ms": 1017.1453000002657}
+{"pacing_wait_ms": 947.4921000000904}
+{"pacing_wait_ms": 1021.8882000008307}
+{"status": "reporting_blocked", "runs": 21, "new_runs": 19, "planned_runs": 21, "oracle_failures": 21, "invalid_runs": 19}
+[guard] GPU 44.5C (peak 44.5C)

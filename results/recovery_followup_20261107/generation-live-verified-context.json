@@ -1,0 +1,24 @@
+{
+  "purpose": "content-identical resume after committing the recorded dirty source",
+  "actual_checkout": {
+    "git_sha": "1d22b1298f0ddd316ccf6c68c0835ddaf96c9697",
+    "git_dirty": false,
+    "sherpa_sha": "679f4fabd706cff1e4e2455807d0540b55d6f6b8",
+    "source_sha256": "696d5f9cd36edf77b1756b31f8edc3bcf6e5ab1ab03337fefa8517987add88a6",
+    "sherpa_source_sha256": "15a10225d90fde49262ccae294fe3b191c185703b8d0ece437691337f89626e3",
+    "source_mode": "integrated_checkout"
+  },
+  "original_experiment_identity": {
+    "git_sha": "aaa2dfd6941f1266a0854d35654c601aa826f4fe",
+    "git_dirty": true,
+    "sherpa_sha": "679f4fabd706cff1e4e2455807d0540b55d6f6b8",
+    "source_sha256": "696d5f9cd36edf77b1756b31f8edc3bcf6e5ab1ab03337fefa8517987add88a6",
+    "sherpa_source_sha256": "15a10225d90fde49262ccae294fe3b191c185703b8d0ece437691337f89626e3",
+    "source_mode": "integrated_checkout"
+  },
+  "all_source_and_sherpa_hashes_match": true,
+  "profile_sha256": "1cb2e055f3fe6044237480d0e885ecd552b97513960b16e1813f25946944bc01",
+  "existing_rows": 21,
+  "prior_attempt": "C:\\Users\\Raahim\\Documents\\7th Semester\\Agentic AI\\Project\\tmp\\typedflow-phase2\\results\\recovery_followup_20261107\\generation-3000-final",
+  "fresh_output_directory": "C:\\Users\\Raahim\\Documents\\7th Semester\\Agentic AI\\Project\\tmp\\typedflow-phase2\\results\\recovery_followup_20261107\\generation-3000-live-verified"
+}

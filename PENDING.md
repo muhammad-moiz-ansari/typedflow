@@ -2,6 +2,12 @@
 
 ## Dev-validation update — 2026-11-07
 
+**Later GPU-only update:** the separate 3,000-token output pilot completed in
+`generation-3000-live-verified`: 21/21 rows, 9 correct, zero provider-invalid.
+The same selected tasks at 1,500 tokens also gave 9 correct; no improvement is
+demonstrated. All 21 replay identically without inference. No research code or
+canonical profile changed. See [completed pilot](results/recovery_followup_20261107/COMPLETED_PILOT.md).
+
 **Follow-up:** explicit repair format, bounded schema feedback, lossless small-graph
 context deduplication and mixed-source resume rejection are now implemented.
 Final offline suite: **618 passed**. Controlled live repair still fails on both

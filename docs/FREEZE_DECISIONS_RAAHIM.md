@@ -14,7 +14,7 @@ is still unsuitable for confirmatory held-out experiments under current settings
 | F4: cap 10 | Run G3 TF cap 10 separately from G2 E3. Reuse only equivalent cap-2 observations after checking all effective settings. | E3 is 10 calls / 60 tools / 40,000 tokens; TF cap 10 is 10 / 20 / 4,000. Four additional G3 caps require 720 rows. |
 | F5: rates | Preserve G2 rates 0/.10/.25/.50 unless the team explicitly approves a smaller grid. | Existing 0/.25 pilots do not approve a reduction. G2X remains 0/.25 under the current plan. |
 | Secondary context | Prefer the measured 8,192-context dev profile for further development; do not promote it silently. | Canonical 4,096 has inadequate estimated headroom for many current prompts. The 8,192 trial fits this GPU, but quality remains poor. |
-| Model/output policy | Keep canonical settings unchanged pending a reviewed dev amendment. | Both models failed controlled drift repair. Increasing generation allowance has not yet produced a completed diagnostic. Smaller repair allowance alone did not enable a second live attempt. |
+| Model/output policy | Keep canonical settings unchanged pending a reviewed dev amendment. | Both models failed controlled drift repair. The completed 3,000-token pilot matches the 1,500-token baseline at 9/21 correct, with zero changed oracle outcomes. Smaller repair allowance alone did not enable a second live attempt. |
 
 ## Work completed by Raahim versus team gates
 

@@ -1,5 +1,9 @@
 # Dev recovery follow-up evidence
 
+**Later update:** [the completed GPU pilot](COMPLETED_PILOT.md) supersedes the
+earlier partial-only generation status below. Its fresh valid directory has
+21 observations, 9 correct, zero provider errors and identical offline replay.
+
 See `../../docs/RECOVERY_FOLLOWUP_20261107.md` for the chronological trial inventory,
 unchanged limits and negative results. These observations are separate from the
 previous complete dev batch and from held-out experiments.
