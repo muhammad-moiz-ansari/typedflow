@@ -1,5 +1,5 @@
 {
-  "status": "proposal_not_approved_not_run",
+  "status": "approved_not_yet_complete",
   "selection_rule": "lexicographically first held-out task ID per domain/template; no filtering by expected answer or feasibility",
   "tasks": [
     {
@@ -171,5 +171,11 @@
     "extra Track A repetitions"
   ],
   "duration": "provisional 2-5 hours plus cooling; not a measured final-grid timing; may increase after faults or interruptions",
-  "freeze": "requires recorded scope/policy decision and reviewed source/config/data identities before any test inference"
+  "freeze": "requires recorded scope/policy decision and reviewed source/config/data identities before any test inference",
+  "approval": {
+    "by": "group head Raahim",
+    "recorded_utc": "2026-11-07T17:02:45.746717+00:00",
+    "instruction": "Run the reduced held-out plan (recommended)",
+    "scope": "All 1350 observations and explicit policies/omissions in this plan; no test-informed tuning"
+  }
 }
