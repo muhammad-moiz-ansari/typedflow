@@ -32,6 +32,9 @@ def main() -> None:
         "results/devbatch_20261106/g1-qwen35-verified-replay/runs.jsonl",
         "results/devbatch_20261106/g1-qwen3-8192-verified-replay/runs.jsonl",
     ]
+    heldout_path = "results/heldout420_20261107/summary.json"
+    if (ROOT / heldout_path).exists():
+        sources.append(heldout_path)
     inventory = [{"path": p, "sha256": hashlib.sha256((ROOT / p).read_bytes()).hexdigest()} for p in sources]
     (OUT / "sources.json").write_text(json.dumps(inventory, indent=2) + "\n", encoding="utf-8")
     base = rows(sources[0])
@@ -121,6 +124,15 @@ def main() -> None:
               "`sources.json` hashes every input. Replays are source reconstructions, never new samples.",
               "No SD or significance test is produced for a single repetition. Provider-invalid grids remain",
               "blocked for formal reporting. See `../../docs/PHASE2_SUBMISSION_STATUS.md` for unmet requirements."]
+    if (ROOT / heldout_path).exists():
+        heldout = json.loads((ROOT / heldout_path).read_text(encoding="utf-8"))
+        assert heldout["rows"] == 420 and sum(r["attempted"] for r in heldout["groups"]) == 420
+        write_csv("heldout.csv", heldout["groups"])
+        lines += ["", "## Completed reduced held-out study", "",
+                  "420 Qwen3.5 4B observations on 15 fixed tasks, one repetition; all 420 replay exactly.",
+                  "See heldout.csv and ../../results/heldout420_20261107/README.md. Forty invalid observations remain.",
+                  "Full TF solves 0/15 at either rate; manual M0/M1 solve 15/15 without faults and 3/15 versus 5/15 at .25.",
+                  "No successful-repair frontier or three-repeat compliance is established. Held-out R-L and DeepSeek were omitted."]
     (OUT / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

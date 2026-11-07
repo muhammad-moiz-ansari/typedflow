@@ -3,22 +3,21 @@
   "pages": 8,
   "format": "IEEEtran conference, two columns",
   "references": 26,
-  "abstract_words": 193,
-  "pdf_sha256": "f169d4184a195cf6c07e46eb684e78a37c5964cee7e95aeea887158bf0306e91",
+  "abstract_words": 190,
+  "pdf_sha256": "c0439f2289667039bcf6a2fb3f32d4bdef12a265774be4e46a6f698aa0f1665d",
   "checks": {
     "overfull_boxes": 0,
     "undefined_citations_or_references": 0,
     "replacement_glyphs": 0,
     "member_emails_confirmed": true,
-    "visual_review": "all eight rendered pages inspected via contact sheet; title and gap table inspected full size"
+    "visual_review": "All eight latest rendered pages inspected; gap table fits and no almost-empty extra reference page"
   },
   "remaining": [
-    "frozen/repeated held-out executable evaluation",
-    "valid live model repair/supervised live-proposal evidence",
-    "final paper review",
-    "real Turnitin reports for final PDF",
-    "reviewed phase2-final release"
+    "Final review of scope, failure analysis and supervisor feedback",
+    "Original repeated/full-coverage and effective-live-repair requirements remain unmet",
+    "Actual Turnitin similarity and AI-writing reports for final PDF",
+    "Reviewed phase2-final release and group-head submission"
   ],
   "compiler": "Tectonic 0.17.0; official Windows archive SHA256 F61CE51F0B0ADE1015B7DE7EF368541C5424E9756ECBD0D7AF97D6D48030845F",
-  "notes": "Underfull paragraph warnings remain; no clipping/overlap found. No runtime/prompts/tasks changed or model inference run."
+  "notes": "Updated with all 420 shortened held-out observations and verified exact replay; no additional inference. Underfull paragraph warnings remain; no overfull boxes or unresolved citations."
 }

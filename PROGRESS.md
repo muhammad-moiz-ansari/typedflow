@@ -52,6 +52,11 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 # Raahim (`dev-raahim`) — add your progress here
 
+## Stop handoff — 7 November 2026
+
+Shortened held-out batch complete: 420 observations, exact replay for all 420, zero fresh inference in replay and zero generated-record contract errors. Forty invalid observations remain. Updated IEEE draft is eight pages with 26 references. No active experiments or paid DeepSeek inference. See docs/STOP_HANDOFF_20261107.md for limitations and next-person steps. Integration into main is explicitly authorized by the user; phase2-final and Turnitin remain outstanding.
+
+
 ## Submission preparation — 7 November 2026
 
 - Replaced obsolete Phase 1 root README with implemented Phase 2 setup, architecture, reproduction links, current results and an honest gap-resolution table.

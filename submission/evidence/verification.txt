@@ -1,5 +1,5 @@
-PASS: deterministic export; original input SHA-256 values unchanged.
-PASS: baseline and Track A table counts cross-checked.
-PASS: 26 bibliography entries; every entry cited; no undefined citation keys.
-PASS: abstract 150-250 words and README local links resolve.
-No inference run; no additional regression suite required for documentation/export-only changes.
+PASS: 420 held-out observations assembled; raw source rows preserved.
+PASS: all 420 exactly replayed, zero fresh inference; generated-record contract errors zero.
+PASS: 40 invalid observations retained and formal-reporting block disclosed.
+PASS: dev, Track A and held-out table scopes remain separate.
+PASS: eight-page IEEE draft, 26 cited references, 190-word abstract, no undefined references/overfull boxes; final rendering inspected.

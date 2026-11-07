@@ -2,9 +2,11 @@
 
 G2-03: Dynamic Workflow Generation for LLM-based AI Agents. TypedFlow generates typed workflows, validates them, executes them in pinned Sherpa, and attempts bounded recovery. Phase 1 evidence is preserved under `typedflow-baseline/`.
 
-**Current status:** the pipeline and controls are implemented. Local executable generation and live repair remain weak. Development results do not establish the Phase 1 hypotheses. The completed 200-task WorfBench comparison has one repetition; held-out executable evaluation, final paper, Turnitin reports and `phase2-final` remain outstanding.
+**Current status:** the pipeline and controls are implemented. Local executable generation and live repair remain weak. Development results do not establish the Phase 1 hypotheses. The completed 200-task WorfBench comparison has one repetition; a reduced held-out study is complete, while repeated/full coverage, final paper review, Turnitin reports and `phase2-final` remain outstanding.
 
 ## Start here
+
+- [Stop handoff: completed work and next person’s tasks](docs/STOP_HANDOFF_20261107.md)
 
 - [Phase 2 requirements and submission blockers](docs/PHASE2_SUBMISSION_STATUS.md)
 - [Generated evidence tables and source hashes](submission/evidence/README.md)
@@ -73,12 +75,18 @@ Use the linked CLI guide for `typedflow run`, tasks and provider settings. Runti
 
 Replays use zero fresh inference and are not independent repetitions. Matched first attempts are shared only where permitted. Errors and unknown usage are retained. Source/task/profile identities reject incompatible resume. Historical replay may require its recorded source snapshot; do not disable checks on a changed checkout. Follow the linked experiment guides for commands and audits. The evidence builder only reads saved records.
 
+## Completed reduced held-out study
+
+[Final evidence and exact replay](results/heldout420_20261107/README.md): **420 observations** on 15 predeclared test tasks, one repetition. All 420 replay with zero fresh inference; generated-record contract errors are zero. Forty experiment-invalid observations remain. G1-B-dag solves 6/15, G1-V2 1/15; full TF solves 0/15 at both rates. Manual M0/M1 solve 15/15 without faults and 3/15 versus 5/15 at .25. Learned repair and a success-cost improvement are not demonstrated.
+
+The three-repeat plan was reduced by explicit deadline instructions. Additional repetitions and held-out R-L were omitted; DeepSeek was cancelled before paid inference. Raw interrupted runs are preserved and never pooled. The [paper draft](submission/README.md) includes these findings. This completes the shortened run, not every course checklist item.
+
 ## Gap-resolution table
 
 | Gap | Component | Metric | Base-paper result | Our result | Addressed |
 | --- | --- | --- | --- | --- | --- |
-| Typed executability | Typed contracts, graph/dataflow validator and feedback | Structural validity; official F1; executable correctness | Reproduced S0: 110/200 structural validity, graph F1 .459567 on the same 200 tasks and 8B profile | S1: 137/200, graph F1 .454224. Executable G1-V2 dev correct 1/15 per model | Partially: checks implemented; semantic/task improvement unproven |
-| Runtime recovery | Monitor, fixed recovery, validated versioned patch/replan, approval | Correctness under faults; conditional recovery; valid live repair | N/A: WorfBench does not provide a comparable executable recovery result | Manual M0/M1 at .25: 4/15 vs 7/15; live patch proposals invalid | Partially: runtime controls demonstrated; learned repair unproven |
+| Typed executability | Typed contracts, graph/dataflow validator and feedback | Structural validity; official F1; executable correctness | Reproduced S0: 110/200 structural validity, graph F1 .459567 on the same 200 tasks and 8B profile | S1: 137/200, graph F1 .454224. G1-V2 dev correct 1/15 per model; held-out 4B 1/15 | Partially: checks implemented; semantic/task improvement unproven |
+| Runtime recovery | Monitor, fixed recovery, validated versioned patch/replan, approval | Correctness under faults; conditional recovery; valid live repair | N/A: WorfBench does not provide a comparable executable recovery result | Manual M0/M1 at .25: dev 4/15 vs 7/15; test 3/15 vs 5/15; live patch proposals invalid | Partially: runtime controls demonstrated; learned repair unproven |
 | Budget-aware repair | Model/tool/token limits and exhaustion | Success-cost frontier, compliance, usage, latency | N/A: no comparable WorfBench runtime-repair budget result | Controlled zero-call stop; small cap pilots insufficient for a frontier | Partially: enforcement implemented; efficiency hypothesis unproven |
 
 These assessments are not confirmatory hypothesis tests. Keep the paper consistent with this table.

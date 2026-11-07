@@ -1,5 +1,10 @@
 # TypedFlow — remaining work and acceptance checklist
 
+## Stop state — 7 November 2026
+
+The shortened 420-row Qwen-only held-out batch, audit and exact replay are complete. No experiments remain running and no paid DeepSeek inference occurred. The updated eight-page paper includes the negative findings. Read [the final stop handoff](docs/STOP_HANDOFF_20261107.md) before acting on historical pending items below. Next work is final review, supervisor-feedback confirmation, real Turnitin reports, phase2-final release and submission; original repetition/coverage and effective live-repair limitations remain disclosed.
+
+
 ## Submission audit and completed evaluation additions — 7 November 2026
 
 See [the current submission audit](docs/PHASE2_SUBMISSION_STATUS.md) for the course E1–E6 map and remaining obligations. Reduced 200-task Track A, final R-L dev and combined 90-row manual/R-L comparison are complete on dev-raahim; source results are linked from the updated README. A paper review draft and deterministic evidence exports are under submission/. These additions do not close frozen held-out evaluation, three-repeat statistics, live patch acceptance, Turnitin or final release gates. Historical sections below retain their original scope/date.

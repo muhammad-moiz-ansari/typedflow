@@ -7,7 +7,7 @@
 - [Requirements and remaining obligations](../docs/PHASE2_SUBMISSION_STATUS.md)
 - [Concrete reduced held-out proposal, not yet approved or run](heldout_reduction_proposal.json)
 
-This package reports current negative/partial evidence. It is not a declaration
+This package includes the completed 420-row reduced held-out study and reports its negative/partial evidence. It is not a declaration
 that all Phase 2 requirements are complete. No Turnitin reports or final release
 are supplied. The `_DRAFT` suffix prevents confusion with the final required name.
 

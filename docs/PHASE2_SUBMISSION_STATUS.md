@@ -2,17 +2,23 @@
 
 Source: supplied seven-page Phase 2 brief. Deadline: **Sunday, 8 November 2026, 11:55 PM PKT**, not 11:59. The user reports updated permission for AI assistance; drafting proceeds under that permission. Actual Turnitin reports must still cover the exact final PDF.
 
+## Completed deadline-reduced evaluation update
+
+The approved 1,350-row plan was reduced first to 450, then to **420 Qwen-only observations**. All 15 predeclared tasks remain. g1/g2/abl/g3 and M0/M1 controls are complete; held-out R-L and two extra repetitions are omitted. All 420 replay with zero fresh inference. The generated records have zero contract errors and 40 retained experiment-invalid observations. No paid DeepSeek inference occurred. The updated eight-page IEEE draft now includes the held-out results. Historical requirement/plan descriptions below predate this completion; repeated/full-coverage and effectiveness limitations remain.
+
+Full TF solves 0/15 at either rate, while manual controls solve 15/15 fault-free. This is a negative model result, not completed gap resolution. The paper must retain the narrow scope and unresolved live repair claims. Final review, supervisor-feedback confirmation, Turnitin, final release and submission remain.
+
 ## Requirement-to-evidence map
 
 Course E1â€“E6 are categories, not similarly named historical implementation gates.
 
 | Requirement | Evidence now | Remaining |
 | --- | --- | --- |
-| E1 simpler baseline | Real M0/M1 Sherpa controls, 15 dev tasks at both rates | Frozen same-task TF comparison and repeated held-out results |
+| E1 simpler baseline | Dev and frozen 15-task held-out M0/M1 controls at both rates | Three repetitions/full test coverage; held-out R-L omitted |
 | E2 base paper | Official S0/S1 prompts and unchanged WorfEval on all 200 tasks | 4B blocked by four provider errors; one repetition only |
-| E3 proposed system | End-to-end generation/runtime/recovery and real dev trajectories | Complete frozen held-out evaluation; poor local generation remains |
+| E3 proposed system | End-to-end implementation and completed reduced frozen study | Full TF 0/15 held-out; larger/repeated coverage and effectiveness remain unresolved |
 | E4 per-gap experiments | Generation grids, recovery/cap pilots and controlled checks | Live valid patch unproven; no demonstrated success-cost frontier |
-| E5 ablation | Six-row dev pilot and matched controls implemented | Adequate one-component-at-a-time evaluation with repeats |
+| E5 ablation | Dev pilot plus 30 held-out removal observations | Repetitions and stronger empirical evidence remain missing |
 | E6 efficiency/reliability | Calls/tokens/tools/latency/errors, budgets and guards | Consolidated final estimates, repeat variability and fair cost comparison |
 | Failure analysis | Raw validation/provider/runtime/oracle failures | Reviewed category frequencies, two success and two failure trajectories; repeating one successful task is not two independent cases |
 | Gap-resolution table | README and evidence bundle | Synchronize paper; do not claim full resolution |

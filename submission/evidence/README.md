@@ -30,3 +30,10 @@ unreviewed baseline case queue, not evidence of two successful proposed-system t
 `sources.json` hashes every input. Replays are source reconstructions, never new samples.
 No SD or significance test is produced for a single repetition. Provider-invalid grids remain
 blocked for formal reporting. See `../../docs/PHASE2_SUBMISSION_STATUS.md` for unmet requirements.
+
+## Completed reduced held-out study
+
+420 Qwen3.5 4B observations on 15 fixed tasks, one repetition; all 420 replay exactly.
+See heldout.csv and ../../results/heldout420_20261107/README.md. Forty invalid observations remain.
+Full TF solves 0/15 at either rate; manual M0/M1 solve 15/15 without faults and 3/15 versus 5/15 at .25.
+No successful-repair frontier or three-repeat compliance is established. Held-out R-L and DeepSeek were omitted.
