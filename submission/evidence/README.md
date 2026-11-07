@@ -37,3 +37,7 @@ blocked for formal reporting. See `../../docs/PHASE2_SUBMISSION_STATUS.md` for u
 See heldout.csv and ../../results/heldout420_20261107/README.md. Forty invalid observations remain.
 Full TF solves 0/15 at either rate; manual M0/M1 solve 15/15 without faults and 3/15 versus 5/15 at .25.
 No successful-repair frontier or three-repeat compliance is established. Held-out R-L and DeepSeek were omitted.
+
+## Added 8 November 2026
+
+`heldout_rep1.csv` (420 observations: 360 model rows and 60 manual controls, repetition 1, seed 4016) and `heldout_rl.csv` (30 held-out LangGraph R-L observations, repetition 0) are produced by `tools/build_heldout_rep1_evidence.py` from `results/heldout_rep1_20261108` and `results/heldout_rl_20261108`. `heldout.csv` remains the repetition-0 table. Do not pool repetitions into one interval.

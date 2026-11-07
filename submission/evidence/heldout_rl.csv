@@ -1,0 +1,3 @@
+stage,system,fault_rate,repair_cap,attempted,correct,invalid,faulted_observations,recovery_decisions
+rl,R-L,0.0,,15,4,1,0,0
+rl,R-L,0.25,,15,2,2,7,0

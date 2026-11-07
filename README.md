@@ -2,7 +2,7 @@
 
 G2-03: Dynamic Workflow Generation for LLM-based AI Agents. TypedFlow generates typed workflows, validates them, executes them in pinned Sherpa, and attempts bounded recovery. Phase 1 evidence is preserved under `typedflow-baseline/`.
 
-**Current status:** the pipeline and controls are implemented. Local executable generation and live repair remain weak. Development results do not establish the Phase 1 hypotheses. The completed 200-task WorfBench comparison has one repetition; a reduced held-out study is complete, while repeated/full coverage, final paper review, Turnitin reports and `phase2-final` remain outstanding.
+**Current status:** the pipeline and controls are implemented. Local executable generation and live repair remain weak. Development results do not establish the Phase 1 hypotheses. The completed 200-task WorfBench comparison has one repetition; a reduced held-out study (two repetitions plus a held-out LangGraph baseline) is complete, while a third repetition, full coverage, final paper review, Turnitin reports and `phase2-final` remain outstanding.
 
 ## Start here
 
@@ -77,15 +77,17 @@ Replays use zero fresh inference and are not independent repetitions. Matched fi
 
 ## Completed reduced held-out study
 
-[Final evidence and exact replay](results/heldout420_20261107/README.md): **420 observations** on 15 predeclared test tasks, one repetition. All 420 replay with zero fresh inference; generated-record contract errors are zero. Forty experiment-invalid observations remain. G1-B-dag solves 6/15, G1-V2 1/15; full TF solves 0/15 at both rates. Manual M0/M1 solve 15/15 without faults and 3/15 versus 5/15 at .25. Learned repair and a success-cost improvement are not demonstrated.
+[Final evidence and exact replay](results/heldout420_20261107/README.md): **420 observations** on 15 predeclared test tasks, repetition 0. All 420 replay with zero fresh inference; generated-record contract errors are zero. Forty experiment-invalid observations remain. G1-B-dag solves 6/15, G1-V2 1/15; full TF solves 0/15 at both rates. Manual M0/M1 solve 15/15 without faults and 3/15 versus 5/15 at .25.
 
-The three-repeat plan was reduced by explicit deadline instructions. Additional repetitions and held-out R-L were omitted; DeepSeek was cancelled before paid inference. Raw interrupted runs are preserved and never pooled. The [paper draft](submission/README.md) includes these findings. This completes the shortened run, not every course checklist item.
+**Added 8 November 2026** on the unchanged `v1-freeze` sources: [repetition 1](results/heldout_rep1_20261108/README.md) (seed 4016; 360 model rows and 60 manual controls; exact replay, 0 contract errors): G1-B-dag 5/15, G1-V2 1/15, full TF 1/15 at each rate (`scheduling_local_time_02`, which at .25 met an injected fault and passed after one deterministic retry, not a model patch), every budget cap 1/15 from that same task, manual M0/M1 15/15 without faults and 3/15 versus 8/15 at .25. [Held-out R-L baseline](results/heldout_rl_20261108/README.md) (repetition 0, 30 rows, exact replay): 4/15 without faults and 2/15 at .25. Learned repair and a success-cost improvement are not demonstrated.
+
+The three-repeat plan was reduced by explicit deadline instructions. The third repetition, the other 45 test tasks and held-out secondary-model runs were omitted; DeepSeek was cancelled before paid inference. Raw interrupted runs are preserved and never pooled. The [paper draft](submission/README.md) includes these findings. This completes the shortened run, not every course checklist item.
 
 ## Gap-resolution table
 
 | Gap | Component | Metric | Base-paper result | Our result | Addressed |
 | --- | --- | --- | --- | --- | --- |
-| Typed executability | Typed contracts, graph/dataflow validator and feedback | Structural validity; official F1; executable correctness | Reproduced S0: 110/200 structural validity, graph F1 .459567 on the same 200 tasks and 8B profile | S1: 137/200, graph F1 .454224. G1-V2 dev correct 1/15 per model; held-out 4B 1/15 | Partially: checks implemented; semantic/task improvement unproven |
+| Typed executability | Typed contracts, graph/dataflow validator and feedback | Structural validity; official F1; executable correctness | Reproduced S0: 110/200 structural validity, graph F1 .459567 on the same 200 tasks and 8B profile | S1: 137/200, graph F1 .454224. G1-V2 dev correct 1/15 per model; held-out 4B 1/15 in each of two repetitions | Partially: checks implemented; semantic/task improvement unproven |
 | Runtime recovery | Monitor, fixed recovery, validated versioned patch/replan, approval | Correctness under faults; conditional recovery; valid live repair | N/A: WorfBench does not provide a comparable executable recovery result | Manual M0/M1 at .25: dev 4/15 vs 7/15; test 3/15 vs 5/15; live patch proposals invalid | Partially: runtime controls demonstrated; learned repair unproven |
 | Budget-aware repair | Model/tool/token limits and exhaustion | Success-cost frontier, compliance, usage, latency | N/A: no comparable WorfBench runtime-repair budget result | Controlled zero-call stop; small cap pilots insufficient for a frontier | Partially: enforcement implemented; efficiency hypothesis unproven |
 
