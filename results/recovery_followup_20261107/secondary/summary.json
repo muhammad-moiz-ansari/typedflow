@@ -1,0 +1,42 @@
+[
+  {
+    "case": "retry",
+    "oracle_pass": true,
+    "terminal": "success",
+    "acceptance_pass": true,
+    "end_reason": "success",
+    "model_calls": 0
+  },
+  {
+    "case": "fallback",
+    "oracle_pass": true,
+    "terminal": "success",
+    "acceptance_pass": true,
+    "end_reason": "success",
+    "model_calls": 0
+  },
+  {
+    "case": "drift-approved",
+    "oracle_pass": false,
+    "terminal": "abstained",
+    "acceptance_pass": false,
+    "end_reason": "budget_exhausted",
+    "model_calls": 1
+  },
+  {
+    "case": "drift-rejected",
+    "oracle_pass": false,
+    "terminal": "abstained",
+    "acceptance_pass": false,
+    "end_reason": "budget_exhausted",
+    "model_calls": 1
+  },
+  {
+    "case": "budget-zero",
+    "oracle_pass": false,
+    "terminal": "abstained",
+    "acceptance_pass": true,
+    "end_reason": "budget_exhausted",
+    "model_calls": 0
+  }
+]

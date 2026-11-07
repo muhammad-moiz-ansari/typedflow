@@ -1,0 +1,91 @@
+{
+  "evidence_kind": "dev_followup_not_confirmatory",
+  "controlled": {
+    "compact-context": {
+      "cases": 5,
+      "acceptance_passes": 3,
+      "fresh_calls": 1,
+      "mean_fresh_call_ms": 9742.312200000015,
+      "successful_live_patch": false,
+      "offline": false
+    },
+    "compact-context-replay": {
+      "cases": 5,
+      "acceptance_passes": 3,
+      "fresh_calls": 0,
+      "mean_fresh_call_ms": null,
+      "successful_live_patch": false,
+      "offline": true
+    },
+    "consumer-hints": {
+      "cases": 5,
+      "acceptance_passes": 3,
+      "fresh_calls": 1,
+      "mean_fresh_call_ms": 6981.097299999988,
+      "successful_live_patch": false,
+      "offline": false
+    },
+    "live": {
+      "cases": 5,
+      "acceptance_passes": 3,
+      "fresh_calls": 2,
+      "mean_fresh_call_ms": null,
+      "successful_live_patch": false,
+      "offline": false
+    },
+    "repair-512": {
+      "cases": 5,
+      "acceptance_passes": 3,
+      "fresh_calls": 1,
+      "mean_fresh_call_ms": 10791.010799999867,
+      "successful_live_patch": false,
+      "offline": false
+    },
+    "secondary": {
+      "cases": 5,
+      "acceptance_passes": 3,
+      "fresh_calls": 1,
+      "mean_fresh_call_ms": 11029.909999999973,
+      "successful_live_patch": false,
+      "offline": false
+    },
+    "server-ready": {
+      "cases": 5,
+      "acceptance_passes": 3,
+      "fresh_calls": 1,
+      "mean_fresh_call_ms": 11164.786299999945,
+      "successful_live_patch": false,
+      "offline": false
+    }
+  },
+  "generation": {
+    "generation-3000": {
+      "rows": 3,
+      "oracle_passes": 0,
+      "completed_live_21_row_trial": false,
+      "fresh_calls": 3
+    },
+    "generation-3000-final": {
+      "rows": 2,
+      "oracle_passes": 0,
+      "completed_live_21_row_trial": false,
+      "fresh_calls": 2
+    },
+    "generation-partial-replay": {
+      "rows": 2,
+      "oracle_passes": 0,
+      "completed_live_21_row_trial": false,
+      "fresh_calls": 0
+    }
+  },
+  "stops": {
+    "generation-3000": {
+      "reason": "ram_guard",
+      "available_gib": 0.85
+    },
+    "generation-3000-final": {
+      "reason": "ram_guard",
+      "available_gib": 1.99
+    }
+  }
+}

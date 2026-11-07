@@ -1,0 +1,730 @@
+{
+  "case": "retry",
+  "evidence_kind": "controlled_live_dev_acceptance",
+  "acceptance_pass": true,
+  "initial_plan_source": "validated_manual_fixture",
+  "task_id": "crm_order_count_01",
+  "model_profile": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3.5:4b",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.4",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "num_ctx": 8192,
+    "thinking": false,
+    "json_mode": true,
+    "seed_base": 4015,
+    "input_usd_per_million": 0,
+    "output_usd_per_million": 0,
+    "openai_base_url": "http://127.0.0.1:11434/v1",
+    "recorded_on": "2026-11-03"
+  },
+  "provenance": {
+    "git_sha": "aaa2dfd6941f1266a0854d35654c601aa826f4fe",
+    "git_dirty": true,
+    "sherpa_sha": "679f4fabd706cff1e4e2455807d0540b55d6f6b8",
+    "source_sha256": "b4b35165cfdb949ea3a98aa30b5a6f014bf6b9167602551bce5bb6084d62ef8f",
+    "sherpa_source_sha256": "15a10225d90fde49262ccae294fe3b191c185703b8d0ece437691337f89626e3",
+    "source_mode": "integrated_checkout"
+  },
+  "fault_config": {
+    "task_id": "crm_order_count_01",
+    "rate": 0.25,
+    "seed": 4015,
+    "rep": 74,
+    "schedule_version": "sha256-json-v1"
+  },
+  "fault_selection": "first matching isolated schedule, searched reps 0..9999",
+  "budget": {
+    "repair_calls": 2,
+    "tool_calls": 20,
+    "recovery_tokens": 4000
+  },
+  "runtime": {
+    "terminal": "success",
+    "final_output": {
+      "count": 4
+    },
+    "state": "done",
+    "end_reason": "success",
+    "runtime_failure": false,
+    "trace": [
+      {
+        "step": 1,
+        "state": "start",
+        "transition_id": "t1",
+        "dest": "s1",
+        "tool": "get_customer",
+        "args": {
+          "email": "gus@example.com"
+        },
+        "output": {
+          "customer_id": "C-1007",
+          "email": "gus@example.com",
+          "name": "Gus Moreau",
+          "tier": "basic"
+        },
+        "spec_version": 0,
+        "fault_injected": false,
+        "faults": [],
+        "tool_call_index": 1
+      },
+      {
+        "step": 2,
+        "state": "s1",
+        "transition_id": "t2",
+        "tool": "list_orders",
+        "args": {
+          "customer_id": "C-1007"
+        },
+        "failure_class": "tool_timeout",
+        "error": "Injected timeout for list_orders call 1",
+        "failure_record": {
+          "transition_id": "t2",
+          "state": "s1",
+          "tool": "list_orders",
+          "args": {
+            "customer_id": "C-1007"
+          },
+          "error": "Injected timeout for list_orders call 1",
+          "declared_schema": {
+            "type": "object",
+            "required": [
+              "orders"
+            ],
+            "properties": {
+              "orders": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "order_id",
+                    "customer_id",
+                    "total",
+                    "status",
+                    "days_since_delivery"
+                  ],
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    },
+                    "customer_id": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "days_since_delivery": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "live_schema": {
+            "type": "object",
+            "required": [
+              "orders"
+            ],
+            "properties": {
+              "orders": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "order_id",
+                    "customer_id",
+                    "total",
+                    "status",
+                    "days_since_delivery"
+                  ],
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    },
+                    "customer_id": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "days_since_delivery": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "observed_output": null,
+          "output_observed": false,
+          "side_effect": false,
+          "store_before": null,
+          "store_after": null,
+          "class": "tool_timeout",
+          "store_changed": false
+        },
+        "spec_version": 0,
+        "fault_injected": true,
+        "faults": [
+          {
+            "tool": "list_orders",
+            "k": 1,
+            "recoverable": true,
+            "trigger_k": 1,
+            "persistent": false,
+            "class": "timeout"
+          }
+        ],
+        "tool_call_index": 1
+      },
+      {
+        "step": 2,
+        "state": "s1",
+        "decision": "retry",
+        "invalidated": [],
+        "spec_version": 0
+      },
+      {
+        "step": 3,
+        "state": "s1",
+        "transition_id": "t2",
+        "dest": "s2",
+        "tool": "list_orders",
+        "args": {
+          "customer_id": "C-1007"
+        },
+        "output": {
+          "orders": [
+            {
+              "order_id": "O-1027",
+              "customer_id": "C-1007",
+              "total": 321.27,
+              "status": "delivered",
+              "days_since_delivery": 72
+            },
+            {
+              "order_id": "O-1028",
+              "customer_id": "C-1007",
+              "total": 388.99,
+              "status": "delivered",
+              "days_since_delivery": 63
+            },
+            {
+              "order_id": "O-1029",
+              "customer_id": "C-1007",
+              "total": 81.26,
+              "status": "delayed",
+              "days_since_delivery": 0
+            },
+            {
+              "order_id": "O-1030",
+              "customer_id": "C-1007",
+              "total": 134.87,
+              "status": "delayed",
+              "days_since_delivery": 0
+            }
+          ]
+        },
+        "spec_version": 0,
+        "fault_injected": false,
+        "faults": [],
+        "tool_call_index": 2
+      },
+      {
+        "step": 4,
+        "state": "s2",
+        "transition_id": "t3",
+        "dest": "done",
+        "tool": "count_items",
+        "args": {
+          "items": [
+            {
+              "order_id": "O-1027",
+              "customer_id": "C-1007",
+              "total": 321.27,
+              "status": "delivered",
+              "days_since_delivery": 72
+            },
+            {
+              "order_id": "O-1028",
+              "customer_id": "C-1007",
+              "total": 388.99,
+              "status": "delivered",
+              "days_since_delivery": 63
+            },
+            {
+              "order_id": "O-1029",
+              "customer_id": "C-1007",
+              "total": 81.26,
+              "status": "delayed",
+              "days_since_delivery": 0
+            },
+            {
+              "order_id": "O-1030",
+              "customer_id": "C-1007",
+              "total": 134.87,
+              "status": "delayed",
+              "days_since_delivery": 0
+            }
+          ]
+        },
+        "output": {
+          "count": 4
+        },
+        "spec_version": 0,
+        "fault_injected": false,
+        "faults": [],
+        "tool_call_index": 1
+      }
+    ],
+    "belief": {
+      "input": {
+        "email": "gus@example.com"
+      },
+      "customer": {
+        "customer_id": "C-1007",
+        "email": "gus@example.com",
+        "name": "Gus Moreau",
+        "tier": "basic"
+      },
+      "orders": {
+        "orders": [
+          {
+            "order_id": "O-1027",
+            "customer_id": "C-1007",
+            "total": 321.27,
+            "status": "delivered",
+            "days_since_delivery": 72
+          },
+          {
+            "order_id": "O-1028",
+            "customer_id": "C-1007",
+            "total": 388.99,
+            "status": "delivered",
+            "days_since_delivery": 63
+          },
+          {
+            "order_id": "O-1029",
+            "customer_id": "C-1007",
+            "total": 81.26,
+            "status": "delayed",
+            "days_since_delivery": 0
+          },
+          {
+            "order_id": "O-1030",
+            "customer_id": "C-1007",
+            "total": 134.87,
+            "status": "delayed",
+            "days_since_delivery": 0
+          }
+        ]
+      },
+      "result": {
+        "count": 4
+      }
+    },
+    "final_store": {
+      "tickets": {},
+      "meetings": {}
+    },
+    "failures": [
+      {
+        "failure_class": "tool_timeout",
+        "transition_id": "t2",
+        "state": "s1",
+        "tool": "list_orders",
+        "args": {
+          "customer_id": "C-1007"
+        },
+        "error": "Injected timeout for list_orders call 1",
+        "declared_schema": {
+          "type": "object",
+          "required": [
+            "orders"
+          ],
+          "properties": {
+            "orders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "order_id",
+                  "customer_id",
+                  "total",
+                  "status",
+                  "days_since_delivery"
+                ],
+                "properties": {
+                  "order_id": {
+                    "type": "string"
+                  },
+                  "customer_id": {
+                    "type": "string"
+                  },
+                  "total": {
+                    "type": "number"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "days_since_delivery": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "live_schema": {
+          "type": "object",
+          "required": [
+            "orders"
+          ],
+          "properties": {
+            "orders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "order_id",
+                  "customer_id",
+                  "total",
+                  "status",
+                  "days_since_delivery"
+                ],
+                "properties": {
+                  "order_id": {
+                    "type": "string"
+                  },
+                  "customer_id": {
+                    "type": "string"
+                  },
+                  "total": {
+                    "type": "number"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "days_since_delivery": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "observed_output": null,
+        "output_observed": false,
+        "side_effect": false,
+        "store_before": null,
+        "store_after": null
+      }
+    ],
+    "faults_realised": [
+      {
+        "tool": "list_orders",
+        "k": 1,
+        "recoverable": true,
+        "trigger_k": 1,
+        "persistent": false,
+        "class": "timeout"
+      }
+    ],
+    "faults_rejected": [],
+    "recoverable": true,
+    "tool_calls": 4,
+    "tool_call_records": [
+      {
+        "tool": "get_customer",
+        "k": 1,
+        "state": "start",
+        "transition_id": "t1",
+        "args": {
+          "email": "gus@example.com"
+        },
+        "fault_injected": false,
+        "faults": [],
+        "output_observed": true,
+        "observed_output": {
+          "customer_id": "C-1007",
+          "email": "gus@example.com",
+          "name": "Gus Moreau",
+          "tier": "basic"
+        }
+      },
+      {
+        "tool": "list_orders",
+        "k": 1,
+        "state": "s1",
+        "transition_id": "t2",
+        "args": {
+          "customer_id": "C-1007"
+        },
+        "error": "Injected timeout for list_orders call 1",
+        "failure_class": "tool_timeout",
+        "fault_injected": true,
+        "faults": [
+          {
+            "tool": "list_orders",
+            "k": 1,
+            "recoverable": true,
+            "trigger_k": 1,
+            "persistent": false,
+            "class": "timeout"
+          }
+        ],
+        "output_observed": false
+      },
+      {
+        "tool": "list_orders",
+        "k": 2,
+        "state": "s1",
+        "transition_id": "t2",
+        "args": {
+          "customer_id": "C-1007"
+        },
+        "fault_injected": false,
+        "faults": [],
+        "output_observed": true,
+        "observed_output": {
+          "orders": [
+            {
+              "order_id": "O-1027",
+              "customer_id": "C-1007",
+              "total": 321.27,
+              "status": "delivered",
+              "days_since_delivery": 72
+            },
+            {
+              "order_id": "O-1028",
+              "customer_id": "C-1007",
+              "total": 388.99,
+              "status": "delivered",
+              "days_since_delivery": 63
+            },
+            {
+              "order_id": "O-1029",
+              "customer_id": "C-1007",
+              "total": 81.26,
+              "status": "delayed",
+              "days_since_delivery": 0
+            },
+            {
+              "order_id": "O-1030",
+              "customer_id": "C-1007",
+              "total": 134.87,
+              "status": "delayed",
+              "days_since_delivery": 0
+            }
+          ]
+        }
+      },
+      {
+        "tool": "count_items",
+        "k": 1,
+        "state": "s2",
+        "transition_id": "t3",
+        "args": {
+          "items": [
+            {
+              "order_id": "O-1027",
+              "customer_id": "C-1007",
+              "total": 321.27,
+              "status": "delivered",
+              "days_since_delivery": 72
+            },
+            {
+              "order_id": "O-1028",
+              "customer_id": "C-1007",
+              "total": 388.99,
+              "status": "delivered",
+              "days_since_delivery": 63
+            },
+            {
+              "order_id": "O-1029",
+              "customer_id": "C-1007",
+              "total": 81.26,
+              "status": "delayed",
+              "days_since_delivery": 0
+            },
+            {
+              "order_id": "O-1030",
+              "customer_id": "C-1007",
+              "total": 134.87,
+              "status": "delayed",
+              "days_since_delivery": 0
+            }
+          ]
+        },
+        "fault_injected": false,
+        "faults": [],
+        "output_observed": true,
+        "observed_output": {
+          "count": 4
+        }
+      }
+    ],
+    "fault_config": {
+      "task_id": "crm_order_count_01",
+      "rate": 0.25,
+      "seed": 4015,
+      "rep": 74,
+      "schedule_version": "sha256-json-v1"
+    },
+    "experiment_valid": true,
+    "spec_versions": [
+      {
+        "version": 0,
+        "spec": {
+          "spec_version": "tfsm/1",
+          "name": "crm_order_count",
+          "inputs": {
+            "email": {
+              "type": "string"
+            }
+          },
+          "initial": "start",
+          "states": [
+            {
+              "name": "start"
+            },
+            {
+              "name": "s1"
+            },
+            {
+              "name": "s2"
+            },
+            {
+              "name": "done",
+              "terminal": "success"
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "trigger": "get_customer",
+              "source": "start",
+              "dest": "s1",
+              "action": {
+                "tool": "get_customer",
+                "args": {
+                  "email": {
+                    "ref": "input.email"
+                  }
+                },
+                "output_key": "customer"
+              }
+            },
+            {
+              "id": "t2",
+              "trigger": "list_orders",
+              "source": "s1",
+              "dest": "s2",
+              "action": {
+                "tool": "list_orders",
+                "args": {
+                  "customer_id": {
+                    "ref": "customer.customer_id"
+                  }
+                },
+                "output_key": "orders"
+              }
+            },
+            {
+              "id": "t3",
+              "trigger": "count",
+              "source": "s2",
+              "dest": "done",
+              "action": {
+                "tool": "count_items",
+                "args": {
+                  "items": {
+                    "ref": "orders.orders"
+                  }
+                },
+                "output_key": "result"
+              }
+            }
+          ],
+          "output": {
+            "ref": "result"
+          },
+          "limits": {
+            "max_visits_per_state": 3,
+            "max_steps": 30
+          }
+        },
+        "diff_from_prev": [],
+        "created_by": "provided",
+        "validation_report": {
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      }
+    ],
+    "recovery_decisions": [
+      {
+        "decision": "retry",
+        "reason": "One deterministic retry; no model call",
+        "installed": true
+      }
+    ],
+    "recovery_calls": [],
+    "cost": {
+      "llm_calls_by_purpose": {
+        "repair": 0,
+        "replan": 0
+      },
+      "in_tokens": 0,
+      "out_tokens": 0,
+      "recovery_tokens": 0,
+      "usage_known": true,
+      "usd": 0.0,
+      "tool_calls": 4,
+      "repair_calls": 0,
+      "patch_ops": 0,
+      "recomputed_transitions": 0,
+      "limits": {
+        "repair_calls": 2,
+        "tool_calls": 20,
+        "recovery_tokens": 4000
+      },
+      "wall_ms": 5.8371999999735635,
+      "llm_calls": 0
+    }
+  },
+  "oracle": {
+    "passed": true,
+    "errors": []
+  },
+  "approvals": [],
+  "llm_calls": [],
+  "usage": {
+    "in_tokens": 0,
+    "out_tokens": 0,
+    "inference_in_tokens": 0,
+    "inference_out_tokens": 0,
+    "usage_complete": true,
+    "llm_calls_by_purpose": {
+      "generate": 0,
+      "format_repair": 0,
+      "regenerate": 0,
+      "repair": 0,
+      "replan": 0
+    }
+  },
+  "offline": false,
+  "script_sha256": "fb80e9fbb1bee5aacb5d0c4887d33fb15131f5ffe65b699ad8de141487f7ae5c"
+}

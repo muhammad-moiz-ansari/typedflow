@@ -2,6 +2,15 @@
 
 ## Dev-validation update — 2026-11-07
 
+**Follow-up:** explicit repair format, bounded schema feedback, lossless small-graph
+context deduplication and mixed-source resume rejection are now implemented.
+Final offline suite: **618 passed**. Controlled live repair still fails on both
+models; even the separate 512-token repair profile remains budget-limited after
+an invalid first proposal. The 3,000-token generation diagnostic was stopped by
+RAM guards and is incomplete. L6/L8 and freeze readiness stay open. See
+[follow-up evidence](docs/RECOVERY_FOLLOWUP_20261107.md) and the concrete
+[F1–F5 review packet](docs/FREEZE_DECISIONS_RAAHIM.md).
+
 The bounded dev batch is recorded; see [the handoff](docs/DEV_VALIDATION_20261107.md). Both 105-row model grids and all four requested small pilots finished. A pre-existing DAG plan-pool collision and generation-policy metadata were corrected; strict recorded-error replay preserves logical usage without fresh inference. Final suite: 615 passed, no skips.
 
 This does **not** close freeze readiness. Both models retain provider-invalid observations and weak TFSM success. Controlled retry/fallback and zero-budget stopping passed; the live drift patch was invalid, so valid local repair and supervised acceptance/rejection remain open (L6/L8). The real oversized-input probe rejected overflow, and an 8,192-context secondary trial fit the laptop, but canonical context selection still needs team sign-off. D2 timing figures are qualified dev scenarios, not a final grid-duration commitment. F1–F6 and held-out experiments remain outstanding; no tags or main merges were made.

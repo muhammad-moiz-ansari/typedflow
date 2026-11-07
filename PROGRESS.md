@@ -51,6 +51,22 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 
 # Raahim (`dev-raahim`) — add your progress here
+
+## 2026-11-07 follow-up (dev-informed)
+
+- Explicit repair JSON fields; compact schema feedback; full small spec with
+  neighborhood IDs instead of duplicated graph content. Acceptance rules,
+  schema, task data, attempt limits and canonical model profiles unchanged.
+- Reject incompatible source/profile/task/condition rows before resuming a grid;
+  verify refusal leaves evidence untouched and makes no inference calls.
+- Controlled 4B/8B repair attempts retain invalid semantic patches and budget
+  stopping. A separate 512-output repair profile still fails. Retry/fallback and
+  zero-budget safety pass; L6/L8 remain open. Final controlled outcomes and both
+  final-source partial generation rows replay offline with zero fresh inference.
+- 3,000-token generation diagnostics interrupted by RAM guards (0.85 and 1.99 GiB);
+  no complete comparison or model promotion claimed. Final suite: 618 passed.
+- Delivered `docs/RECOVERY_FOLLOWUP_20261107.md` and
+  `docs/FREEZE_DECISIONS_RAAHIM.md`; F1–F6 remain team review gates.
 - 2026-11-07 bounded dev batch recorded: both 105-row g1 grids, g2/g3/abl/g2x small pilots (30/15/6/30), controlled live/replayed recovery and real context-overflow rejection. Strict corrected primary replay changed 14 DAG controls and preserved the other 91 outcomes/versions/usage; secondary replay preserved all 105. Zero fresh inference in verified replays. Both models still have 15 provider-invalid rows; formal g1 summaries blocked. E0 and G1-V2 each answered 1/15 tasks on both profiles. Retry/fallback/zero-budget controls passed; real drift proposal used invalid `patch_operations`, then budget stopped recovery, so local-patch and supervised gates remain open. Full offline suite: **615 passed, none skipped**. See `docs/DEV_VALIDATION_20261107.md`; no held-out runs, paid calls, role promotion, freeze tag or main merge.
 - Full primary dev grid saved 105 rows (10 oracle passes overall); 15 provider-invalid rows retained (11 output-length endings, 4 token-repeat HTTP 500 errors). Audit: 0 contract errors, 15 warnings; formal tables blocked rather than dropping rows. Three thermal pauses at 86.72/86.56/86.06 C; hardware-only pre-request pacing then held sampled peak to 82.88 C. Source raw evidence remains intact.
 - Secondary 8,192-context viability checkpoint: 21 rows, 0 provider-invalid, 3 oracle passes overall, sampled peak 77.06 C, no memory-guard stop. Separate profile; canonical config unchanged.
