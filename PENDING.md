@@ -1,5 +1,49 @@
 # TypedFlow — remaining work and acceptance checklist
 
+## Current consolidated open items after remaining-work Phases 1–4
+
+**Checked 7 November 2026.** Phases 1–4 completed their implementation/offline
+preparation scope. The following work is **still pending**. The repeated live/
+freeze items in earlier phase reports are the same outstanding gates, not four
+different tasks. This summary does not assign work to any developer or authorize
+inference, experiments, publication or Git operations.
+
+| Still pending | Existing IDs | Evidence needed to close it |
+| --- | --- | --- |
+| Adequate real-model generation and recovery configuration | D1, L4–L6; model/context/output decisions | Reviewed dev-only model-quality and prompt-fit results on the available host; preserve negative results. Prior smoke checks do not establish adequacy. Do not promote diagnostic contexts/output caps without a decision. |
+| Successful live patch and replan | L6 | Real model produces a valid, safe patch/replan and real Sherpa completes correctly, with original requests, responses, usage, versions and oracle evidence. Scripted successes and replayed failures do not close this gate. |
+| Supervised live approval and rejection | L8 | A valid live proposal actually reaches approval; approval installs it, while rejection/EOF/error retains the active version, stops later tools and withholds an answer. The saved invalid-patch cases never reached this gate. |
+| Exact replay of the newly successful live recovery paths | L6–L8, R2 | Matching recorded repair/replan requests replay offline with original logical usage and no fresh inference. Existing failed-case replay works; it is not successful live repair evidence. |
+| Final model-host duration/resource estimate | D2 | Representative successful recovery timing, model loads/cooling and RAM/thermal behavior for the approved grids. Existing timing figures are qualified dev extrapolations, not a final full-grid estimate. |
+| Team policy decisions and freeze | F1–F6, S2; secondary context | Recorded decisions for unsupported drift, schedule semantics, cap-zero, G3/E3 reuse, rates, write policy and secondary profile; then reviewed frozen identities and explicit execution authorization. Current proposals/tests are not approvals. |
+| Other-browser / physical-device inspection | U2 | Review another supported browser and a physical/narrow device where required. In-app desktop 1280×900 and narrow 390×844 checks passed; they do not establish cross-browser/device coverage. |
+| Real-browser upload interaction | U2 follow-up to U1 | Upload/select JSON and multi-run JSONL in the browser and verify errors/display without execution. U1's headless upload tests already pass and remain closed; this additional browser interaction is not yet verified. |
+| Mermaid presentation decision | U3 | Explicit acceptance of Graphviz previews plus Mermaid source, or an explicit request/decision followed by implementation/testing of local rendered Mermaid. No renderer change has been approved. |
+| Hosted CI and clean-environment dependencies | R1 | Actual GitHub Actions results plus supported clean-environment installation/dependency checks. The workflow exists and local tests/package smoke pass; hosted CI was not run, and the local smoke reused existing dependencies. |
+| Authorized full frozen grids | E1–E5 | Complete approved g2/g3/abl and cross-model evidence with all tasks/reps, preserved failures, audits and caches. Default G3 CLI runs 900 rows; the 720-additional plan still needs approved cap selection/reuse. No full grids were run in these phases. |
+| Actual Gap 2/3 analyses and conclusions | A1–A3 | Valid complete frozen data, declared paired statistics/CIs, final plots/tables and reviewed gap-resolution conclusions. The code and synthetic/descriptive-dev checks are ready; synthetic thresholds are not research findings. |
+| Complete frozen offline reproduction | R2 | Rebuild final reports from a clean clone and final cache/records with zero inference. Resolve any required frozen provider-error ledger replay; dev-only replay tools do not establish that general path. Missing cache entries must fail explicitly. |
+| Final cache inventory and manual publication | R3 | Stable final cache/artifact hashes, verified offline copies and manually executed approved repository/release publication. A plan is documented; no final cache was published. |
+
+**Model-dependent work stays on an available model host.** Models are absent on
+this machine; do not install/download them or start live checks merely because
+this checklist lists them. The exact bounded acceptance and future execution
+commands/prerequisites are in the linked Phase 2/4 review documents below.
+
+**Separate later human/team work also remains:** A4 human failure labels; A5 a
+distinct, disclosed dev-informed v2 cycle; A6 student-authored paper/viva; A7 demo/
+submission packaging and final submission. Completion of code does not close them.
+
+Already verified and **not** missing implementation: offline refusal diagnosis,
+scripted valid recovery and supervision safety, strict five-case failure replay,
+current-record inspector loading, direct no-download imports, local package
+smoke, reporting/statistical guards and synthetic plots. Original records/caches
+were preserved. “No models downloaded/called” and “no synthetic findings claimed”
+are session facts, not additional pending tasks.
+
+Older “Phase N was not started” sentences below are historical phase-end notes;
+later dated completion updates and this consolidated list supersede them.
+
 ## Gap-analysis readiness — 2026-11-07 (remaining-work Phase 4)
 
 The existing `typedflow.eval.tables` CLI now supports strict Gap 2/3 reports,
