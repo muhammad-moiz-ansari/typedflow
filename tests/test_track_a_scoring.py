@@ -89,3 +89,14 @@ def test_family_scores_keep_gold_prediction_denominators_aligned(tmp_path, monke
         assert len(gold) == len(pred) == 1
         assert gold[0]['conversations'][-1]['content'] == f'gold{i}'
         assert pred[0]['workflow'] == f'pred{i}'
+
+
+def test_per_task_statistics_require_exact_alignment_and_official_means(tmp_path):
+    index = [{'task_id': 't1', 'system': 'S0', 'rep': 0}]
+    (tmp_path / 'task-index.json').write_text(json.dumps(index))
+    metric = {'precision': .5, 'recall': .5, 'f1_score': .5}
+    row = dict(index[0], status='complete', node=metric, graph=metric)
+    (tmp_path / 'per-task-scores.jsonl').write_text(json.dumps(row) + '\n')
+    assert scorer.verify_details(tmp_path, {'node': metric, 'graph': metric})['official_cli_means_match']
+    with pytest.raises(ValueError, match='do not reproduce'):
+        scorer.verify_details(tmp_path, {'node': dict(metric, f1_score=.6), 'graph': metric})
