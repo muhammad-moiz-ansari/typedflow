@@ -96,6 +96,63 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 # Moiz (`dev-moiz`) — add your progress here
 
+### Current update — 2026-11-07 remaining-work Phase 4 only
+
+- Started clean on `dev-moiz` at `8b7f324`. Reused the canonical runner, audit,
+  metrics/statistics and reporting stack. Added `eval/gaps.py` through the existing
+  tables CLI (`--gap-analysis`), leaving normal table behavior unchanged. No
+  alternate experiment runner, model tuning or policy change.
+- Reports include per-condition/domain/difficulty/branch/model summaries,
+  recoverable-fault denominators and realised event counts, abstention, observed
+  recovery counts, token/tool cost frontiers and five labelled standalone SVG/PNG
+  figures. A1–A3 remain open for actual frozen findings. Missing recovery remains
+  undefined/unobserved, not zero-cost success; the current dev G2 frontier is
+  explicitly empty and its one-repetition H2/H3 comparisons are not assessed.
+- Paired inference checks tasks/reps 0/1/2, profile/source/initial plan and relevant
+  policies before shared 10,000-resample seed-4015 task bootstrap and majority
+  McNemar. H2 tests ≥15 pp success gain and ≥.5 recovery; H3 tests success within
+  5 pp and ≥20% recovery-token or tool-call reduction. Raw effects/CIs and unknown
+  denominators are retained; threshold diagnostics alone do not assign formal
+  gap-resolution labels. Frozen mode needs a reviewed complete-grid manifest and
+  exact 60-task/20-per-domain/three-rep identities, clean provenance and profiles.
+- Strict reports keep all rows/audit findings and block invalid/unknown usage,
+  altered identities, mixed profiles/source, Track A/g1 input, replay/effective
+  duplicates and incomplete frozen data. Partial failures are never labelled
+  complete. Explicit equivalent G2 cap-2 sweep projection does not add samples;
+  E3 10/60/40000 cannot be reused as TF cap 10/20/4000.
+- Fixed a readiness gap: runner resume now fingerprints the entire planned run-ID
+  set and refuses changed/extended profile/task/condition/repetition sets before
+  writes/provider access. Same-grid interruption resumes; legacy manifests need
+  fresh destinations. Regression also found the legacy assembler's stale-ref
+  conflict with updated tables: integrated checkouts now preserve current files
+  and disclose reference/copied hashes instead of overwriting or rejecting them.
+- Saved 81 explicitly fabricated synthetic fixture rows/reports and a separate
+  descriptive analysis of the unchanged 30-row recorded G2 dev pilot at
+  `results/gap_analysis_preparation_20261107/`, with input inventory hashes.
+  Plots are visibly labelled SYNTHETIC or DEV; no new model observations or
+  held-out evaluation. Original records/caches and Phase 1 evidence preserved.
+- Verification: **649 full core tests passed, 2 optional modules skipped**
+  (UI/plot extras absent from the ordinary Python 3.13 test path); **1 actual
+  plotting test passed separately** with scratch Matplotlib dependencies. Final
+  targeted report/runner/condition guards: **30 passed**; legacy assembly/report/
+  resume integration: **25 passed**. Plots inspected, including the explicitly
+  unobserved dev frontier. The initial regression's stale-ref assembly failure
+  was corrected and the full suite passed on rerun.
+- `docs/GAP_ANALYSIS_READINESS_20261107.md` supplies evidence inventory, exact
+  future guarded grid/cache-replay/audit/report commands, current config/CLI
+  limits and a manual R2/R3 cache-publication plan. Default G3 CLI runs all five
+  caps (900); 720 additional needs approved cap selection/reuse, not a fictitious
+  `--caps` flag. Frozen provider-error reconstruction is not claimed by dev-only
+  replay tools. A4 human labels, A5 separate v2, A6 student paper/viva and A7
+  submission remain human/team tasks; no new assignments were made.
+- No models downloaded/called, paid APIs, held-out tuning, altered policies,
+  staging, commits, pushes, merges, tags or publication. Optional plotting packages
+  installed only under ignored scratch; runtime timezone/profile pins unchanged.
+  `.gitignore` needs no update: generated reports/plots are reviewable evidence.
+  L6/L8, F1–F6, full experiments, valid A1–A3 conclusions, hosted CI and final
+  clean-clone reproduction remain pending. Stop at Phase 4.
+
+
 ### Current update — 2026-11-07 remaining-work Phase 3 only
 
 - Started clean on `dev-moiz` at `35b9d06`. Inspected existing inspector, saved

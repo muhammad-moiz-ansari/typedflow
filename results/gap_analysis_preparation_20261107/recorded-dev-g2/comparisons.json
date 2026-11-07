@@ -1,0 +1,10 @@
+{
+  "H2": {
+    "status": "not_assessed",
+    "reason": "Comparison requires repetitions 0, 1, 2 for every task"
+  },
+  "H3": {
+    "status": "not_assessed",
+    "reason": "Comparison requires repetitions 0, 1, 2 for every task"
+  }
+}

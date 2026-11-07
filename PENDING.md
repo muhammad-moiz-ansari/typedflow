@@ -1,5 +1,28 @@
 # TypedFlow — remaining work and acceptance checklist
 
+## Gap-analysis readiness — 2026-11-07 (remaining-work Phase 4)
+
+The existing `typedflow.eval.tables` CLI now supports strict Gap 2/3 reports,
+breakdowns, conditional recovery/fault counts, cost/frontier/abstention tables and
+five standalone labelled plots. H2 (15 pp + .5 recovery) and H3 (within 5 pp + .2
+cost reduction) diagnostics reuse task-cluster bootstrap/McNemar after exact
+pairing and three-repetition checks. Invalid/unknown-usage observations, mixed
+profiles/sources, replay duplicates and incomplete frozen grids are refused, not
+silently dropped. Exact-grid resume fingerprints prevent changing/expanding a
+saved run's source/profile/tasks/conditions/repetitions. Current integrated files
+are preserved by the legacy assembly helper rather than overwritten from an old ref.
+
+**A1–A3 remain open:** this is implementation/synthetic/descriptive-dev
+verification, not completed research analysis. **R2/R3 remain partial/open** for
+frozen clean-clone replay, any general frozen provider-error replay integration,
+and manual cache publication. The actual runner has no `--caps` option: default
+G3 executes 900 rows; 720 additional requires an agreed cap-selection/reuse plan.
+See [the reporting/execution handoff](docs/GAP_ANALYSIS_READINESS_20261107.md)
+and `results/gap_analysis_preparation_20261107/` for separated synthetic fixtures
+and the unchanged 30-row dev source's descriptive report. No live inference,
+held-out execution, freeze, publication or policy selection occurred. Models
+remain unavailable here; L6/L8 and F1–F6 remain open. Human/team A4–A7 are unchanged.
+
 ## Inspector/setup update — 2026-11-07 (remaining-work Phase 3)
 
 Current `runtime`-wrapped acceptance and diagnosis records now load in the
@@ -337,10 +360,17 @@ not a full experiment runner.
   versus E0/B0/fixed recovery, task success and conditional recovery, per-class
   recoveries and realised counts, domain/difficulty/branch breakdowns, and success
   versus fault rate. Use H2's declared criteria, including recovery rate ≥ .5.
+  **Implementation ready 2026-11-07:** strict tables/plots and the ≥15 pp H2
+  threshold are tested with synthetic data. Valid frozen results are still absent;
+  the current one-rep/no-fault G2 dev report does not infer H2/H3 or recovery cost.
 - [ ] **A2 — Gap 3 analysis/plots.** Compare TF/E3 and budget caps,
   success/cost frontiers, recovery tokens/tool calls and abstention. Apply H3's
   ≤5 percentage-point success difference and ≥20% mean recovery-token or tool-call
   reduction criteria. Do not compare mismatched budgets as one reused condition.
+  **Implementation ready 2026-11-07:** cap/settings identities, explicit cap-2
+  sweep projection and non-reuse of E3 as TF cap 10 are covered. Cost/frontier
+  plots require observed faults and label missing observations. Full grids and
+  actual conclusions remain pending.
 - [ ] **A3 — Statistics/report integration.** Use all 3 reps,
   task-paired bootstrap with 10,000 resamples/seed 4015, effect sizes and 95% CIs,
   exact McNemar on per-task majority success, and the declared recovery denominator.
@@ -348,6 +378,11 @@ not a full experiment runner.
   per-fault-class and cross-model inputs. A one-rep pilot cannot establish these
   significance results. Keep Track A/B separate and report local API charge zero
   separately from hardware/electricity costs.
+  **Implementation ready 2026-11-07:** strict report entry point, paired
+  bootstrap/McNemar, exact H2/H3 threshold checks and explicit frozen-manifest
+  coverage guards are tested. Synthetic checks do not close actual analyses;
+  confidence-interval interpretation and final gap-resolution conclusions still
+  require the approved frozen data and review.
 - [ ] **A4 — Human failure labels.** Sample 10 failed runs each for TF/E0/B0/R-L, seeded and
   domain-stratified; export objective, versions/diagrams, trace and decisions.
   Humans apply the agreed taxonomy and retain `results/failure_labels.csv`.
@@ -383,15 +418,24 @@ not a full experiment runner.
   manual order-count workflow and loads current failure records. Existing runtime
   dependencies were reused, so this is not a clean-machine dependency-resolution
   claim. Added pipefail to the workflow's pytest/tee command; no push or CI dispatch.
-- [ ] **R2 — Integrated full reproduction commands.** CONTEXT's `make reproduce`/`make live EXP=g2`, shared
-  `typedflow.eval.run`, core experiment config and team table commands are not
-  demonstrated by this checkout. Finish/adapt them to the amended local-only plan,
+- [ ] **R2 — Integrated full reproduction commands.** The canonical runner,
+  audit and table commands exist and have offline integration coverage. CONTEXT's
+  illustrative Makefile/core-config wrappers are absent. Finish the approved
+  full reproduction handoff for the amended local-only plan,
   then rebuild final tables offline from a clean clone with no model access.
   Verify cache misses fail explicitly and all required artifacts are discoverable.
+  **Partial 2026-11-07:** exact grid/replay/audit/Gap 2/3 commands, identity checks
+  and current evidence inventory are in `docs/GAP_ANALYSIS_READINESS_20261107.md`.
+  Legacy manifests require fresh output paths. Frozen clean-clone evidence,
+  reviewed 720-row cap selection and general frozen provider-error ledger replay
+  are not claimed by the dev-only replay tools; retain those gaps explicitly.
 - [ ] **R3 — Preserve/share the real experiment cache.** After authorized runs, retain the versioned cache used for final
   results; follow CONTEXT's <100 MB repository / otherwise release-asset policy
   through an explicitly authorized publication process. Keep stub and live caches
   separate, record hashes and ensure the offline reproduction can locate them.
+  **Preparation 2026-11-07:** the readiness handoff gives a stable-cache size/hash
+  inventory and manual publication plan. No final cache was published, committed
+  or uploaded; R3 remains open pending the authorized full experiment evidence.
 - [ ] **R4 — Reconcile final docs/decisions.**
   Update final docs/configs to the approved local model/concurrency setup, agreed
   G3 reuse/counts, fault rates, policies, integrated commands and final environment.

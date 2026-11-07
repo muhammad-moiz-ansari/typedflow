@@ -45,10 +45,19 @@ def assemble(repo: Path, destination: Path, ref: str = "origin/dev-raahim") -> d
     shutil.copytree(repo / "configs", destination / "configs")
     manifest = {"git_sha": head, "source_mode": "isolated_worktree_assembly", "team_ref": ref, "team_sha": sha,
                 "team_file_sha256": {}, "sherpa_sha": None}
+    integrated = (repo / 'typedflow/eval/run.py').is_file()
     for name, content in contents.items():
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
         if target.exists() and target.read_bytes().replace(b"\r\n", b"\n") != content.replace(b"\r\n", b"\n"):
+            if integrated:
+                # Integration is already present: the current checkout, not a
+                # historical teammate ref, is authoritative for existing files.
+                manifest['source_mode'] = 'integrated_checkout_copy'
+                manifest.setdefault('integrated_overrides', {})[name] = {
+                    'reference_sha256': hashlib.sha256(content).hexdigest(),
+                    'copied_sha256': hashlib.sha256(target.read_bytes()).hexdigest()}
+                continue
             raise ValueError(f"Ref file conflicts with current local source: {name}")
         target.write_bytes(content)
         manifest["team_file_sha256"][name] = hashlib.sha256(content).hexdigest()

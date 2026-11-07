@@ -22,6 +22,7 @@ def test_stubbed_dev_pilots_report_and_replay_without_live_access(tmp_path):
         pytest.skip("Local team ref unavailable; no fetch attempted")
     integrated = tmp_path / "assembled"
     provenance = assemble(ROOT, integrated)
+    assert (integrated/'typedflow/eval/tables.py').read_bytes() == (ROOT/'typedflow/eval/tables.py').read_bytes()
     assert provenance["team_sha"] and provenance["source_sha256"]
     with pytest.raises(ValueError):
         assemble(ROOT, integrated)

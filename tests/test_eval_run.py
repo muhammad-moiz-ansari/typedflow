@@ -77,6 +77,27 @@ def test_resume_rejects_changed_source_without_touching_evidence(tmp_path):
     assert transport.chat_calls == calls
 
 
+@pytest.mark.parametrize('change',['profile','task','conditions','repetitions'])
+def test_resume_grid_cannot_be_extended_or_reidentified(tmp_path,change):
+    from copy import deepcopy
+    tasks=[t for t in build_domains(['crm'])['crm'] if t['split']=='dev'][:1]
+    adapter,transport=make_adapter(tmp_path,tasks)
+    selected=grid.select_conditions('g2','qwen35',rates=(0,))
+    out=tmp_path/'strict'
+    grid.run_grid(adapter,tasks,selected,out,[0],build_tables)
+    before={p.name:p.read_bytes() for p in out.glob('*.json*')}
+    calls=transport.chat_calls
+    reps=[0]
+    if change=='profile': adapter.profile=dict(adapter.profile,num_ctx=4096)
+    if change=='task': tasks=deepcopy(tasks);tasks[0]['objective']+=' changed'
+    if change=='conditions': selected+=grid.select_conditions('g2','qwen35',rates=(.25,))
+    if change=='repetitions': reps=[0,1,2]
+    with pytest.raises(ValueError,match='Resume requires the same source'):
+        grid.run_grid(adapter,tasks,selected,out,reps,build_tables)
+    assert before=={p.name:p.read_bytes() for p in out.glob('*.json*')}
+    assert transport.chat_calls==calls
+
+
 def test_cli_guards_before_any_model_access(tmp_path, capsys):
     base = ["--exp", "g2", "--cache", str(tmp_path / "c.sqlite"), "--out-dir", str(tmp_path / "o")]
     with pytest.raises(SystemExit):  # test split without the freeze tag

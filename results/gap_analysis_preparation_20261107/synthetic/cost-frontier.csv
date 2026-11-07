@@ -1,0 +1,7 @@
+condition_id,exp_id,system,model,fault_rate,repair_call_cap,tool_cap,token_cap,runs,task_success,recovery_rate,correct_abstention,false_abstention,realised_faults,recoverable_faulted_runs,model_recovery_observations,mean_recovery_tokens,mean_tool_calls,frontier_observed,pareto
+g2-bbb3ba3470703aa0cd8d485d,g2,E3,qwen35,0.25,10,60,40000,9,1,1,,0,9,9,9,100,5,True,False
+g2-f74a2718b34d31229032ba56,g2,TF,qwen35,0.25,2,20,4000,9,1,1,,0,9,9,9,80,4,True,False
+g3-2565cdeaa4a7aa13f1097017,g3,TF,qwen35,0.25,1,20,4000,9,1,1,,0,9,9,9,80,4,True,False
+g3-5285e788ed1dc8d37f08ee93,g3,TF,qwen35,0.25,4,20,4000,9,1,1,,0,9,9,9,80,4,True,False
+g3-978dd27655823b9c20f4298d,g3,TF,qwen35,0.25,0,20,4000,9,1,1,,0,9,9,0,0,4,True,True
+g3-aa253002f2fe4215cef92201,g3,TF,qwen35,0.25,10,20,4000,9,1,1,,0,9,9,9,80,4,True,False

@@ -11,6 +11,7 @@ typedflow = "typedflow.cli:main"
 [project.optional-dependencies]
 dev = ["pytest"]
 inspector = ["streamlit>=1.40,<2"]
+analysis = ["matplotlib>=3.8,<4"]
 # Sherpa fork, pinned. For local work: pip install -e ../sherpa/src
 sherpa = ["sherpa-ai @ git+https://github.com/basitkhvn/sherpa@679f4fabd706cff1e4e2455807d0540b55d6f6b8#subdirectory=src"]
 

@@ -52,6 +52,8 @@ def select_conditions(exp: str, model: str, rates=None):
 def run_grid(adapter, tasks, selected, out_dir: Path, reps, reporting, metadata=None) -> dict:
     """Run every (rep, task, condition) not already on disk and append it to runs.jsonl."""
     tasks, selected, reps = list(tasks), list(selected), list(reps)
+    if not reps or len(set(reps)) != len(reps) or any(type(rep) is not int or rep < 0 for rep in reps):
+        raise ValueError('Expected distinct nonnegative repetitions')
     ids = [adapter.condition_id(c) for c in selected]
     if not tasks or not selected or len(set(ids)) != len(ids):
         raise ValueError("Expected tasks and distinct, nonempty conditions")
@@ -63,12 +65,20 @@ def run_grid(adapter, tasks, selected, out_dir: Path, reps, reporting, metadata=
     done = {row["run_id"] for row in rows}
     planned = {fingerprint([adapter.condition_id(c), fingerprint(t), rep, adapter.provenance])[:32]
                for t in tasks for c in selected for rep in reps}
+    plan_hash = fingerprint(sorted(planned))
+    old_manifest = out_dir / 'manifest.json'
+    if old_manifest.exists():
+        previous = json.loads(old_manifest.read_text(encoding='utf-8'))
+        if previous.get('planned_run_ids_sha256') != plan_hash:
+            raise ValueError('Resume requires the same source, tasks, conditions, model profile and repetitions; '
+                             'plan manifest differs or is legacy; use a fresh output directory')
     if len(done) != len(rows) or not done <= planned:
         raise ValueError("Resume requires the same source, tasks, conditions, model profile and repetitions; use a fresh output directory")
     for row in rows:
         validate_record(row)
     resumed, began = len(rows), perf_counter()
     manifest = {"evidence_kind": adapter.evidence_kind, "split": tasks[0]["split"], "repetitions": reps,
+                "planned_run_ids_sha256": plan_hash,
                 "model_profile": adapter.profile, "provenance": adapter.provenance, "metadata": metadata or {},
                 "planned_runs": len(tasks) * len(selected) * len(reps), "resumed_runs": resumed, "status": "running"}
     try:

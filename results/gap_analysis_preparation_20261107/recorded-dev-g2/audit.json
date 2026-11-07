@@ -1,0 +1,15 @@
+{
+  "rows": 30,
+  "valid_rows": 30,
+  "invalid_rows": [],
+  "rows_by_condition": {
+    "B0": 6,
+    "E0": 6,
+    "E1": 6,
+    "E3": 6,
+    "TF": 6
+  },
+  "errors": 0,
+  "warnings": 0,
+  "findings": []
+}
