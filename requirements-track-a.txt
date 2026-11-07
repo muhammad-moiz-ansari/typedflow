@@ -1,0 +1,7 @@
+# Isolated CPU official-WorfEval environment; install torch from its CPU index first.
+sentence-transformers==3.4.1
+transformers==4.49.0
+numpy==1.26.4
+networkx==3.4.2
+requests==2.32.5
+tqdm==4.67.1
