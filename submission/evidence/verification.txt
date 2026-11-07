@@ -1,0 +1,5 @@
+PASS: deterministic export; original input SHA-256 values unchanged.
+PASS: baseline and Track A table counts cross-checked.
+PASS: 26 bibliography entries; every entry cited; no undefined citation keys.
+PASS: abstract 150-250 words and README local links resolve.
+No inference run; no additional regression suite required for documentation/export-only changes.

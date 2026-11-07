@@ -1,5 +1,10 @@
 # TypedFlow — remaining work and acceptance checklist
 
+## Submission audit and completed evaluation additions — 7 November 2026
+
+See [the current submission audit](docs/PHASE2_SUBMISSION_STATUS.md) for the course E1–E6 map and remaining obligations. Reduced 200-task Track A, final R-L dev and combined 90-row manual/R-L comparison are complete on dev-raahim; source results are linked from the updated README. A paper review draft and deterministic evidence exports are under submission/. These additions do not close frozen held-out evaluation, three-repeat statistics, live patch acceptance, Turnitin or final release gates. Historical sections below retain their original scope/date.
+
+
 ## Mermaid and upload closure — 2026-11-07
 
 Rendered Mermaid is now implemented using Streamlit's locally bundled renderer

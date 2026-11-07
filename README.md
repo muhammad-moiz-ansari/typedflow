@@ -1,96 +1,98 @@
 # TypedFlow
 
-Phase 1 prototype for G2-03 Dynamic Workflow Generation for LLM-based AI Agents.
-The proposed system combines workflow contracts, validation, execution, and
-budget-aware runtime repair. This repository contains the initial executable
-baseline and feasibility evidence, not the complete proposed research system.
+G2-03: Dynamic Workflow Generation for LLM-based AI Agents. TypedFlow generates typed workflows, validates them, executes them in pinned Sherpa, and attempts bounded recovery. Phase 1 evidence is preserved under `typedflow-baseline/`.
+
+**Current status:** the pipeline and controls are implemented. Local executable generation and live repair remain weak. Development results do not establish the Phase 1 hypotheses. The completed 200-task WorfBench comparison has one repetition; held-out executable evaluation, final paper, Turnitin reports and `phase2-final` remain outstanding.
 
 ## Start here
 
-- [Current status and what is left](PENDING.md), [handoff to Raahim](docs/HANDOFF_RAAHIM.md), [progress log](PROGRESS.md)
-- [Baseline setup and reproduction](typedflow-baseline/README.md)
-- [Revised Phase 1 report](docs/TypedFlow_Phase1_Revised.docx)
-- [Primary Gemini 3.5 Flash-Lite run](typedflow-baseline/results/live_gemini_35.json)
-- [Development task manifest](typedflow-baseline/data/live_tasks.json)
-- [Frozen 200-task WorfBench selection](typedflow-baseline/data/worfbench/manifest.json)
+- [Phase 2 requirements and submission blockers](docs/PHASE2_SUBMISSION_STATUS.md)
+- [Generated evidence tables and source hashes](submission/evidence/README.md)
+- [Experiment design](CONTEXT.md), [pending history](PENDING.md), [development log](PROGRESS.md)
+- [WorfBench reproduction](docs/TRACK_A.md), [manual/LangGraph comparison](docs/BASE_COMPARISON.md), [LangGraph setup](docs/RL_BASELINE.md)
+- [Dev-validation handoff](docs/DEV_VALIDATION_20261107.md), [recovery follow-up](docs/RECOVERY_FOLLOWUP_20261107.md), [freeze decisions](docs/FREEZE_DECISIONS_RAAHIM.md)
+- [CLI, inspector and supervised demo](docs/SUPERVISED_DEMO.md)
 
-## Run offline tests
+## Architecture
 
-Python 3.11 or later is required. The baseline has no third-party runtime dependencies.
+```mermaid
+flowchart LR
+  T[Task and typed catalog] --> G[Model generation]
+  G --> V[Schema, graph and dataflow validation]
+  V -->|bounded feedback| G
+  V --> C[DAG compilation or validated TFSM]
+  C --> S[Sherpa execution and monitor]
+  S --> O[Output and independent oracle]
+  S -->|failure| R[Budgeted retry, fallback, patch or replan]
+  R -->|validation and optional approval| S
+  G --> L[Prompts, traces, usage and identities]
+  S --> L
+  R --> L
+```
+
+The oracle is excluded from prompts and candidate selection. Invalid output is retained. Scripted demos and live model evidence are distinct: a scripted patch is not successful live model repair.
+
+## Install and configure
+
+Python 3.11+ is required; the recorded environment uses 3.12.
 
 ```powershell
-cd typedflow-baseline
-python -m unittest discover -s tests -v
-python scripts/run_baseline.py
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -e ".[dev,sherpa,inspector]"
+# R-L baseline only:
+.venv/Scripts/python.exe -m pip install -r requirements-rl.txt
+# Optional figures:
+.venv/Scripts/python.exe -m pip install -e ".[analysis]"
+.venv/Scripts/python.exe -m pytest -q
 ```
 
-For a live Gemini run, copy `typedflow-baseline/.env.example` to
-`typedflow-baseline/.env`, fill in your own API key locally, and follow the baseline
-README. Credentials are not included in this repository.
+On POSIX use `.venv/bin/python`. Sherpa is pinned to fork commit `679f4fabd706cff1e4e2455807d0540b55d6f6b8` in the package extra. Official WorfBench scoring uses its separate CPU environment; see its guide.
 
-## Recorded evidence
+Ollama runs at `http://127.0.0.1:11434`; no API key is needed. `configs/models.yaml` records digests, decoding and seeds. Primary: Qwen3.5 4B / 8192 context. Secondary canonical: Qwen3 8B / 4096 context, with an explicitly labelled 8192-context dev/Track A trial. Never silently substitute profiles. Large caches on the recorded laptop reside on D:. Paid APIs are disabled by default; optional credentials belong in ignored local environment files.
 
-On October 15, 2026, Gemini 3.5 Flash-Lite generated and executed correct workflows
-for all five development tasks on the first attempt. The recorded batch used
-five model calls and 17 local tool calls; mean model-request latency was 2.163
-seconds. Raw prompts, responses, token metadata, workflow graphs, execution traces,
-and exact-output checks are preserved in the primary results file.
+## Execute and inspect
 
-These are five synthetic development tasks in one domain, not a held-out
-benchmark or proof of improvement. Secondary model runs and failed endpoint
-diagnostics are retained and labeled in the baseline README.
-
-The WorfBench structural evaluation subset is now materialized: 200 distinct
-tasks, 50 per scenario family, selected with seed 4015 from upstream revision
-`38a6455557128dffceae9a08ffd745f04a4a9d03`. Its manifest records all selected IDs,
-source-file hashes, and the task-file hash. The separate held-out sources are
-excluded. See [selection and reproduction instructions](typedflow-baseline/data/worfbench/README.md).
-Selection is complete; model generation and WorfEval scoring on these 200 tasks
-have not been run. These tasks are separate from the five-task live pilot.
-
-## Current scope and limitations
-
-Implemented: workflow data classes, structural validation, local tools, execution
-traces, predefined retry/fallback recovery, deterministic tests, and native Gemini
-and Ollama live-model runners.
-
-Planned: complete input/output type enforcement, versioned graph repair, fault
-injection, budget-aware recovery, Sherpa integration, and WorfBench evaluation.
-The report distinguishes current evidence from these planned contributions.
-
-The Word report is a revision for group review, not an unchanged final submission.
-Its three remaining review comments have been addressed and removed. Students
-must write the final prose as required by the course, verify supervisor repository
-access, and export the required PDF.
-Each member should make genuine contributions; this upload does not establish
-individual member contributions.
-
-## Phase 2: TypedFlow (typed workflow generation, validation, repair)
-
-The Phase 2 package lives at the repo root (`typedflow/`); `typedflow-baseline/` stays untouched as Phase 1 evidence. See `CONTEXT.md` for the full plan and `PROGRESS.md` for status.
-
-```bash
-uv venv --python 3.11 .venv && uv pip install -e ".[dev]"   # or: python3.11 -m venv .venv && pip install -e ".[dev]"
-.venv/bin/pytest                                              # offline, no API keys
-.venv/bin/python -m typedflow.tasks.crm_builder               # rebuild data/tasks/crm/{dev,test}.jsonl
-.venv/bin/typedflow validate typedflow/baselines/manual/crm_refund_eligibility.json \
-    --task <(sed -n 1p data/tasks/crm/dev.jsonl)              # static validation (V001-V070)
+```powershell
+# Real runtime, scripted provider/approval: demonstration, not an experiment.
+.venv/Scripts/python.exe -m typedflow.demo --out-dir tmp/my-supervised-demo
+.venv/Scripts/python.exe -m typedflow.cli inspect tmp/my-supervised-demo/approved.json --show
+# CPU-only reporting from committed observations:
+.venv/Scripts/python.exe tools/build_submission_evidence.py
 ```
 
-| Package | Contents |
-|---|---|
-| `typedflow/spec` | `tfsm/1` and `tfdag/1` JSON Schemas + pydantic models |
-| `typedflow/validator` | `tfsm.py` / `tfdag.py` validators, definite assignment (`dataflow.py`), type rules (`types.py`) |
-| `typedflow/catalog` | tool registry, shared data tools, `domains/crm`, `domains/product`, `domains/toy_weather` (few-shot only) |
-| `typedflow/generator` | prompts, format repair, one guided regeneration, few-shot examples |
-| `typedflow/compiler` | `dag_to_tfsm` |
-| `typedflow/tasks` | CRM and product templates/builders (each 25 tasks: 5 dev, 20 test, 2 infeasible); shared builder explicitly rejects missing scheduling |
-| `typedflow/baselines/manual` | hand-written CRM and product TFSMs (sanity-tested against the validator and tools) |
-| `typedflow/eval` | independent oracle, metrics, paired bootstrap/McNemar, offline CSV summaries, failure sampling, official-prompt WorfBench S0/S1 and scoring bridge |
+Use the linked CLI guide for `typedflow run`, tasks and provider settings. Runtime completion and oracle correctness are separate outcomes. Choose fresh run directories.
 
-Local model profiles and the matched-attempt experiment amendment are in
-`configs/models.yaml` and [the amendment](docs/EXPERIMENT_AMENDMENTS.md).
-See [evaluation integration](docs/EVALUATION_INTEGRATION.md) and
-[Track A prerequisites](docs/TRACK_A.md) before running experiments. Runtime,
-provider/cache and scheduling integration are still pending; the Phase 1
-recorded evidence above does not establish Phase 2 results.
+## Results and reproduction
+
+| Evidence | Completed scope | Descriptive finding |
+| --- | --- | --- |
+| [Track A](results/track_a_reduced_20261107/README.md) | 200 tasks x S0/S1 x 2 models x 1 rep = 800 rows | 8B node F1 .627167/.625649, graph F1 .459567/.454224; 4B scoring blocked by 4 provider-invalid rows |
+| [Generation dev batch](results/devbatch_20261106/README.md) | 15 dev tasks x 7 conditions x 2 models x 1 rep | E0 and G1-V2 each correct on 1/15 per model; 15 provider-invalid rows per model grid |
+| [M0/M1/R-L dev comparison](results/base_dev_20261107/README.md) | 15 dev tasks x rates 0/.25 x 3 systems = 90 rows | Correct at zero faults: 15/15, 15/15, 2/15; at .25: 4/15, 7/15, 1/15; R-L has 3 provider-invalid rows |
+| [Recovery follow-up](docs/RECOVERY_FOLLOWUP_20261107.md) | Controlled checks and live attempts | Retry/fallback/budget stop demonstrated; valid live patch and supervised live-proposal acceptance/rejection unproven |
+
+Replays use zero fresh inference and are not independent repetitions. Matched first attempts are shared only where permitted. Errors and unknown usage are retained. Source/task/profile identities reject incompatible resume. Historical replay may require its recorded source snapshot; do not disable checks on a changed checkout. Follow the linked experiment guides for commands and audits. The evidence builder only reads saved records.
+
+## Gap-resolution table
+
+| Gap | Component | Metric | Base-paper result | Our result | Addressed |
+| --- | --- | --- | --- | --- | --- |
+| Typed executability | Typed contracts, graph/dataflow validator and feedback | Structural validity; official F1; executable correctness | Reproduced S0: 110/200 structural validity, graph F1 .459567 on the same 200 tasks and 8B profile | S1: 137/200, graph F1 .454224. Executable G1-V2 dev correct 1/15 per model | Partially: checks implemented; semantic/task improvement unproven |
+| Runtime recovery | Monitor, fixed recovery, validated versioned patch/replan, approval | Correctness under faults; conditional recovery; valid live repair | N/A: WorfBench does not provide a comparable executable recovery result | Manual M0/M1 at .25: 4/15 vs 7/15; live patch proposals invalid | Partially: runtime controls demonstrated; learned repair unproven |
+| Budget-aware repair | Model/tool/token limits and exhaustion | Success-cost frontier, compliance, usage, latency | N/A: no comparable WorfBench runtime-repair budget result | Controlled zero-call stop; small cap pilots insufficient for a frontier | Partially: enforcement implemented; efficiency hypothesis unproven |
+
+These assessments are not confirmatory hypothesis tests. Keep the paper consistent with this table.
+
+## Changes since Phase 1
+
+The base paper and three gaps are retained. Phase 2 adds typed schemas, definite assignment, real Sherpa execution, three-domain fixed splits, monitoring, versioned repair, budgets, LangGraph controls and audited replay. The five-task Gemini feasibility pilot remains historical, not Phase 2 held-out evidence. Recorded Phase 2 development uses local Qwen profiles. Weather examples remain generation-only examples.
+
+Track A preserves official textual prompts/scoring. Executable B0 adapts the graph prompt to the typed catalog and is not an official WorfBench result. The deadline reduction retains all 200 Track A tasks but reduces three repetitions to one; it does not satisfy the brief's repeated-run requirement. Canonical profiles and held-out data have not been silently changed. See [amendments](docs/EXPERIMENT_AMENDMENTS.md) and freeze decisions. No final freeze/release is claimed.
+
+## Repository map
+
+`typedflow/spec`, `validator`, `generator`, `compiler`: contracts and generation. `catalog`, `tasks`, `baselines/manual`: tools, fixed splits and human controls. `runtime`, `repair`: execution/recovery. `eval`, `tools`: experiments and reporting. `results`: observations and provenance. `docs`: design and handoffs. `typedflow-baseline`: preserved Phase 1 work.
+
+## Submission
+
+Raahim Ibrar (23i-0612), Abdul Basit (23i-0820), Moiz Ansari (23i-0523). The supplied Phase 2 deadline is **8 November 2026, 11:55 PM PKT**. The head submits the 8–10-page IEEE/ACM paper, source ZIP, both real Turnitin reports for that exact PDF and repo/release links. Create `phase2-final` for the reviewed submission version only. See the submission audit before treating this checkout as ready.

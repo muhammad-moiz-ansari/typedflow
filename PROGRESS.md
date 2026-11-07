@@ -52,6 +52,15 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 # Raahim (`dev-raahim`) — add your progress here
 
+## Submission preparation — 7 November 2026
+
+- Replaced obsolete Phase 1 root README with implemented Phase 2 setup, architecture, reproduction links, current results and an honest gap-resolution table.
+- Added course E1–E6 evidence audit, corrected 11:55 PM deadline and remaining release/Turnitin/experiment obligations.
+- Added deterministic CPU-only submission export: baseline/generation/Track A CSVs, multi-label validation frequencies, source SHA-256 inventory and an explicitly unreviewed baseline case queue. Export preserves original observations.
+- Prepared IEEEtran review draft using saved evidence, 26 verified cited references and confirmed member metadata. It preserves negative findings and identifies missing frozen/repeated evaluation; it is not a final-submission declaration.
+- No prompts/runtime/task data changed; no fresh inference, paid calls, final tag or main merge. Existing recorded regression remains 682 passed / 1 optional plotting skip.
+
+
 ## 2026-11-07 follow-up (dev-informed)
 
 - Explicit repair JSON fields; compact schema feedback; full small spec with

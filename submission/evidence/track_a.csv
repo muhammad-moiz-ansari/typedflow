@@ -1,0 +1,5 @@
+model,system,attempts,structurally_valid,provider_invalid,official_node_f1,official_graph_f1,score_status,independent_repetitions
+qwen35,S0,200,132,2,,,blocked,1
+qwen35,S1,200,169,2,,,blocked,1
+qwen3,S0,200,110,0,0.6271674291107258,0.4595671625853377,complete,1
+qwen3,S1,200,137,0,0.6256494675401327,0.45422366236575046,complete,1
