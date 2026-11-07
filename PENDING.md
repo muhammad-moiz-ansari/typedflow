@@ -1,5 +1,19 @@
 # TypedFlow — remaining work and acceptance checklist
 
+## Mermaid and upload closure — 2026-11-07
+
+Rendered Mermaid is now implemented using Streamlit's locally bundled renderer
+(inspector extra now requires Streamlit >=1.67). Desktop/narrow browser review
+passed; Graphviz alternative and Mermaid source remain available. U3 is closed.
+The real-browser malformed upload was completed: `bad.json` produces the expected
+visible parsing error without crashing. Together with the earlier JSON/JSONL
+upload and selection evidence, the browser upload follow-up is now closed.
+U2 remains only for a second browser/physical-device review: inventory exposes
+only the in-app browser, no physical device. R1 remains for hosted success:
+GitHub's Actions page visibly returned signed-out 404; no authenticated session
+is connected. These are access/verification limits, not model-dependent work.
+See `docs/MERMAID_REVIEW_20261107.md`; historical pending text below is superseded.
+
 ## Hosted CI follow-up — 2026-11-07
 
 User-supplied Actions run #29: inspector passed; core failed the scripted pilot
@@ -27,8 +41,7 @@ inference, experiments, publication or Git operations.
 | Final model-host duration/resource estimate | D2 | Representative successful recovery timing, model loads/cooling and RAM/thermal behavior for the approved grids. Existing timing figures are qualified dev extrapolations, not a final full-grid estimate. |
 | Team policy decisions and freeze | F1–F6, S2; secondary context | Recorded decisions for unsupported drift, schedule semantics, cap-zero, G3/E3 reuse, rates, write policy and secondary profile; then reviewed frozen identities and explicit execution authorization. Current proposals/tests are not approvals. |
 | Other-browser / physical-device inspection | U2 | Review another supported browser and a physical/narrow device where required. In-app desktop 1280×900 and narrow 390×844 checks passed; they do not establish cross-browser/device coverage. |
-| Real-browser upload errors | U2 follow-up to U1 | Single JSON and multi-run JSONL upload/selection were verified in the real in-app browser on 7 November; rejected run shows `approval_rejected`, null output and version 0. Malformed-upload browser follow-up remains: automation lost its connection before that check. U1's headless invalid-upload checks remain closed. See `docs/PENDING_UI_SETUP_20261107.md`. |
-| Mermaid presentation decision | U3 | Explicit acceptance of Graphviz previews plus Mermaid source, or an explicit request/decision followed by implementation/testing of local rendered Mermaid. No renderer change has been approved. |
+| Mermaid diagrams | U3 closed | Native local Mermaid rendering implemented and browser-verified at 1280×900 and 390×844. Graphviz remains expandable; source remains copyable. See `docs/MERMAID_REVIEW_20261107.md`. |
 | Hosted CI | R1 | Fresh isolated Python 3.13.12 installation of all extras and dependency compatibility passed (130 packages, exact Sherpa pin and tzdata); full regression: 656 passed, no skips, 2 upstream docstring warnings. Local clean dependencies are verified; hosted CI still requires authenticated job evidence. The unauthenticated read-only API request returned 404, which is not a CI result. See `docs/PENDING_UI_SETUP_20261107.md`. |
 | Authorized full frozen grids | E1–E5 | Complete approved g2/g3/abl and cross-model evidence with all tasks/reps, preserved failures, audits and caches. Default G3 CLI runs 900 rows; the 720-additional plan still needs approved cap selection/reuse. No full grids were run in these phases. |
 | Actual Gap 2/3 analyses and conclusions | A1–A3 | Valid complete frozen data, declared paired statistics/CIs, final plots/tables and reviewed gap-resolution conclusions. The code and synthetic/descriptive-dev checks are ready; synthetic thresholds are not research findings. |
@@ -396,7 +409,7 @@ not a full experiment runner.
   Malformed-upload browser follow-up remains after automation connection loss;
   another browser/physical-device coverage is still pending. See
   `docs/PENDING_UI_SETUP_20261107.md`; headless invalid-upload tests remain separate.
-- [ ] **U3 — Confirm diagram presentation acceptance.** CONTEXT describes Mermaid diagrams. Current inspector renders local
+- [x] **U3 — Confirm diagram presentation acceptance.** CONTEXT describes Mermaid diagrams. Current inspector renders local
   Graphviz previews plus Mermaid source; CLI prints Mermaid source. Explicitly
   accept this presentation or implement/test a local Mermaid renderer if literal
   Mermaid rendering is required. This is a documented difference, not a claim

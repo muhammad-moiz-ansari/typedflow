@@ -25,7 +25,9 @@ def render_record(st, record):
     for start in range(0, len(versions), 2):
         for column, version in zip(st.columns(2), versions[start:start+2]):
             column.markdown(f"**Version {version.get('version', start)} · {version.get('created_by', 'unknown')}**")
-            column.graphviz_chart(graphviz(version["spec"]))
+            column.mermaid_chart(mermaid(version["spec"]))
+            with column.expander("Graphviz alternative"):
+                st.graphviz_chart(graphviz(version["spec"]))
             column.code(mermaid(version["spec"]), language="mermaid")
             column.write("Validation")
             column.json(version.get("validation_report") or {"status": "not recorded"})

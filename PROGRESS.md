@@ -96,6 +96,22 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 # Moiz (`dev-moiz`) — add your progress here
 
+### Mermaid and browser upload follow-up — 2026-11-07
+
+- Started clean at `b1f5ed5` on `dev-moiz`. Added native offline Mermaid diagrams,
+  expandable Graphviz alternative and retained copyable source. Inspector minimum
+  Streamlit is now 1.67, matching the installed/bundled renderer. U3 closed.
+- Real-browser malformed-file upload now verified: expected parsing error, no
+  crash. Mermaid desktop 1280×900 and narrow 390×844 screenshots saved under
+  `results/mermaid_review_20261107/`. Prior successful JSON/JSONL upload/selection
+  evidence remains valid; browser upload follow-up closed.
+- U2 second-browser/physical-device check remains inaccessible. R1 hosted result
+  still inaccessible: browser is signed out and repository Actions returns 404.
+  No model use, push, dispatch or Git writes. Details: `docs/MERMAID_REVIEW_20261107.md`.
+- Final inspector/upload/pilot/import regression: **24 passed**, no skips or
+  warnings. Local server stopped and temporary viewport override reset.
+
+
 ### Hosted CI follow-up — 2026-11-07
 
 - Diagnosed user-supplied run #29: inspector passed; core failed only the scripted

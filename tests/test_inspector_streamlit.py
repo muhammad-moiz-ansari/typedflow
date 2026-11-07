@@ -20,6 +20,8 @@ def test_streamlit_versions_run_selection_and_usage(tmp_path):
     assert not app.exception and not app.error
     assert len(app.code) == 2 and "stateDiagram-v2" in app.code[0].value
     assert len(app.get("graphviz_chart")) == 2
+    diagrams = [item.value for item in app.markdown if item.value.startswith("````mermaid\n")]
+    assert len(diagrams) == 2 and all("stateDiagram-v2" in item for item in diagrams)
     app.selectbox[0].select(1).run()
     assert not app.exception and any("second" in caption.value for caption in app.caption)
     assert any("Usage and cost" == title.value for title in app.subheader)
