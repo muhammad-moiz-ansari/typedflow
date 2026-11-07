@@ -1,0 +1,53 @@
+{
+  "status": "generation_audit_and_exact_replay_complete",
+  "rows": 420,
+  "utc": "2026-11-07T18:17:16.334308+00:00",
+  "scope": "15 tasks, one repetition, four generated grids plus M0/M1 controls; R-L held-out omitted",
+  "reused_sources": {
+    "g1": {
+      "path": "results\\heldout450_20261107\\g1\\runs.jsonl",
+      "sha256": "65a896337ae807575e922956d762ee1b41c6fcd8069c3bd54c216803e78f4dc1",
+      "rows": 105,
+      "copied_unchanged": true
+    },
+    "g2": {
+      "path": "results\\heldout450_20261107\\g2\\runs.jsonl",
+      "sha256": "397c6ea5f8502a66704f8d326a5f6245fc5084691b5bd0dbaf9afef2f05f802f",
+      "rows": 150,
+      "copied_unchanged": true
+    },
+    "abl": {
+      "path": "results\\heldout450_20261107\\abl\\runs.jsonl",
+      "sha256": "af226b262603db452131a36e99dacb959ddbcbcd912f884901b5ced6eb79114c",
+      "rows": 30,
+      "copied_unchanged": true
+    },
+    "g3": {
+      "path": "results\\heldout450_20261107\\g3\\runs.jsonl",
+      "sha256": "72f6c230e5a8a0b6b75ad31ad727341556715b992d4f2a94a0bccc8b509f595d",
+      "rows": 75,
+      "copied_unchanged": true
+    }
+  },
+  "provenance": {
+    "git_sha": "839b8ca63f923dd32dfbfcc285540b709e4a85a2",
+    "git_dirty": false,
+    "sherpa_sha": "679f4fabd706cff1e4e2455807d0540b55d6f6b8",
+    "source_sha256": "f185150ff6ae713a3a9cb5b66a67b57e2bc1c8942304210e24060049474ed88d",
+    "sherpa_source_sha256": "15a10225d90fde49262ccae294fe3b191c185703b8d0ece437691337f89626e3",
+    "source_mode": "integrated_checkout"
+  },
+  "paid_calls": 0,
+  "fresh_gpu_calls_for_this_assembly": 0,
+  "omissions": [
+    "held-out R-L",
+    "two extra repetitions",
+    "DeepSeek cancelled before paid inference"
+  ],
+  "original_runs_preserved": true,
+  "replay": {
+    "identical_rows": 420,
+    "fresh_inference_tokens": 0
+  },
+  "generated_record_contract_errors": 0
+}

@@ -1,0 +1,1172 @@
+[
+  {
+    "path": "results/heldout_reduced_20261107/approved-plan.json",
+    "size": 4704,
+    "sha256": "8aa09546f43b3eebc98e66ff4c9c2a53d88a62ac39ffcf26421b94e628d7c09a"
+  },
+  {
+    "path": "results/heldout_reduced_20261107/frozen-identity.json",
+    "size": 1779,
+    "sha256": "3c0e520bebef3cb7a8d8b2547701612c1604fb4144a592269e519844fd048b9c"
+  },
+  {
+    "path": "results/heldout_reduced_20261107/g1-guard.log",
+    "size": 56,
+    "sha256": "839d67f0cb70142284af693fe4d1389078aa45f85bfec1637a22d2b0f421b922"
+  },
+  {
+    "path": "results/heldout_reduced_20261107/job-status.json",
+    "size": 165,
+    "sha256": "31f34e1d4f69f90197a2b2992c8d3aebb2fffe3ba40af5c0a9c3f0faac81d49c"
+  },
+  {
+    "path": "results/heldout_reduced_20261107/launch.pid",
+    "size": 7,
+    "sha256": "8b47096bcfd03a96b14c27c2c88cc8517aee0df27569685a71ecb07268a5ef4b"
+  },
+  {
+    "path": "results/heldout_reduced_20261107/orchestrator.pid",
+    "size": 7,
+    "sha256": "8b47096bcfd03a96b14c27c2c88cc8517aee0df27569685a71ecb07268a5ef4b"
+  },
+  {
+    "path": "results/heldout_reduced_20261107/orchestrator.stderr.log",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "results/heldout_reduced_20261107/orchestrator.stdout.log",
+    "size": 27,
+    "sha256": "0595324236d55f4a11245450a8eb6b30a7afeee49635a7a985fb4d10a9589fac"
+  },
+  {
+    "path": "results/heldout_reduced_20261107/reduction-stop.json",
+    "size": 252,
+    "sha256": "917a5b94a0b80815ef27c2024244c1bd8425d14644fb4cec6d77368ffb7834a3"
+  },
+  {
+    "path": "results/heldout_reduced_20261107/tf.sqlite",
+    "size": 421888,
+    "sha256": "5a8be436b09a4ed55af5a4119e6e34be7a9099ae9ddc2b44ad7c7e59a8fc0cc9"
+  },
+  {
+    "path": "results/heldout_reduced_20261107/g1/manifest.json",
+    "size": 1666,
+    "sha256": "6eac17baf26d6c398b7799c97160fc65143689904082c59b880200d320465a90"
+  },
+  {
+    "path": "results/heldout_reduced_20261107/g1/runs.jsonl",
+    "size": 6927875,
+    "sha256": "ad49820fa05e664d0541c7aed21e292f0f3148b2c7376801de40e4ab0663d83f"
+  },
+  {
+    "path": "results/heldout450_20261107/abl-guard-20261107T175642-0.stderr.log",
+    "size": 449,
+    "sha256": "9a718227f8957a3c3df2b5c48bc481c9a923a3050bd149640461121a4102f23d"
+  },
+  {
+    "path": "results/heldout450_20261107/abl-guard-20261107T175642-0.stdout.log",
+    "size": 783,
+    "sha256": "f95a38e372a9836bb556d6ec79affef4a01e1752bfe5aaa9747c92a5bdea6fa1"
+  },
+  {
+    "path": "results/heldout450_20261107/approval.json",
+    "size": 308,
+    "sha256": "69d6df67e7aa30d5e46ebfc365620ee2bad9db467dd2d976a525ff320e6c7d3f"
+  },
+  {
+    "path": "results/heldout450_20261107/base-guard-20261107T175642-0.stderr.log",
+    "size": 434,
+    "sha256": "efad87b80733f02d667bdbb0077a6758b6ebaa9e1934fc896a6fd1c1ee131797"
+  },
+  {
+    "path": "results/heldout450_20261107/base-guard-20261107T175642-0.stdout.log",
+    "size": 431,
+    "sha256": "cd9a56b3cdaae2e0d2950f3987faca7ef7f6789c1652c1b0eb92af66203ba1e1"
+  },
+  {
+    "path": "results/heldout450_20261107/driver.py",
+    "size": 4959,
+    "sha256": "109d53b705eee6c4d95a960e5ae5b9399870499a943c7cc83f12836545876f84"
+  },
+  {
+    "path": "results/heldout450_20261107/g2-guard-20261107T175642-0.stderr.log",
+    "size": 449,
+    "sha256": "fd1fdfb9583b3f43822809677a71ab96e906e64c1062589c20bb4e9bcabbd302"
+  },
+  {
+    "path": "results/heldout450_20261107/g2-guard-20261107T175642-0.stdout.log",
+    "size": 2834,
+    "sha256": "87f9efc70c82e4cf00f890bc115019e4a4cb7f4494a47f53052ca90ca904e2fa"
+  },
+  {
+    "path": "results/heldout450_20261107/g2-guard-20261107T175642-1.stderr.log",
+    "size": 449,
+    "sha256": "04be0a011ed80c56ecef9f82797f5f230ab1ee3e0e1ac335643487e7780540ca"
+  },
+  {
+    "path": "results/heldout450_20261107/g2-guard-20261107T175642-1.stdout.log",
+    "size": 337,
+    "sha256": "25caf897e2b827c451574e1c0374184e1f58e2f995da1ff2e509ee5af695a926"
+  },
+  {
+    "path": "results/heldout450_20261107/g3-guard-20261107T175642-0.stderr.log",
+    "size": 449,
+    "sha256": "463f9d911b9b7f31717e0deec38022f24ed73169486232ae222c0e2fa7e74f8c"
+  },
+  {
+    "path": "results/heldout450_20261107/g3-guard-20261107T175642-0.stdout.log",
+    "size": 1818,
+    "sha256": "f03f560b01c4f481b514feaa68966ef44f3986fa152c6cdfe730579197c9b148"
+  },
+  {
+    "path": "results/heldout450_20261107/identity.json",
+    "size": 2020,
+    "sha256": "c77ee5b40d253c6fe9e20373554f772c75117ce1f1b5932ede777ab0cc4c7e5b"
+  },
+  {
+    "path": "results/heldout450_20261107/job-status.json",
+    "size": 138,
+    "sha256": "64e7c68aa10ec27889bd38efefc1ac7b3a5b2007bf6a72cb5880c92ab63a5a3e"
+  },
+  {
+    "path": "results/heldout450_20261107/launch.pid",
+    "size": 7,
+    "sha256": "306c04073c1f2fc7c0cee4617c22a53bcddfcda9ab89731e2d69b52fd62ae642"
+  },
+  {
+    "path": "results/heldout450_20261107/launcher.ps1",
+    "size": 1964,
+    "sha256": "b3a395f8f66c2b6a54a060fae1ff604d86acf7443d8cdf097d053f5a08ad31f6"
+  },
+  {
+    "path": "results/heldout450_20261107/orchestrator.pid",
+    "size": 7,
+    "sha256": "306c04073c1f2fc7c0cee4617c22a53bcddfcda9ab89731e2d69b52fd62ae642"
+  },
+  {
+    "path": "results/heldout450_20261107/orchestrator.stderr.log",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "results/heldout450_20261107/orchestrator.stdout.log",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "results/heldout450_20261107/reuse.json",
+    "size": 370,
+    "sha256": "730fb2404fa6c59578df9798eba7522d842acbfb16155a334853bceaf1e0cc6a"
+  },
+  {
+    "path": "results/heldout450_20261107/rl.sqlite",
+    "size": 12288,
+    "sha256": "7c31e42b2e6837c2f35d8bc72f7a8d2c8432cad12d944d60eea0828e56ad6fe3"
+  },
+  {
+    "path": "results/heldout450_20261107/scope-stop.json",
+    "size": 351,
+    "sha256": "14f58de3a60d3ddfa61b71995ab861ea2ac3ad9852c8d1bf501c7c7e9ac74929"
+  },
+  {
+    "path": "results/heldout450_20261107/tf.sqlite",
+    "size": 421888,
+    "sha256": "0b73aabe32b9e492e1bb55b44a491f05d066ef931509559593e3bfa2c710ff4a"
+  },
+  {
+    "path": "results/heldout450_20261107/abl/manifest.json",
+    "size": 1698,
+    "sha256": "a4203d53e48f91ca682989d61a81e59af8afdd6e8c10348337aa0e8dc8c7a787"
+  },
+  {
+    "path": "results/heldout450_20261107/abl/runs.jsonl",
+    "size": 999461,
+    "sha256": "af226b262603db452131a36e99dacb959ddbcbcd912f884901b5ced6eb79114c"
+  },
+  {
+    "path": "results/heldout450_20261107/base/identity.json",
+    "size": 8063,
+    "sha256": "86eafba91ec92c87e9834029961c9daa824a66368e46c1b62242700a1bcec5ad"
+  },
+  {
+    "path": "results/heldout450_20261107/frozen-inputs/models.yaml",
+    "size": 1307,
+    "sha256": "31e32fe69e47becb99cb0b4def6d6d4061ba4dffe8d0c79b0b0c07210d9be008"
+  },
+  {
+    "path": "results/heldout450_20261107/g1/manifest.json",
+    "size": 1703,
+    "sha256": "d90922f09ebcd972b4da7ee35433a794aa3a5fc09183773ca2b71ba0491b8f45"
+  },
+  {
+    "path": "results/heldout450_20261107/g1/runs.jsonl",
+    "size": 3141276,
+    "sha256": "65a896337ae807575e922956d762ee1b41c6fcd8069c3bd54c216803e78f4dc1"
+  },
+  {
+    "path": "results/heldout450_20261107/g2/manifest.json",
+    "size": 1704,
+    "sha256": "3f0e0cf65b9c9a130fb202c736ad28e3898e3d3454a3b83e70bc0c540cb6ffe2"
+  },
+  {
+    "path": "results/heldout450_20261107/g2/runs.jsonl",
+    "size": 5350491,
+    "sha256": "397c6ea5f8502a66704f8d326a5f6245fc5084691b5bd0dbaf9afef2f05f802f"
+  },
+  {
+    "path": "results/heldout450_20261107/g3/manifest.json",
+    "size": 1698,
+    "sha256": "fc6c352e151191f5b608022578463457e5e42af50b89a0173573ffdc2c3d943a"
+  },
+  {
+    "path": "results/heldout450_20261107/g3/runs.jsonl",
+    "size": 3002729,
+    "sha256": "72f6c230e5a8a0b6b75ad31ad727341556715b992d4f2a94a0bccc8b509f595d"
+  },
+  {
+    "path": "results/heldout450_20261107/base/rl-source/identity.json",
+    "size": 4401,
+    "sha256": "25d8076e974207e85d1abeb3ad42d0f9dd9eefd7efab1d26965fd5827a79778c"
+  },
+  {
+    "path": "results/heldout450_20261107/base/rl-source/runs.jsonl",
+    "size": 24628,
+    "sha256": "99531c724e04b466184d5b8cd2624e01f47ec950225366091cc5202234f71cda"
+  },
+  {
+    "path": "results/heldout450_20261107/frozen-inputs/data/tasks/crm/test.jsonl",
+    "size": 16212,
+    "sha256": "8288b14e023d4b673ea70738e99d5e0d39be40c1e461f93e2d80ab03cb4ac44f"
+  },
+  {
+    "path": "results/heldout450_20261107/frozen-inputs/data/tasks/product/test.jsonl",
+    "size": 22132,
+    "sha256": "b92ee18da4f29381c53188fb9ebbc73f9f86a0ac4e744c9008b8c7896a3363cf"
+  },
+  {
+    "path": "results/heldout450_20261107/frozen-inputs/data/tasks/scheduling/test.jsonl",
+    "size": 25122,
+    "sha256": "5250ad9979541b0809e10d717231694b856301e3571e0af9e38dc0b0e601fc3e"
+  },
+  {
+    "path": "results/heldout420_20261107/audit.json",
+    "size": 11008,
+    "sha256": "5098ea8d2b9de7740b8d0f875f36fea16251c0061cc078b768f7ab1d0f3a1517"
+  },
+  {
+    "path": "results/heldout420_20261107/base-replay-comparison.json",
+    "size": 68,
+    "sha256": "a6a4dc837d0dca6c830290c3098316de4c2004abc73ae7872ad14da2641b8552"
+  },
+  {
+    "path": "results/heldout420_20261107/identity.json",
+    "size": 1888,
+    "sha256": "19a79db33cbb601b05cb12f72710b0f6bbb268b1325f7eba189b017074f9d474"
+  },
+  {
+    "path": "results/heldout420_20261107/README.md",
+    "size": 4670,
+    "sha256": "8ed3ccac9ca47ba01c187edfd9d239738d12bed5876100781ba479dfc31149d9"
+  },
+  {
+    "path": "results/heldout420_20261107/replay_heldout_records.py",
+    "size": 9072,
+    "sha256": "50ec471be0d6779a96a794c4151abe712370bd6cdb56186278b25c5726b650f8"
+  },
+  {
+    "path": "results/heldout420_20261107/summary.csv",
+    "size": 1058,
+    "sha256": "a82639b7b5858370e29492b7d6166c370f32bb0b3a35a7cbdbdc20231c5195c9"
+  },
+  {
+    "path": "results/heldout420_20261107/summary.json",
+    "size": 9253,
+    "sha256": "ba67cabe5db69cbc680178cfd190cc01a9f80c1d59a57ff2aeedc011e8d96d95"
+  },
+  {
+    "path": "results/heldout420_20261107/tf.sqlite",
+    "size": 421888,
+    "sha256": "ef9990af6c4c062b49639289969076b36328e190f3e2a346fee3fc7222bb18d6"
+  },
+  {
+    "path": "results/heldout420_20261107/abl/manifest.json",
+    "size": 1698,
+    "sha256": "a4203d53e48f91ca682989d61a81e59af8afdd6e8c10348337aa0e8dc8c7a787"
+  },
+  {
+    "path": "results/heldout420_20261107/abl/runs.jsonl",
+    "size": 999461,
+    "sha256": "af226b262603db452131a36e99dacb959ddbcbcd912f884901b5ced6eb79114c"
+  },
+  {
+    "path": "results/heldout420_20261107/base/identity.json",
+    "size": 8051,
+    "sha256": "0a534c68e884a12ad617319d3bb7f6f6757e7360b9059144cee68721424f40c6"
+  },
+  {
+    "path": "results/heldout420_20261107/base/runs.jsonl",
+    "size": 778968,
+    "sha256": "dff5d639d7591d813e6563ef21c618efed825dbe8246ffcff3b35508dea9c356"
+  },
+  {
+    "path": "results/heldout420_20261107/base/summary.csv",
+    "size": 922,
+    "sha256": "b20a8048f096459d50fea3495cfdbfe7925c8982936a8a9ee58d009b91a49426"
+  },
+  {
+    "path": "results/heldout420_20261107/base/summary.json",
+    "size": 6813,
+    "sha256": "ffa4b02befd1b67a957aa3589173bd4e47fba74ee5054d1e17ae6fff5387790a"
+  },
+  {
+    "path": "results/heldout420_20261107/g1/manifest.json",
+    "size": 1703,
+    "sha256": "d90922f09ebcd972b4da7ee35433a794aa3a5fc09183773ca2b71ba0491b8f45"
+  },
+  {
+    "path": "results/heldout420_20261107/g1/runs.jsonl",
+    "size": 3141276,
+    "sha256": "65a896337ae807575e922956d762ee1b41c6fcd8069c3bd54c216803e78f4dc1"
+  },
+  {
+    "path": "results/heldout420_20261107/g2/manifest.json",
+    "size": 1704,
+    "sha256": "3f0e0cf65b9c9a130fb202c736ad28e3898e3d3454a3b83e70bc0c540cb6ffe2"
+  },
+  {
+    "path": "results/heldout420_20261107/g2/runs.jsonl",
+    "size": 5350491,
+    "sha256": "397c6ea5f8502a66704f8d326a5f6245fc5084691b5bd0dbaf9afef2f05f802f"
+  },
+  {
+    "path": "results/heldout420_20261107/g3/manifest.json",
+    "size": 1698,
+    "sha256": "fc6c352e151191f5b608022578463457e5e42af50b89a0173573ffdc2c3d943a"
+  },
+  {
+    "path": "results/heldout420_20261107/g3/runs.jsonl",
+    "size": 3002729,
+    "sha256": "72f6c230e5a8a0b6b75ad31ad727341556715b992d4f2a94a0bccc8b509f595d"
+  },
+  {
+    "path": "results/heldout420_20261107/replay/g1/manifest.json",
+    "size": 2006,
+    "sha256": "5509bc832fa975251fee3e681ce403f94df1946c6ae6de83bb548b9abe82a2fb"
+  },
+  {
+    "path": "results/heldout420_20261107/replay/g1/runs.jsonl",
+    "size": 1001625,
+    "sha256": "11bc271cdbe2cee6b23cd7299daf0631f32759aefc0282dfb23e4e5524901f1e"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/abl/manifest.json",
+    "size": 1959,
+    "sha256": "6eede9303ba457fae400cc356c6ab280d34550b71dc66a990509e472559005bf"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/abl/replay-comparison.json",
+    "size": 5763,
+    "sha256": "df128531f4b0e17f928915f01743a736c67ff10433dd72fd8155b7a83b3fcc12"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/abl/runs.jsonl",
+    "size": 1007355,
+    "sha256": "6e0b83241a828281dd8b5866b42c9f02a79e39678dd26a3a3291076f6ffeb866"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/base/identity.json",
+    "size": 8051,
+    "sha256": "0a534c68e884a12ad617319d3bb7f6f6757e7360b9059144cee68721424f40c6"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/base/runs.jsonl",
+    "size": 778978,
+    "sha256": "ce45d7fac25b5870ad4404dd81000bf1ee7e71f22b3b9a761c32a1f8bc2b4788"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/base/summary.csv",
+    "size": 922,
+    "sha256": "b20a8048f096459d50fea3495cfdbfe7925c8982936a8a9ee58d009b91a49426"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/base/summary.json",
+    "size": 6813,
+    "sha256": "ffa4b02befd1b67a957aa3589173bd4e47fba74ee5054d1e17ae6fff5387790a"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/g1/manifest.json",
+    "size": 1963,
+    "sha256": "17404109594e35b09fa53a94268f17468770b405ab3d9f881c7a3dd5bf6c901e"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/g1/replay-comparison.json",
+    "size": 20163,
+    "sha256": "9a3865bee4d8ab194dc86112ba2ad6074bcb9f3c25d573977d92d24a0ce648d9"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/g1/runs.jsonl",
+    "size": 3168007,
+    "sha256": "352aa22d17b806f58b538680462385872c6e5a93a8a968a395060ef447523bfe"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/g2/manifest.json",
+    "size": 1964,
+    "sha256": "88c2012a211dab01537c3ec2f0a55ebcd852ba584a15785cbd3884213080778d"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/g2/replay-comparison.json",
+    "size": 28803,
+    "sha256": "b5dd62a5356e6b65d0f17ea4be8eace61c8a3b66869762b3b85d31e7084c204a"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/g2/runs.jsonl",
+    "size": 5389803,
+    "sha256": "1c87c93a177983c5e26383224f63c2ca136a30f711d1c7e87787d8fda4dc2dc1"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/g3/manifest.json",
+    "size": 1960,
+    "sha256": "77abe9e99ecc01ce70eb1cce4ad62d96a1da2913d6395d0bf44dec8932ce3c55"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/g3/replay-comparison.json",
+    "size": 14403,
+    "sha256": "a6a4ddd0360f5198ff8a55c9dbf24cc847eb8b3db3e9a25ad263c9426ca5295b"
+  },
+  {
+    "path": "results/heldout420_20261107/verified-replay/g3/runs.jsonl",
+    "size": 3022316,
+    "sha256": "34e9095450a3b4bbddc093729540905105d61ad49776c1ae85baf49509fcb3f9"
+  },
+  {
+    "path": "typedflow/cli.py",
+    "size": 3859,
+    "sha256": "4a98c69c5763468f02a0cc4aeb501bb69d58d0bc590e745fe80645edd4f1866e"
+  },
+  {
+    "path": "typedflow/demo.py",
+    "size": 5289,
+    "sha256": "34f079994b77b82002086ee6724b970faeffacf90140638f55239b698fea85ec"
+  },
+  {
+    "path": "typedflow/inspection.py",
+    "size": 7468,
+    "sha256": "f81a0b44f570af7d32bb94a59e8d05564ac5d8ccc1ea5e76ade77bdba3e9a6f7"
+  },
+  {
+    "path": "typedflow/interactive.py",
+    "size": 9735,
+    "sha256": "56c661544cae154429fa3829c42a69ea40de09af459f5fd657b8d376bb2b659a"
+  },
+  {
+    "path": "typedflow/__init__.py",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "typedflow/baselines/langgraph_react.py",
+    "size": 9602,
+    "sha256": "53eb44d21306df8a2751653c7019d95c2bf09a6fae99f49fb11228a6a3b4e8e6"
+  },
+  {
+    "path": "typedflow/baselines/__init__.py",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "typedflow/catalog/common.py",
+    "size": 3159,
+    "sha256": "1fa31e6cf6357c504f3080de3c364db55c3c33b38046acee4d044d31e44bb9e2"
+  },
+  {
+    "path": "typedflow/catalog/errors.py",
+    "size": 305,
+    "sha256": "a9375f6c7d3c7a55bd488c9c09d7d5c841680316d62d89ffa47814899c2f7326"
+  },
+  {
+    "path": "typedflow/catalog/registry.py",
+    "size": 4382,
+    "sha256": "caa7e0193ea14e509ac1d720c558cc253624eaca66b4690745bed30194d6d411"
+  },
+  {
+    "path": "typedflow/catalog/store.py",
+    "size": 342,
+    "sha256": "43722a38f59b3ef0ecce8f285227c1f6aeba866317e08d149d7beff5a0d21952"
+  },
+  {
+    "path": "typedflow/catalog/__init__.py",
+    "size": 81,
+    "sha256": "d2c6180b32c7f3751e157bc6b9599edc8a7b55440d896b1f8b33bc15891f2b74"
+  },
+  {
+    "path": "typedflow/compiler/dag_to_tfsm.py",
+    "size": 1446,
+    "sha256": "bc24078034488e24ed6d8b03316bf1b7d751bfef8779e37d7275320820c7e57c"
+  },
+  {
+    "path": "typedflow/compiler/guards.py",
+    "size": 1754,
+    "sha256": "3e74d7a2f77c89fbbb48ad9117549b75417d464052ff4e9cbf8ef593ce6e4646"
+  },
+  {
+    "path": "typedflow/compiler/refs.py",
+    "size": 1023,
+    "sha256": "6749867a97065a644fe92fc05597ec35c5bd6d4a16709956faaca6c1effb1acb"
+  },
+  {
+    "path": "typedflow/compiler/tfsm_to_sherpa.py",
+    "size": 4484,
+    "sha256": "a62b0d1e963bf00f013fdca58a5f5d4c7a6897cd5e9dcf82ad2e4eb470803f52"
+  },
+  {
+    "path": "typedflow/compiler/__init__.py",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "typedflow/eval/audit.py",
+    "size": 7996,
+    "sha256": "59a3b08f223b1f851a782a6dbca76b5b4e1ca6a1354ce681e85e15e8d8396eda"
+  },
+  {
+    "path": "typedflow/eval/base_run.py",
+    "size": 12525,
+    "sha256": "aa01fb4565d871f3f814285c6c125c8447758ab2c6b7af1430b91c178752ab9a"
+  },
+  {
+    "path": "typedflow/eval/failure_sampler.py",
+    "size": 3920,
+    "sha256": "14f99f7905ce4b27f84eaca8af71963d9903a7fa943efff12cf7a5845c45a0fc"
+  },
+  {
+    "path": "typedflow/eval/gaps.py",
+    "size": 18936,
+    "sha256": "0ec8a5a91173a209110e4325c5045eb50b86b737b52eb11f5a6fefc1ca032374"
+  },
+  {
+    "path": "typedflow/eval/metrics.py",
+    "size": 3386,
+    "sha256": "7d6413e006e08548be1d61981d51efe60e08805e9afa57e4bcc654e81f7647bd"
+  },
+  {
+    "path": "typedflow/eval/oracle.py",
+    "size": 3978,
+    "sha256": "474d9a46f400dd54543a476b2028fd49b96052a4d385b965e558506336cff9ae"
+  },
+  {
+    "path": "typedflow/eval/rl_run.py",
+    "size": 7796,
+    "sha256": "432f83f1995afdb9c1f33a270788a79cc6e26fd790862e4325f3ad6f1d85bf19"
+  },
+  {
+    "path": "typedflow/eval/run.py",
+    "size": 9743,
+    "sha256": "d41d42dae74e02c046d4d16290ab765c3c541de9e0d94aa817a7c2b4227dee95"
+  },
+  {
+    "path": "typedflow/eval/stats.py",
+    "size": 3438,
+    "sha256": "9e6f16f2beb431e1ed482c09f32865e034944f97d4708a27b55f36064ba74da2"
+  },
+  {
+    "path": "typedflow/eval/tables.py",
+    "size": 3747,
+    "sha256": "f9d048c55b6943884330985eed9da4135cc16ea87bb112b9f42d364c0a66c876"
+  },
+  {
+    "path": "typedflow/eval/track_a.py",
+    "size": 12205,
+    "sha256": "6e9e5735cc172fb249f4ba6dedfa9a6dc2c9a7f9621804d7fa5a0de60f10d178"
+  },
+  {
+    "path": "typedflow/eval/track_a_audit.py",
+    "size": 4649,
+    "sha256": "1ee4db4e385969bf53cfb2646d25bdde3b9a82f0a1ba856f4edd5bace408aa1e"
+  },
+  {
+    "path": "typedflow/eval/track_a_score.py",
+    "size": 7838,
+    "sha256": "cefd7921341a1f17d5f563136b611cab21f137f93bf32b54861fafe923ba659e"
+  },
+  {
+    "path": "typedflow/eval/worfbench.py",
+    "size": 7488,
+    "sha256": "c7f3258a1bfb2cdab70aae67081792a750cdede24ccbecc2adecbdb581f84c86"
+  },
+  {
+    "path": "typedflow/eval/__init__.py",
+    "size": 74,
+    "sha256": "6b4c961c18f4c2e3ec6c2dcf31e8873fdabc9b81da1535864923a76441c90e19"
+  },
+  {
+    "path": "typedflow/experiments/assemble.py",
+    "size": 5342,
+    "sha256": "f9163154fff57fecc9ba0191edafa62d677cd891ea161be45d37f21d7eaf97b7"
+  },
+  {
+    "path": "typedflow/experiments/conditions.py",
+    "size": 7154,
+    "sha256": "fbc25d52bd023d0e4a576186ed39de8bf9084a5e73736febc21570adbde7394c"
+  },
+  {
+    "path": "typedflow/experiments/gap1.py",
+    "size": 4647,
+    "sha256": "62a1373573f16ebcf064b8a2a89f5f3f83065db77e179a0d24975ee89ca37ba4"
+  },
+  {
+    "path": "typedflow/experiments/model_io.py",
+    "size": 3577,
+    "sha256": "1a834a61148bd98aec120796eafdcd9cafa49b80f7d094806a62b7b24c272084"
+  },
+  {
+    "path": "typedflow/experiments/moiz.py",
+    "size": 10666,
+    "sha256": "520b0994c9ea834379c819e6d8cae83931b342978b6be25c9abfa2cc95bddbb5"
+  },
+  {
+    "path": "typedflow/experiments/pilot.py",
+    "size": 12279,
+    "sha256": "296de65c52b0efb5a8588d559ba51e805d5c67536bd0fbf172d5f6945c0f066a"
+  },
+  {
+    "path": "typedflow/experiments/prompt_budget.py",
+    "size": 4828,
+    "sha256": "f0be9989863bb2dddfa1d6e71416ba288688182068e87619c3ba09780f9e76b3"
+  },
+  {
+    "path": "typedflow/experiments/__init__.py",
+    "size": 82,
+    "sha256": "e817ce01835c3e13f81649d8ce19f658b3f950b7305719e0ec28d4a26cc991a9"
+  },
+  {
+    "path": "typedflow/generator/examples.py",
+    "size": 3547,
+    "sha256": "8bdd792ad04e638af04b704fd92d41f405f7ca29374e743c9a5b90f93e10a594"
+  },
+  {
+    "path": "typedflow/generator/format_repair.py",
+    "size": 624,
+    "sha256": "e7f81f6ed19723384c568c91a497885fa6d8d1609e98723b0d2e99826cf8b9ea"
+  },
+  {
+    "path": "typedflow/generator/generator.py",
+    "size": 7070,
+    "sha256": "f49c314d48a6cd8723ae0a3f1ba8e29e3f39461c2f3f1ed7f17b11cd3751547a"
+  },
+  {
+    "path": "typedflow/generator/llm_protocol.py",
+    "size": 547,
+    "sha256": "af1fa82b641b078d127e22c12c8a488cc2dc65768f3b48b4c956ab68cd89cefd"
+  },
+  {
+    "path": "typedflow/generator/__init__.py",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "typedflow/llm/cache.py",
+    "size": 1765,
+    "sha256": "d798ed697028da386f89d55d8ea6efac4d89aa562b640326988038cbf6348441"
+  },
+  {
+    "path": "typedflow/llm/ollama.py",
+    "size": 11120,
+    "sha256": "97b856f5c4ca9a339c6b00259ef2fd8994984ca7fde7b3932e00c69b28312506"
+  },
+  {
+    "path": "typedflow/llm/profiles.py",
+    "size": 1805,
+    "sha256": "9c8c48dc6da2377e277f5e1182de2e1bbde220ed7e3d6dc0e492db798a697410"
+  },
+  {
+    "path": "typedflow/llm/smoke.py",
+    "size": 1985,
+    "sha256": "d660978e409ca8c51c2b3db925f0ae3a79629a834650212334e70e71539f77a1"
+  },
+  {
+    "path": "typedflow/llm/__init__.py",
+    "size": 73,
+    "sha256": "1f0c5d6dea8172768f388b75d72de6c95890597ffdad7b8cad409686000e3b0c"
+  },
+  {
+    "path": "typedflow/repair/budget.py",
+    "size": 4955,
+    "sha256": "b5c036f7f311e5c321019e23f5c06447bb9a05e1ebcf059c79ac36432ddc3416"
+  },
+  {
+    "path": "typedflow/repair/controller.py",
+    "size": 6958,
+    "sha256": "dca21da4df5b261acc64cffda52840366ce3ef808fbe98f38d4d94c8ab6924e1"
+  },
+  {
+    "path": "typedflow/repair/invalidation.py",
+    "size": 1951,
+    "sha256": "af9444a345d84e8330b75c007c6da59f13d09f7e61a776d7aab53aac64d462a8"
+  },
+  {
+    "path": "typedflow/repair/patch.py",
+    "size": 3066,
+    "sha256": "6758fa97879b0bf8798d6dd8694ae50e9d6f6b158fa8e7c3734a1465c967feb5"
+  },
+  {
+    "path": "typedflow/repair/safety.py",
+    "size": 3228,
+    "sha256": "b0f1b18628c4cb26ef6e2b89fadb9f4ba2cfd879731caed649694ae8fe680b77"
+  },
+  {
+    "path": "typedflow/repair/session.py",
+    "size": 12784,
+    "sha256": "ce1930adb612fc93d52cff028fb01cceed3585a2a00a2686bebe6314c134ae5a"
+  },
+  {
+    "path": "typedflow/repair/__init__.py",
+    "size": 75,
+    "sha256": "54692fb26a15d46f7d2519824c3a8b3cd475345ebb31150505c7378fba535006"
+  },
+  {
+    "path": "typedflow/runtime/agent.py",
+    "size": 19610,
+    "sha256": "1e78ae50471234c1020d78bb361c1129ed5f68c3f27edf702f266f0f6f721aba"
+  },
+  {
+    "path": "typedflow/runtime/errors.py",
+    "size": 368,
+    "sha256": "052cd245d3e93ab1332773f6b080bdbb8fee9f913661f17a9a87ae1c26a10854"
+  },
+  {
+    "path": "typedflow/runtime/faults.py",
+    "size": 7859,
+    "sha256": "aeecf895a4ff2b9c50f667528aed070fbc81d2ffaa77db9580d07820d97c3f0a"
+  },
+  {
+    "path": "typedflow/runtime/monitor.py",
+    "size": 7349,
+    "sha256": "7749b2ffeda02ae13705443a4af37612b0db0b48c99e92e6e5ffb445b2e14cf7"
+  },
+  {
+    "path": "typedflow/runtime/policy.py",
+    "size": 1869,
+    "sha256": "de1462058b7290ce01c7e94e163b052e22730a2a9dd39cfb05ed2b49f4f036c2"
+  },
+  {
+    "path": "typedflow/runtime/__init__.py",
+    "size": 71,
+    "sha256": "e7c68923f1d16be25d20cf49624c606a8094ef7aa17c037658cefa34ae20c06b"
+  },
+  {
+    "path": "typedflow/spec/models.py",
+    "size": 2789,
+    "sha256": "de0cd9800f0d94b2bb98a7da0bdec6b126a633317bc71ad4b4b520919cf41171"
+  },
+  {
+    "path": "typedflow/spec/patch_schema.json",
+    "size": 8835,
+    "sha256": "7cc5aab4ed56a42db90f3dae899e3d089e6199efbeb638c82d01729b4f42c91d"
+  },
+  {
+    "path": "typedflow/spec/tfdag_schema.json",
+    "size": 1474,
+    "sha256": "0ca26d9d00d1fab62b28074a38506e0391ffc65e5e5c91de324ed8306ba1a70c"
+  },
+  {
+    "path": "typedflow/spec/tfsm_schema.json",
+    "size": 3795,
+    "sha256": "6e0d68081de63631100ae3ee7fd8c9a8b3f206138dddfde22cbff89ff7af2700"
+  },
+  {
+    "path": "typedflow/spec/__init__.py",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "typedflow/tasks/build_tasks.py",
+    "size": 2676,
+    "sha256": "b92f02cd674686ecfe02d5ea992a1253982fe944bcb056340ae292cd38a492bb"
+  },
+  {
+    "path": "typedflow/tasks/crm_builder.py",
+    "size": 1496,
+    "sha256": "36e9ec2a3ec1713d44a4d68b19d001dd567f2b21598b2f6bee840c2f694e54f6"
+  },
+  {
+    "path": "typedflow/tasks/product_builder.py",
+    "size": 1358,
+    "sha256": "23d6796207687bd919c7d54075320817247955c2ba5b2c91559e235646754933"
+  },
+  {
+    "path": "typedflow/tasks/scheduling_builder.py",
+    "size": 2901,
+    "sha256": "10f299701c6a97c6c395d40120131d4216ce585ea0a6cb0e1957b5f05cea30c8"
+  },
+  {
+    "path": "typedflow/tasks/__init__.py",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "typedflow/validator/codes.py",
+    "size": 882,
+    "sha256": "d699969a8fa88651cf520ccc257ff94ddfbc3e6b1e44696538ca00bddb28baa4"
+  },
+  {
+    "path": "typedflow/validator/common.py",
+    "size": 3762,
+    "sha256": "d3b8389b6f88856911ddcd3d4675ccebc91bc5c4776f7cb6c1517ff0caf874ac"
+  },
+  {
+    "path": "typedflow/validator/dataflow.py",
+    "size": 1302,
+    "sha256": "09f5ed444f2bfb23adde69b09a9f8a0a451d6754d330286279138843540e99f3"
+  },
+  {
+    "path": "typedflow/validator/hints.py",
+    "size": 4608,
+    "sha256": "d61d2453d2bf7ca6c01301626da9cb7721ed809d274f0b48e4234ef2ddb6cd6f"
+  },
+  {
+    "path": "typedflow/validator/tfdag.py",
+    "size": 4774,
+    "sha256": "97008ca3622c6269d13d84e37adb819928f6f55d6729111d77be98236effa439"
+  },
+  {
+    "path": "typedflow/validator/tfsm.py",
+    "size": 14587,
+    "sha256": "34ba73cacd2733fcaf1965341b4d55c4f562f75792fec51984f3526ae03e4448"
+  },
+  {
+    "path": "typedflow/validator/types.py",
+    "size": 3229,
+    "sha256": "b7d5c8228494288e9c88772c56a7599ae49cb61b9a2afb7ef7654b3f43d1580d"
+  },
+  {
+    "path": "typedflow/validator/worfbench.py",
+    "size": 4129,
+    "sha256": "d26a9532ed792c3dc08afe246ac27e31151ead1fdc17d2cfcb30561efc73b0ca"
+  },
+  {
+    "path": "typedflow/validator/__init__.py",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "typedflow/baselines/manual/build_product.py",
+    "size": 5893,
+    "sha256": "0768613ba69f39887e4bf929e82ffa71d59bfa9c13a6a088e7c3663650796de2"
+  },
+  {
+    "path": "typedflow/baselines/manual/build_scheduling.py",
+    "size": 6874,
+    "sha256": "dd817bf44ae6294e06a4c263a36cdfcfdc5764d48ebbfc2a2d0511058162e710"
+  },
+  {
+    "path": "typedflow/baselines/manual/crm_delivered_total.json",
+    "size": 1570,
+    "sha256": "8fb0f970f285efcb81ec0b8a7ef422baa5ea6acec256fc9bf86c7d425a7c1e40"
+  },
+  {
+    "path": "typedflow/baselines/manual/crm_escalate_delayed.json",
+    "size": 3104,
+    "sha256": "8ebef9eea29b90d8198d7726983886d0330d52de96212c4f5d2bc4ab82a2082e"
+  },
+  {
+    "path": "typedflow/baselines/manual/crm_order_count.json",
+    "size": 1121,
+    "sha256": "99ec5751fbf8fc75f8757824f3f26277dcad1fb4e89a7826465b1ee5d737f9f0"
+  },
+  {
+    "path": "typedflow/baselines/manual/crm_refund_eligibility.json",
+    "size": 1935,
+    "sha256": "2ce89a2f512da1e8e698fdad214b976dc3ef3590dcb4d262cc315f1a7743ac51"
+  },
+  {
+    "path": "typedflow/baselines/manual/crm_top_order.json",
+    "size": 2440,
+    "sha256": "d68951d0b76c6ff0f413474089b7aba56c6b579579d4e7fc291b24a904bd6404"
+  },
+  {
+    "path": "typedflow/baselines/manual/product_budget_shortlist.json",
+    "size": 1756,
+    "sha256": "9e2909473a6cdbd49a727a313ea5c17d67b88a5c9e089a00e36bc87019e906b1"
+  },
+  {
+    "path": "typedflow/baselines/manual/product_currency_quote.json",
+    "size": 3760,
+    "sha256": "7796878a2b9dc6df157b51d03a04985b8c2314bfc241842adf2dc98b0fe05f61"
+  },
+  {
+    "path": "typedflow/baselines/manual/product_multicity_choice.json",
+    "size": 5662,
+    "sha256": "2a062b20de7c3ec41aec7e2c8cbc1e8f319b8145af245affe0560c6c094ada06"
+  },
+  {
+    "path": "typedflow/baselines/manual/product_ram_shortlist.json",
+    "size": 2188,
+    "sha256": "ce304660abde49c803f9dc6a022fc412febf87cf6669b9464b2bf13388be656c"
+  },
+  {
+    "path": "typedflow/baselines/manual/product_reviewed_choice.json",
+    "size": 4759,
+    "sha256": "1a96970e5d040735cdff7383d0abb05eb8218b7067fb645f9a7f01bc5b1afe40"
+  },
+  {
+    "path": "typedflow/baselines/manual/scheduling_available_rooms.json",
+    "size": 2160,
+    "sha256": "40347436f9290343e9c07297de90388fb18a86b457e55d50f96e2752bf6940d2"
+  },
+  {
+    "path": "typedflow/baselines/manual/scheduling_book_earliest.json",
+    "size": 5843,
+    "sha256": "e060bf44419defbfbbe8720084d7020fb98b58c07b3d120503d639535f7379df"
+  },
+  {
+    "path": "typedflow/baselines/manual/scheduling_book_preferred_room.json",
+    "size": 7656,
+    "sha256": "8355d2afb09ec5c58a04075700cf950d834fff1015b7e1edabed1982ff3ac3c4"
+  },
+  {
+    "path": "typedflow/baselines/manual/scheduling_common_slots.json",
+    "size": 2536,
+    "sha256": "f154e869c343345f3bdab14e7686ab99e7a6c5ccea8ec8e00aecdb3cea269a80"
+  },
+  {
+    "path": "typedflow/baselines/manual/scheduling_local_time.json",
+    "size": 1281,
+    "sha256": "ac7206c40db8b8b24733c39ec10590d3d054d08cba2de51b20753e470c468cd1"
+  },
+  {
+    "path": "typedflow/catalog/domains/__init__.py",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "typedflow/catalog/domains/crm/fixtures.json",
+    "size": 6072,
+    "sha256": "af0c0f82cae637a9c99226d1cbb88b950f39360b983768caeb31b341922c011c"
+  },
+  {
+    "path": "typedflow/catalog/domains/crm/tools.py",
+    "size": 5748,
+    "sha256": "75409eca4b19d978a75c4879eb0ddc8f8b36730f312f24c59a63d08d8137f858"
+  },
+  {
+    "path": "typedflow/catalog/domains/crm/__init__.py",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "typedflow/catalog/domains/product/fixtures.json",
+    "size": 2107,
+    "sha256": "a9d1fdff16b14cc15590438faa45cdfe7f1d9183efad6efc891f50c200f19004"
+  },
+  {
+    "path": "typedflow/catalog/domains/product/tools.py",
+    "size": 6990,
+    "sha256": "a64b2d3b4951c1caec6aab7e22b407f0f071c6239dc21f03ecb3557f98db3eb3"
+  },
+  {
+    "path": "typedflow/catalog/domains/product/__init__.py",
+    "size": 75,
+    "sha256": "c04c0b9aaec453803fc12ebac53b71107664694082391a279bf6a585e48ec322"
+  },
+  {
+    "path": "typedflow/catalog/domains/scheduling/fixtures.json",
+    "size": 8117,
+    "sha256": "20447155027c22865606943c8be9007eb2755aec73b2798949cf28c03d2edb9a"
+  },
+  {
+    "path": "typedflow/catalog/domains/scheduling/timeutils.py",
+    "size": 2817,
+    "sha256": "7b9b177d3474ceacb8ee49901524740411d400335908370648cad5bc6900bb0d"
+  },
+  {
+    "path": "typedflow/catalog/domains/scheduling/tools.py",
+    "size": 10391,
+    "sha256": "e505e9e41c519bab63ae70209385d809503f36794a374b6e98da4020df56ea3e"
+  },
+  {
+    "path": "typedflow/catalog/domains/scheduling/__init__.py",
+    "size": 63,
+    "sha256": "cca057c816b0bfe99fe49901559b0c740a148cdf68c1c6fb5450836d681dc12f"
+  },
+  {
+    "path": "typedflow/catalog/domains/toy_weather/fixtures.json",
+    "size": 392,
+    "sha256": "324f5a2bf9cabc4a5bb13001aebab7d0b90eafa425046e767dd06443a010a9dc"
+  },
+  {
+    "path": "typedflow/catalog/domains/toy_weather/tools.py",
+    "size": 1583,
+    "sha256": "2a7d0712db4632a9c4e931230920db0fbfb0373ac7afca284b16fcc07db95695"
+  },
+  {
+    "path": "typedflow/catalog/domains/toy_weather/__init__.py",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "typedflow/generator/prompts/b0_dag.md",
+    "size": 711,
+    "sha256": "38222cabd0f779643263bb373c5f8bee6a7dd624d4866b2aadba060bc7ef69ba"
+  },
+  {
+    "path": "typedflow/generator/prompts/format_repair.md",
+    "size": 193,
+    "sha256": "a1f2d57197fc1b1af9820af9551e70d1c0a87532004b97e7b0576977425f66e9"
+  },
+  {
+    "path": "typedflow/generator/prompts/generate_tfdag.md",
+    "size": 1322,
+    "sha256": "b7b445d595b876ac22612870d20cf40ecebe1d18cde79a286017999583f21322"
+  },
+  {
+    "path": "typedflow/generator/prompts/generate_tfsm.md",
+    "size": 2565,
+    "sha256": "6fcab9025cbc285e28adc54bd8a8f8d2767be55a7cb563c88e1c812106f14cef"
+  },
+  {
+    "path": "typedflow/generator/prompts/regenerate.md",
+    "size": 208,
+    "sha256": "758aadda512e2577a79ce6add7956f8ea6e1d1bcb8bb1ab8e80604c29da5847f"
+  },
+  {
+    "path": "typedflow/generator/prompts/second_attempt.md",
+    "size": 208,
+    "sha256": "e38933b5883a988f62043729ccab1952ba887e1d1075c2f44cfbc8d69b75bd71"
+  },
+  {
+    "path": "typedflow/tasks/templates/crm_common.py",
+    "size": 237,
+    "sha256": "54ea476d0b10900b1a733deaa352ef201c343875eb6483936af7d02d0e9e5dde"
+  },
+  {
+    "path": "typedflow/tasks/templates/crm_delivered_total.py",
+    "size": 1008,
+    "sha256": "4a5508eef0b95abf27611ac5a68d6e84ce9bea3d97ae42936feb6bf3ccc363bf"
+  },
+  {
+    "path": "typedflow/tasks/templates/crm_escalate_delayed.py",
+    "size": 1581,
+    "sha256": "facd2d0157eb0c3b8d404263e4f8a6fe1cd61867842c1fa5b96f36ab5c58ee9c"
+  },
+  {
+    "path": "typedflow/tasks/templates/crm_order_count.py",
+    "size": 804,
+    "sha256": "c31c7ad63229ce7a48c510b22f4a1e9562c0e23559fffb404044dcfe8b8003b7"
+  },
+  {
+    "path": "typedflow/tasks/templates/crm_refund_eligibility.py",
+    "size": 1600,
+    "sha256": "c4894c520739635a873d2e9e3f6e5599c30a568dff67c3eaa94ea509ec5e37a2"
+  },
+  {
+    "path": "typedflow/tasks/templates/crm_top_order.py",
+    "size": 1382,
+    "sha256": "216e14927ec76616917f226a6967ef24b67dfff67a22fe6baa7bcd3a018d2289"
+  },
+  {
+    "path": "typedflow/tasks/templates/product_budget_shortlist.py",
+    "size": 997,
+    "sha256": "8ab82b3d48f68f5258f3055a6e0268954c4cbbeb1486597c44b370283023cadf"
+  },
+  {
+    "path": "typedflow/tasks/templates/product_common.py",
+    "size": 2115,
+    "sha256": "7b43eded6952c2d3a744aa416cc52c14e41763264539bb59c06a417ab804206c"
+  },
+  {
+    "path": "typedflow/tasks/templates/product_currency_quote.py",
+    "size": 1514,
+    "sha256": "a9a29da376169ea3357eed3c883f687c951b66195a9b04e7d3c1008a66441494"
+  },
+  {
+    "path": "typedflow/tasks/templates/product_multicity_choice.py",
+    "size": 1370,
+    "sha256": "ce8c9fccd53c1e3706ff8931c46be8011352718f01ffbdfa22a810ccd142113d"
+  },
+  {
+    "path": "typedflow/tasks/templates/product_ram_shortlist.py",
+    "size": 1139,
+    "sha256": "c8b0adb088b3cb4cc13f304394b62ac1f96b52fc3863527339277addcc8845e7"
+  },
+  {
+    "path": "typedflow/tasks/templates/product_reviewed_choice.py",
+    "size": 1613,
+    "sha256": "053e52c2af43733bf455992c6c7464c8a23e39601cbad2bbdae53488b978bf58"
+  },
+  {
+    "path": "typedflow/tasks/templates/scheduling_available_rooms.py",
+    "size": 1592,
+    "sha256": "e9fbdcf4c941c88c072b0afec80b349e3a400108e0796443a53ed5b33bfb3241"
+  },
+  {
+    "path": "typedflow/tasks/templates/scheduling_book_earliest.py",
+    "size": 962,
+    "sha256": "d386b827527c03d8d03b721db927c2478e1be7e03d753661954eb486f32ac5e2"
+  },
+  {
+    "path": "typedflow/tasks/templates/scheduling_book_preferred_room.py",
+    "size": 1272,
+    "sha256": "ff6c2aa158e1a333202619d8b76208cab0d08f7979b4cc56ced251bff35c39f7"
+  },
+  {
+    "path": "typedflow/tasks/templates/scheduling_common.py",
+    "size": 3668,
+    "sha256": "3de5041b43051f0917aeff9ae4f77f2c4c7411b56599db1609204acf34eff90a"
+  },
+  {
+    "path": "typedflow/tasks/templates/scheduling_common_slots.py",
+    "size": 806,
+    "sha256": "1deb61032ecf1f115982b01bb445066dee0a6abbecb2993ce65671d7c8262471"
+  },
+  {
+    "path": "typedflow/tasks/templates/scheduling_local_time.py",
+    "size": 1216,
+    "sha256": "59d35e65072be835de2a5b6689ab12ee1b6d7bfa89f2c9f759722807acebe211"
+  },
+  {
+    "path": "typedflow/tasks/templates/_base.py",
+    "size": 2216,
+    "sha256": "2b0d3c6b8397b111b2558bb6ee6c4d738a076026421b1edc83565014796dc222"
+  },
+  {
+    "path": "typedflow/tasks/templates/__init__.py",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "data/tasks/crm/test.jsonl",
+    "size": 16212,
+    "sha256": "8288b14e023d4b673ea70738e99d5e0d39be40c1e461f93e2d80ab03cb4ac44f"
+  },
+  {
+    "path": "data/tasks/product/test.jsonl",
+    "size": 22132,
+    "sha256": "b92ee18da4f29381c53188fb9ebbc73f9f86a0ac4e744c9008b8c7896a3363cf"
+  },
+  {
+    "path": "data/tasks/scheduling/test.jsonl",
+    "size": 25122,
+    "sha256": "5250ad9979541b0809e10d717231694b856301e3571e0af9e38dc0b0e601fc3e"
+  },
+  {
+    "path": "configs/models.yaml",
+    "size": 1307,
+    "sha256": "31e32fe69e47becb99cb0b4def6d6d4061ba4dffe8d0c79b0b0c07210d9be008"
+  },
+  {
+    "path": "submission/heldout_reduction_proposal.json",
+    "size": 4706,
+    "sha256": "ec2ebe2cb21a24b9435b169b674a5745c9c03553e3d7e7df3b2605bdf18b4708"
+  },
+  {
+    "path": "tmp/run_heldout450.py",
+    "size": 4959,
+    "sha256": "109d53b705eee6c4d95a960e5ae5b9399870499a943c7cc83f12836545876f84"
+  },
+  {
+    "path": "tmp/run_heldout450.ps1",
+    "size": 1964,
+    "sha256": "b3a395f8f66c2b6a54a060fae1ff604d86acf7443d8cdf097d053f5a08ad31f6"
+  }
+]

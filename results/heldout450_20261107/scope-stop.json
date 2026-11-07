@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-07T18:16:36.066175+00:00",
+  "instruction": "Do not use DeepSeek; reduce remaining tests substantially",
+  "completed_generated_rows": 360,
+  "omission": "Remaining held-out R-L generation; preserve partial rows but exclude from final grid",
+  "continuation": "results/heldout420_20261107",
+  "no_more_gpu_inference": true
+}

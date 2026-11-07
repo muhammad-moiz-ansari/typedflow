@@ -1,0 +1,60 @@
+{
+  "provenance": {
+    "git_sha": "839b8ca63f923dd32dfbfcc285540b709e4a85a2",
+    "git_dirty": false,
+    "sherpa_sha": "679f4fabd706cff1e4e2455807d0540b55d6f6b8",
+    "source_sha256": "f185150ff6ae713a3a9cb5b66a67b57e2bc1c8942304210e24060049474ed88d",
+    "sherpa_source_sha256": "15a10225d90fde49262ccae294fe3b191c185703b8d0ece437691337f89626e3",
+    "source_mode": "integrated_checkout"
+  },
+  "profile": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3.5:4b",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.4",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "num_ctx": 8192,
+    "thinking": false,
+    "json_mode": true,
+    "seed_base": 4015,
+    "input_usd_per_million": 0,
+    "output_usd_per_million": 0,
+    "openai_base_url": "http://127.0.0.1:11434/v1",
+    "recorded_on": "2026-11-03"
+  },
+  "task_ids": [
+    "crm_delivered_total_02",
+    "crm_escalate_delayed_02",
+    "crm_order_count_02",
+    "crm_refund_eligibility_02",
+    "crm_top_order_02",
+    "product_budget_shortlist_02",
+    "product_currency_quote_02",
+    "product_multicity_choice_02",
+    "product_ram_shortlist_02",
+    "product_reviewed_choice_02",
+    "scheduling_available_rooms_02",
+    "scheduling_book_earliest_02",
+    "scheduling_book_preferred_room_02",
+    "scheduling_common_slots_02",
+    "scheduling_local_time_02"
+  ],
+  "original_plan_sha256": "ec2ebe2cb21a24b9435b169b674a5745c9c03553e3d7e7df3b2605bdf18b4708",
+  "repetitions": [
+    0
+  ],
+  "seed": 4015,
+  "counts": {
+    "g1": 105,
+    "g2": 150,
+    "abl": 30,
+    "g3": 75,
+    "base": 90
+  },
+  "driver_sha256": "109d53b705eee6c4d95a960e5ae5b9399870499a943c7cc83f12836545876f84",
+  "approval": "Group head: okay lets do 450 first then if i get time we can do that",
+  "scope": "Only repetition count reduced; no task/prompt/model/oracle/fault/budget changes"
+}

@@ -1,0 +1,50 @@
+{
+  "evidence_kind": "local_model_run",
+  "split": "test",
+  "repetitions": [
+    0
+  ],
+  "planned_run_ids_sha256": "bae47b4a3747142ed9389eff227d1995bd5842c9a075685d4bbbc3b7efb4ee48",
+  "model_profile": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3.5:4b",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.4",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "num_ctx": 8192,
+    "thinking": false,
+    "json_mode": true,
+    "seed_base": 4015,
+    "input_usd_per_million": 0,
+    "output_usd_per_million": 0,
+    "openai_base_url": "http://127.0.0.1:11434/v1",
+    "recorded_on": "2026-11-03"
+  },
+  "provenance": {
+    "git_sha": "839b8ca63f923dd32dfbfcc285540b709e4a85a2",
+    "git_dirty": false,
+    "sherpa_sha": "679f4fabd706cff1e4e2455807d0540b55d6f6b8",
+    "source_sha256": "f185150ff6ae713a3a9cb5b66a67b57e2bc1c8942304210e24060049474ed88d",
+    "sherpa_source_sha256": "15a10225d90fde49262ccae294fe3b191c185703b8d0ece437691337f89626e3",
+    "source_mode": "integrated_checkout"
+  },
+  "metadata": {
+    "frozen": true,
+    "scope": "user_approved_450_single_rep",
+    "original_freeze": "839b8ca63f923dd32dfbfcc285540b709e4a85a2",
+    "reuse": "g1 rep0 copied unchanged; other repetitions excluded",
+    "access_mode": "live"
+  },
+  "planned_runs": 30,
+  "resumed_runs": 0,
+  "status": "reporting_blocked",
+  "reason": "Invalid rows kept in runs.jsonl; none silently excluded",
+  "runs": 30,
+  "new_runs": 30,
+  "elapsed_ms": 140354.65449999901,
+  "oracle_failures": 29,
+  "invalid_runs": 5
+}
