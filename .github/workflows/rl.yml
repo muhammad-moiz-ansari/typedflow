@@ -8,5 +8,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -e ".[dev]" -r requirements-rl.txt
-      - run: python -m pytest tests/test_langgraph_baseline.py tests/test_rl_runner.py -q
+      - run: python -m pip install -e ".[dev,sherpa]" -r requirements-rl.txt
+      - run: python -m pytest tests/test_langgraph_baseline.py tests/test_rl_runner.py tests/test_base_runner.py -q
