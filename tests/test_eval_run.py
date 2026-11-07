@@ -62,6 +62,21 @@ def test_mixed_splits_and_duplicate_conditions_are_rejected(tmp_path):
         grid.run_grid(adapter, mixed[:1], selected + selected[:1], tmp_path / "b", [0], build_tables)
 
 
+def test_resume_rejects_changed_source_without_touching_evidence(tmp_path):
+    tasks = [t for t in build_domains(["crm"])["crm"] if t["split"] == "dev"][:1]
+    adapter, transport = make_adapter(tmp_path, tasks)
+    selected = grid.select_conditions("g2", "qwen35", rates=(0,))
+    out = tmp_path / "out"
+    grid.run_grid(adapter, tasks, selected, out, [0], build_tables)
+    before = {p.name: p.read_bytes() for p in out.glob("*.json*")}
+    calls = transport.chat_calls
+    adapter.provenance = dict(adapter.provenance, source_sha256="different-revision")
+    with pytest.raises(ValueError, match="Resume requires the same source"):
+        grid.run_grid(adapter, tasks, selected, out, [0], build_tables)
+    assert before == {p.name: p.read_bytes() for p in out.glob("*.json*")}
+    assert transport.chat_calls == calls
+
+
 def test_cli_guards_before_any_model_access(tmp_path, capsys):
     base = ["--exp", "g2", "--cache", str(tmp_path / "c.sqlite"), "--out-dir", str(tmp_path / "o")]
     with pytest.raises(SystemExit):  # test split without the freeze tag
