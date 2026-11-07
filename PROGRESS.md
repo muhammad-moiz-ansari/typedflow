@@ -95,6 +95,39 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 - [ ] Runs: Track A, `base`
 
 # Moiz (`dev-moiz`) — add your progress here
+
+### Current update — 2026-11-07 remaining-work Phase 1 only
+
+- Clean `dev-moiz` baseline `2a18f5c`; actual sibling Sherpa matches the reviewed
+  `679f4fa` pin. Used supported scratch Python 3.13. Reviewed current code, Nov 7
+  validation/follow-up/freeze packet and original saved refusal. No behavioral
+  defect was demonstrated in the investigated rejection/budget path.
+- Added only missing diagnostics: `cost.recovery_preflights` records estimated
+  input, effective output reserve, actual tokens already used, remaining tokens,
+  call count and allowed/refused reason. No estimator, prompts, validators,
+  budgets, write trust, experimental policies or canonical profiles changed.
+- Exact offline reconstruction of the compact-context failure preserves its
+  decisions, versions and logical usage: producer-key edit triggers V045; state
+  remains s1/version 0; 1,759 actual tokens leave 2,241. Next estimate is
+  2,366 + 512 reserve = 2,878, correctly refused before a second provider call.
+  Original source/cache untouched; a copy was used for replay. See
+  `docs/RECOVERY_DIAGNOSIS_20261107.md` and derived snapshot under
+  `results/recovery_diagnosis_20261107/`.
+- Baseline focused recovery/adapter/audit/integration: **103 passed**. Added
+  **6 passing** focused cases for exact second-call boundary, profile reserve,
+  invalid producer/invented-argument rejection, valid consumer repair, retained
+  belief/version/write safety, unknown usage and recorded offline failure replay.
+- L6/L8 remain pending on an available model host; this machine has no models.
+  No model downloads, live inference, paid APIs or held-out tuning. No staging,
+  commits, pushes, merges, tags or PRs. Phase 2 was not started. `.gitignore`
+  needs no update: scratch is under ignored `tmp/`, evidence remains reviewable.
+- Final regression: **619 passed, 1 optional Streamlit module skipped** in this
+  Python 3.13 environment (inspector extra is not installed on this interpreter).
+  All six new real-Sherpa tests also passed on confirmation. The earlier recorded
+  618/no-skip total used a different dependency setup; no skipped UI claim is
+  presented as verified here. Full command: `tmp/python313/python.exe -m pytest
+  -q --basetemp tmp/nov7-phase1-regression` with plugin autoload/bytecode disabled.
+
 - [x] Phase 0: confirmed a clean `dev-moiz` checkout at `c106938` (same as `main`) and read the approved amendments, profiles and integration notes from local `origin/dev-raahim` at `64e965c` without switching branches. The sibling Sherpa checkout's `main` ref matches the `d51caa2` pin; Sherpa is not installed in this Python environment and is not needed for Phase 1.
 - [x] Phase 1 implementation and stub verification: native Ollama adapter compatible with `generator/llm_protocol.py`, JSON by default and explicit `mode="text"` for Track A. Uses Qwen3.5 4B (`qwen3.5:4b`, primary, 8,192 context) and Qwen3 8B (`qwen3:8b`, secondary, 4,096 context), both Q4_K_M. On an inference miss it checks the configured server version, digest and quantization before chat; it passes `think=false`, `truncate=false`, `shift=false`, temperature 0, a 1,500-token output cap and seed `4015 + rep`. Requests are synchronous and `keep_alive=0` requests unloading after each call; chat wall time includes model load.
 - [x] SQLite stores normally finished responses and original usage. Offline misses fail explicitly. Repetition, mode, model/settings and optional `cache_scope` isolate requests; use the default scope and the same purpose to share the first generation across diagnostic arms. `adapter.calls` and `result.usage` expose purpose, model identity, token counts, chat latency, cache hit and zero API charges. Missing counts are `None` in usage records; legacy `LLMResult` numeric fields use zero when a count is missing. Filter out cache hits to total new inference. Electricity and hardware costs are unmeasured.

@@ -41,6 +41,7 @@ class RecoveryBudget:
         self.repair_calls = self.in_tokens = self.out_tokens = 0
         self.usage_known = True
         self.calls: list[dict] = []
+        self.preflights: list[dict] = []
 
     def remaining(self, tool_calls: int) -> dict:
         """Give the controller the current allowance without resetting counters."""
@@ -54,12 +55,21 @@ class RecoveryBudget:
         if calls >= self.limits.tool_calls:
             raise RuntimeFailure("budget_exhausted", "Run-wide tool-call cap reached")
 
-    def begin_call(self, estimate: int) -> None:
+    def begin_call(self, estimate: int, *, purpose=None, input_estimate=None, output_reserve=None) -> None:
         """Reserve one attempted controller/replan call before invoking the provider."""
         if type(estimate) is not int or estimate < 0:
             raise ValueError("Recovery token estimates must be nonnegative integers")
-        if (not self.usage_known or self.repair_calls >= self.limits.repair_calls
-                or estimate > self.limits.recovery_tokens - self.in_tokens - self.out_tokens):
+        remaining = self.limits.recovery_tokens - self.in_tokens - self.out_tokens
+        reason = ("unknown_usage" if not self.usage_known else
+                  "call_cap" if self.repair_calls >= self.limits.repair_calls else
+                  "token_cap" if estimate > remaining else None)
+        self.preflights.append({"purpose": purpose, "input_estimate": input_estimate,
+                                "output_reserve": output_reserve, "estimated_tokens": estimate,
+                                "remaining_tokens": remaining, "usage_known": self.usage_known,
+                                "actual_tokens_so_far": self.in_tokens + self.out_tokens,
+                                "calls_so_far": self.repair_calls, "allowed": reason is None,
+                                "refusal_reason": reason})
+        if reason is not None:
             raise RuntimeFailure("budget_exhausted", "Recovery call or token allowance exhausted")
         self.repair_calls += 1
 

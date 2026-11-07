@@ -81,7 +81,8 @@ class RepairController:
     def _call(self, messages: list[dict], purpose: str, budget: RecoveryBudget, rep: int):
         estimate = (self.estimator(messages) if self.estimator else
                     math.ceil(sum(len(m["content"].encode("utf-8")) for m in messages) / 3) + 64 * len(messages))
-        budget.begin_call(estimate + self.output_tokens)
+        budget.begin_call(estimate + self.output_tokens, purpose=purpose,
+                          input_estimate=estimate, output_reserve=self.output_tokens)
         previous = len(getattr(self.llm, "calls", []))
         try:
             result = self.llm.complete(messages, purpose, rep)

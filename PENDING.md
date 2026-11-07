@@ -1,5 +1,20 @@
 # TypedFlow — remaining work and acceptance checklist
 
+## Recovery diagnosis update — 2026-11-07 (remaining-work Phase 1)
+
+The saved compact-context failure was reproduced offline with real Sherpa,
+original request hashes/usage and zero provider access. Invalid producer edits
+remain rejected; the second call requires an estimated 2,878 tokens versus 2,241
+remaining, including the effective 512 output reserve. Runtime cost now exposes
+allowed/denied recovery preflights without changing prompts, budgets or policy.
+See [the diagnosis and commands](docs/RECOVERY_DIAGNOSIS_20261107.md).
+**I3 targeted offline accounting/diagnostics coverage is verified; this does not
+close all integration/review work. L6/L8 remain open.** Models are absent on this
+machine: all remaining live/model-quality checks must be performed on an available
+model host in a separately authorized session. Prior teammate live smoke results
+remain evidence; no repeat model installation or live inference was attempted.
+Phase 2 and freeze decisions F1–F6 were not undertaken.
+
 ## Dev-validation update — 2026-11-07
 
 **Follow-up:** explicit repair format, bounded schema feedback, lossless small-graph
