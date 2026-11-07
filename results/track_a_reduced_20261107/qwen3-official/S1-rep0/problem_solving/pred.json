@@ -1,0 +1,152 @@
+[
+  {
+    "workflow": "Node:\n1: Identify the singer of the song \"Perfect Day\".\n2: Determine the record label associated with the identified singer.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the country where Jiquilisco Bay is located.\n2: Find the date of the last earthquake in that country.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the state where Moran is located.\n2: Determine the county where Moran is located.\n3: Identify the state where the Loomis-Parry Resident is located.\n4: Determine the county where the Loomis-Parry Resident is located.\n5: Determine which county Moran is in the state where the Loomis-Parry Resident is located.\nEdge: (START,1) (1,2) (3,4) (1,3) (2,5) (4,5) (5,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the person who plays the receptionist in How I Met Your Mother.\n2: Find out when the person identified in Subtask 1 released her first album.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the singer of the song \"Whatchulookinat\".\n2: Determine how many Grammy Awards the identified singer has won.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the state where Kankumbi is located.\n2: Retrieve information about the current food minister of that state.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the birthplace of Bahri Tanr\u0131kulu.\n2: Find information about the embassy located in the birthplace of Bahri Tanr\u0131kulu.\n3: Determine the operator of the embassy located in the birthplace of Bahri Tanr\u0131kulu.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Determine the legal authority of members of The Police.\n2: Identify if members of The Police have the power to perform lawful arrests.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Determine the medical consequences of pancreas removal.\n2: Identify the financial implications of pancreas removal.\n3: Determine if pancreas removal can lead to bankruptcy.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Search for information on whether wool should be hand washed only.\n2: Retrieve relevant paragraphs about wool care.\n3: Answer the question based on the retrieved information.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Define the initial number of snowflakes as a variable.\n2: Calculate the total number of 5-minute intervals in 1 hour.\n3: Calculate the total number of additional snowflakes that fell in 1 hour.\n4: Set up an equation to represent the total number of snowflakes after 1 hour.\n5: Solve the equation to find the initial number of snowflakes.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+  },
+  {
+    "workflow": "Node:\n1: Define the cost of renting a sailboat for three hours a day in two days.\n2: Define the cost of renting a ski boat for three hours a day in two days.\n3: Calculate the difference in cost between Aldrich and Ken.\nEdge: (START,1) (1,3) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Define Amy's height as 150 cm.\n2: Define Helen's height as Amy's height plus 3 cm.\n3: Define Angela's height as Helen's height plus 4 cm.\n4: Calculate Angela's height using the defined values.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: Calculate the total daily rate for 2 weeks.\n2: Add the pet fee to the total daily rate.\n3: Calculate the 20% service/cleaning fee based on the total amount from step 2.\n4: Add the service/cleaning fee to the total amount from step 2 to get the final total bill.\n5: Calculate 50% of the final total bill to determine the security deposit.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+  },
+  {
+    "workflow": "Node:\n1: Define the water usage for each wash type.\n2: Define the number of washes for each type.\n3: Define the number of loads that need to be bleached.\n4: Calculate the total water usage for the washes without bleach.\n5: Calculate the additional water usage for the bleach cycles.\n6: Add the total water usage for the washes and the bleach cycles.\nEdge: (START,1) (1,2) (1,3) (2,4) (3,5) (4,6) (5,6) (6,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the location of Washburn Township.\n2: Determine which county Washburn Township is located in.\n3: Find the counties that share a border with the county where Washburn Township is located.\n4: Identify which of those bordering counties also borders a third county.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: Define the daily salary of the manager as $5.\n2: Define the daily salary of the clerk as $2.\n3: Count the number of managers, which is 2.\n4: Count the number of clerks, which is 3.\n5: Calculate the total daily salary for the managers by multiplying the number of managers by the daily salary of a manager.\n6: Calculate the total daily salary for the clerks by multiplying the number of clerks by the daily salary of a clerk.\n7: Add the total daily salary for the managers and the total daily salary for the clerks to get the total daily salary of all employees.\nEdge: (START,1) (1,2) (2,3) (2,4) (3,5) (4,6) (5,7) (6,7) (7,END)"
+  },
+  {
+    "workflow": "Node:\n1: Define the total number of crepe myrtle trees as 42.\n2: Define the number of pink trees as a third of the total.\n3: Define the number of red trees as 2.\n4: Set up an equation to find the number of white trees, which is the total minus the number of pink and red trees.\n5: Solve the equation to find the number of white trees.\nEdge: (START,1) (1,2) (1,3) (2,3,4) (4,5) (5,END)"
+  },
+  {
+    "workflow": "Node:\n1: Define the time Matt spends washing the outside of his car.\n2: Calculate the time Matt spends cleaning the inside of his car.\n3: Add the time spent washing the outside and cleaning the inside to find the total time.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Multiply the terms $(15x^2) \\cdot (6x)$.\n2: Calculate the value of $\\left(\\frac{1}{(3x)^2}\\right)$.\n3: Multiply the results of step 1 and step 2.\n4: Simplify the final expression.\nEdge: (START,1) (1,3) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify who Titus Lucretius Tricipitinus was and which country he represented.\n2: Determine the historical events that marked the end of his country.\n3: Answer what marked the end of Titus Lucretius Tricipitinus's country.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Find the equation of the line passing through the points in the table.\n2: Substitute $x = 28$ into the equation of the line to find $t$.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Define the value of 1 bah in terms of rahs.\n2: Define the value of 1 rah in terms of yahs.\n3: Calculate the value of 1 bah in terms of yahs.\n4: Calculate how many bahs are equal in value to 100,000 yahs.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: Define the total number of video games Amy has.\n2: Define the number of stacks she wants to place the games into.\n3: Set up an equation to divide the total number of games by the number of stacks.\n4: Solve the equation to find the number of games in each stack.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: Find out where Tom Purtzer was born.\n2: Retrieve the population of the area where Tom Purtzer was born.\n3: Provide the population of the area where Tom Purtzer was born.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Define the width of the TV screen.\n2: Define the height of the TV screen.\n3: Set up the equation for the area of the TV screen.\n4: Solve the equation for the area of the TV screen.\nEdge: (START,1) (1,3) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: Open the online shopping website.\n2: Search for black strollers within the price range of $100 to $250.\n3: Browse the search results for black strollers.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Describe the actions of the elephant and the person in the image.\n2: Answer what unique skill the elephant has based on the description.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the circular object decorated with roman numerals in the image.\n2: Answer what the circular object decorated with roman numerals is used for based on the image.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Describe the man's actions and appearance on the stage.\n2: Answer what the man is doing on the stage based on the description.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Describe the transportation method and the surrounding environment in the image.\n2: Answer what type of transportation this is based on the description.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Describe the clothing and environment of the people in the image.\n2: Answer what temperatures the people are likely experiencing based on the clothing and environment.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the utensil resting in the middle of the bowl in the cup.\n2: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Describe the coat of the cat in the image.\n2: Answer what type of coat the sleeping cat has based on the description.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Describe the room and its features based on the image context.\n2: Answer what the room can be described as based on the description.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Describe the woman and the brown object in the image.\n2: Answer what the woman is using the brown object for based on the image description.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Describe the train and its surroundings based on the image.\n2: Answer which location the train is parked in based on the description.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Describe the main bird in the image and its surroundings.\n2: Answer which type of bird is pictured based on the description.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Describe the snow ramp and the activity taking place in the image.\n2: Answer what the snow ramp is being used for based on the description.\n3: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the items on the rack sitting on the bathtub's edge using the image context.\n2: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Count the number of giraffes in the image.\n2: Identify which giraffes are behind the green fence.\n3: Determine how many giraffes are standing behind the green fence where there is a dog barking at them.\n4: Select the choice from the four answer choices.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the continent where the mouth of the Sao Lourenco River is located.\n2: Find the country in that continent that provided the most immigrants in 2013.\n3: Determine the type of government in the identified country.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the country that hosted the 1920 Summer Olympics.\n2: Determine which country contains Roma metro station.\n3: Confirm that the country containing Roma metro station participated in the 1920 Summer Olympics.\n4: Identify the country that hosted the 1920 Summer Olympics and where the country containing Roma metro station took part.\nEdge: (START,1) (1,4) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the country where Ecatepec is located.\n2: Determine where the German campaign occurred in the identified country.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the city where Raja Chulan Monorail station is found.\n2: Determine which country contains the city identified in Subtask 1.\n3: Identify if the country identified in Subtask 2 holds a Roman Catholic Archdiocese.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Use KnowledgeQuery to find information about Khanbaliq and its capture during the Qing dynasty.\n2: Use QA to determine the date when Khanbaliq was captured during the Qing dynasty.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the continent that contains the coldest pole.\n2: Determine the ranking of the identified continent among all continents.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the record holder for the best-selling single of all time.\n2: Determine the father of the record holder.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Identify the city where the band Blue Cheer was from.\n2: Determine when the city identified in Subtask 1 was founded.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Determine the location where Narayan Hari Apte died.\n2: Identify the state where Narayan Hari Apte died.\n3: Find out who was in charge of the state where Narayan Hari Apte died.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  }
+]

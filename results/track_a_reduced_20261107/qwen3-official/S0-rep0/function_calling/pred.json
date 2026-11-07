@@ -1,0 +1,152 @@
+[
+  {
+    "workflow": "Node:\n1: Search for the book \"To Kill a Mockingbird\" to retrieve a list of matching items.\n2: Retrieve detailed information about the book using its Wikidata ID.\n3: Extract the author, publication date, and awards received from the detailed information.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Search for London to retrieve its WOEID.\n2: Fetch historical weather data for London on July 14th, 2022, using its WOEID.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the historical exchange rate for January 1, 2019, between CNY and USD.\n2: Retrieve the historical exchange rate for July 1, 2019, between CNY and USD.\n3: Retrieve the historical exchange rate for January 1, 2020, between CNY and USD.\n4: Retrieve the historical exchange rate for July 1, 2020, between CNY and USD.\nEdge: (START,1) (START,2) (START,3) (START,4) (1,END) (2,END) (3,END) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: Authenticate the user's Steam account using their Steam ID and API key.\n2: Retrieve the player's stats for \"Half-Life 2\" to find the total playtime.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Use the getRandomImage API to find a random anime image with the tags \"portrait, smiling\".\n2: Retrieve the source URL of the randomly selected anime image.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the 30-minute forex data for the GBP/JPY currency pair for the last two days.\n2: Analyze the EMA (Exponential Moving Average) for the retrieved GBP/JPY forex data.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the list of available sensor locations to identify the location for Manchester.\n2: Retrieve the list of available sensor types to identify the type for traffic data.\n3: Fetch historical traffic data for Manchester from last Monday to today using the specified time range.\n4: Retrieve built-in visualizations for Manchester and traffic data to display the historical traffic data.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the feed items from the RSS feed \"https://energyblog.com/rss\".\n2: Filter the feed items to include only those with the description field containing the words \"Solar\" and \"Wind\".\n3: Sort the filtered feed items by publication date in ascending order.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve a list of all authors available in the Zen Quotes API.\n2: Find a quote from Alan Watts using the getQuotesByAuthor function.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Compress the image at the specified URL with a compression level of 70.\n2: Resize the compressed image to the specified dimensions of 800x600 pixels.\n3: Convert the resized image to WebP format.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Search for datasets related to D.C. government financial data using relevant keywords.\n2: Retrieve the list of available datasets from the D.C. Open Data API.\n3: Identify the dataset that contains financial data related to D.C. government spending.\n4: Query the dataset to retrieve records for the last fiscal year.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve information about the Falcon 9 rocket using its unique identifier.\n2: Retrieve general information about SpaceX as a company to provide context about the Falcon 9 rocket.\nEdge: (START,1) (START,2) (1,END) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Search for the \"Wind-up Succubus\" minion using its name as the query.\n2: Retrieve detailed information about the \"Wind-up Succubus\" minion, including acquisition methods and related achievements.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Find the nearest hospital using reverse geocoding based on the current location's coordinates.\n2: Retrieve the address and coordinates of the nearest hospital.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Search for the TV show \"Grey's Anatomy\" to get its show ID.\n2: Retrieve detailed information about \"Grey's Anatomy,\" including its list of episodes and any upcoming episodes.\n3: Check for upcoming episodes of \"Grey's Anatomy.\"\n4: Verify if there are any missed episodes in the current season by comparing the list of episodes with the ones already watched.\nEdge: (START,1) (1,2) (2,3) (2,4) (3,END) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: Recommend a Thai-language speech recognition API for the language learning app.\nEdge: (START,1) (1,END)"
+  },
+  {
+    "workflow": "Node:\n1: Search for the TV show \"Mindhunter\" to retrieve its show ID and basic information.\n2: Retrieve detailed information about the TV show \"Mindhunter\" to get its show ID and other details.\n3: Retrieve a list of all upcoming episodes for the TV show \"Mindhunter\" using its show ID.\nEdge: (START,1) (1,2) (1,3) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Use the lookupIP API to find the location details of the IP address 123.45.67.89.\n2: Use the getCountryInfo API to retrieve country information for the IP address 123.45.67.89.\n3: Identify the continent from the country information retrieved.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Search for the location \"Seattle\" to get its latitude and longitude.\n2: Retrieve the weather forecast for Seattle using its latitude and longitude, focusing on the next 7 days.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Search for 'protein bars' and retrieve the first page of results.\n2: Retrieve detailed information about each product in the search results.\n3: Compare the nutritional values of the products to sort them by the amount of protein per serving.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the power ranking rounds for the tournament with ID 16 and season ID 41087.\n2: Fetch the media content, including images and videos, related to the tournament with ID 7.\nEdge: (START,1) (START,2) (1,END) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the list of available hotels in the specific city along with their prices and ratings.\n2: Fetch the list of orders placed on the specific marketplace along with their respective statuses.\n3: Retrieve the list of orders from the marketplace using the appropriate API function.\n4: Retrieve the list of orders from the marketplace using the appropriate API function.\nEdge: (START,1) (START,2) (2,3) (2,4) (3,END) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the pageable list of images from the Web Image Storage tool with 20 images per page.\n2: Retrieve the pageable list of images from the Image CDN tool with 20 images per page.\n3: Finish the task by providing the final answer with the retrieved image lists.\nEdges:\n(START,1) (START,2) (1,3) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve a list of cocktails and their IDs from the cocktail database to use for detailed recipe information.\n2: Fetch detailed recipes for specific cocktails using their IDs from the cocktail database.\n3: Retrieve all NBA teams for the current season to identify the specific team details.\n4: Get the details of a specific NBA team to incorporate their theme into the cocktail-making competition.\nEdge: (START,1) (1,2) (1,3) (3,4) (2,END) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: Fetch a random programming meme from the Programming Memes Images API to add some fun to the game night.\n2: Fetch a random joke from the Jokes by API-Ninjas API to keep the atmosphere lively.\n3: Provide a chuck joke from the Chuck Norris API to make everyone laugh.\nEdge: (START,1) (START,2) (START,3) (1,END) (2,END) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the recommended vaccinations for travelers to a tropical destination.\n2: Estimate the carbon equivalent for a round-trip flight from New York to Bali using the carbon footprint calculation for flights.\nEdge: (START,1) (START,2) (1,END) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve historical events that occurred on my birthdate using the historical events API.\n2: Suggest unique birthday cake designs for my upcoming birthday using the birthday cake generator API.\nEdge: (START,1) (START,2) (1,END) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the list of trending listings on Etsy to identify popular and unique clothing options.\n2: Retrieve the list of interesting listings on Etsy to find trendy and unique clothing options.\n3: Explore the categories available on H&M to identify fashionable clothing options.\n4: Fetch the supported regions for H&M to get the necessary country and language codes for further queries.\n5: Retrieve the list of products from H&M based on the selected categories and language settings to provide fashionable clothing options.\nEdge: (START,1) (START,2) (START,3) (START,4) (4,5) (1,END) (2,END) (3,END) (5,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the flight details for the team-building trip to Hawaii using the TripIt API.\n2: Fetch the hotel reservations details for the team-building trip to Hawaii using the TripIt API.\n3: Retrieve the list of activities planned for the team-building trip to Hawaii using the TripIt API.\n4: Generate a mobile-friendly itinerary that includes the flight details, hotel reservations, and activities for the team-building trip to Hawaii.\nEdge: (START,1) (START,2) (START,3) (1,4) (2,4) (3,4) (4,END)"
+  },
+  {
+    "workflow": "Node:\n1: Use the barcode information to search for unique ingredients and retrieve product data.\n2: Search for product data related to the search term 'gourmet food' to gather relevant information.\n3: Recommend a local specialty food store based on the product data and search results.\nEdge: (START,1) (START,2) (1,3) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Suggest creative party themes for the surprise birthday party.\n2: Provide images related to the suggested party themes.\n3: Check the availability of local bakeries for ordering a customized cake.\nEdge: (START,1) (1,2) (1,3) (2,END) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Fetch news articles about climate change from The Guardian using the specified API.\n2: Retrieve all climate change news articles from the global database to provide a comprehensive list of recent updates.\n3: Finish the task by compiling the results and providing the final answer.\nEdge: (START,1) (START,2) (1,3) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve trending memes from Reddit to provide up-to-date and popular meme ideas for the charity event.\n2: Fetch top quality memes from Reddit to ensure high-quality content for the attendees.\n3: Gather information about rising popular posts on Reddit to ensure the event is engaging and aligned with current trends.\nEdge: (START,1) (START,2) (START,3) (1,END) (2,END) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve up to 10 historical events that occurred in London using the historical events API.\n2: Analyze the working days during the trip from August 15th to August 30th in the United Kingdom using the working days API.\nEdge: (START,1) (START,2) (1,END) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the list of the biggest cities in South America to identify potential destinations for the solo backpacking trip.\n2: Gather information about safe cities with rich cultural heritage and vibrant street life in South America.\n3: Obtain details about local transportation options and budget accommodations in these cities.\nEdge: (START,1) (1,2) (1,3) (2,END) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Suggest fun group activities for organizing a surprise party for the family.\n2: Retrieve details of WhatsApp groups that can be joined for the surprise party planning.\n3: Check if any phone numbers are blacklisted to ensure smooth communication.\nEdge: (START,1) (START,2) (START,3) (1,END) (2,END) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve a list of logistics companies with their images and additional data.\n2: Fetch the supply chain information for IBM using its stock ticker symbol.\nEdge: (START,1) (START,2) (1,END) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the contact information of a specific NBA player.\n2: Fetch the details of the specific NBA player.\n3: Obtain a fun fact about the player's career achievements.\nEdge: (START,1) (1,2) (1,3) (2,END) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the upcoming half-staff events for New York using the flag code 'NY'.\n2: Fetch the holidays data for the United States in 2022 to include national holidays in the event.\n3: Provide the final answer with the upcoming half-staff events and the 2022 United States holidays.\nEdge: (START,1) (START,2) (1,3) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Use the `check_for_cleantalk` API to detect if the text contains profanity or inappropriate language.\n2: Use the `replace_for_cleantalk` API to replace offensive words with more suitable alternatives in the text.\n3: Provide the final answer with the results of the profanity check and the cleaned text.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the list of upcoming soccer matches for the next 7 days to provide the details for the soccer tournament.\n2: Fetch the detailed information for each match, including league, home team, away team, events, substitutes, and statistics.\nEdge: (START,1) (1,2) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve products from the HaloBiru store for the category 'office supplies'.\n2: Fetch the details of the product with ID '789' from My Store.\nEdge: (START,1) (START,2) (1,END) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Flip a coin to make a decision and get either heads or tails.\n2: Retrieve the latest market details for Ethereum using the asset ticker API.\nEdge: (START,1) (START,2) (1,END) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve historical events that occurred on the parents' wedding date using the historical events API.\n2: Fetch crypto events related to love or partnerships that occurred on the same date using the crypto events calendar API.\n3: Provide the final answer with the list of historical events and crypto events related to love or partnerships.\nEdge: (START,1) (START,2) (1,3) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the list of the top 10 trending coins with their names, symbols, prices, market caps, and audit scores.\n2: Fetch the list of the 5 most popular coins today with their names, symbols, prices, market caps, and audit scores.\n3: Obtain the list of the 5 most recently added coins with their names, symbols, prices, market caps, and audit scores.\nEdge: (START,1) (START,2) (START,3) (1,END) (2,END) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve a list of available numbers to receive messages from.\n2: Get updates about newly received messages to stay informed in real-time.\n3: Retrieve the details of a specific message by its ID for detailed analysis.\nEdge: (START,1) (1,2) (1,3) (2,END) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the free coupon codes for the website with the site ID 'zi00001'.\n2: Fetch the list of all services offered by the website.\nEdge:\n(START,1) (START,2) (1,END) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the list of registered countries on ecombr.com using the appropriate API.\n2: Fetch the prices and availability of used GPUs from the used GPU pricing tool.\nEdge: (START,1) (START,2) (1,END) (2,END)"
+  },
+  {
+    "workflow": "Node:\n1: Retrieve the date and time of the last update for the Belgian races.\n2: Fetch the list of all upcoming races in Belgium.\n3: Provide the final answer with the date and time of the last update and the list of upcoming races.\nEdge: (START,1) (START,2) (1,3) (2,3) (3,END)"
+  },
+  {
+    "workflow": "Node:\n1: Fetch a list of city names in Berlin using the state name \"Berlin\".\n2: Retrieve the boundaries of the city named Karlsruhe using its city name.\n3: Obtain the postal codes, state, city, total area, and area unit for Karlsruhe.\nEdge: (START,1) (START,2) (1,END) (2,3) (3,END)"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "rows": 400,
+  "expected_rows": 400,
+  "complete": true,
+  "errors": [],
+  "provider_invalid": 4,
+  "replay": {
+    "identical_observations": 400,
+    "fresh_inference_tokens": 0
+  }
+}

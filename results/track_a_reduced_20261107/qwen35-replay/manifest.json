@@ -1,0 +1,9 @@
+{
+  "status": "reporting_blocked",
+  "rows": 400,
+  "planned": 400,
+  "provider_invalid": 4,
+  "structurally_valid": 301,
+  "fresh_calls": 0,
+  "offline": true
+}

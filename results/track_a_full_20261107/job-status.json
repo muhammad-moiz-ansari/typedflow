@@ -1,0 +1,6 @@
+{
+  "stage": "generation",
+  "model": "qwen35",
+  "utc": "2026-11-07T13:37:34.3213494Z",
+  "detail": "200 tasks, S0/S1, three repetitions; guarded local inference"
+}

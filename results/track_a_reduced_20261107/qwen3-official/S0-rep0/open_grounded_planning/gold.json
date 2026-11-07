@@ -1,0 +1,802 @@
+[
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Send an Anonymous Text\nThe action list you can take: ['Type false sender information if required.', 'Type your text message using the keypad of your phone.\\n', 'Choose an anonymous web-based texting site.', 'Press the right soft key to select \u201cSend.\u201d Your text message will now be sent to the recipient you selected.\\n', 'Search for a text bombing app for your phone.\\n', 'Enter your text in the body of the email.\\n', 'Double check the text before sending.\\n', 'Enter the phone number of the person you want to text.\\n', \"Type in the number of the person you're sending the message to.\\n\", \"Type the receiver's phone number.\", 'Send the text.\\n', 'Write and send your message.', 'Read the rules of the website you select.', 'Tap the Send button.\\n', 'Choose an anonymous web-based texting site.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Choose an anonymous web-based texting site.\n2: Read the rules of the website you select.\n3: Type false sender information if required.\n4: Type the receiver's phone number.\n5: Write and send your message.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Cut Long Bangs with a Middle Part\nThe action list you can take: ['Divide your bangs into three parts.\\n', 'Cut side swept bangs (optional).\\n', 'Repeat the process for the other side of your bangs.\\n', 'Use a comb to part your hair down the middle.\\n', 'Separate and clip off the top two-thirds of your bangs.\\n', 'Start cutting the middle of your bangs.\\n', 'Grab your bangs between 2 fingers near your eyebrows.', 'Cut along your bangs in a straight line.', 'Section the hair in the middle.\\n', 'Comb and part your bangs down the center.\\n', 'Let your hair down to see how your bangs fit in.', 'Twist your hair over itself once.', 'Position your shears at an angle pointing upwards under the twist.', 'Cut the bangs using a pair of blending shears.\\n', 'Cut along your bangs in a straight line.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Grab your bangs between 2 fingers near your eyebrows.\n2: Twist your hair over itself once.\n3: Position your shears at an angle pointing upwards under the twist.\n4: Cut along your bangs in a straight line.\n5: Let your hair down to see how your bangs fit in.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Paint Scary Trees by Blowing Through a Straw\nThe action list you can take: ['Paint the pine cones.\\n', 'Blow through a straw to disperse the black paint.', 'Paint the trunk and the main branches of the tree.\\n', 'To make trees, cut out the trunk from extra cardboard, paint it brown.\\n', 'Blow through a straw to disperse the black paint.\\n', 'Make a pine tree using a credit card or a piece of cardboard.', 'Make fence posts with a small brush.', 'Paint the trunk and the main branches of the tree.', 'Prepare your work space and paper.', 'Place paper in front of you in either a horizontal or vertical orientation.', 'Paint the background first.', 'Use crayons on mini pumpkins.\\n', 'Use a piece of sponge to make some dead foliage on a branch or two.', 'Wet the pads of color in your paint box.', 'Work on the foreground.', 'Paint around leaves on paper to create outlines instead of prints.\\n', 'Paint a crow in flight in black paint.', 'When your work is finished, step back and admire it.', 'Using the brown paint, paint a tree trunk and some bare branches along the length of the white paper background.\\n', 'Draw a swirling wind around the tree.\\n', 'Paint the path under the tree trunks.\\n', 'Draw rings and curves to the trunk to resemble woody texture to the trunk.\\n', 'Squeeze out half an inch of black watercolor paint into a cup or small container.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Prepare your work space and paper.\n2: Squeeze out half an inch of black watercolor paint into a cup or small container.\n3: Wet the pads of color in your paint box.\n4: Place paper in front of you in either a horizontal or vertical orientation.\n5: Paint the background first.\n6: Paint the trunk and the main branches of the tree.\n7: Blow through a straw to disperse the black paint.\n8: Make a pine tree using a credit card or a piece of cardboard.\n9: Use a piece of sponge to make some dead foliage on a branch or two.\n10: Paint a crow in flight in black paint.\n11: Make fence posts with a small brush.\n12: Work on the foreground.\n13: When your work is finished, step back and admire it.\nEdge: (START,1) (1,2) (1,3) (1,4) (4,5) (5,6) (6,7) (7,8) (7,9) (7,10) (7,11) (7,12) (12,13) (13,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Keep Geese\nThe action list you can take: ['Ensure your geese have clean water at all times.', 'Read about the care of geese and other poultry.\\n', 'Release the geese.\\n', 'Allow your geese to graze to reduce food cost.', 'Protect your geese from predators.\\n', 'Ensure your geese have clean water at all times.\\n', 'Remove females from the pen to see if the geese are mating.\\n', 'Feed your geese a balanced diet.\\n', 'Supplement their diet with geese feed or a mix of grains and seeds.', 'Add a finisher feed to their diet if you\u2019re raising them for meat.', 'Allow your geese to graze to reduce food cost.\\n', 'Acquire the geese.\\n', 'Keep the geese together a month before the breeding season.\\n', 'Supplement their diet with geese feed or a mix of grains and seeds.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Allow your geese to graze to reduce food cost.\n2: Supplement their diet with geese feed or a mix of grains and seeds.\n3: Ensure your geese have clean water at all times.\n4: Add a finisher feed to their diet if you\u2019re raising them for meat.\nEdge: (START,1) (1,2) (2,3) (2,4) (3,END) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Get Toddlers Out the Door Faster\nThe action list you can take: ['Let the child decide when to walk.\\n', 'Make lunch the night before.', 'Give toddlers choices.\\n', 'Pre-pack a diaper bag.', 'Arrange for your child walk with another child if possible.\\n', 'Let your toddler play outside.\\n', 'Set up a safe play area for the toddlers.\\n', 'Put on one shoulder strap and pick up the toddler.\\n', 'Prepare preschool supplies the night before.', 'Say \u201cYou found me!\u201d  When the toddler finds you, reward them by excitedly telling them they found you.\\n', \"Change up your toddler's activities so they don't get bored.\\n\", \"Know your limits and your toddler's.\\n\", 'Tire your toddler out during the day.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Make lunch the night before.\n2: Prepare preschool supplies the night before.\n3: Pre-pack a diaper bag.\nEdge: (START,1) (START,2) (START,3) (1,END) (2,END) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Know when Your Hermit Crab Is Dead\nThe action list you can take: ['Dig up a buried crab and dispose of it if you smell a rotting-fish odor.\\n', 'Bury your dead crab.\\n', 'Pick up your hermit crab by the shell.\\n', 'Do not flush your dead crab down the toilet.', 'Throw your dead crab out with the garbage.\\n', 'Throw your dead crab out with the garbage.', 'Know that there are different kinds of hermit crabs you can buy.\\n', 'Return your clean hermit crab to its tank.\\n', 'Bury your dead crab.', 'Prepare the tank for a new crab.', 'Don\u2019t remove your hermit crab from its shell or pull on its limbs.\\n', 'Consult a veterinarian if you see signs that your crab is sick.\\n', 'Dig up a buried crab and dispose of it if you smell a rotting-fish odor.', 'Be sure to bathe your hermit crab as needed.\\n', 'Place the hermit crab on the ground gently.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Dig up a buried crab and dispose of it if you smell a rotting-fish odor.\n2: Throw your dead crab out with the garbage.\n3: Bury your dead crab.\n4: Do not flush your dead crab down the toilet.\n5: Prepare the tank for a new crab.\nEdge: (START,1) (1,2) (1,3) (2,4) (3,5) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Learn to Let Go of Things\nThe action list you can take: ['Acknowledge and accept your negative emotions.\\n', 'Use deep breathing exercises.', 'Change your mindset from one of want and need to one of openness and possibility.\\n', 'Take small steps at a time and learn from each step.\\n', 'Learn how to meditate.', 'Develop Will-power.\\n', 'Let go of things that you cannot control.\\n', 'Let go of the past.\\n', 'Realize that giving up on something in our lives can be a way of shutting one door and opening numerous others.\\n', 'Focus on the things you can manage.\\n', 'Do something positive.', 'Find an outlet to release stress.', 'Let go of perfection.\\n', 'Anchor the things into your life.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Learn how to meditate.\n2: Use deep breathing exercises.\n3: Do something positive.\n4: Find an outlet to release stress.\nEdge: (START,1) (START,2) (1,3) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Find Sand Dollars\nThe action list you can take: ['Make sand bottles.\\n', 'Look for local conservation groups who run regular beach cleanups.\\n', 'Pile up as much sand you can muster with a shovel into a large hill.\\n', 'Rinse them in tap water.', 'Set up a scavenger hunt.\\n', 'Square off and flatten the top of the sand pile.\\n', 'Paint them with a glue solution.', 'Take a trip to a fishing supply store.\\n', 'Create a treasure hunt for your friends.\\n', 'Soak them in a bleach solution.', 'Take the bucket up on DRY sand.\\n', 'Go on a rock hunt.\\n', 'Take 2 handfuls of dry sand.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Rinse them in tap water.\n2: Soak them in a bleach solution.\n3: Paint them with a glue solution.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Read a Bedtime Story\nThe action list you can take: ['Show enthusiasm for reading.', 'Read the book to your child regularly.\\n', 'Invite your child to narrate the book.\\n', 'Show enthusiasm for reading.\\n', \"Focus on the child's interests.\", 'Choose a cozy place to read.\\n', 'Ask your child questions.', 'Encourage your child with early literacy strategies.', 'Engage in story telling.\\n', 'Read to your child.\\n', \"Keep the book's complexity one level ahead of your child's comprehension.\", 'Read picture books.\\n', 'Choose a cozy place to read.', 'Read with expression.', 'Read with them.\\n', 'Read to and with your child.\\n', 'Sit with your child on their bed for a limited time, just long enough to read a short story or two.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Choose a cozy place to read.\n2: Focus on the child's interests.\n3: Read with expression.\n4: Encourage your child with early literacy strategies.\n5: Ask your child questions.\n6: Show enthusiasm for reading.\n7: Keep the book's complexity one level ahead of your child's comprehension.\nEdge: (START,1) (START,2) (1,3) (2,3) (2,6) (3,4) (4,5) (5,6) (6,7) (7, END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Bring a Good Host Gift to a Party\nThe action list you can take: ['Make sure that you know what/who the party is being thrown for.\\n', \"Be organized as to who gave you what gift, so there won't be any mix-ups.\\n\", 'Help with the Entertainment: Think appetizer plates, wine cork decorators, cookbooks, napkin rings, glass rings (the kind that people use to tell their drinks apart).', 'Bring some nice bon-bons or chocolates.', 'If all else fails buy a  gift certificate to a local store (like a bookstore or a coffee shop) and fold them into a handwritten thank you note.', 'Host a good party by making sure all your guests are happy and comfortable.\\n', 'Bring a gift.\\n', 'Bring a dish or gift when you are a guest in someone\u2019s home.\\n', 'Compliment the host or hostess\u2019s home or decorating skills.\\n', 'Ask yourself a few questions to get your bearings: What is the size of the party/get together.', 'Write your guests a thank-you note.\\n', \"Bring a gift, preferably food, when you're a guest at someone's house.\\n\", \"Bring Flowers: Flowers seem to be something people just don't use anymore.\", 'Consider bringing some Alcohol: A nice bottle of wine for a holiday party (try \"Layer Cake\") Or beer for a barbecue.', 'Bring wine or a gift.\\n', 'Surprise your guests.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Ask yourself a few questions to get your bearings: What is the size of the party/get together.\n2: Consider bringing some Alcohol: A nice bottle of wine for a holiday party (try \"Layer Cake\") Or beer for a barbecue.\n3: Bring Flowers: Flowers seem to be something people just don't use anymore.\n4: Help with the Entertainment: Think appetizer plates, wine cork decorators, cookbooks, napkin rings, glass rings (the kind that people use to tell their drinks apart).\n5: Bring some nice bon-bons or chocolates.\n6: If all else fails buy a  gift certificate to a local store (like a bookstore or a coffee shop) and fold them into a handwritten thank you note.\nEdge: (START,1) (1,2) (1,3) (1,4) (1,5) (1,6) (2,END) (3,END) (4,END) (5,END) (6,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Install a Built In Dishwasher\nThe action list you can take: ['Look at the back of the washer for the screws that you will need to remove.\\n', 'Remove the control panel from the top of the washer.\\n', 'Transfer the dishwasher handle to the new latch without any problems.\\n', 'Secure the dishwasher to the cabinet with the provided clips.\\n', 'Secure the drain line to the appliance with a hose clamp.', 'Connect the electrical wires to the dishwashing unit.', \"Follow the manufacturer's installation directions carefully.\\n\", 'Connect the electrical wires to the dishwashing unit.\\n', 'Unscrew the white plastic cartridge casing located under the sink.\\n', 'Connect the water supply line to the dishwasher.', 'Secure the dishwasher to the cabinet with the provided clips.', 'Connect the water supply line to the dishwasher.\\n', 'Attach water source to washer.\\n', \"Check the troubleshooting section of your dishwasher's manual.\\n\"]",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Connect the water supply line to the dishwasher.\n2: Secure the drain line to the appliance with a hose clamp.\n3: Connect the electrical wires to the dishwashing unit.\n4: Secure the dishwasher to the cabinet with the provided clips.\nEdge: (START,1) (START,2) (START,3) (1,4) (2,4) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Replace a Tail Light on a Dodge Grand Caravan\nThe action list you can take: [\"Check the lights and you're done.\", 'Pull out the cable from the headlamp.\\n', 'Hold it in place and press the inner part of the grommet into the hole.', 'Unscrew the cover from inside the bed, exposing the back of the taillight/turn-signal cover to unbolt the broken taillight for removal on some newer trucks.\\n', 'Remove four screws from headlight.\\n', 'Get ready to remove the Taillight housing.\\n', 'Remove screws and bracket from headlight.\\n', 'Push the outer (central) part of the grommet into the inner part.', 'Screw in a replacement bulb and replace the plastic headlight bulb dust cover.\\n', 'Unscrew the bases holding the light bulbs inside your trunk.\\n', 'Slide the front edge of the assembly into the guide.', 'Pop the hood of your car and locate the headlight assembly.\\n', 'Take the headlight assembly out from its housing.\\n', 'Remove the cover behind the headlight.\\n', 'Press the back end into place.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Slide the front edge of the assembly into the guide.\n2: Press the back end into place.\n3: Hold it in place and press the inner part of the grommet into the hole.\n4: Push the outer (central) part of the grommet into the inner part.\n5: Check the lights and you're done.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Use We7 to Search Music\nThe action list you can take: ['Read the terms and conditions and agree to them by ticking the box.', \"Type in the name of an artist, album or song into we7's search bar.\\n\", 'Browse music by genre.\\n', \"Type in the name of an artist, album or song into we7's search bar.\", 'Search for music.\\n', 'Search for a song.\\n', 'Another website has a search engine powered by Google but makes it easy for you to search by type of music file.\\n', 'Run the software much like any music searching software or however you please.\\n', 'Sit back, relax and enjoy the music.', 'Follow one of the search results to the page for the artist, song or label.\\n', 'Click on the play icon to select the song to play.', 'Search for an album title.\\n', 'Click on \"Join\" in the top right hand corner of the screen.', 'Type www.we7.com into the address bar of your web browser.', 'Type the name of a song, artist, or album in the search bar.\\n', 'Click \"Create Account\".', 'Type an artist or song into the \u201cSearch\u201d field, then press \u21b5 Enter.\\n', 'Check your email and open the activation link sent to you.', 'Choose a username and password and enter your details.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Type www.we7.com into the address bar of your web browser.\n2: Click on \"Join\" in the top right hand corner of the screen.\n3: Choose a username and password and enter your details.\n4: Read the terms and conditions and agree to them by ticking the box.\n5: Click \"Create Account\".\n6: Check your email and open the activation link sent to you.\n7: Type in the name of an artist, album or song into we7's search bar.\n8: Click on the play icon to select the song to play.\n9: Sit back, relax and enjoy the music.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,9) (9,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Research and Find Adrenaline Travel Adventures\nThe action list you can take: ['Have Fun!.', 'Browse travel sites and local news outlets to find special events, attractions, deals and specials during the time you determine is best for travel.\\n', 'Sit down with your traveling companions and make a general outline of where you want to go.\\n', 'Plan your trips ahead.\\n', 'Decide The Exact Activity: Narrow Down Your Activity Of Choice.', 'Decide Who You Will Go With.', 'Develop A Detailed Travel Plan of Choices.', 'Explore the destination.\\n', 'Plan an appropriate trip.\\n', 'Be Safe.Adrenaline Vacations will invariably have their own special safety requirements for obvious reasons.', 'Research All Adrenaline Adventure Travel By These Methods:.\\n', 'Choose a tour that visits specific places.\\n', 'Research All Adrenaline Adventure Travel By These Methods:.', 'Be Safe.Adrenaline Vacations will invariably have their own special safety requirements for obvious reasons.\\n', 'Explore TripAdvisor.\\n', 'Select your destinations.', 'Research the places you want to visit.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Research All Adrenaline Adventure Travel By These Methods:.\n2: Select your destinations.\n3: Develop A Detailed Travel Plan of Choices.\n4: Decide The Exact Activity: Narrow Down Your Activity Of Choice.\n5: Decide Who You Will Go With.\n6: Be Safe.Adrenaline Vacations will invariably have their own special safety requirements for obvious reasons.\n7: Have Fun!.\nTo develop a logical workflow for researching and planning adrenaline travel adventures, you can arrange the given nodes into a topology diagram that illustrates the sequence and dependencies clearly. Here\u2019s the workflow, starting with a START node and ending with an END node:\n\nEdge:\n- (START, 1): This is where the task starts, with the research process.\n- (1, 2): After researching all possible adrenaline adventure travels, the next step is to select specific destinations.\n- (2, 3): Once destinations are chosen, developing a detailed travel plan is the next step.\n- (3, 4): With a travel plan in place, you can then decide on the specific activity or activities you want to engage in.\n- (4, 5): Decision on who will accompany you on the adventure.\n- (5, 6): Considering the safety requirements specific to the chosen adrenaline activities.\n- (6, 7): The final step is to enjoy the adventure, emphasizing fun.\n- (7, END): Marks the end of the planning process and presumably the beginning of the actual adventure.\n\nThe edges are set up to ensure every relevant and logical step is followed in an orderly manner for efficient and thorough planning of adrenaline travel adventures."
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Tie Hira Obi for Yukata\nThe action list you can take: ['Hang the tie on a rung of a tie rack.\\n', 'Bring Left to the upper center and bring vertical line.', 'Finished.', 'Thread the small end of the tie through the loop to secure it.\\n', 'Take about 16\" or an arm\\'s length from one Obi end and fold it in half (vertically).Hold this end on your left.', 'While exhaling, move the bow towards the back (clockwise).', 'Tie Left and Right together.', 'Try a \"wrap\" tie.\\n', 'Attach the lower tie about halfway down the back of the skirt.\\n', 'Pull up the Left behind the Right.', 'Insert the clip between the yukata and the obi in the back.\\n', 'Decide the Bow (Ribbon) length and fold in the rest.', 'While holding left end, wrap the Obi around the waist 2 times.', 'Insert the rolled up Left behind the Obi.', 'While holding left end, wrap the Obi around the waist 2 times.\\n', 'Fold the right end to make a triangle shape.', 'Bring down the Left over the folded Right.', 'Hold one end of Obi with a strap on the top.\\n', 'Open up the Right.', 'Fold the tie over the bottom portion of the hanger.\\n', 'Roll up the Left end towards you.', 'Bring the Right from the center to the right and fold to the front.', 'While holding the strap, wrap the Obi around the waist 2 times.\\n', 'Loop the sash around the empire waist of the shirt.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Take about 16\" or an arm's length from one Obi end and fold it in half (vertically).Hold this end on your left.\n2: While holding left end, wrap the Obi around the waist 2 times.\n3: Fold the right end to make a triangle shape.\n4: Tie Left and Right together.\n5: Bring Left to the upper center and bring vertical line.\n6: Open up the Right.\n7: Bring the Right from the center to the right and fold to the front.\n8: Decide the Bow (Ribbon) length and fold in the rest.\n9: Bring down the Left over the folded Right.\n10: Pull up the Left behind the Right.\n11: Roll up the Left end towards you.\n12: Insert the rolled up Left behind the Obi.\n13: While exhaling, move the bow towards the back (clockwise).\n14: Finished.\nTo create a topology diagram based on the task \"How to Tie Hira Obi for Yukata\" with the provided nodes, follow these edges based on the logical progression of the steps:\n\nEdge: (START, 1)\nEdge: (1, 2)\nEdge: (2, 3)\nEdge: (3, 4)\nEdge: (4, 5)\nEdge: (5, 6)\nEdge: (6, 7)\nEdge: (7, 8)\nEdge: (8, 9)\nEdge: (9, 10)\nEdge: (10, 11)\nEdge: (11, 12)\nEdge: (12, 13)\nEdge: (13, 14)\nEdge: (14, END)\n\nThis sequence ensures that each step logically follows from its predecessor without skipping important instructions required to correctly tie a Hira Obi for a Yukata."
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Make an Easy Mermaid Tail\nThe action list you can take: ['Sew the tail starting at the rounded end.\\n', 'Attach the fins.', 'Draw her tail, connect the ends of your drawn pattern from the previous step to form her tail.\\n', 'Prepare the tights or leggings.', 'Gather your supplies.', 'Using string,rope or material create a black or white tail.\\n', 'Choose a yarn to make the hair out of.\\n', 'Get elastics, a comb, and some hair spray (To make it stay in place), then start by making a high ponytail.\\n', 'Draw two long tails with an oval and a spiky pattern.\\n', 'Make a short, bushy blue tail.\\n', 'Using a yarn darner, start threading the yarn into the wig base.\\n', 'Braid your hair into tiny strands, this will take forever but it will look amazing!.\\n', 'Make a tail.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Gather your supplies.\n2: Prepare the tights or leggings.\n3: Attach the fins.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Cross a Railroad Crossing\nThe action list you can take: ['Look for an approaching train.', 'Cross at designated pedestrian crosswalks.\\n', 'Cross in the crosswalk when you have a \u201cWalk\u201d sign or see an image of a person walking.\\n', 'Get on the side of the station with the train going in the direction you want to go.\\n', 'Cross when it is safe.', 'Make sure the truck driver can see you before crossing safely.\\n', 'Cross when it is safe.\\n', 'Use the button or handle to open the train door and cross.\\n', 'Wait until the train is on flat tracks if you need to cross while moving.\\n', 'Review the train\u2019s policy regarding crossing cars.\\n', 'Look to each side before crossing the road.\\n', 'Look for a pedestrian crossing.', 'Look left, right and left again before crossing.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Look for a pedestrian crossing.\n2: Look for an approaching train.\n3: Cross when it is safe.\nEdge: (START,1) (START,2) (1,3) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Shop for Vintage Jewelry\nThe action list you can take: ['Clean using a polishing cloth.', 'Buy from a reputable jeweler.\\n', 'Find a jewelry appraiser who is a member of the National Association of Jewelry Appraisers.\\n', 'Wear the jewelry with care.', 'Have the piece checked by a jeweler every 6 months.', 'Shop around at various jewelers.\\n', 'Store in soft pouches.', 'Use a small magnet to see if the necklace is made with sterling silver.\\n', 'Search for signs of wear on vintage necklaces.\\n', 'Visit each retailer that your are interested in selling your jewelry to.\\n', 'Hire a Jewelry Representative.\\n', 'Approach businesses that you are interested in selling your jewelry to.\\n', 'List the jewelry online.\\n', 'Buy online or at antique stores.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Wear the jewelry with care.\n2: Store in soft pouches.\n3: Clean using a polishing cloth.\n4: Have the piece checked by a jeweler every 6 months.\nEdge: (START,1) (1,2) (1,3) (1,4) (2,END) (3,END) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Toenail Wood\nThe action list you can take: ['Position the board in front of the layout line and place your toe against the back.', 'Scour the wood with a stiff wire brush.\\n', 'Drive toenails into the opposite side to complete the toenailing, and at the same time drive the board back to the layout line.', 'Allow the wood to dry.\\n', 'Toenails have an amazing power to move lumber.\\n', 'Stretch string to the opposing end of the board and wind around the nail twice.\\n', 'Toenails have an amazing power to move lumber.', 'Cut almost to the edge of the wood.\\n', 'Paint the wood with a brush.\\n', 'Make the wood into size.\\n', 'Drive toenails into the opposite side to complete the toenailing, and at the same time drive the board back to the layout line.\\n', 'Use a tool to etch the wood.\\n', 'Hold the wood in place with other hand.\\n', 'Pull the nail to about a 50-degree angle and set it with a couple of hammer taps.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Position the board in front of the layout line and place your toe against the back.\n2: Pull the nail to about a 50-degree angle and set it with a couple of hammer taps.\n3: Drive toenails into the opposite side to complete the toenailing, and at the same time drive the board back to the layout line.\n4: Toenails have an amazing power to move lumber.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Write a Resume for a Non Profit Agency\nThe action list you can take: ['Edit your volunteer experience and causes.\\n', 'Use action verbs.', 'Do include a Career summary/ Introductory statement.\\n', 'Listen to any advice the employment agency may have about your resume.\\n', 'Add important keywords.', 'Attach a list of references from non-profit agencies.\\n', 'Write a section mentioning your honors, awards, and any volunteer work.\\n', 'Proofread your resume very closely.', 'Write a resume that highlights your education and experience.\\n', 'Include a volunteer section.', 'Adhere to general conventions that go into writing a resume.\\n', 'Attach a list of references from non-profit agencies.', 'Focus on your accomplishments.', 'Begin your resume with an objective statement.\\n', 'Prepare descriptions of your past work experience, qualifications, strengths and weaknesses.\\n', 'Mention professional memberships and community service in a professional resume.\\n', 'Place an education component on the bottom of your resume.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Focus on your accomplishments.\n2: Use action verbs.\n3: Add important keywords.\n4: Include a volunteer section.\n5: Place an education component on the bottom of your resume.\n6: Attach a list of references from non-profit agencies.\n7: Proofread your resume very closely.\nEdge: (START,1) (1,2) (1,3) (2,3) (3,4) (4,5) (5,6) (3,7) (6,7) (7,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Husk Corn\nThe action list you can take: ['Pull the corn from its stalk.\\n', 'After planting the corn seeds, place squirrel deterrent around the planted seed area.\\n', 'Water the corn.\\n', 'Pick the corn and shuck just before you cook it, and then enjoy.\\n', 'Look for evidence of worms.', 'Check inside.', 'Consider constructing a mesh fence enclosure around the corn.\\n', 'Judge by feel, too.', 'When corn is at max size, about 5 to 6 feet (1.5 to 1.8 m) in height, (shown above) fertilize again with a liquid fertilizer.\\n', 'Using a large container about sixteen inches across remove the grain from the seed heads by rolling them hard and vigorously between your palms over the container.\\n', 'Tap the wedge into the grain with a sledge.\\n', 'Pick your corn and enjoy.\\n', 'Harvest when the husks split.\\n', 'Judge its freshness by sight.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Check inside.\n2: Look for evidence of worms.\n3: Judge its freshness by sight.\n4: Judge by feel, too.\nEdge: (START,1) (1,2) (1,3) (1,4) (2,END) (3,END) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Make Divining or Dowsing Rods\nThe action list you can take: ['Hold one rod in each hand, when dowsing.\\n', 'Make the wired ribbon bow loops.\\n', 'Ask the rods to lead you to the energy path.\\n', 'Acquire two equal lengths of wire, each about 20 inches (50.8 cm) long.\\n', 'Grasp your \"L\" rods in the palms of your hands, curling your fingers and thumb around the plastic sleeves lightly, yet firmly.\\n', 'Tie the ends together.\\n', 'Make the connector knot.\\n', 'Bend each wire into an \"L\" shape.', 'Fold a pipe cleaner in half, then spread it open to make the neck.\\n', 'Hold one rod in each hand, when dowsing.', 'Acquire two equal lengths of wire, each about 20 inches (50.8 cm) long.', 'Let the rods lead you to these areas.\\n', 'Attach an loop for hanging (optional).\\n', 'Make handles.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Acquire two equal lengths of wire, each about 20 inches (50.8 cm) long.\n2: Bend each wire into an \"L\" shape.\n3: Make handles.\n4: Hold one rod in each hand, when dowsing.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Commute to College by Car\nThe action list you can take: ['Consider carpooling.\\n', 'Avoid traveling by car.\\n', 'Use social media.', 'Investigate your local transportation options.\\n', 'Get on public transportation or rent a moped.\\n', 'Take public transportation.\\n', 'Join a club or organization.', 'Rent a bicycle if you wish to take roadways without driving.\\n', 'If you have a rental car, use it.\\n', 'Rent a car to have your own mode of transportation.\\n', 'Take a popular route with major roads.\\n', 'Find a job on campus.', 'Ride to school following the route that you chose in the first step!.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Join a club or organization.\n2: Use social media.\n3: Find a job on campus.\nEdge: (START,1) (START,2) (START,3) (1,END) (2,END) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Draw a Power Ranger\nThe action list you can take: ['Draw the arms and legs.\\n', 'Draw the legs skinny and long.\\n', 'Draw his two back legs.\\n', 'Draw suits for the Power Rangers with pencil or pen - to do this, try breaking them down into block shapes.', 'Draw suits for the Power Rangers with pencil or pen - to do this, try breaking them down into block shapes.\\n', \"Contact Disney if you're interested in letting them use your drawing.\", 'Draw the back legs, jaw and basic eye outlines.\\n', 'Draw the back legs, jaw, tail, and basic eye outlines.\\n', 'You could try drawing the Zord(s) and/or Mega Zord(s) - these usually are block shapes.', 'Draw his legs.\\n', 'You can then colour this in using pencils, pens, paints, etc.', 'Draw his two front legs.\\n', 'Draw the front legs.\\n', 'Draw the legs and arms.\\n', 'Go over the outline with a black felt- or ink-pen, or with a softer pencil - this gives it a more professional quality, but be careful to stick to the lines!.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Draw suits for the Power Rangers with pencil or pen - to do this, try breaking them down into block shapes.\n2: You could try drawing the Zord(s) and/or Mega Zord(s) - these usually are block shapes.\n3: Go over the outline with a black felt- or ink-pen, or with a softer pencil - this gives it a more professional quality, but be careful to stick to the lines!.\n4: You can then colour this in using pencils, pens, paints, etc.\n5: Contact Disney if you're interested in letting them use your drawing.\nEdge: (START,1) (1,2) (1,3) (2,3) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Win Your Wife Back\nThe action list you can take: ['Show her you love her.\\n', 'Do things for her in the bedroom.\\n', 'Avoid desperate behavior.', 'Do not call or text incessantly.', 'Work on rebuilding your life and marriage at the same time.\\n', 'Don\u2019t annoy your wife at the wrong time.\\n', 'Book your wife a spa session so she can relax.\\n', 'Help her forgive and forget.\\n', 'Listen and respond respectfully to your wife during a disagreement.\\n', 'Give her space.', 'Forgive Your Wife.\\n', \"Acknowledge your wife's beauty.\\n\", 'Trust Your Wife.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Avoid desperate behavior.\n2: Do not call or text incessantly.\n3: Give her space.\nEdge: (START,1) (1,2) (1,3) (2,END) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Make the Air Colder in a Swamp Cooler Home\nThe action list you can take: ['Clean the filter regularly.', 'Create a \"vent\" to direct the cool air through the house.\\n', 'Install an air conditioning unit for best results.\\n', 'Create a \"vent\" to direct the cool air through the house.', 'Purchase an evaporative cooler.', 'Set it up.', 'Install a window air conditioning unit or get a portable one.\\n', 'Draw colder air into the conservatory.\\n', 'Fill a gallon tub with cold water.\\n', 'Invest in an air exchange system to decrease the temperature by up to 20 \u00b0F (\u22127 \u00b0C).\\n', 'Consider a dehumidifier.\\n', 'Purchase an evaporative cooler.\\n', 'Add essential oils to the swamp cooler to eliminate odors.\\n', \"Wait until it's 85\u00b0F (30\u00b0C) or higher outside.\", 'Fill up a basin or tub with cool water.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Purchase an evaporative cooler.\n2: Set it up.\n3: Create a \"vent\" to direct the cool air through the house.\n4: Wait until it's 85\u00b0F (30\u00b0C) or higher outside.\n5: Clean the filter regularly.\nEdge: (START,1) (1,2) (2,3) (2,4) (2,5) (3, END) (4, END) (5, END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Become a Squash Champ\nThe action list you can take: ['Practice and Competition.\\n', 'Learn the Clinch Hold The clinch hold is important if you want to take the fight to the ground, or prevent going to ground.\\n', 'Alternate between serving boxes to master the serve on both sides.', 'Be aggressive and work hard.\\n', 'Try slicing through the ball at an angle to make it spin.', 'Train like a warrior.\\n', 'Focus on proper technique and form.\\n', 'Know all of the basics, learn the fundamentals before you move on to the the elite wrestler moves.\\n', 'Use Judo to learn takedowns, grabs, and holds.\\n', 'Study the game by watching professional players.', 'Join a tournament after at least six months of consistent training.\\n', 'Have heart and the urge to win.\\n', 'Practice hitting the ball against the same section of the back wall.', 'Bowl like a champion.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Alternate between serving boxes to master the serve on both sides.\n2: Try slicing through the ball at an angle to make it spin.\n3: Practice hitting the ball against the same section of the back wall.\n4: Study the game by watching professional players.\nEdge: (START,1), (START,2), (START,3), (START,4), (1,END), (2,END), (3,END), (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Apply Goth Barbie Makeup\nThe action list you can take: ['Wear dark eyeshadow for an edgy makeup look.\\n', 'Apply silver eyeshadow.', 'Wear some makeup, but not too much.\\n', 'Add a little bit of light purple eyeshadow to the eyebrows.', 'Go over the eyelids in the same black eyeshadow as you used before.', 'Apply eyeshadow again, but with a light greyish purple.', 'Makeup.\\n', 'Apply a light coat of white-either blush or eyeshadow-to the face.', 'Wear eyeliner on the top lid and put on mascara on the top and bottom lashes (make the mascara on the bottom lashes really heavy and thick).\\n', 'Play around with your makeup if you wear it.\\n', 'Apply black eyeshadow lightly on the eyelids.', 'Wear brightly colored, sparkly makeup and eyeliner.\\n', 'On top of that black eyeshadow, add a light coat of dark purple.', 'Try out dark shades of lipstick and nail polish.\\n', 'Ask your mom, or another loved one to teach you to apply make up.\\n', 'Apply pretty and appropriate makeup.\\n', 'Apply black mascara.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Apply a light coat of white-either blush or eyeshadow-to the face.\n2: Apply black eyeshadow lightly on the eyelids.\n3: On top of that black eyeshadow, add a light coat of dark purple.\n4: Apply eyeshadow again, but with a light greyish purple.\n5: Apply silver eyeshadow.\n6: Go over the eyelids in the same black eyeshadow as you used before.\n7: Add a little bit of light purple eyeshadow to the eyebrows.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Make Travel Easy and Stress Free\nThe action list you can take: ['Take precautions when traveling.\\n', 'Buy travel insurance.\\n', 'Decide the destination.', 'Take the proper precautions when traveling.\\n', 'Choose your travel times wisely.\\n', \"Talk to the people you're traveling with.\\n\", 'Make and save your memories.', 'Travel with an open mind.', 'Ask yourself the reason for travel.', 'Take someone with you when you travel.\\n', 'Travel with an open mind.\\n', 'Be careful when traveling.\\n', 'Budget for the trip, including making savings.', 'Buy extremely comfortable travel clothes and shoes.\\n', 'Familiarize yourself with the diseases prevalent in the country of travel.\\n', 'Collect all the essentials and get ready.', 'Look for cheap travel deals.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Ask yourself the reason for travel.\n2: Budget for the trip, including making savings.\n3: Decide the destination.\n4: Look for cheap travel deals.\n5: Collect all the essentials and get ready.\n6: Travel with an open mind.\n7: Make and save your memories.\nEdge: (START,1) (1,2) (1,3) (3,4) (2,4) (4,5) (5,6) (6,7) (7,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Finance Investment Property\nThe action list you can take: ['Work with an experienced real estate broker.\\n', 'Purchase shares in a real estate investment trust (REIT).\\n', 'Find errors on your credit report.', 'Invest in a qualified opportunity zone property or fund.\\n', 'Consider whether you should fix certain problems.', 'Consider Real Estate Investment Trusts (REITs).\\n', 'Consider owner financing.\\n', 'Understand that in property investment, you can either sell the property at a higher value or rent it out and earn from the rental income.\\n', 'Invest in property improvements.\\n', 'Decide how you will finance your property.\\n', 'Put some focus and invest time when going for property investments.\\n', 'Fix errors.', 'Obtain a free copy of your credit report.', 'Secure the financing to develop commercial real estate.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Obtain a free copy of your credit report.\n2: Find errors on your credit report.\n3: Consider whether you should fix certain problems.\n4: Fix errors.\nFor the task of financing investment property, the subtasks and their logical order can be structured as follows:\n\n1. **Obtain a free copy of your credit report** - This is the first step, as knowing your credit status is crucial before you can finance any investment property.\n\n2. **Find errors on your credit report** - Once you have your credit report, the next step is to thoroughly review it for any errors or discrepancies that might affect your credit score.\n\n3. **Consider whether you should fix certain problems** - After identifying errors, it is important to assess which errors are impactful and need rectification to enhance the credit score effectively.\n\n4. **Fix errors** - After deciding which errors to address, the next step involves actually fixing these errors on the credit report.\n\nConsidering these dependencies and the logical order of tasks leading to successful financing of an investment property, the topology diagram can be formed as:\n\n- **Edge**: (START, 1), (1, 2), (2, 3), (3, 4), (4, END) \n\nThis diagram traces the flow from starting the process, obtaining and reviewing the credit report, considering and fixing problems, and then concluding the preparatory steps to finance the investment property. Each task leads naturally into the next, reflecting necessary sequential actions."
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Take Care of Your Aging Cat\nThe action list you can take: ['Take the cat to the vet every year for an exam.\\n', 'Keep the cat warm.', 'Massage your senior cat.\\n', 'Feed a senior cat food low in fat.\\n', 'Offer the cat an environment which provides for its needs.\\n', 'Change your senior cat\u2019s diet.\\n', 'Give your cat lots of love.', 'Place additional bedding in your senior cat\u2019s sleep area.\\n', 'Entertain your cat.', 'Spend time with your cat outdoors regularly.\\n', 'Give your old cats special attention.\\n', 'Make your cat comfortable.', 'Keep your cat active.\\n', 'Give your cat lots of love.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Make your cat comfortable.\n2: Keep the cat warm.\n3: Entertain your cat.\n4: Give your cat lots of love.\nFor the task \"How to Take Care of Your Aging Cat,\" the subtasks provided are somewhat independent but do have a general flow in terms of comfort and emotional support. Here is the topology diagram based on the provided nodes:\n\nEdge: (START, 1) \n(1, 2) \n(1, 3) \n(1, 4) \n(2, END) \n(3, END) \n(4, END) \n\nThis setup assumes that making the cat comfortable is a foundational step, which can then lead to more specific actions like keeping the cat warm, entertaining it, and giving it lots of love. Each of these actions independently contributes to the overall comfort and well-being of an aging cat, so they each link directly from the initial step to the end."
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Fix Smudged Nail Polish\nThe action list you can take: ['Wait 10 seconds for the polish to dry.', 'Wipe your nails down with nail polish remover for polish stains.\\n', 'Remove existing nail polish.\\n', 'Apply 1 coat of smudge repair polish to your smudged nail.', 'Apply additional coats of the cream polish if needed.\\n', 'Use the edge of your thumbnail to scrape off every trace of nail polish that did not make it onto your actual nail.\\n', 'Apply 1 or 2 thin coats of regular nail polish.\\n', 'Use nail polish thinner to dissolve hardened polish.\\n', 'Add a top coat to protect your nails from any more smudges.', 'Apply 1 coat of smudge repair polish to your smudged nail.\\n', 'Apply a final layer of polish.\\n', 'Add a top coat to protect your nails from any more smudges.\\n', 'Allow the polish to dry completely.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Apply 1 coat of smudge repair polish to your smudged nail.\n2: Wait 10 seconds for the polish to dry.\n3: Add a top coat to protect your nails from any more smudges.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Make a Blue Jeans Cake\nThe action list you can take: ['Prepare your cake shape.', 'Use the remaining blue frosting to create another even layer.', '{\"smallUrl\":\"https:\\\\/\\\\/www.wikihow.com\\\\/images\\\\/a\\\\/a0\\\\/Blue_Jeans_Cake13_527.png\",\"bigUrl\":\"https:\\\\/\\\\/www.wikihow.com\\\\/images\\\\/a\\\\/a0\\\\/Blue_Jeans_Cake13_527.png\",\"smallWidth\":460,\"smallHeight\":408,\"bigWidth\":760,\"bigHeight\":673.6363636363636,\"licensing\":\"<div class=\\\\\"mw-parser-output\\\\\"><p><a rel=\\\\\"nofollow\\\\\" class=\\\\\"external free\\\\\" href=\\\\\"http:\\\\/\\\\/www.5min.com\\\\/Video\\\\/How-to-Make-a-Blue-Jeans-Cake-516946749\\\\\">http:\\\\/\\\\/www.5min.com\\\\/Video\\\\/How-to-Make-a-Blue-Jeans-Cake-516946749<\\\\/a> - Shared with permission from 5min.com\\\\n<\\\\/p><p>License: <a rel=\\\\\"nofollow\\\\\" class=\\\\\"external text\\\\\" href=\\\\\"https:\\\\/\\\\/creativecommons.org\\\\/licenses\\\\/by-nc-sa\\\\/2.5\\\\/\\\\\">Creative Commons<\\\\/a><br>\\\\n<\\\\/p><\\\\/div>\"}.', '{\"smallUrl\":\"https:\\\\/\\\\/www.wikihow.com\\\\/images\\\\/f\\\\/fc\\\\/Blue_Jeans_Cake12_746.png\",\"bigUrl\":\"https:\\\\/\\\\/www.wikihow.com\\\\/images\\\\/f\\\\/fc\\\\/Blue_Jeans_Cake12_746.png\",\"smallWidth\":460,\"smallHeight\":280,\"bigWidth\":760,\"bigHeight\":462.90909090909093,\"licensing\":\"<div class=\\\\\"mw-parser-output\\\\\"><p><a rel=\\\\\"nofollow\\\\\" class=\\\\\"external free\\\\\" href=\\\\\"http:\\\\/\\\\/www.5min.com\\\\/Video\\\\/How-to-Make-a-Blue-Jeans-Cake-516946749\\\\\">http:\\\\/\\\\/www.5min.com\\\\/Video\\\\/How-to-Make-a-Blue-Jeans-Cake-516946749<\\\\/a> - Shared with permission from 5min.com\\\\n<\\\\/p><p>License: <a rel=\\\\\"nofollow\\\\\" class=\\\\\"external text\\\\\" href=\\\\\"https:\\\\/\\\\/creativecommons.org\\\\/licenses\\\\/by-nc-sa\\\\/2.5\\\\/\\\\\">Creative Commons<\\\\/a><br>\\\\n<\\\\/p><\\\\/div>\"}Use a fruit roll-up as the customized belt buckle.', 'Prepare the cake mix according to the package instructions.\\n', 'Make the cake mixture.\\n', \"Make the cake following the boxed cake mix's instructions.\\n\", 'Grab the cake mold and pour in the mixture.\\n', 'Put the pieces together.', 'Pipe the yellow frosting into a tube.', 'Mix the cake batter as specified on the recipe.\\n', 'Prepare your frosting bowls.', 'Cut off about an inch (2.5cm) of the side.', 'Prepare the cake mix according to the instructions on the package.\\n', 'Using a serrated knife, carefully slice off the \"dome\" or top of the cake.', 'Make the cake batter following the directions on the box.\\n', 'Follow the cake recipe carefully.\\n', 'Make the cake following the package directions.\\n', '{\"smallUrl\":\"https:\\\\/\\\\/www.wikihow.com\\\\/images\\\\/d\\\\/d8\\\\/Blue_Jeans_Cake08_999.png\",\"bigUrl\":\"https:\\\\/\\\\/www.wikihow.com\\\\/images\\\\/d\\\\/d8\\\\/Blue_Jeans_Cake08_999.png\",\"smallWidth\":460,\"smallHeight\":389,\"bigWidth\":760,\"bigHeight\":642.2,\"licensing\":\"<div class=\\\\\"mw-parser-output\\\\\"><p><a rel=\\\\\"nofollow\\\\\" class=\\\\\"external free\\\\\" href=\\\\\"http:\\\\/\\\\/www.5min.com\\\\/Video\\\\/How-to-Make-a-Blue-Jeans-Cake-516946749\\\\\">http:\\\\/\\\\/www.5min.com\\\\/Video\\\\/How-to-Make-a-Blue-Jeans-Cake-516946749<\\\\/a> - Shared with permission from 5min.com\\\\n<\\\\/p><p>License: <a rel=\\\\\"nofollow\\\\\" class=\\\\\"external text\\\\\" href=\\\\\"https:\\\\/\\\\/creativecommons.org\\\\/licenses\\\\/by-nc-sa\\\\/2.5\\\\/\\\\\">Creative Commons<\\\\/a><br>\\\\n<\\\\/p><\\\\/div>\"}Use some of the frosting as an adhesive \"glue\" to attach all of the pieces to the cake.', 'Prepare the cake mix, following the box directions.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Prepare your frosting bowls.\n2: Using a serrated knife, carefully slice off the \"dome\" or top of the cake.\n3: Cut off about an inch (2.5cm) of the side.\n4: Prepare your cake shape.\n5: Put the pieces together.\n6: {\"smallUrl\":\"https:\\/\\/www.wikihow.com\\/images\\/d\\/d8\\/Blue_Jeans_Cake08_999.png\",\"bigUrl\":\"https:\\/\\/www.wikihow.com\\/images\\/d\\/d8\\/Blue_Jeans_Cake08_999.png\",\"smallWidth\":460,\"smallHeight\":389,\"bigWidth\":760,\"bigHeight\":642.2,\"licensing\":\"<div class=\\\"mw-parser-output\\\"><p><a rel=\\\"nofollow\\\" class=\\\"external free\\\" href=\\\"http:\\/\\/www.5min.com\\/Video\\/How-to-Make-a-Blue-Jeans-Cake-516946749\\\">http:\\/\\/www.5min.com\\/Video\\/How-to-Make-a-Blue-Jeans-Cake-516946749<\\/a> - Shared with permission from 5min.com\\n<\\/p><p>License: <a rel=\\\"nofollow\\\" class=\\\"external text\\\" href=\\\"https:\\/\\/creativecommons.org\\/licenses\\/by-nc-sa\\/2.5\\/\\\">Creative Commons<\\/a><br>\\n<\\/p><\\/div>\"}Use some of the frosting as an adhesive \"glue\" to attach all of the pieces to the cake.\n7: Use the remaining blue frosting to create another even layer.\n8: Pipe the yellow frosting into a tube.\n9: {\"smallUrl\":\"https:\\/\\/www.wikihow.com\\/images\\/f\\/fc\\/Blue_Jeans_Cake12_746.png\",\"bigUrl\":\"https:\\/\\/www.wikihow.com\\/images\\/f\\/fc\\/Blue_Jeans_Cake12_746.png\",\"smallWidth\":460,\"smallHeight\":280,\"bigWidth\":760,\"bigHeight\":462.90909090909093,\"licensing\":\"<div class=\\\"mw-parser-output\\\"><p><a rel=\\\"nofollow\\\" class=\\\"external free\\\" href=\\\"http:\\/\\/www.5min.com\\/Video\\/How-to-Make-a-Blue-Jeans-Cake-516946749\\\">http:\\/\\/www.5min.com\\/Video\\/How-to-Make-a-Blue-Jeans-Cake-516946749<\\/a> - Shared with permission from 5min.com\\n<\\/p><p>License: <a rel=\\\"nofollow\\\" class=\\\"external text\\\" href=\\\"https:\\/\\/creativecommons.org\\/licenses\\/by-nc-sa\\/2.5\\/\\\">Creative Commons<\\/a><br>\\n<\\/p><\\/div>\"}Use a fruit roll-up as the customized belt buckle.\n10: {\"smallUrl\":\"https:\\/\\/www.wikihow.com\\/images\\/a\\/a0\\/Blue_Jeans_Cake13_527.png\",\"bigUrl\":\"https:\\/\\/www.wikihow.com\\/images\\/a\\/a0\\/Blue_Jeans_Cake13_527.png\",\"smallWidth\":460,\"smallHeight\":408,\"bigWidth\":760,\"bigHeight\":673.6363636363636,\"licensing\":\"<div class=\\\"mw-parser-output\\\"><p><a rel=\\\"nofollow\\\" class=\\\"external free\\\" href=\\\"http:\\/\\/www.5min.com\\/Video\\/How-to-Make-a-Blue-Jeans-Cake-516946749\\\">http:\\/\\/www.5min.com\\/Video\\/How-to-Make-a-Blue-Jeans-Cake-516946749<\\/a> - Shared with permission from 5min.com\\n<\\/p><p>License: <a rel=\\\"nofollow\\\" class=\\\"external text\\\" href=\\\"https:\\/\\/creativecommons.org\\/licenses\\/by-nc-sa\\/2.5\\/\\\">Creative Commons<\\/a><br>\\n<\\/p><\\/div>\"}.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,9) (9,10) (10,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Make a Sore Muscle Soak\nThe action list you can take: ['Exercise the sore muscles.\\n', 'Soak in a warm bath for 10-15 minutes to relax your muscles.\\n', 'Prepare an oil or lotion mixture for sore muscles.\\n', 'Consider taking a muscle soak every day.', 'Apply cold to your muscle.\\n', 'Continue scraping the sore muscle until it turns red.\\n', 'In a warm, shallow bath, soak legs for 1 - 2 minutes.\\n', 'Place a heating pad on the sore area.\\n', 'Know how a muscle soak can help to ease the pain caused by an intense workout.\\n', 'Hold a steeped herbal tea bag on the sore.\\n', 'Be aware of the reason why your muscles become sore.', 'Rub your hands over the sore muscle.\\n', 'Know how a muscle soak can help to ease the pain caused by an intense workout.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Be aware of the reason why your muscles become sore.\n2: Know how a muscle soak can help to ease the pain caused by an intense workout.\n3: Consider taking a muscle soak every day.\nEdge: (START, 1) (1, 2) (2, 3) (3, END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Manage and Retain All Star Employees\nThe action list you can take: ['Communicate goals and expectations so you\u2019re being transparent.', 'Give the employee benchmarks to reach.\\n', 'Treat employees equally.\\n', 'Train your HR department and managers on your strategic staffing plan.\\n', 'Execute your strategic staffing plan slowly and confidently.\\n', 'Offer chances for advancement to your team members.\\n', 'Offer monetary incentives for good performance.\\n', 'Recognize outstanding employees and treat them with deference.\\n', 'Treat all of your employees with respect regardless of status.', 'Host social events so employees get to know each other.', 'Create a strong leadership team.\\n', 'Allow employees to personalize their work space.', 'Use a communication platform to encourage team work.', 'Build their relationships within the company.\\n', 'Give the employee the resources they need to succeed.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Treat all of your employees with respect regardless of status.\n2: Host social events so employees get to know each other.\n3: Allow employees to personalize their work space.\n4: Communicate goals and expectations so you\u2019re being transparent.\n5: Use a communication platform to encourage team work.\nEdge: (START,1) (1,2) (1,3) (1,4) (1,5) (2,END) (3,END) (4,END) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Flirt With a Girl on Facebook\nThe action list you can take: ['Keep conversations light and casual.', 'Flirt with her.\\n', 'Flirt casually.\\n', 'Know when to extract information.', \"Don't reveal too much.\", 'Compliment her early in the exchange.', 'Flirt often.\\n', 'Flirt.\\n', 'Flirt on Facebook.\\n', 'Make eye contact, smile, then look away for an easy way to flirt.\\n', 'Flirt!.\\n', 'Make it clear when you are joking.', 'Flirt a little bit.\\n', 'Talk about her instead of yourself.', 'Make flirty comments on social media.\\n', 'Make it clear that you are interested.', 'Flirt via text message or social media.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Keep conversations light and casual.\n2: Talk about her instead of yourself.\n3: Know when to extract information.\n4: Compliment her early in the exchange.\n5: Make it clear when you are joking.\n6: Don't reveal too much.\n7: Make it clear that you are interested.\nEdge: (START,1) (1,2) (1,3) (1,4) (1,5) (1,6) (1,7) (2,7) (3,7) (4,7) (5,7) (6,7) (7,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Control Overeating\nThe action list you can take: [\"Eat slowly and stop when you're full.\\n\", 'Avoid binging on food.\\n', 'Get social support.', 'Practice mindful eating to slow down and feel more satisfied with less food.\\n', 'Pay attention when you eat to avoid bingeing.\\n', 'Stop eating when you are full.\\n', 'Look at your relationships.', 'Stop eating out.\\n', 'Avoid overeating.\\n', 'Consider therapy or other treatment.', 'Limit your eating to mealtimes.\\n', 'Avoid the foods that trigger overeating.\\n', 'Explore medication.', 'Limit how often you eat out, and eat healthy when you do.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Look at your relationships.\n2: Get social support.\n3: Consider therapy or other treatment.\n4: Explore medication.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Make Natural Skin Bleach\nThe action list you can take: ['Create a gram flour mask.', 'Combine 1 part chlorine bleach with 4 parts water.\\n', 'Create of kojic acid cream.', 'Moisturize the area with lotion after you clean the bleached area.\\n', 'Mix 1 part bleach and 5 parts water together.\\n', 'Mix a 1:1:1 ratio of bleach powder, 10 volume developer, and clarifying shampoo.\\n', 'Mix in \u20444\u2013\u20442  c (59\u2013118 ml) of chlorine bleach.\\n', 'Combine 2 parts bleach with 1 part water in a spray bottle.\\n', 'Use Aloe Vera.', 'Use a skin bleaching cream.\\n', 'Make a homemade bleach bath.\\n', 'Purchase a bleaching kit from a salon or beauty-supply store.\\n', 'Make a 1:1 ratio of bleach and water in a squirt bottle.\\n', 'Use Indian gooseberry.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Use Aloe Vera.\n2: Create of kojic acid cream.\n3: Use Indian gooseberry.\n4: Create a gram flour mask.\nFor the task \"How to Make Natural Skin Bleach,\" the nodes provided are centered around using or creating various natural ingredients known for their skin-lightening properties. Since none of the nodes inherently depend on each other as they each describe alternative approaches, the task graph would generally have parallel paths after the start, converging before the end. Here\u2019s a possible topology diagram based on the task relevance:\n\nEdge:\n- (START,1)\n- (START,2)\n- (START,3)\n- (START,4)\n- (1,END)\n- (2,END)\n- (3,END)\n- (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Become an Art Investor\nThe action list you can take: ['Hire an investment bank.\\n', 'Don\u2019t panic and sell too quickly if the market turns.', 'Contact the gallery that you bought a piece from before selling it.', 'Hold a purchase when in doubt.', 'Hire an evaluator to appraise your art before buying or selling.\\n', 'Publicize your art carefully, as an artist.\\n', 'Research and contact art brokers.\\n', 'Approach art like a business.\\n', 'Hire an evaluator to appraise your art before buying or selling.', 'Obtain the investment money you need.\\n', 'Market your art online before going to an auction house or private seller.\\n', 'Choose An Investor To Work With.\\n', 'Verify that you qualify as an accredited investor if necessary.\\n', 'Contact an artist directly to look into buying their work.', 'Make sure you are in compliance with state and federal securities law.\\n', 'Enlist gallery owners to keep an eye out for work you\u2019re interested in.', 'Market your art online before going to an auction house or private seller.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Contact an artist directly to look into buying their work.\n2: Enlist gallery owners to keep an eye out for work you\u2019re interested in.\n3: Hire an evaluator to appraise your art before buying or selling.\n4: Contact the gallery that you bought a piece from before selling it.\n5: Market your art online before going to an auction house or private seller.\n6: Don\u2019t panic and sell too quickly if the market turns.\n7: Hold a purchase when in doubt.\nEdge: (START,1) (START,2) (1,3) (2,3) (3,4) (3,5) (5,6) (6,7) (7,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Do Voodoo\nThe action list you can take: ['Abuse a person\u2019s voodoo doll to harm them.\\n', 'Abuse a person\u2019s voodoo doll to harm them.', 'Transfer a sick or injured person\u2019s ailment to their voodoo doll to heal them.\\n', 'Feel the power and enjoy it.\\n', 'Transfer a sick or injured person\u2019s ailment to their voodoo doll to heal them.', 'Purchase or make a Ouija board.\\n', 'Stick colored pins into a person\u2019s voodoo doll to hurt them.', 'Anoint yourself by applying the oil to your skin.\\n', 'Stick colored pins into a person\u2019s voodoo doll to hurt them.\\n', 'Write down any rituals or spells you have created, step by step.\\n', 'Set up the Ouija board.\\n', 'Summon a spirit.\\n', 'Understand magic.\\n', 'Cast a control spell to get someone to obey your commands.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Stick colored pins into a person\u2019s voodoo doll to hurt them.\n2: Abuse a person\u2019s voodoo doll to harm them.\n3: Transfer a sick or injured person\u2019s ailment to their voodoo doll to heal them.\n4: Cast a control spell to get someone to obey your commands.\nEdge: (START,1) (START,2) (START,3) (START,4) (1,END) (2,END) (3,END) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Dress Well when You're Overweight\nThe action list you can take: ['Choose garments that are flattering to your body type.\\n', 'Choose clothes that fit you well.\\n', 'Wear statement jewelry rather than small pieces.', 'Choose a larger handbag to balance out your body.', 'Dress fashionably.\\n', 'Dress well.\\n', 'Wear clothes that fit.\\n', 'Accentuate your waist with a belt.', 'Select clothing that fits well.\\n', 'Dress beautifully.\\n', 'Dress nicely.\\n', 'Wear a long scarf to lengthen your body.', 'Find a style of clothing that suits your body type.\\n', 'Dress comfortably.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Wear statement jewelry rather than small pieces.\n2: Accentuate your waist with a belt.\n3: Choose a larger handbag to balance out your body.\n4: Wear a long scarf to lengthen your body.\nEdge: (START,1) (START,2) (START,3) (START,4) (1,END) (2,END) (3,END) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Make Cabinet Doors\nThe action list you can take: ['Install hinges to attach the door to the cabinet frame.\\n', 'Install the cabinet doors and hardware, and adjust the hinges so that the doors hang properly.\\n', 'Cut out the inside of each cabinet door with a jigsaw.\\n', 'Find a program that allows you to design cabinets.\\n', 'Use a chisel to carve out the pencil outlines for the hinges and latch placings.\\n', 'Screw the hinges to the cabinets to install the doors.', 'Assemble the boards into 2 rectangular frames for your cabinet.\\n', 'Screw the hinges to the cabinets to install the doors.\\n', 'Stain wood if you wish to make it darker and water-resistant.', 'Sand the door if you plan on painting or staining it.', 'Paint MDF to give it a colorful but damage-resistant finish.', 'Drill pilot holes into the cabinet door for each hinge.\\n', 'Drill pilot holes into the cabinet frame for each hinge.\\n', 'Assemble the cabinet to the hinges.\\n', 'Install hinges to attach the door to the cabinet frame.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Sand the door if you plan on painting or staining it.\n2: Paint MDF to give it a colorful but damage-resistant finish.\n3: Stain wood if you wish to make it darker and water-resistant.\n4: Install hinges to attach the door to the cabinet frame.\n5: Screw the hinges to the cabinets to install the doors.\nEdge: (START,1) (1,2) (1,3) (2,4) (3,4) (4,5) (5,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Discipline Someone Else's Child\nThe action list you can take: ['Be impartial.', 'Use age-appropriate punishments.\\n', \"Respect your child's personal boundaries.\\n\", 'Calmly talk with your child about his or her misbehavior and introduce simple and clear rules.\\n', 'Teach your child about appropriate behaviors.\\n', 'Respect your child\u2019s boundaries, but set limits on the relationship.\\n', 'Be fair when disciplining your child.\\n', 'Punish your child accordingly.\\n', 'Establish rules, rewards, and consequences, and discuss them with your child.\\n', 'Take the child over to the Reflection Room if their discipline problem continues.\\n', 'Praise their positive behaviors.', 'Focus on negative behavior, rather than saying the child is bad.\\n', 'Mention problem behaviors to their parent.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Praise their positive behaviors.\n2: Be impartial.\n3: Mention problem behaviors to their parent.\nEdge: (START,1) (START,2) (1,3) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Be a Healthy 6th Grader\nThe action list you can take: ['Sleep at least 8 hours a day.', 'Talk to your principal about nutritional guidelines for school events.\\n', 'Be happy!.', 'Drink lots of water.', 'Choose the right snacks.', 'Eat healthy.\\n', 'Learn about nutrition so you can make healthy choices in any circumstances.\\n', 'Join a sports club.', 'Set a goal for school every day.\\n', 'Avoid stress.', 'Eat well.\\n', 'Develop healthy habits.\\n', 'Get enough rest after school.\\n', 'Decide what types of food will help you stay healthy.\\n', 'Eat a healthy breakfast.', 'Adopt healthy habits.\\n', 'Make a school year resolution and stick to it.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Eat a healthy breakfast.\n2: Choose the right snacks.\n3: Drink lots of water.\n4: Avoid stress.\n5: Join a sports club.\n6: Sleep at least 8 hours a day.\n7: Be happy!.\nEdge: (START, 1) (1, 2) (2, 3) (3, 4) (3, 5) (3, 6) (3, 7) (4, 7) (5, 7) (6, 7) (7, END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Help Your Chronically Ill Toddler Exercise\nThe action list you can take: ['Help your child find a way to get exercise.\\n', 'Play games that incorporate physical activity.', 'Keep a 6-year-old active.\\n', 'Let your toddler play outside.', 'Praise your toddler when they exercise.', 'Know the signs that your child needs a physical therapist.\\n', 'Develop a childhood fitness plan for your child.\\n', 'Dance with your toddler.', 'Get your child with CP to hop on one foot, or play with a ball, or other such activities.\\n', 'Take your child to an occupational therapist.\\n', 'Praise your toddler when they exercise.\\n', 'Incorporate exercise into your daily play routine.', \"Assess your child's fitness level.\\n\", 'Look into helpful therapies for your child.\\n', \"Change up your toddler's activities so they don't get bored.\\n\"]",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Incorporate exercise into your daily play routine.\n2: Dance with your toddler.\n3: Play games that incorporate physical activity.\n4: Let your toddler play outside.\n5: Praise your toddler when they exercise.\nTo create a topology diagram for the task of helping a chronically ill toddler exercise, we need to consider the independence and logical sequence of the activities involved.\n\nGiven the nodes:\n\n1. Incorporate exercise into your daily play routine.\n2. Dance with your toddler.\n3. Play games that incorporate physical activity.\n4. Let your toddler play outside.\n5. Praise your toddler when they exercise.\n\nHere's a possible arrangement:\n\nEdge:\n- (START,1)\n- (1,2)\n- (1,3)\n- (1,4)\n- (2,5)\n- (3,5)\n- (4,5)\n- (5,END)\n\n### Explanation:\n- **Start with node 1 (Incorporate exercise into your daily play routine)**: This is a foundational step where the idea of exercising is smoothly integrated into daily routines.\n- **Nodes 2, 3, 4 (Dance with your toddler, Play games, Let your"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Be a Tomboy in Elementary School\nThe action list you can take: ['Choose the tomboy style you want to have.\\n', 'Try to hang with the guys or other tomboy-girls in your spare time.\\n', 'Wear your own clothes and create your own style.\\n', 'Get rid of your skirts and dresses (unless they are school uniform) when/if you can and want to.\\n', 'Wear clothes that express you.\\n', 'Wear fun and unique clothes.\\n', 'Know that all girls are different.\\n', 'Remember to be yourself at school.\\n', 'Develop a stereotypically \"masculine\" dress sense.\\n', 'Have a low-maintenance beauty routine.', 'Wear clothes you can play in.', 'Participate in \"boyish\" activities.\\n', 'Accessorize with boyish flare.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Wear clothes you can play in.\n2: Accessorize with boyish flare.\n3: Have a low-maintenance beauty routine.\nEdge: (START,1) (1,2) (1,3) (2,END) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Take an Online Defensive Driving Course in Texas\nThe action list you can take: ['Make sure your insurance company accepts a defensive driving class as a way to reduce your insurance cost.\\n', 'Complete online enrollment for your basic courses.\\n', 'Sign up for an online class.\\n', 'Make sure your insurance company accepts a defensive driving class as a way to reduce your insurance cost.', 'For distance learners, there is a great deal of resources available to purchase online - from the inexpensive to the very costly.\\n', 'When you finish your defensive driving course you will receive a Certificate of Completion.\\n', 'Be prepared to do an online test.\\n', 'Remember that online public schooling means you have to participate in state testing.\\n', 'Take an online course.\\n', 'Participate in alternate route certification programs.\\n', 'When you finish your defensive driving course you will receive a Certificate of Completion.', 'Find a course online.', 'First find out if your school offers the option to take online classes, or if they will allow you to enroll in an online class concurrently through the local community college.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Make sure your insurance company accepts a defensive driving class as a way to reduce your insurance cost.\n2: Find a course online.\n3: When you finish your defensive driving course you will receive a Certificate of Completion.\nEdge: (START,1) (1,2) (2,3) (3,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Host a Healthy Holiday Open House\nThe action list you can take: ['Plan a holiday potluck party instead of baking all of the food.\\n', 'Substitute the ingredients in your favorite holiday meals with healthier alternatives.\\n', 'Eat a small, healthy meal before heading to holiday parties.\\n', 'Make mulled cider.', 'Plan a few festive activities for your guests to enjoy.\\n', 'Host your friends outdoors if the weather is nice.\\n', 'Decide what food you will serve.\\n', 'Serve a variety of basic, low calorie non-alcoholic drinks.', 'Prepare a gourmet food basket.\\n', 'Prepare an easy, fresh signature cocktail.', 'Bring healthy dishes to parties you attend.\\n', 'Serve white wine or sangria.', 'Invite your guests at least a month in advance.\\n', 'Send leftovers home with your guests.\\n']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Serve a variety of basic, low calorie non-alcoholic drinks.\n2: Prepare an easy, fresh signature cocktail.\n3: Serve white wine or sangria.\n4: Make mulled cider.\nFor the task of \"How to Host a Healthy Holiday Open House\" with the provided nodes, the flow or dependency isn't strictly sequential and multiple drinks options might be prepared independently. However, I can outline a possible topology as follows:\n\nEdge: \n- (START, 1) Serve a variety of basic, low-calorie non-alcoholic drinks.\n- (START, 2) Prepare an easy, fresh signature cocktail.\n- (START, 3) Serve white wine or sangria.\n- (START, 4) Make mulled cider.\n- (1, END)\n- (2, END)\n- (3, END)\n- (4, END)\n\nIn this setup:\n- The START node branches out to all four tasks independently since each task (preparing various beverages) can be executed without waiting for the other to complete. \n- All tasks directly connect to the END node, reflecting that the completion of any of these tasks marks a step towards the completeness of hosting the open house."
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Make Scrambled Eggs Benedict\nThe action list you can take: ['Fry the scrambled eggs over a skillet.\\n', 'Heat the mixture over water in a saucepan.', 'Bake the scrambled eggs for 45 minutes.\\n', 'Crack the eggs into pan and beat.\\n', 'As the scrambled eggs begin to cook, add black beans, seasoned rice, and both cheeses.\\n', 'Crack the eggs into a bowl and beat until creamy.\\n', 'Add the strips of scrambled egg and stir well.\\n', 'Combine the egg yolks and lemon juice.', 'Serve the scrambled eggs with salsa or your favorite sauce.\\n', 'Fry the scrambled eggs and cut into strips.\\n', 'Add the cooked eggs and stir gently.\\n', 'Whisk in the melted butter.', 'Add eggs to a mixing bowl and beat until thick, about 5 minutes.\\n', 'Mix in the cayenne pepper and salt, then enjoy.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Combine the egg yolks and lemon juice.\n2: Heat the mixture over water in a saucepan.\n3: Whisk in the melted butter.\n4: Mix in the cayenne pepper and salt, then enjoy.\nEdge: (START,1) (1,2) (2,3) (3,4) (4,END)"
+      }
+    ]
+  },
+  {
+    "conversations": [
+      {
+        "content": "You are a helpful task planner.\nFirst I will give you the task description and actions list you can take to finish the task, and your task is to plan a sequence of nodes which are subtasks to achieve the task. Each node of workflow is a subtask, and you can take actions to complete the subtask.\nAfter you construct the plan, since some subtasks may not be dependent on each other, while others may have dependencies, please convert these nodes of subtasks into a topology diagram based on the task relevance in the workflow. The Graph should start with START node, and end with END node. \nKeep your output in foramt:\nNode:\n1.{subtask_1}\n2.{subtask_2}\n...\nEdges:\n(START,1)\n...\n(n,END))",
+        "role": "system"
+      },
+      {
+        "content": "Task: How to Cope when Loved Ones Refuse to Come to Your Wedding\nThe action list you can take: [\"Remember that your wedding is your parent's party too.\\n\", 'Remember that weddings are typically a lot more enjoyable for guests than for the bridal couple.\\n', 'Travel to watch the wedding procession if you have the means.\\n', 'Get busy to have an excuse not to see them.\\n', 'Make a donation in their name as a wedding favor.\\n', 'Work through the refusal.', \"Accept the fact that they are your beloved partner's family.\\n\", 'Understand that your wedding or a marriage does not define your value as a person.\\n', 'Remember that your wedding is not the only event in the world.\\n', 'Invite the bride\u2019s friends.\\n', \"Don't force them to attend.\\n\", 'Surround your fiancee with supportive people.', 'Have an honest talk with your partner.']",
+        "role": "user"
+      },
+      {
+        "role": "assistant",
+        "content": "Node:\n1: Have an honest talk with your partner.\n2: Work through the refusal.\n3: Surround your fiancee with supportive people.\nEdge: (START,1) (1,2) (1,3) (2,3) (3,END)"
+      }
+    ]
+  }
+]

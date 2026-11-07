@@ -1,0 +1,262 @@
+{
+  "device": "cpu",
+  "official_upstream_sha": "38a6455557128dffceae9a08ffd745f04a4a9d03",
+  "matching_model": {
+    "model": "sentence-transformers/all-mpnet-base-v2",
+    "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "snapshot": "D:\\huggingface_cache\\hub\\models--sentence-transformers--all-mpnet-base-v2\\snapshots\\e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "device": "cpu",
+    "files_sha256": {
+      "config.json": "d46a3e04ded82bba22528424480697d394eeda6a27484e08c5bb2bdf5906cfa0",
+      "model.safetensors": "78c0197b6159d92658e319bc1d72e4c73a9a03dd03815e70e555c5ef05615658",
+      "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+      "sentence_bert_config.json": "cabfacded9272091a06ff595a46ef027a76ddf4ac9e77d0fcf11c605748f1667",
+      "special_tokens_map.json": "9ef40e9c160511bf3f46ceb71f1471dafa1e9473d5120bb816c36b2efa75f8ba",
+      "tokenizer.json": "b8be2c30ba5dd723a6d5ee26d013da103d5408d92ddcb23747622f9e48f1d842",
+      "tokenizer_config.json": "67f2ff7e223518e729869bb3a70f0caf8368fe549383fc11cfe2dfb42fffc268",
+      "vocab.txt": "dbd90cb94e2247bd4d4ccaecbf616d2290e66691d7d5e5bb81f063c2d0649ada",
+      "1_Pooling/config.json": "a37f83ada23e7887be6b88f4998927dbeac0038af301553c7cd5461413bf1a56"
+    }
+  },
+  "conditions": [
+    {
+      "condition": "S0-rep0",
+      "status": "complete",
+      "upstream_sha": "38a6455557128dffceae9a08ffd745f04a4a9d03",
+      "matching_model": "D:\\huggingface_cache\\hub\\models--sentence-transformers--all-mpnet-base-v2\\snapshots\\e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "matching_threshold": 0.6,
+      "scores": {
+        "node": {
+          "precision": 0.599801935766332,
+          "recall": 0.7459853896103894,
+          "f1_score": 0.6271674291107258
+        },
+        "graph": {
+          "precision": 0.4475966486428953,
+          "recall": 0.4929964826839833,
+          "f1_score": 0.4595671625853377
+        }
+      },
+      "input_sha256": {
+        "gold.json": "7009ae5149c6074273145e9cb7ec540a7f6e16c1e895a78f735cff86e7328121",
+        "pred.json": "6444e7c55b68057cf2bebdfffd7dca1228f121431e7c5c4820f7076e2a22d286"
+      },
+      "per_task": {
+        "rows": 200,
+        "official_cli_means_match": true
+      }
+    },
+    {
+      "condition": "S1-rep0",
+      "status": "complete",
+      "upstream_sha": "38a6455557128dffceae9a08ffd745f04a4a9d03",
+      "matching_model": "D:\\huggingface_cache\\hub\\models--sentence-transformers--all-mpnet-base-v2\\snapshots\\e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "matching_threshold": 0.6,
+      "scores": {
+        "node": {
+          "precision": 0.5962698844842808,
+          "recall": 0.7457353896103892,
+          "f1_score": 0.6256494675401327
+        },
+        "graph": {
+          "precision": 0.44153414864289536,
+          "recall": 0.4882464826839833,
+          "f1_score": 0.45422366236575046
+        }
+      },
+      "input_sha256": {
+        "gold.json": "7009ae5149c6074273145e9cb7ec540a7f6e16c1e895a78f735cff86e7328121",
+        "pred.json": "0fbed6acbc28ae6c83feb030750a0edf31a4a963a6d73a74e1645bc964e7be3d"
+      },
+      "per_task": {
+        "rows": 200,
+        "official_cli_means_match": true
+      }
+    },
+    {
+      "condition": "S0-rep0/embodied_planning",
+      "status": "complete",
+      "upstream_sha": "38a6455557128dffceae9a08ffd745f04a4a9d03",
+      "matching_model": "D:\\huggingface_cache\\hub\\models--sentence-transformers--all-mpnet-base-v2\\snapshots\\e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "matching_threshold": 0.6,
+      "scores": {
+        "node": {
+          "precision": 0.6818907203907204,
+          "recall": 0.6870476190476191,
+          "f1_score": 0.6738581008363619
+        },
+        "graph": {
+          "precision": 0.48926984126984124,
+          "recall": 0.4929444444444443,
+          "f1_score": 0.4882272292894583
+        }
+      },
+      "input_sha256": {
+        "gold.json": "2f20ac72251ceb272e88fe3d7b7efa44b3239cc91b01c63907eec3e2e41081c8",
+        "pred.json": "5b0ff7a27b9e21f26d8305b4226f8f6dd449acd5f3517015336d12666530afa6"
+      }
+    },
+    {
+      "condition": "S0-rep0/function_calling",
+      "status": "complete",
+      "upstream_sha": "38a6455557128dffceae9a08ffd745f04a4a9d03",
+      "matching_model": "D:\\huggingface_cache\\hub\\models--sentence-transformers--all-mpnet-base-v2\\snapshots\\e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "matching_threshold": 0.6,
+      "scores": {
+        "node": {
+          "precision": 0.737,
+          "recall": 0.7889999999999998,
+          "f1_score": 0.7299523809523811
+        },
+        "graph": {
+          "precision": 0.6055714285714285,
+          "recall": 0.6165238095238095,
+          "f1_score": 0.6044689754689755
+        }
+      },
+      "input_sha256": {
+        "gold.json": "42d2597ed989466b0db5f84a0fb011dd424534c5b0f99dbb5bd40c80880052fa",
+        "pred.json": "2bdf620f132941c2d257b9d1f1c36ac960039669fd7e64f387810be57c666422"
+      }
+    },
+    {
+      "condition": "S0-rep0/open_grounded_planning",
+      "status": "complete",
+      "upstream_sha": "38a6455557128dffceae9a08ffd745f04a4a9d03",
+      "matching_model": "D:\\huggingface_cache\\hub\\models--sentence-transformers--all-mpnet-base-v2\\snapshots\\e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "matching_threshold": 0.6,
+      "scores": {
+        "node": {
+          "precision": 0.2877455941031793,
+          "recall": 0.7425606060606061,
+          "f1_score": 0.4009934337883591
+        },
+        "graph": {
+          "precision": 0.13484691203189655,
+          "recall": 0.2819700577200576,
+          "f1_score": 0.17920015121062136
+        }
+      },
+      "input_sha256": {
+        "gold.json": "3422d64307c3f1f84a1411a19401759291b3f87265634d355ec448d2a45729ee",
+        "pred.json": "b27bc8b0553ceb6336a6ee44033daa0a68da620d3ef90174931fcbeb7752adf2"
+      }
+    },
+    {
+      "condition": "S0-rep0/problem_solving",
+      "status": "complete",
+      "upstream_sha": "38a6455557128dffceae9a08ffd745f04a4a9d03",
+      "matching_model": "D:\\huggingface_cache\\hub\\models--sentence-transformers--all-mpnet-base-v2\\snapshots\\e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "matching_threshold": 0.6,
+      "scores": {
+        "node": {
+          "precision": 0.6925714285714286,
+          "recall": 0.7653333333333333,
+          "f1_score": 0.7038658008658009
+        },
+        "graph": {
+          "precision": 0.5606984126984126,
+          "recall": 0.580547619047619,
+          "f1_score": 0.5663722943722942
+        }
+      },
+      "input_sha256": {
+        "gold.json": "1b2ebe551e48794b2e1df0d98c8cb79b9cb9dc2a2b1f5b740a268c57f08d0395",
+        "pred.json": "7c4abd4a6b051fb88ca8d23da808d6108f98735e2db1ea17bea147f3d8e8e5f9"
+      }
+    },
+    {
+      "condition": "S1-rep0/embodied_planning",
+      "status": "complete",
+      "upstream_sha": "38a6455557128dffceae9a08ffd745f04a4a9d03",
+      "matching_model": "D:\\huggingface_cache\\hub\\models--sentence-transformers--all-mpnet-base-v2\\snapshots\\e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "matching_threshold": 0.6,
+      "scores": {
+        "node": {
+          "precision": 0.6818907203907204,
+          "recall": 0.6870476190476191,
+          "f1_score": 0.6738581008363619
+        },
+        "graph": {
+          "precision": 0.48926984126984124,
+          "recall": 0.4929444444444443,
+          "f1_score": 0.4882272292894583
+        }
+      },
+      "input_sha256": {
+        "gold.json": "2f20ac72251ceb272e88fe3d7b7efa44b3239cc91b01c63907eec3e2e41081c8",
+        "pred.json": "5b0ff7a27b9e21f26d8305b4226f8f6dd449acd5f3517015336d12666530afa6"
+      }
+    },
+    {
+      "condition": "S1-rep0/function_calling",
+      "status": "complete",
+      "upstream_sha": "38a6455557128dffceae9a08ffd745f04a4a9d03",
+      "matching_model": "D:\\huggingface_cache\\hub\\models--sentence-transformers--all-mpnet-base-v2\\snapshots\\e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "matching_threshold": 0.6,
+      "scores": {
+        "node": {
+          "precision": 0.7213333333333334,
+          "recall": 0.784,
+          "f1_score": 0.7215714285714285
+        },
+        "graph": {
+          "precision": 0.5815714285714285,
+          "recall": 0.5975238095238093,
+          "f1_score": 0.5833073593073592
+        }
+      },
+      "input_sha256": {
+        "gold.json": "42d2597ed989466b0db5f84a0fb011dd424534c5b0f99dbb5bd40c80880052fa",
+        "pred.json": "747546aa5d499393d6480b70f7cbaa8c8a8a284c137fe399e081435e7151ad0f"
+      }
+    },
+    {
+      "condition": "S1-rep0/open_grounded_planning",
+      "status": "complete",
+      "upstream_sha": "38a6455557128dffceae9a08ffd745f04a4a9d03",
+      "matching_model": "D:\\huggingface_cache\\hub\\models--sentence-transformers--all-mpnet-base-v2\\snapshots\\e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "matching_threshold": 0.6,
+      "scores": {
+        "node": {
+          "precision": 0.2892840556416408,
+          "recall": 0.746560606060606,
+          "f1_score": 0.4033025398869389
+        },
+        "graph": {
+          "precision": 0.13459691203189655,
+          "recall": 0.2819700577200576,
+          "f1_score": 0.1789877664938888
+        }
+      },
+      "input_sha256": {
+        "gold.json": "3422d64307c3f1f84a1411a19401759291b3f87265634d355ec448d2a45729ee",
+        "pred.json": "276590dbf0454ed159c5ee3316975e51e94b7e60a104347f381dde142b6ccf8b"
+      }
+    },
+    {
+      "condition": "S1-rep0/problem_solving",
+      "status": "complete",
+      "upstream_sha": "38a6455557128dffceae9a08ffd745f04a4a9d03",
+      "matching_model": "D:\\huggingface_cache\\hub\\models--sentence-transformers--all-mpnet-base-v2\\snapshots\\e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "matching_threshold": 0.6,
+      "scores": {
+        "node": {
+          "precision": 0.6925714285714286,
+          "recall": 0.7653333333333333,
+          "f1_score": 0.7038658008658009
+        },
+        "graph": {
+          "precision": 0.5606984126984126,
+          "recall": 0.580547619047619,
+          "f1_score": 0.5663722943722942
+        }
+      },
+      "input_sha256": {
+        "gold.json": "1b2ebe551e48794b2e1df0d98c8cb79b9cb9dc2a2b1f5b740a268c57f08d0395",
+        "pred.json": "7c4abd4a6b051fb88ca8d23da808d6108f98735e2db1ea17bea147f3d8e8e5f9"
+      }
+    }
+  ],
+  "complete": true
+}
