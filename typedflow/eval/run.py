@@ -63,6 +63,12 @@ def run_grid(adapter, tasks, selected, out_dir: Path, reps, reporting, metadata=
     path = out_dir / "runs.jsonl"
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.exists() else []
     done = {row["run_id"] for row in rows}
+    planned = {fingerprint([adapter.condition_id(c), fingerprint(t), rep, adapter.provenance])[:32]
+               for t in tasks for c in selected for rep in reps}
+    if len(done) != len(rows) or not done <= planned:
+        raise ValueError("Resume requires the same source, tasks, conditions, model profile and repetitions; use a fresh output directory")
+    for row in rows:
+        validate_record(row)
     resumed, began = len(rows), perf_counter()
     manifest = {"evidence_kind": adapter.evidence_kind, "split": tasks[0]["split"], "repetitions": reps,
                 "model_profile": adapter.profile, "provenance": adapter.provenance, "metadata": metadata or {},

@@ -51,6 +51,29 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 
 # Raahim (`dev-raahim`) — add your progress here
+
+## 2026-11-07 follow-up (dev-informed)
+
+- Explicit repair JSON fields; compact schema feedback; full small spec with
+  neighborhood IDs instead of duplicated graph content. Acceptance rules,
+  schema, task data, attempt limits and canonical model profiles unchanged.
+- Reject incompatible source/profile/task/condition rows before resuming a grid;
+  verify refusal leaves evidence untouched and makes no inference calls.
+- Controlled 4B/8B repair attempts retain invalid semantic patches and budget
+  stopping. A separate 512-output repair profile still fails. Retry/fallback and
+  zero-budget safety pass; L6/L8 remain open. Final controlled outcomes and both
+  final-source partial generation rows replay offline with zero fresh inference.
+- 3,000-token generation diagnostics interrupted by RAM guards (0.85 and 1.99 GiB);
+  no complete comparison or model promotion claimed. Final suite: 618 passed.
+- Delivered `docs/RECOVERY_FOLLOWUP_20261107.md` and
+  `docs/FREEZE_DECISIONS_RAAHIM.md`; F1–F6 remain team review gates.
+- 2026-11-07 bounded dev batch recorded: both 105-row g1 grids, g2/g3/abl/g2x small pilots (30/15/6/30), controlled live/replayed recovery and real context-overflow rejection. Strict corrected primary replay changed 14 DAG controls and preserved the other 91 outcomes/versions/usage; secondary replay preserved all 105. Zero fresh inference in verified replays. Both models still have 15 provider-invalid rows; formal g1 summaries blocked. E0 and G1-V2 each answered 1/15 tasks on both profiles. Retry/fallback/zero-budget controls passed; real drift proposal used invalid `patch_operations`, then budget stopped recovery, so local-patch and supervised gates remain open. Full offline suite: **615 passed, none skipped**. See `docs/DEV_VALIDATION_20261107.md`; no held-out runs, paid calls, role promotion, freeze tag or main merge.
+- Full primary dev grid saved 105 rows (10 oracle passes overall); 15 provider-invalid rows retained (11 output-length endings, 4 token-repeat HTTP 500 errors). Audit: 0 contract errors, 15 warnings; formal tables blocked rather than dropping rows. Three thermal pauses at 86.72/86.56/86.06 C; hardware-only pre-request pacing then held sampled peak to 82.88 C. Source raw evidence remains intact.
+- Secondary 8,192-context viability checkpoint: 21 rows, 0 provider-invalid, 3 oracle passes overall, sampled peak 77.06 C, no memory-guard stop. Separate profile; canonical config unchanged.
+- Audit found a pre-existing protocol defect: B0 and G1-A-dag used the same initial-plan key despite distinct prompt templates. Added template identity to the pool key and corrected existing generation-policy metadata (DAG prompt name; matched-attempt zero format repair/one second attempt). Ten focused tests pass. Historical raw grids are retained as pre-fix evidence; corrected DAG controls can reuse the exact first responses already cached for G1-B-dag. Corrected-source grids/replay remain in progress; no freeze or research claims.
+- Revision 2 (`results/devbatch_20261106/r2-g1`) completed 21 rows, audit 0 errors, peak 81.06 C. G1-B-dag remained 3/3 but E0 and G1-V2 fell from 1/3 to 0/3. Reverted the added self-check paragraph, selecting revision 1 hints for full-dev measurement. This is a dev-informed rollback, not a third newly tuned prompt. Both pilot datasets retained. Added a separately labelled manual-plan/live-recovery acceptance frontend; offline recording checks exercised retry/fallback and explicit model cache misses.
+- Dev revision 1 live pilot: `results/devbatch_20261106/r1-g1`, 21 rows, audit 0 errors, 0 invalid experiment rows; G1-B-dag 3/3, E0 and G1-V2 each 1/3 oracle success. Full offline suite 604 passed, none skipped (then decimal GPU parsing fix: 5 focused tests passed). Peak GPU 80.28 C. Revision 2 adds a compact prompt self-check for speculative branches/loops, transition endpoints and pre-action guard semantics; based only on revision 1 dev failures. User raised the subsequent-run cutoff to 86 C; 2 GiB memory guard retained. No more prompt tuning after revision 2.
+- 2026-11-06 dev-validation batch in progress: installed pinned Sherpa/dev/inspector dependencies; model digests match, D: storage verified. Revision 1 adds central rendered logic hints only (saved dev-plan validity/codes unchanged). GPU guard now refuses/terminates below 2 GiB available physical RAM, with 58/83 C defaults. Focused checks: 12 passed. Integrated baseline: 603 passed, one Windows assembly CRLF-only conflict identified and corrected; full rerun pending. No new live outcomes claimed yet.
 - [x] Offline condition summaries/CSV with task-cluster success CIs, and seeded domain-stratified failure review bundles with blank human labels. Specialised hypothesis tables/plots and real experiment results remain pending.
 - [x] Track A foundations: checked official frozen source; S0 official two-shot prompt constructor, S1 structural validation/one regeneration, frozen-input checksum verification and official scorer export/invocation. All 50 function-calling task tool lists parse from inputs. Live model/scorer runs still pending. See `docs/TRACK_A.md` for B0 differences and remaining prerequisites.
 - [x] Metrics and paired statistics: conditional recovery/abstention denominators, unsafe completion, cost and realised-fault totals; task-cluster bootstrap (10,000, seed 4015), exact McNemar on three-repetition majority outcomes. Real run integration remains pending.

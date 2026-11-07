@@ -17,7 +17,9 @@ class Issue(BaseModel):
 
     def render(self) -> str:
         """Format as ``code: message — hint`` for the regeneration prompt."""
-        return f"{self.code}: {self.message}" + (f" — {self.hint}" if self.hint else "")
+        from typedflow.validator.hints import logic_hint
+        hint = logic_hint(self.code, self.hint)
+        return f"{self.code}: {self.message}" + (f" — {hint}" if hint else "")
 
 
 class ValidationReport(BaseModel):

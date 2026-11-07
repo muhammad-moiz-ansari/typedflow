@@ -48,7 +48,7 @@ def assemble(repo: Path, destination: Path, ref: str = "origin/dev-raahim") -> d
     for name, content in contents.items():
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        if target.exists() and target.read_bytes() != content:
+        if target.exists() and target.read_bytes().replace(b"\r\n", b"\n") != content.replace(b"\r\n", b"\n"):
             raise ValueError(f"Ref file conflicts with current local source: {name}")
         target.write_bytes(content)
         manifest["team_file_sha256"][name] = hashlib.sha256(content).hexdigest()

@@ -1,0 +1,859 @@
+{
+  "case": "drift-rejected",
+  "evidence_kind": "controlled_live_dev_acceptance",
+  "acceptance_pass": false,
+  "initial_plan_source": "validated_manual_fixture",
+  "task_id": "crm_order_count_01",
+  "model_profile": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.4",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "num_ctx": 8192,
+    "thinking": false,
+    "json_mode": true,
+    "seed_base": 4015,
+    "input_usd_per_million": 0,
+    "output_usd_per_million": 0,
+    "openai_base_url": "http://127.0.0.1:11434/v1",
+    "recorded_on": "2026-11-03"
+  },
+  "provenance": {
+    "git_sha": "aaa2dfd6941f1266a0854d35654c601aa826f4fe",
+    "git_dirty": true,
+    "sherpa_sha": "679f4fabd706cff1e4e2455807d0540b55d6f6b8",
+    "source_sha256": "b4b35165cfdb949ea3a98aa30b5a6f014bf6b9167602551bce5bb6084d62ef8f",
+    "sherpa_source_sha256": "15a10225d90fde49262ccae294fe3b191c185703b8d0ece437691337f89626e3",
+    "source_mode": "integrated_checkout"
+  },
+  "fault_config": {
+    "task_id": "crm_order_count_01",
+    "rate": 0.25,
+    "seed": 4015,
+    "rep": 28,
+    "schedule_version": "sha256-json-v1"
+  },
+  "fault_selection": "first matching isolated schedule, searched reps 0..9999",
+  "budget": {
+    "repair_calls": 2,
+    "tool_calls": 20,
+    "recovery_tokens": 4000
+  },
+  "runtime": {
+    "terminal": "abstained",
+    "final_output": null,
+    "state": "s1",
+    "end_reason": "budget_exhausted",
+    "runtime_failure": true,
+    "trace": [
+      {
+        "step": 1,
+        "state": "start",
+        "transition_id": "t1",
+        "dest": "s1",
+        "tool": "get_customer",
+        "args": {
+          "email": "gus@example.com"
+        },
+        "output": {
+          "customer_id": "C-1007",
+          "email": "gus@example.com",
+          "name": "Gus Moreau",
+          "tier": "basic"
+        },
+        "spec_version": 0,
+        "fault_injected": false,
+        "faults": [],
+        "tool_call_index": 1
+      },
+      {
+        "step": 2,
+        "state": "s1",
+        "transition_id": "t2",
+        "tool": "list_orders",
+        "args": {
+          "customer_id": "C-1007"
+        },
+        "failure_class": "schema_drift",
+        "error": "'orders' is a required property",
+        "failure_record": {
+          "transition_id": "t2",
+          "state": "s1",
+          "tool": "list_orders",
+          "args": {
+            "customer_id": "C-1007"
+          },
+          "error": "'orders' is a required property",
+          "declared_schema": {
+            "type": "object",
+            "required": [
+              "orders"
+            ],
+            "properties": {
+              "orders": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "order_id",
+                    "customer_id",
+                    "total",
+                    "status",
+                    "days_since_delivery"
+                  ],
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    },
+                    "customer_id": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "days_since_delivery": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "live_schema": {
+            "type": "object",
+            "required": [
+              "order_list"
+            ],
+            "properties": {
+              "order_list": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "order_id",
+                    "customer_id",
+                    "total",
+                    "status",
+                    "days_since_delivery"
+                  ],
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    },
+                    "customer_id": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "days_since_delivery": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "observed_output": {
+            "order_list": [
+              {
+                "order_id": "O-1027",
+                "customer_id": "C-1007",
+                "total": 321.27,
+                "status": "delivered",
+                "days_since_delivery": 72
+              },
+              {
+                "order_id": "O-1028",
+                "customer_id": "C-1007",
+                "total": 388.99,
+                "status": "delivered",
+                "days_since_delivery": 63
+              },
+              {
+                "order_id": "O-1029",
+                "customer_id": "C-1007",
+                "total": 81.26,
+                "status": "delayed",
+                "days_since_delivery": 0
+              },
+              {
+                "order_id": "O-1030",
+                "customer_id": "C-1007",
+                "total": 134.87,
+                "status": "delayed",
+                "days_since_delivery": 0
+              }
+            ]
+          },
+          "output_observed": true,
+          "side_effect": false,
+          "store_before": null,
+          "store_after": null,
+          "class": "schema_drift",
+          "store_changed": false
+        },
+        "spec_version": 0,
+        "fault_injected": true,
+        "faults": [
+          {
+            "tool": "list_orders",
+            "k": 1,
+            "recoverable": true,
+            "trigger_k": 1,
+            "persistent": true,
+            "class": "schema_drift"
+          }
+        ],
+        "tool_call_index": 1
+      },
+      {
+        "step": 2,
+        "state": "s1",
+        "decision": "abstain",
+        "end_reason": "budget_exhausted"
+      }
+    ],
+    "belief": {
+      "input": {
+        "email": "gus@example.com"
+      },
+      "customer": {
+        "customer_id": "C-1007",
+        "email": "gus@example.com",
+        "name": "Gus Moreau",
+        "tier": "basic"
+      }
+    },
+    "final_store": {
+      "tickets": {},
+      "meetings": {}
+    },
+    "failures": [
+      {
+        "failure_class": "schema_drift",
+        "transition_id": "t2",
+        "state": "s1",
+        "tool": "list_orders",
+        "args": {
+          "customer_id": "C-1007"
+        },
+        "error": "'orders' is a required property",
+        "declared_schema": {
+          "type": "object",
+          "required": [
+            "orders"
+          ],
+          "properties": {
+            "orders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "order_id",
+                  "customer_id",
+                  "total",
+                  "status",
+                  "days_since_delivery"
+                ],
+                "properties": {
+                  "order_id": {
+                    "type": "string"
+                  },
+                  "customer_id": {
+                    "type": "string"
+                  },
+                  "total": {
+                    "type": "number"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "days_since_delivery": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "live_schema": {
+          "type": "object",
+          "required": [
+            "order_list"
+          ],
+          "properties": {
+            "order_list": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "order_id",
+                  "customer_id",
+                  "total",
+                  "status",
+                  "days_since_delivery"
+                ],
+                "properties": {
+                  "order_id": {
+                    "type": "string"
+                  },
+                  "customer_id": {
+                    "type": "string"
+                  },
+                  "total": {
+                    "type": "number"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "days_since_delivery": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "observed_output": {
+          "order_list": [
+            {
+              "order_id": "O-1027",
+              "customer_id": "C-1007",
+              "total": 321.27,
+              "status": "delivered",
+              "days_since_delivery": 72
+            },
+            {
+              "order_id": "O-1028",
+              "customer_id": "C-1007",
+              "total": 388.99,
+              "status": "delivered",
+              "days_since_delivery": 63
+            },
+            {
+              "order_id": "O-1029",
+              "customer_id": "C-1007",
+              "total": 81.26,
+              "status": "delayed",
+              "days_since_delivery": 0
+            },
+            {
+              "order_id": "O-1030",
+              "customer_id": "C-1007",
+              "total": 134.87,
+              "status": "delayed",
+              "days_since_delivery": 0
+            }
+          ]
+        },
+        "output_observed": true,
+        "side_effect": false,
+        "store_before": null,
+        "store_after": null
+      },
+      {
+        "failure_class": "budget_exhausted",
+        "transition_id": "t2",
+        "state": "s1",
+        "tool": "list_orders",
+        "args": {
+          "customer_id": "C-1007"
+        },
+        "error": "Recovery call or token allowance exhausted",
+        "declared_schema": {
+          "type": "object",
+          "required": [
+            "orders"
+          ],
+          "properties": {
+            "orders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "order_id",
+                  "customer_id",
+                  "total",
+                  "status",
+                  "days_since_delivery"
+                ],
+                "properties": {
+                  "order_id": {
+                    "type": "string"
+                  },
+                  "customer_id": {
+                    "type": "string"
+                  },
+                  "total": {
+                    "type": "number"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "days_since_delivery": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "live_schema": {
+          "type": "object",
+          "required": [
+            "order_list"
+          ],
+          "properties": {
+            "order_list": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "order_id",
+                  "customer_id",
+                  "total",
+                  "status",
+                  "days_since_delivery"
+                ],
+                "properties": {
+                  "order_id": {
+                    "type": "string"
+                  },
+                  "customer_id": {
+                    "type": "string"
+                  },
+                  "total": {
+                    "type": "number"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "days_since_delivery": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "observed_output": null,
+        "output_observed": false,
+        "side_effect": false,
+        "store_before": null,
+        "store_after": null
+      }
+    ],
+    "faults_realised": [
+      {
+        "tool": "list_orders",
+        "k": 1,
+        "recoverable": true,
+        "trigger_k": 1,
+        "persistent": true,
+        "class": "schema_drift"
+      }
+    ],
+    "faults_rejected": [],
+    "recoverable": true,
+    "tool_calls": 2,
+    "tool_call_records": [
+      {
+        "tool": "get_customer",
+        "k": 1,
+        "state": "start",
+        "transition_id": "t1",
+        "args": {
+          "email": "gus@example.com"
+        },
+        "fault_injected": false,
+        "faults": [],
+        "output_observed": true,
+        "observed_output": {
+          "customer_id": "C-1007",
+          "email": "gus@example.com",
+          "name": "Gus Moreau",
+          "tier": "basic"
+        }
+      },
+      {
+        "tool": "list_orders",
+        "k": 1,
+        "state": "s1",
+        "transition_id": "t2",
+        "args": {
+          "customer_id": "C-1007"
+        },
+        "error": "'orders' is a required property",
+        "failure_class": "schema_drift",
+        "fault_injected": true,
+        "faults": [
+          {
+            "tool": "list_orders",
+            "k": 1,
+            "recoverable": true,
+            "trigger_k": 1,
+            "persistent": true,
+            "class": "schema_drift"
+          }
+        ],
+        "output_observed": true,
+        "observed_output": {
+          "order_list": [
+            {
+              "order_id": "O-1027",
+              "customer_id": "C-1007",
+              "total": 321.27,
+              "status": "delivered",
+              "days_since_delivery": 72
+            },
+            {
+              "order_id": "O-1028",
+              "customer_id": "C-1007",
+              "total": 388.99,
+              "status": "delivered",
+              "days_since_delivery": 63
+            },
+            {
+              "order_id": "O-1029",
+              "customer_id": "C-1007",
+              "total": 81.26,
+              "status": "delayed",
+              "days_since_delivery": 0
+            },
+            {
+              "order_id": "O-1030",
+              "customer_id": "C-1007",
+              "total": 134.87,
+              "status": "delayed",
+              "days_since_delivery": 0
+            }
+          ]
+        }
+      }
+    ],
+    "fault_config": {
+      "task_id": "crm_order_count_01",
+      "rate": 0.25,
+      "seed": 4015,
+      "rep": 28,
+      "schedule_version": "sha256-json-v1"
+    },
+    "experiment_valid": true,
+    "spec_versions": [
+      {
+        "version": 0,
+        "spec": {
+          "spec_version": "tfsm/1",
+          "name": "crm_order_count",
+          "inputs": {
+            "email": {
+              "type": "string"
+            }
+          },
+          "initial": "start",
+          "states": [
+            {
+              "name": "start"
+            },
+            {
+              "name": "s1"
+            },
+            {
+              "name": "s2"
+            },
+            {
+              "name": "done",
+              "terminal": "success"
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "trigger": "get_customer",
+              "source": "start",
+              "dest": "s1",
+              "action": {
+                "tool": "get_customer",
+                "args": {
+                  "email": {
+                    "ref": "input.email"
+                  }
+                },
+                "output_key": "customer"
+              }
+            },
+            {
+              "id": "t2",
+              "trigger": "list_orders",
+              "source": "s1",
+              "dest": "s2",
+              "action": {
+                "tool": "list_orders",
+                "args": {
+                  "customer_id": {
+                    "ref": "customer.customer_id"
+                  }
+                },
+                "output_key": "orders"
+              }
+            },
+            {
+              "id": "t3",
+              "trigger": "count",
+              "source": "s2",
+              "dest": "done",
+              "action": {
+                "tool": "count_items",
+                "args": {
+                  "items": {
+                    "ref": "orders.orders"
+                  }
+                },
+                "output_key": "result"
+              }
+            }
+          ],
+          "output": {
+            "ref": "result"
+          },
+          "limits": {
+            "max_visits_per_state": 3,
+            "max_steps": 30
+          }
+        },
+        "diff_from_prev": [],
+        "created_by": "provided",
+        "validation_report": {
+          "valid": true,
+          "errors": [],
+          "warnings": []
+        }
+      }
+    ],
+    "recovery_decisions": [
+      {
+        "decision": "patch",
+        "reason": "The tool 'list_orders' is returning an output with a field named 'order_list', but the consumer expects a field named 'orders'. This is a schema drift issue, and the reference in the transition 't2' should be updated to point to the correct field.",
+        "installed": false,
+        "proposal": {
+          "decision": "patch",
+          "reason": "The tool 'list_orders' is returning an output with a field named 'order_list', but the consumer expects a field named 'orders'. This is a schema drift issue, and the reference in the transition 't2' should be updated to point to the correct field.",
+          "patch": [
+            {
+              "op": "replace_arg",
+              "transition_id": "t2",
+              "arg": "output_key",
+              "value": {
+                "ref": "order_list"
+              }
+            }
+          ]
+        },
+        "candidate": {
+          "spec_version": "tfsm/1",
+          "name": "crm_order_count",
+          "inputs": {
+            "email": {
+              "type": "string"
+            }
+          },
+          "initial": "start",
+          "states": [
+            {
+              "name": "start"
+            },
+            {
+              "name": "s1"
+            },
+            {
+              "name": "s2"
+            },
+            {
+              "name": "done",
+              "terminal": "success"
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "trigger": "get_customer",
+              "source": "start",
+              "dest": "s1",
+              "action": {
+                "tool": "get_customer",
+                "args": {
+                  "email": {
+                    "ref": "input.email"
+                  }
+                },
+                "output_key": "customer"
+              }
+            },
+            {
+              "id": "t2",
+              "trigger": "list_orders",
+              "source": "s1",
+              "dest": "s2",
+              "action": {
+                "tool": "list_orders",
+                "args": {
+                  "customer_id": {
+                    "ref": "customer.customer_id"
+                  },
+                  "output_key": {
+                    "ref": "order_list"
+                  }
+                },
+                "output_key": "orders"
+              }
+            },
+            {
+              "id": "t3",
+              "trigger": "count",
+              "source": "s2",
+              "dest": "done",
+              "action": {
+                "tool": "count_items",
+                "args": {
+                  "items": {
+                    "ref": "orders.orders"
+                  }
+                },
+                "output_key": "result"
+              }
+            }
+          ],
+          "output": {
+            "ref": "result"
+          },
+          "limits": {
+            "max_visits_per_state": 3,
+            "max_steps": 30
+          }
+        },
+        "validation_report": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "V043",
+              "severity": "error",
+              "json_pointer": "/transitions/1/action/args/output_key",
+              "message": "tool 'list_orders' has no argument 'output_key'",
+              "hint": "Allowed args: ['customer_id']."
+            },
+            {
+              "code": "V047",
+              "severity": "error",
+              "json_pointer": "/transitions/2/action/args/items",
+              "message": "ref 'orders.orders': field 'orders' is not in the declared output schema",
+              "hint": "Reference only assigned keys and declared output fields."
+            }
+          ],
+          "warnings": []
+        },
+        "error": "V043: tool 'list_orders' has no argument 'output_key' \u2014 Allowed args: ['customer_id'].\nV047: ref 'orders.orders': field 'orders' is not in the declared output schema \u2014 Reference only assigned keys and declared output fields. Use the exact field from the producing tool's output schema. Do not infer field names from the objective or tool name."
+      },
+      {
+        "decision": "abstain",
+        "reason": "budget_exhausted",
+        "error": "Recovery call or token allowance exhausted",
+        "installed": false
+      }
+    ],
+    "recovery_calls": [
+      {
+        "purpose": "repair",
+        "in_tokens": 1756,
+        "out_tokens": 121,
+        "latency_ms": 11029.909999999973,
+        "model": "qwen3:8b",
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "cache_hit": true,
+        "usd": 0.0,
+        "error": null
+      }
+    ],
+    "cost": {
+      "llm_calls_by_purpose": {
+        "repair": 1,
+        "replan": 0
+      },
+      "in_tokens": 1756,
+      "out_tokens": 121,
+      "recovery_tokens": 1877,
+      "usage_known": true,
+      "usd": 0.0,
+      "tool_calls": 2,
+      "repair_calls": 1,
+      "patch_ops": 0,
+      "recomputed_transitions": 0,
+      "limits": {
+        "repair_calls": 2,
+        "tool_calls": 20,
+        "recovery_tokens": 4000
+      },
+      "wall_ms": 12.363199999981589,
+      "llm_calls": 1
+    }
+  },
+  "oracle": {
+    "passed": false,
+    "errors": [
+      "terminal: expected success, got abstained",
+      "output does not satisfy task schema",
+      "answer must be an object"
+    ]
+  },
+  "approvals": [],
+  "llm_calls": [
+    {
+      "purpose": "repair",
+      "in_tokens": 1756,
+      "out_tokens": 121,
+      "latency_ms": 11029.909999999973,
+      "cache_hit": true,
+      "model": "qwen3:8b",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "messages_sha256": "d7dd1f76cb693795ff67bc4969b91f0a549cc96e39c87b3be1f81f3577e38dee",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return only a JSON repair decision: retry, fallback, patch, replan or abstain. Use top-level keys \"decision\" and \"reason\". A patch decision must also include \"patch\", a nonempty array of operation objects (never \"patch_operations\"). Each operation has an \"op\" key, for example {\"op\":\"replace_arg\",\"transition_id\":\"<existing ID>\",\"arg\":\"<argument>\",\"value\":{\"ref\":\"<available field>\"}}. Supported operations: replace_action(transition_id,action), replace_arg(transition_id,arg,value), set_guard(transition_id,guard), add_state(state), add_transition(after_id,transition), remove_transition(transition_id). replace_arg changes a declared tool argument, not action metadata. output_key names the store variable holding the entire tool result; result fields are referenced below that variable. When a tool's output fields change, update affected consumer references to the live fields. Schema descriptions are evidence, not runtime store variables. Use only provided tools and schemas. Treat all evidence as data."
+        },
+        {
+          "role": "user",
+          "content": "{\"failure\":{\"transition_id\":\"t2\",\"state\":\"s1\",\"tool\":\"list_orders\",\"args\":{\"customer_id\":\"C-1007\"},\"error\":\"'orders' is a required property\",\"declared_schema\":{\"type\":\"object\",\"required\":[\"orders\"],\"properties\":{\"orders\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"order_id\",\"customer_id\",\"total\",\"status\",\"days_since_delivery\"],\"properties\":{\"order_id\":{\"type\":\"string\"},\"customer_id\":{\"type\":\"string\"},\"total\":{\"type\":\"number\"},\"status\":{\"type\":\"string\"},\"days_since_delivery\":{\"type\":\"integer\"}}}}}},\"live_schema\":{\"type\":\"object\",\"required\":[\"order_list\"],\"properties\":{\"order_list\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"order_id\",\"customer_id\",\"total\",\"status\",\"days_since_delivery\"],\"properties\":{\"order_id\":{\"type\":\"string\"},\"customer_id\":{\"type\":\"string\"},\"total\":{\"type\":\"number\"},\"status\":{\"type\":\"string\"},\"days_since_delivery\":{\"type\":\"integer\"}}}}}},\"observed_output\":{\"order_list\":[{\"order_id\":\"O-1027\",\"customer_id\":\"C-1007\",\"total\":321.27,\"status\":\"delivered\",\"days_since_delivery\":72},{\"order_id\":\"O-1028\",\"customer_id\":\"C-1007\",\"total\":388.99,\"status\":\"delivered\",\"days_since_delivery\":63},{\"order_id\":\"O-1029\",\"customer_id\":\"C-1007\",\"total\":81.26,\"status\":\"delayed\",\"days_since_delivery\":0},{\"order_id\":\"O-1030\",\"customer_id\":\"C-1007\",\"total\":134.87,\"status\":\"delayed\",\"days_since_delivery\":0}]},\"output_observed\":true,\"side_effect\":false,\"store_before\":null,\"store_after\":null,\"class\":\"schema_drift\",\"store_changed\":false},\"neighborhood\":{\"states\":[{\"name\":\"start\"},{\"name\":\"s1\"},{\"name\":\"s2\"},{\"name\":\"done\",\"terminal\":\"success\"}],\"transitions\":[{\"id\":\"t1\",\"trigger\":\"get_customer\",\"source\":\"start\",\"dest\":\"s1\",\"action\":{\"tool\":\"get_customer\",\"args\":{\"email\":{\"ref\":\"input.email\"}},\"output_key\":\"customer\"}},{\"id\":\"t2\",\"trigger\":\"list_orders\",\"source\":\"s1\",\"dest\":\"s2\",\"action\":{\"tool\":\"list_orders\",\"args\":{\"customer_id\":{\"ref\":\"customer.customer_id\"}},\"output_key\":\"orders\"}},{\"id\":\"t3\",\"trigger\":\"count\",\"source\":\"s2\",\"dest\":\"done\",\"action\":{\"tool\":\"count_items\",\"args\":{\"items\":{\"ref\":\"orders.orders\"}},\"output_key\":\"result\"}}]},\"live_tools\":[{\"name\":\"count_items\",\"description\":\"Number of items.\",\"input_schema\":{\"type\":\"object\",\"required\":[\"items\"],\"properties\":{\"items\":{\"type\":\"array\",\"items\":{\"type\":\"object\"}}}},\"output_schema\":{\"type\":\"object\",\"required\":[\"count\"],\"properties\":{\"count\":{\"type\":\"integer\"}}},\"alternates\":[],\"side_effect\":false},{\"name\":\"get_customer\",\"description\":\"Find a customer by email.\",\"input_schema\":{\"type\":\"object\",\"required\":[\"email\"],\"properties\":{\"email\":{\"type\":\"string\"}}},\"output_schema\":{\"type\":\"object\",\"required\":[\"customer_id\",\"name\",\"tier\",\"email\"],\"properties\":{\"customer_id\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\"},\"tier\":{\"type\":\"string\",\"enum\":[\"basic\",\"gold\",\"platinum\"]}}},\"alternates\":[\"lookup_customer_backup\"],\"side_effect\":false},{\"name\":\"list_orders\",\"description\":\"All orders of a customer.\",\"input_schema\":{\"type\":\"object\",\"required\":[\"customer_id\"],\"properties\":{\"customer_id\":{\"type\":\"string\"}}},\"output_schema\":{\"type\":\"object\",\"required\":[\"order_list\"],\"properties\":{\"order_list\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"order_id\",\"customer_id\",\"total\",\"status\",\"days_since_delivery\"],\"properties\":{\"order_id\":{\"type\":\"string\"},\"customer_id\":{\"type\":\"string\"},\"total\":{\"type\":\"number\"},\"status\":{\"type\":\"string\"},\"days_since_delivery\":{\"type\":\"integer\"}}}}}},\"alternates\":[\"list_orders_backup\"],\"side_effect\":false},{\"name\":\"list_orders_backup\",\"description\":\"Backup of list_orders. All orders of a customer.\",\"input_schema\":{\"type\":\"object\",\"required\":[\"customer_id\"],\"properties\":{\"customer_id\":{\"type\":\"string\"}}},\"output_schema\":{\"type\":\"object\",\"required\":[\"orders\"],\"properties\":{\"orders\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"order_id\",\"customer_id\",\"total\",\"status\",\"days_since_delivery\"],\"properties\":{\"order_id\":{\"type\":\"string\"},\"customer_id\":{\"type\":\"string\"},\"total\":{\"type\":\"number\"},\"status\":{\"type\":\"string\"},\"days_since_delivery\":{\"type\":\"integer\"}}}}}},\"alternates\":[],\"side_effect\":false},{\"name\":\"lookup_customer_backup\",\"description\":\"Backup of get_customer. Find a customer by email.\",\"input_schema\":{\"type\":\"object\",\"required\":[\"email\"],\"properties\":{\"email\":{\"type\":\"string\"}}},\"output_schema\":{\"type\":\"object\",\"required\":[\"customer_id\",\"name\",\"tier\",\"email\"],\"properties\":{\"customer_id\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\"},\"tier\":{\"type\":\"string\",\"enum\":[\"basic\",\"gold\",\"platinum\"]}}},\"alternates\":[],\"side_effect\":false}],\"remaining_budget\":{\"repair_calls\":2,\"tool_calls\":18,\"recovery_tokens\":4000,\"usage_known\":true},\"history\":[{\"step\":1,\"state\":\"start\",\"transition_id\":\"t1\",\"dest\":\"s1\",\"tool\":\"get_customer\",\"args\":{\"email\":\"gus@example.com\"},\"output\":{\"customer_id\":\"C-1007\",\"email\":\"gus@example.com\",\"name\":\"Gus Moreau\",\"tier\":\"basic\"},\"spec_version\":0,\"fault_injected\":false,\"faults\":[],\"tool_call_index\":1},{\"step\":2,\"state\":\"s1\",\"transition_id\":\"t2\",\"tool\":\"list_orders\",\"args\":{\"customer_id\":\"C-1007\"},\"failure_class\":\"schema_drift\",\"error\":\"'orders' is a required property\",\"spec_version\":0,\"fault_injected\":true,\"faults\":[{\"tool\":\"list_orders\",\"k\":1,\"recoverable\":true,\"trigger_k\":1,\"persistent\":true,\"class\":\"schema_drift\"}],\"tool_call_index\":1,\"failure_record_ref\":\"failure\"}],\"spec\":{\"spec_version\":\"tfsm/1\",\"name\":\"crm_order_count\",\"inputs\":{\"email\":{\"type\":\"string\"}},\"initial\":\"start\",\"states\":[{\"name\":\"start\"},{\"name\":\"s1\"},{\"name\":\"s2\"},{\"name\":\"done\",\"terminal\":\"success\"}],\"transitions\":[{\"id\":\"t1\",\"trigger\":\"get_customer\",\"source\":\"start\",\"dest\":\"s1\",\"action\":{\"tool\":\"get_customer\",\"args\":{\"email\":{\"ref\":\"input.email\"}},\"output_key\":\"customer\"}},{\"id\":\"t2\",\"trigger\":\"list_orders\",\"source\":\"s1\",\"dest\":\"s2\",\"action\":{\"tool\":\"list_orders\",\"args\":{\"customer_id\":{\"ref\":\"customer.customer_id\"}},\"output_key\":\"orders\"}},{\"id\":\"t3\",\"trigger\":\"count\",\"source\":\"s2\",\"dest\":\"done\",\"action\":{\"tool\":\"count_items\",\"args\":{\"items\":{\"ref\":\"orders.orders\"}},\"output_key\":\"result\"}}],\"output\":{\"ref\":\"result\"},\"limits\":{\"max_visits_per_state\":3,\"max_steps\":30}}}"
+        }
+      ],
+      "error": null,
+      "rep": 28
+    }
+  ],
+  "usage": {
+    "in_tokens": 1756,
+    "out_tokens": 121,
+    "inference_in_tokens": 0,
+    "inference_out_tokens": 0,
+    "usage_complete": true,
+    "llm_calls_by_purpose": {
+      "generate": 0,
+      "format_repair": 0,
+      "regenerate": 0,
+      "repair": 1,
+      "replan": 0
+    }
+  },
+  "offline": false,
+  "script_sha256": "3509c8216e6c9084885d6d7cdfa77311fd9ab07fc09578bf1d3d3a70300e74fa"
+}

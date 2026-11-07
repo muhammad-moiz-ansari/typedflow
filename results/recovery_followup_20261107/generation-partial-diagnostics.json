@@ -1,0 +1,72 @@
+{
+  "rows": 2,
+  "groups": {
+    "B0": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "B0/domain/crm": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "B0/template/crm/order_count": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-A": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-A/domain/crm": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    },
+    "G1-A/template/crm/order_count": {
+      "runs": 1,
+      "initial_contract_valid": 0,
+      "final_contract_valid": 0,
+      "executed": 1,
+      "oracle_pass": 0,
+      "invalid_experiment": 0
+    }
+  },
+  "end_reasons": {
+    "invalid_spec": 1,
+    "ref_resolution_error": 1
+  },
+  "realised_faults": {},
+  "purposes": {
+    "generate": {
+      "fresh_calls": 2,
+      "cached_calls": 0,
+      "known_latency_calls": 2,
+      "latency_ms": 19799.91659999996,
+      "max_observed_prompt_tokens": 2547,
+      "max_prompt_chars": 8807,
+      "unknown_input_tokens": 0,
+      "max_observed_input_plus_output": 2907,
+      "logical_calls_above_reserved_input_room": 0
+    }
+  },
+  "note": "Initial means first recorded candidate (may include permitted format repair), recomputed with unchanged validators. Counts retain provider-invalid rows; these are dev diagnostics, not held-out estimates."
+}

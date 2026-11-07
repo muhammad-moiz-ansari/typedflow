@@ -15,6 +15,7 @@ from typedflow.repair.controller import RepairController, neighborhood
 from typedflow.repair.invalidation import plan_resume
 from typedflow.repair.patch import apply_patch, diff, validate_proposal
 from typedflow.repair.safety import WriteSafety
+from typedflow.repair.session import proposal_feedback
 from typedflow.runtime.errors import RuntimeFailure
 from typedflow.runtime.monitor import FailureRecord
 
@@ -58,6 +59,15 @@ def test_transactional_patch_failure_and_schema_rejection(spec):
         with pytest.raises(ValidationError):
             validate_proposal(proposal)
     assert diff({"flag": True}, {"flag": 1})
+
+
+def test_proposal_feedback_bounds_large_schema_diagnostics():
+    with pytest.raises(ValidationError) as caught:
+        validate_proposal({"decision": "patch", "reason": "bad", "patch_operations": ["x" * 10000]})
+    feedback = proposal_feedback(caught.value)
+    assert len(feedback) <= 1200 and "Repair schema at /:" in feedback
+    assert "Failed validating" not in feedback
+    assert len(proposal_feedback(ValueError("x" * 10000))) == 1200
 
 
 def chain():
@@ -128,6 +138,10 @@ def test_bounded_context_and_history_ablation(spec):
     assert "spec" not in RepairController().context(oversized, *args[1:])
     selected = neighborhood(spec, failure)
     assert {t["id"] for t in selected["transitions"]} == {t["id"] for t in spec["transitions"]}
+    focus = context["neighborhood"]
+    assert focus["spec_ref"] == "spec"
+    assert [t for t in context["spec"]["transitions"] if t["id"] in focus["transition_ids"]] == selected["transitions"]
+    assert "transitions" in RepairController().context(oversized, *args[1:])["neighborhood"]
 
 
 def test_conservative_write_safety_requires_identity_and_unchanged_args():

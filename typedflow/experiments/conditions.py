@@ -64,8 +64,9 @@ class Condition:
                 "representation": self.representation, "static_validation": self.static_validation,
                 "include_history": self.include_history, "fault_schedule": SCHEDULE_VERSION,
                 "evidence_kind": evidence_kind, "cap_zero_policy": "zero_llm_fixed_recovery_allowed",
-                "generation_policy": {"format_repair_calls": 1, "regenerations": int(self.static_validation),
-                                      "template": "b0_dag.md" if self.system == "B0" else "generate_tfsm.md"},
+                "generation_policy": {"format_repair_calls": 0 if self.system in {"G1-U2", "G1-V2"} else 1,
+                                      "regenerations": 1 if self.system in {"G1-U2", "G1-V2"} else int(self.static_validation),
+                                      "template": "b0_dag.md" if self.system == "B0" else f"generate_{self.representation}.md"},
                 "runtime_schema_enforcement": True, "repair_contract_validation": True, "concurrency": 1}
 
     def condition_id(self, profile: dict, evidence_kind: str) -> str:

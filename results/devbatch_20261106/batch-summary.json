@@ -1,0 +1,765 @@
+{
+  "g1-qwen35-verified-replay": {
+    "rows": 105,
+    "conditions": {
+      "g1-f766a5fc6ef3cf6dbe9bb98f": {
+        "system": "B0",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 15,
+        "oracle_pass": 0,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g1-bf37b3c1241be2423d258943": {
+        "system": "G1-A",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 15,
+        "oracle_pass": 3,
+        "provider_invalid": 3,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g1-0e7d465b641e15d16277f0bf": {
+        "system": "G1-A-dag",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 15,
+        "oracle_pass": 4,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g1-27e3f465013df9f5aa5222d5": {
+        "system": "G1-B-dag",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 15,
+        "oracle_pass": 5,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g1-4e7ea89aa48893eb89485e26": {
+        "system": "E0",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 15,
+        "oracle_pass": 1,
+        "provider_invalid": 4,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g1-55f3f8faad51208f3b2f9aa9": {
+        "system": "G1-U2",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 15,
+        "oracle_pass": 0,
+        "provider_invalid": 4,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g1-5850167bf14da377a46b174a": {
+        "system": "G1-V2",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 15,
+        "oracle_pass": 1,
+        "provider_invalid": 4,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      }
+    },
+    "end_reasons": {
+      "invalid_spec": 24,
+      "ref_resolution_error": 3,
+      "output_schema_violation": 2,
+      "success": 18,
+      "invalid_plan": 38,
+      "provider_error": 15,
+      "tool_unavailable": 1,
+      "runtime_error": 2,
+      "tool_error": 2
+    },
+    "provider_invalid": 15,
+    "new_inference_tokens": 0
+  },
+  "g1-qwen3-8192-verified-replay": {
+    "rows": 105,
+    "conditions": {
+      "g1-983dc11eb221559d91ebba6f": {
+        "system": "B0",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 15,
+        "oracle_pass": 0,
+        "provider_invalid": 1,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g1-0d37ac994cb7053012bacdfb": {
+        "system": "G1-A",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 15,
+        "oracle_pass": 1,
+        "provider_invalid": 2,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g1-c871077a5fbb9e12d36b3763": {
+        "system": "G1-A-dag",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 15,
+        "oracle_pass": 4,
+        "provider_invalid": 3,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g1-013660cd03fcc7f898824996": {
+        "system": "G1-B-dag",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 15,
+        "oracle_pass": 6,
+        "provider_invalid": 3,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g1-c5c02396cf922440a1ba394c": {
+        "system": "E0",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 15,
+        "oracle_pass": 1,
+        "provider_invalid": 2,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g1-125ecbae68a79b8550f3cff1": {
+        "system": "G1-U2",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 15,
+        "oracle_pass": 1,
+        "provider_invalid": 2,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g1-0368fc97c1a6a9f842a48029": {
+        "system": "G1-V2",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 15,
+        "oracle_pass": 1,
+        "provider_invalid": 2,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      }
+    },
+    "end_reasons": {
+      "invalid_spec": 26,
+      "no_enabled_transition": 2,
+      "output_schema_violation": 4,
+      "success": 16,
+      "invalid_plan": 41,
+      "provider_error": 15,
+      "tool_unavailable": 1
+    },
+    "provider_invalid": 15,
+    "new_inference_tokens": 0
+  },
+  "g2-qwen35": {
+    "rows": 30,
+    "conditions": {
+      "g2-2c96e53a6dcb3a477b0699b4": {
+        "system": "B0",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 0,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2-e37c48bb33fd5ae24d135798": {
+        "system": "E0",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 1,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2-f9555db5c476ceb2ce9732f8": {
+        "system": "E1",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 2,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 1,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2-b8da8c64a23e66e8548267cb": {
+        "system": "E3",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 10,
+          "tool_calls": 60,
+          "recovery_tokens": 40000
+        },
+        "runs": 3,
+        "oracle_pass": 1,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2-a92a947d384a1d8359137acf": {
+        "system": "TF",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 2,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 1,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2-e10939b5b2dd2eed86101c2a": {
+        "system": "B0",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 0,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2-8af33fe7417e821153053c02": {
+        "system": "E0",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 1,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2-e70e8704e58c7b5ba7108f1f": {
+        "system": "E1",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 2,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 1,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2-3f6cfd91ef77c458226a81da": {
+        "system": "E3",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 10,
+          "tool_calls": 60,
+          "recovery_tokens": 40000
+        },
+        "runs": 3,
+        "oracle_pass": 1,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2-948eb597362d0adc0636ab7b": {
+        "system": "TF",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 2,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 1,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      }
+    },
+    "end_reasons": {
+      "invalid_spec": 4,
+      "invalid_plan": 16,
+      "runtime_error": 2,
+      "success": 8
+    },
+    "provider_invalid": 0,
+    "new_inference_tokens": 0
+  },
+  "g3-qwen35": {
+    "rows": 15,
+    "conditions": {
+      "g3-be3462350f5f9c5d148a989d": {
+        "system": "TF",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 1,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g3-be4a28e78fc5aa7905b9c838": {
+        "system": "TF",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 1,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 1,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g3-948eb597362d0adc0636ab7b": {
+        "system": "TF",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 2,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 1,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g3-af8012228bbbfe5d7254ad4c": {
+        "system": "TF",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 4,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 1,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g3-bec6167a2dc74bd538c01422": {
+        "system": "TF",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 10,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 1,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      }
+    },
+    "end_reasons": {
+      "invalid_plan": 10,
+      "success": 5
+    },
+    "provider_invalid": 0,
+    "new_inference_tokens": 0
+  },
+  "abl-qwen35": {
+    "rows": 6,
+    "conditions": {
+      "abl-7920a713192111a94447e8ad": {
+        "system": "TF-no-validator",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 2,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 1,
+        "provider_invalid": 0,
+        "faulted_runs": 1,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {
+          "invalid_proposal": 1,
+          "abstain": 2
+        }
+      },
+      "abl-3eaa3c2665b31f8887b5d6fd": {
+        "system": "TF-no-history",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 2,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 1,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      }
+    },
+    "end_reasons": {
+      "budget_exhausted": 1,
+      "invalid_plan": 2,
+      "no_fallback": 1,
+      "success": 2
+    },
+    "provider_invalid": 0,
+    "new_inference_tokens": 1325
+  },
+  "g2x-qwen3-8192": {
+    "rows": 30,
+    "conditions": {
+      "g2x-b60a641c88d10e8763c144fb": {
+        "system": "B0",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 0,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2x-f29b9b7f50d95b6d4b7e3523": {
+        "system": "E0",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 0,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2x-4089dbd93cbbf013ea1454a6": {
+        "system": "E1",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 2,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 0,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2x-d4dfde71f92eb4394cd6a1b7": {
+        "system": "E3",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 10,
+          "tool_calls": 60,
+          "recovery_tokens": 40000
+        },
+        "runs": 3,
+        "oracle_pass": 0,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2x-739879e2f3a50567c5d0e7ca": {
+        "system": "TF",
+        "rate": 0,
+        "budgets": {
+          "repair_calls": 2,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 0,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2x-273f346c1cc5d306273e2bbe": {
+        "system": "B0",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 0,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2x-35f10945bc2fefa5ca04e317": {
+        "system": "E0",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 0,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 0,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2x-faeb616dc1594b977a7059e2": {
+        "system": "E1",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 2,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 0,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2x-b1579067884066ba59231dbf": {
+        "system": "E3",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 10,
+          "tool_calls": 60,
+          "recovery_tokens": 40000
+        },
+        "runs": 3,
+        "oracle_pass": 0,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      },
+      "g2x-00776af66055383361240f9a": {
+        "system": "TF",
+        "rate": 0.25,
+        "budgets": {
+          "repair_calls": 2,
+          "tool_calls": 20,
+          "recovery_tokens": 4000
+        },
+        "runs": 3,
+        "oracle_pass": 0,
+        "provider_invalid": 0,
+        "faulted_runs": 0,
+        "recoverable_faulted_runs": 0,
+        "recovered_successes": 0,
+        "recovery_decisions": {}
+      }
+    },
+    "end_reasons": {
+      "invalid_spec": 6,
+      "invalid_plan": 24
+    },
+    "provider_invalid": 0,
+    "new_inference_tokens": 0
+  },
+  "timings": {
+    "full-g1-qwen35": {
+      "recorded_fresh_calls": 98,
+      "latency_known_calls": 98,
+      "mean_request_seconds": 13.402096253061282,
+      "median_request_seconds": 12.440864899996086,
+      "recorded_request_seconds": 1313.4054328000057,
+      "g1_60_tasks_3_reps_request_hours_lower_scenario": 4.378018109333352,
+      "g1_60_tasks_3_reps_request_plus_20s_pacing_hours_scenario": 10.911351442666685,
+      "qualification": "Dev extrapolation only; excludes unrecorded interrupted calls, initial cooling and changed model/failure distributions. Not a frozen-grid duration estimate."
+    },
+    "g1-qwen3-8192-corrected": {
+      "recorded_fresh_calls": 99,
+      "latency_known_calls": 99,
+      "mean_request_seconds": 17.610858694949723,
+      "median_request_seconds": 16.36112019999564,
+      "recorded_request_seconds": 1743.4750108000226,
+      "g1_60_tasks_3_reps_request_hours_lower_scenario": 5.811583369333409,
+      "g1_60_tasks_3_reps_request_plus_20s_pacing_hours_scenario": 12.411583369333409,
+      "qualification": "Dev extrapolation only; excludes unrecorded interrupted calls, initial cooling and changed model/failure distributions. Not a frozen-grid duration estimate."
+    }
+  }
+}
