@@ -96,6 +96,18 @@ Source of truth for the plan: `CONTEXT.md`. Each member updates THEIR section (a
 
 # Moiz (`dev-moiz`) — add your progress here
 
+### Hosted CI follow-up — 2026-11-07
+
+- Diagnosed user-supplied run #29: inspector passed; core failed only the scripted
+  pilot provenance check (648 passed, 2 optional skips). The assembler assumed
+  `../sherpa`; hosted installation has the package without that sibling checkout.
+- Reused canonical installed-package provenance and added installed-pin/hash
+  assertions to the pilot integration test. Strict provenance comparison retained.
+  Focused pilot/runner/no-download import regression: **11 passed, 2 upstream
+  docstring warnings**. R1 still needs a hosted rerun after this fix.
+- No model use, staging, commits, pushes or workflow dispatch. Existing evidence
+  and caches preserved; no `.gitignore` update needed.
+
 ### Current update — 2026-11-07 pending browser/setup steps 1–2
 
 - Started clean on `dev-moiz` at `74ffb93`. Real in-app browser uploads passed

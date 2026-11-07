@@ -61,16 +61,13 @@ def assemble(repo: Path, destination: Path, ref: str = "origin/dev-raahim") -> d
             raise ValueError(f"Ref file conflicts with current local source: {name}")
         target.write_bytes(content)
         manifest["team_file_sha256"][name] = hashlib.sha256(content).hexdigest()
-    # The local fork pin is read without editing/querying its Git working tree.
-    git_dir = repo.parent / "sherpa/.git"
-    if git_dir.is_dir():
-        value = (git_dir / "HEAD").read_text().strip()
-        if value.startswith("ref: "):
-            path = git_dir / value[5:]
-            value = path.read_text().strip() if path.exists() else None
-        manifest["sherpa_sha"] = value
+    # Use the same installed-package provenance as the canonical runner. CI
+    # installs the pinned Git dependency without a sibling Sherpa checkout.
+    from typedflow.eval.run import collect_provenance
+    runtime_provenance = collect_provenance()
+    manifest["sherpa_sha"] = runtime_provenance["sherpa_sha"]
     manifest["source_sha256"] = tree_hash(destination / "typedflow")
-    manifest["sherpa_source_sha256"] = tree_hash(repo.parent / "sherpa/src/sherpa_ai")
+    manifest["sherpa_source_sha256"] = runtime_provenance["sherpa_source_sha256"]
     (destination / "integration-provenance.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (destination / "run_pilot.py").write_text(
         "from pathlib import Path\nimport sys\nsys.path.insert(0,str(Path(__file__).resolve().parent))\n"

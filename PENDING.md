@@ -1,5 +1,15 @@
 # TypedFlow — remaining work and acceptance checklist
 
+## Hosted CI follow-up — 2026-11-07
+
+User-supplied Actions run #29: inspector passed; core failed the scripted pilot
+provenance check (648 passed, 2 optional skips). The legacy assembler assumed a
+sibling Sherpa checkout, absent on the hosted runner. It now reuses the canonical
+runner's installed-package hash and configured pin, retaining strict comparison.
+Focused offline pilot/runner/import regression: **11 passed, 2 upstream docstring
+warnings**. R1 remains open for a hosted rerun with this fix; earlier clean-install
+results apply to their recorded source revision.
+
 ## Current consolidated open items after remaining-work Phases 1–4
 
 **Checked 7 November 2026.** Phases 1–4 completed their implementation/offline

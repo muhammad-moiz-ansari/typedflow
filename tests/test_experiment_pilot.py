@@ -24,6 +24,11 @@ def test_stubbed_dev_pilots_report_and_replay_without_live_access(tmp_path):
     provenance = assemble(ROOT, integrated)
     assert (integrated/'typedflow/eval/tables.py').read_bytes() == (ROOT/'typedflow/eval/tables.py').read_bytes()
     assert provenance["team_sha"] and provenance["source_sha256"]
+    # Hosted installs have no ../sherpa checkout: identify the package actually used.
+    from typedflow.eval.run import collect_provenance
+    installed = collect_provenance()
+    assert provenance["sherpa_sha"] == installed["sherpa_sha"]
+    assert provenance["sherpa_source_sha256"] == installed["sherpa_source_sha256"]
     with pytest.raises(ValueError):
         assemble(ROOT, integrated)
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
