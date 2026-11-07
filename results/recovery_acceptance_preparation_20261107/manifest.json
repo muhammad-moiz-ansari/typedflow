@@ -1,0 +1,17 @@
+{
+  "evidence_kind": "offline_live_derived_acceptance_replay",
+  "fresh_inference": false,
+  "source": "results/recovery_followup_20261107/compact-context",
+  "source_profile": "separate 512-output diagnostic profile; not promoted",
+  "base_git_sha": "4e5fa85fc33961200cb6170ff565f4163084a4b6",
+  "script_sha256": "5e728e2c246760491d5a0dc0b02c44e92c2e2ce24fed69da912a7aef87ebeb0b",
+  "note": "Derived replay, not new model observations. Retry/fallback/budget-zero pass; both drift acceptance cases remain failed. L6/L8 open.",
+  "sources": {
+    "budget-zero.json": "0d58b065e7d69a0675e47bae9b1605058337de185a728333376d75bfbcc88089",
+    "drift-approved.json": "4473695fd7405ed6f649eb7ec49a625a9b3e04b9d5a4c1b4abf2fda8e3a96872",
+    "drift-rejected.json": "14204245b8df013ffc3d3cf3fe8b5b080dfec6bcaf75470cef837b51c7fb7425",
+    "fallback.json": "f1c6c4c040899f91480666c10eaebf63c147b3ef86be76e2afc5eeb309e298e0",
+    "retry.json": "7aa33c5cd9168bbfb0c073e1780a1aef7713acc3f99f7971e5249f9dac76cde6",
+    "summary.json": "dfe6c2a5f732060de5020911beb2ad48d9efe34971535d997cbfc85ea765c4b0"
+  }
+}

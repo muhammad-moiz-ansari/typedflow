@@ -20,6 +20,8 @@ def test_streamlit_versions_run_selection_and_usage(tmp_path):
     assert not app.exception and not app.error
     assert len(app.code) == 2 and "stateDiagram-v2" in app.code[0].value
     assert len(app.get("graphviz_chart")) == 2
+    diagrams = [item.value for item in app.markdown if item.value.startswith("````mermaid\n")]
+    assert len(diagrams) == 2 and all("stateDiagram-v2" in item for item in diagrams)
     app.selectbox[0].select(1).run()
     assert not app.exception and any("second" in caption.value for caption in app.caption)
     assert any("Usage and cost" == title.value for title in app.subheader)
@@ -93,3 +95,19 @@ def test_upload_empty_malformed_binary_and_wrongly_shaped_files_show_errors_not_
         _upload(app, name, content)
         assert not app.exception, name
         assert app.error and "Cannot load recording" in app.error[0].value, name
+
+
+def test_current_recovery_wrappers_and_long_diffs_remain_inert():
+    from unittest.mock import patch
+    original = json.loads(Path('results/recovery_acceptance_preparation_20261107/drift-approved.json').read_text())
+    approved = json.loads(Path('results/phase7_demo/approved.json').read_text())
+    approved['spec_versions'][1]['diff_from_prev'].append({'note':'<script>bad()</script>' + 'x'*20000})
+    with patch('typedflow.llm.ollama.OllamaAdapter.complete', side_effect=AssertionError('Model invoked')), \
+            patch('urllib.request.urlopen', side_effect=AssertionError('Network invoked')):
+        app = AppTest.from_file(APP, default_timeout=30).run()
+        _upload(app, 'current.jsonl', (json.dumps(original)+'\n'+json.dumps(approved)).encode())
+        assert not app.error and not app.exception
+        assert any('Acceptance check: not passed' in c.value for c in app.caption)
+        assert any('Offline replay' in c.value for c in app.caption)
+        app.selectbox[0].select(1).run()
+        assert len(app.get('graphviz_chart')) == 2 and not app.exception

@@ -10,8 +10,11 @@ def normalize_record(value):
     if not isinstance(value, dict):
         raise ValueError("A run record must be a JSON object")
     row = deepcopy(value)
-    if isinstance(row.get("result"), dict):
-        result = row.pop("result")
+    wrapper = "runtime" if "runtime" in row else "result"
+    if wrapper in row and not isinstance(row[wrapper], dict):
+        raise ValueError(f"{wrapper} must be a runtime object")
+    if isinstance(row.get(wrapper), dict):
+        result = row.pop(wrapper)
         row.update(result)
     if not any(key in row for key in ("outcome", "terminal", "spec_versions", "trace")):
         raise ValueError("Object contains no recognized run fields")
@@ -30,6 +33,8 @@ def normalize_record(value):
                 raise ValueError(f"Recorded {field} need objects with string {key} fields")
     row.setdefault("outcome", {key: row.get(key) for key in
                               ("terminal", "final_output", "end_reason", "runtime_failure")})
+    if isinstance(row.get("oracle"), dict) and isinstance(row["outcome"], dict):
+        row["outcome"].setdefault("oracle_pass", row["oracle"].get("passed"))
     for field in ("outcome", "cost"):
         row.setdefault(field, {})
         if not isinstance(row[field], dict):

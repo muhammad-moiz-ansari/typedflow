@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-07",
+  "baseline": "35b9d069914134f3ed1763ddda7350fc798fb94d",
+  "browser": "ChatGPT in-app browser, inventory ID 2; engine/version not independently identified",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "new_inference": false,
+  "other_browser_available": false,
+  "hosted_ci_verified": false,
+  "records": [
+    "results/phase7_demo/approved.json",
+    "results/phase7_demo/rejected.json",
+    "results/recovery_acceptance_preparation_20261107/drift-approved.json"
+  ],
+  "screenshots": {
+    "desktop.jpg": "f31c90ba6398d206dc6836d8999ef1e59c2bbece93df6b79b051305206ad424b",
+    "narrow.jpg": "c5996bf42a2e0dcea9bd578380642babe025cdab6027efccfb9925c4d15dfd46"
+  },
+  "tests": {
+    "focused": 76,
+    "core": 630,
+    "optional_ui": 6,
+    "core_optional_module_skipped": 1
+  }
+}

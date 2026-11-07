@@ -51,10 +51,20 @@ def build_tables(rows: list[dict], directory: Path) -> dict:
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runs", type=Path, required=True)
+    parser.add_argument("--runs", type=Path, nargs='+', required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument('--gap-analysis', action='store_true', help='Strict Gap 2/3 reports with fresh output')
+    parser.add_argument('--evidence', choices=('dev','synthetic','frozen'), default='dev')
+    parser.add_argument('--freeze-manifest', type=Path)
+    parser.add_argument('--no-plots', action='store_true')
     args = parser.parse_args(argv)
-    rows = [json.loads(line) for line in args.runs.read_text(encoding="utf-8").splitlines() if line.strip()]
+    from typedflow.eval.audit import load_rows
+    rows = [row for path in args.runs for row in load_rows(path)]
+    if args.gap_analysis:
+        from typedflow.eval.gaps import build_gap_reports
+        frozen = json.loads(args.freeze_manifest.read_text()) if args.freeze_manifest else None
+        build_gap_reports(rows, args.out_dir, evidence=args.evidence, frozen=frozen, plots=not args.no_plots)
+        return 0
     build_tables(rows, args.out_dir)
     return 0
 

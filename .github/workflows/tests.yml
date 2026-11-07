@@ -24,7 +24,9 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,sherpa]"
       - name: Run the test suite
-        run: python -m pytest -q -rs -p no:cacheprovider 2>&1 | tee pytest.log
+        run: |
+          set -o pipefail
+          python -m pytest -q -rs -p no:cacheprovider 2>&1 | tee pytest.log
       - name: Fail if the Sherpa runtime tests were silently skipped
         run: |
           if grep -E "SKIPPED.*[Ss]herpa" pytest.log; then

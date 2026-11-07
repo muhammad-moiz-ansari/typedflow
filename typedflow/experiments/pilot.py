@@ -7,7 +7,6 @@ import json
 from pathlib import Path
 import sqlite3
 from time import perf_counter
-from unittest.mock import patch
 
 from typedflow.experiments.conditions import conditions, fingerprint, validate_record
 from typedflow.llm.cache import SQLiteCache
@@ -159,10 +158,7 @@ def main(argv=None):
     if len(set(args.experiments)) != len(args.experiments) or len(set(args.domains)) != len(args.domains):
         parser.error("Duplicate experiment/domain selection")
     profile = load_profile(args.models, args.model)
-    # This dev CLI never uses citation validation. Suppress only its upstream
-    # eager resource fetch so even --mode stub stays offline during import.
-    with patch("nltk.download", return_value=False):
-        from typedflow.experiments.moiz import MoizSystems
+    from typedflow.experiments.moiz import MoizSystems
     try:
         from typedflow.tasks.build_tasks import build_domains
         from typedflow.eval.oracle import evaluate
@@ -198,7 +194,7 @@ def main(argv=None):
     adapter = MoizSystems(llm, profile.model_dump(), args.model, catalog, evaluate, provenance, evidence_kind=kind)
     selected = [condition for exp in args.experiments for condition in conditions(exp, args.model)]
     summary = write_dev_pilot(adapter, tasks, selected, args.out_dir, build_tables,
-                              {"access_mode": args.mode, "nltk_download_suppressed": True,
+                              {"access_mode": args.mode, "nltk_download_suppressed": False,
                                "sampling": "first declared dev case per selected domain", "freeze_confirmed": False})
     print(json.dumps({key: summary[key] for key in ("status", "runs", "conditions", "oracle_failures", "invalid_runs")}))
     return 0 if summary["status"] == "complete" else 2

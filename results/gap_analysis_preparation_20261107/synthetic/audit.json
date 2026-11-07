@@ -1,0 +1,15 @@
+{
+  "rows": 81,
+  "valid_rows": 81,
+  "invalid_rows": [],
+  "rows_by_condition": {
+    "E0": 9,
+    "E3": 9,
+    "TF": 45,
+    "TF-no-validator": 9,
+    "TF-no-history": 9
+  },
+  "errors": 0,
+  "warnings": 0,
+  "findings": []
+}

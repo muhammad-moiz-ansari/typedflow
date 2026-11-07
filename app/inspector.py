@@ -11,7 +11,11 @@ from typedflow.inspection import graphviz, load_records, mermaid, normalize_reco
 def render_record(st, record):
     """Pure presentation boundary, injectable for headless tests."""
     row = normalize_record(record)
-    st.caption(f"{row.get('evidence_kind', 'Unspecified evidence')} · {row.get('run_id', 'No run ID')}")
+    st.caption(f"{row.get('evidence_kind', 'Unspecified evidence')} · {row.get('run_id', row.get('case', 'No run ID'))}")
+    if row.get("offline"):
+        st.caption("Offline replay of recorded evidence; no new model observation.")
+    if "acceptance_pass" in row:
+        st.caption("Acceptance check: " + ("passed" if row["acceptance_pass"] else "not passed"))
     st.subheader("Final outcome")
     st.json(row["outcome"])
     st.subheader("Workflow versions")
@@ -21,7 +25,9 @@ def render_record(st, record):
     for start in range(0, len(versions), 2):
         for column, version in zip(st.columns(2), versions[start:start+2]):
             column.markdown(f"**Version {version.get('version', start)} · {version.get('created_by', 'unknown')}**")
-            column.graphviz_chart(graphviz(version["spec"]))
+            column.mermaid_chart(mermaid(version["spec"]))
+            with column.expander("Graphviz alternative"):
+                st.graphviz_chart(graphviz(version["spec"]))
             column.code(mermaid(version["spec"]), language="mermaid")
             column.write("Validation")
             column.json(version.get("validation_report") or {"status": "not recorded"})
@@ -55,7 +61,7 @@ def main():
     try:
         records = load_records(upload.getvalue().decode("utf-8-sig") if upload else Path(path))
         selected = st.selectbox("Run", range(len(records)), format_func=lambda i:
-                                f"{i+1}: {records[i].get('run_id', 'unnamed run')}")
+                                f"{i+1}: {records[i].get('run_id', records[i].get('case', 'unnamed run'))}")
         render_record(st, records[selected])
     except (OSError, ValueError, TypeError, KeyError, UnicodeError) as exc:
         st.error(f"Cannot load recording: {exc}")

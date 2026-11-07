@@ -1,5 +1,145 @@
 # TypedFlow — remaining work and acceptance checklist
 
+## Mermaid and upload closure — 2026-11-07
+
+Rendered Mermaid is now implemented using Streamlit's locally bundled renderer
+(inspector extra now requires Streamlit >=1.67). Desktop/narrow browser review
+passed; Graphviz alternative and Mermaid source remain available. U3 is closed.
+The real-browser malformed upload was completed: `bad.json` produces the expected
+visible parsing error without crashing. Together with the earlier JSON/JSONL
+upload and selection evidence, the browser upload follow-up is now closed.
+U2 remains only for a second browser/physical-device review: inventory exposes
+only the in-app browser, no physical device. R1 remains for hosted success:
+GitHub's Actions page visibly returned signed-out 404; no authenticated session
+is connected. These are access/verification limits, not model-dependent work.
+See `docs/MERMAID_REVIEW_20261107.md`; historical pending text below is superseded.
+
+## Hosted CI follow-up — 2026-11-07
+
+User-supplied Actions run #29: inspector passed; core failed the scripted pilot
+provenance check (648 passed, 2 optional skips). The legacy assembler assumed a
+sibling Sherpa checkout, absent on the hosted runner. It now reuses the canonical
+runner's installed-package hash and configured pin, retaining strict comparison.
+Focused offline pilot/runner/import regression: **11 passed, 2 upstream docstring
+warnings**. R1 remains open for a hosted rerun with this fix; earlier clean-install
+results apply to their recorded source revision.
+
+## Current consolidated open items after remaining-work Phases 1–4
+
+**Checked 7 November 2026.** Phases 1–4 completed their implementation/offline
+preparation scope. The following work is **still pending**. The repeated live/
+freeze items in earlier phase reports are the same outstanding gates, not four
+different tasks. This summary does not assign work to any developer or authorize
+inference, experiments, publication or Git operations.
+
+| Still pending | Existing IDs | Evidence needed to close it |
+| --- | --- | --- |
+| Adequate real-model generation and recovery configuration | D1, L4–L6; model/context/output decisions | Reviewed dev-only model-quality and prompt-fit results on the available host; preserve negative results. Prior smoke checks do not establish adequacy. Do not promote diagnostic contexts/output caps without a decision. |
+| Successful live patch and replan | L6 | Real model produces a valid, safe patch/replan and real Sherpa completes correctly, with original requests, responses, usage, versions and oracle evidence. Scripted successes and replayed failures do not close this gate. |
+| Supervised live approval and rejection | L8 | A valid live proposal actually reaches approval; approval installs it, while rejection/EOF/error retains the active version, stops later tools and withholds an answer. The saved invalid-patch cases never reached this gate. |
+| Exact replay of the newly successful live recovery paths | L6–L8, R2 | Matching recorded repair/replan requests replay offline with original logical usage and no fresh inference. Existing failed-case replay works; it is not successful live repair evidence. |
+| Final model-host duration/resource estimate | D2 | Representative successful recovery timing, model loads/cooling and RAM/thermal behavior for the approved grids. Existing timing figures are qualified dev extrapolations, not a final full-grid estimate. |
+| Team policy decisions and freeze | F1–F6, S2; secondary context | Recorded decisions for unsupported drift, schedule semantics, cap-zero, G3/E3 reuse, rates, write policy and secondary profile; then reviewed frozen identities and explicit execution authorization. Current proposals/tests are not approvals. |
+| Other-browser / physical-device inspection | U2 | Review another supported browser and a physical/narrow device where required. In-app desktop 1280×900 and narrow 390×844 checks passed; they do not establish cross-browser/device coverage. |
+| Mermaid diagrams | U3 closed | Native local Mermaid rendering implemented and browser-verified at 1280×900 and 390×844. Graphviz remains expandable; source remains copyable. See `docs/MERMAID_REVIEW_20261107.md`. |
+| Hosted CI | R1 | Fresh isolated Python 3.13.12 installation of all extras and dependency compatibility passed (130 packages, exact Sherpa pin and tzdata); full regression: 656 passed, no skips, 2 upstream docstring warnings. Local clean dependencies are verified; hosted CI still requires authenticated job evidence. The unauthenticated read-only API request returned 404, which is not a CI result. See `docs/PENDING_UI_SETUP_20261107.md`. |
+| Authorized full frozen grids | E1–E5 | Complete approved g2/g3/abl and cross-model evidence with all tasks/reps, preserved failures, audits and caches. Default G3 CLI runs 900 rows; the 720-additional plan still needs approved cap selection/reuse. No full grids were run in these phases. |
+| Actual Gap 2/3 analyses and conclusions | A1–A3 | Valid complete frozen data, declared paired statistics/CIs, final plots/tables and reviewed gap-resolution conclusions. The code and synthetic/descriptive-dev checks are ready; synthetic thresholds are not research findings. |
+| Complete frozen offline reproduction | R2 | Rebuild final reports from a clean clone and final cache/records with zero inference. Resolve any required frozen provider-error ledger replay; dev-only replay tools do not establish that general path. Missing cache entries must fail explicitly. |
+| Final cache inventory and manual publication | R3 | Stable final cache/artifact hashes, verified offline copies and manually executed approved repository/release publication. A plan is documented; no final cache was published. |
+
+**Model-dependent work stays on an available model host.** Models are absent on
+this machine; do not install/download them or start live checks merely because
+this checklist lists them. The exact bounded acceptance and future execution
+commands/prerequisites are in the linked Phase 2/4 review documents below.
+
+**Separate later human/team work also remains:** A4 human failure labels; A5 a
+distinct, disclosed dev-informed v2 cycle; A6 student-authored paper/viva; A7 demo/
+submission packaging and final submission. Completion of code does not close them.
+
+Already verified and **not** missing implementation: offline refusal diagnosis,
+scripted valid recovery and supervision safety, strict five-case failure replay,
+current-record inspector loading, direct no-download imports, local package
+smoke, reporting/statistical guards and synthetic plots. Original records/caches
+were preserved. “No models downloaded/called” and “no synthetic findings claimed”
+are session facts, not additional pending tasks.
+
+Older “Phase N was not started” sentences below are historical phase-end notes;
+later dated completion updates and this consolidated list supersede them.
+
+## Gap-analysis readiness — 2026-11-07 (remaining-work Phase 4)
+
+The existing `typedflow.eval.tables` CLI now supports strict Gap 2/3 reports,
+breakdowns, conditional recovery/fault counts, cost/frontier/abstention tables and
+five standalone labelled plots. H2 (15 pp + .5 recovery) and H3 (within 5 pp + .2
+cost reduction) diagnostics reuse task-cluster bootstrap/McNemar after exact
+pairing and three-repetition checks. Invalid/unknown-usage observations, mixed
+profiles/sources, replay duplicates and incomplete frozen grids are refused, not
+silently dropped. Exact-grid resume fingerprints prevent changing/expanding a
+saved run's source/profile/tasks/conditions/repetitions. Current integrated files
+are preserved by the legacy assembly helper rather than overwritten from an old ref.
+
+**A1–A3 remain open:** this is implementation/synthetic/descriptive-dev
+verification, not completed research analysis. **R2/R3 remain partial/open** for
+frozen clean-clone replay, any general frozen provider-error replay integration,
+and manual cache publication. The actual runner has no `--caps` option: default
+G3 executes 900 rows; 720 additional requires an agreed cap-selection/reuse plan.
+See [the reporting/execution handoff](docs/GAP_ANALYSIS_READINESS_20261107.md)
+and `results/gap_analysis_preparation_20261107/` for separated synthetic fixtures
+and the unchanged 30-row dev source's descriptive report. No live inference,
+held-out execution, freeze, publication or policy selection occurred. Models
+remain unavailable here; L6/L8 and F1–F6 remain open. Human/team A4–A7 are unchanged.
+
+## Inspector/setup update — 2026-11-07 (remaining-work Phase 3)
+
+Current `runtime`-wrapped acceptance and diagnosis records now load in the
+inspector/CLI without changing evidence. Offline replay and acceptance status
+are explicit. Real imports passed with downloads forbidden; redundant production
+NLTK suppression was removed. Local package build/install smoke passed on Python
+3.13 with existing dependencies. Core regression: **630 passed, 1 optional UI
+module skipped**, with **all 6 actual Streamlit checks passed separately**.
+See [the setup review](docs/INSPECTOR_SETUP_REVIEW_20261107.md).
+U2 is partially verified at 1280×900 and 390×844 in the in-app browser; another
+browser/physical-device review is still unavailable. U3 remains an explicit
+presentation decision. R1 remains open for hosted CI and clean-environment
+dependency installation; the existing workflow was reviewed and pytest pipeline
+failure propagation hardened, not dispatched. No live model gates were closed;
+models remain absent here. Phase 4 was not started.
+
+## Bounded acceptance preparation — 2026-11-07 (remaining-work Phase 2)
+
+The existing five-case acceptance tool now requires explicit live permission,
+rejects missing offline caches and validates source case/task/profile/budget/
+schedule/initial-plan identities before replay. Every source replay request must
+have a matching recorded frame, including replan; unrelated cache hits cannot
+fill an evidence gap. Replay verifies state/belief/store, decisions/versions,
+faults, logical usage and zero fresh inference. Five live-derived cases replayed;
+retry/fallback/zero-budget safety pass, while both invalid drift proposals still
+fail acceptance. See [the review packet](docs/RECOVERY_ACCEPTANCE_REVIEW_20261107.md)
+and `results/recovery_acceptance_preparation_20261107/`.
+
+**L6/L8 remain open**: no successful live patch or live replan evidence was added.
+Models are absent here; bounded model-host checks require separate authorization.
+**F1–F5, secondary context and S2 remain proposed decisions**, not approvals.
+The packet records code/test consequences for alternatives and the exact guarded
+canonical-profile command; no experimental policy or write trust changed.
+Phase 3 UI/setup work has not started. Existing stable pending IDs are unchanged.
+
+## Recovery diagnosis update — 2026-11-07 (remaining-work Phase 1)
+
+The saved compact-context failure was reproduced offline with real Sherpa,
+original request hashes/usage and zero provider access. Invalid producer edits
+remain rejected; the second call requires an estimated 2,878 tokens versus 2,241
+remaining, including the effective 512 output reserve. Runtime cost now exposes
+allowed/denied recovery preflights without changing prompts, budgets or policy.
+See [the diagnosis and commands](docs/RECOVERY_DIAGNOSIS_20261107.md).
+**I3 targeted offline accounting/diagnostics coverage is verified; this does not
+close all integration/review work. L6/L8 remain open.** Models are absent on this
+machine: all remaining live/model-quality checks must be performed on an available
+model host in a separately authorized session. Prior teammate live smoke results
+remain evidence; no repeat model installation or live inference was attempted.
+Phase 2 and freeze decisions F1–F6 were not undertaken.
+
 ## Dev-validation update — 2026-11-07
 
 **Follow-up:** explicit repair format, bounded schema feedback, lossless small-graph
@@ -259,7 +399,17 @@ not a full experiment runner.
 - [ ] **U2 — Responsive/cross-browser review.** Check narrow/mobile
   and other supported desktop browsers: diagrams, version columns, long JSON/diffs,
   scrolling, selection and error messages. Current desktop browser layout passed.
-- [ ] **U3 — Confirm diagram presentation acceptance.** CONTEXT describes Mermaid diagrams. Current inspector renders local
+  **Partial 2026-11-07:** in-app browser at 1280×900 and 390×844 verified desktop
+  side-by-side / narrow stacked versions, scrolling, saved approval/rejection and
+  current model-failure replay labels, plus missing-file errors. Screenshots:
+  `results/inspector_review_20261107/`. Another browser/physical device and real
+  browser file-upload interaction were not claimed in that earlier review.
+  **Follow-up 2026-11-07:** real-browser single JSON upload and multi-run JSONL
+  upload/selection now verified, including rejected-run null output/version 0.
+  Malformed-upload browser follow-up remains after automation connection loss;
+  another browser/physical-device coverage is still pending. See
+  `docs/PENDING_UI_SETUP_20261107.md`; headless invalid-upload tests remain separate.
+- [x] **U3 — Confirm diagram presentation acceptance.** CONTEXT describes Mermaid diagrams. Current inspector renders local
   Graphviz previews plus Mermaid source; CLI prints Mermaid source. Explicitly
   accept this presentation or implement/test a local Mermaid renderer if literal
   Mermaid rendering is required. This is a documented difference, not a claim
@@ -282,10 +432,17 @@ not a full experiment runner.
   versus E0/B0/fixed recovery, task success and conditional recovery, per-class
   recoveries and realised counts, domain/difficulty/branch breakdowns, and success
   versus fault rate. Use H2's declared criteria, including recovery rate ≥ .5.
+  **Implementation ready 2026-11-07:** strict tables/plots and the ≥15 pp H2
+  threshold are tested with synthetic data. Valid frozen results are still absent;
+  the current one-rep/no-fault G2 dev report does not infer H2/H3 or recovery cost.
 - [ ] **A2 — Gap 3 analysis/plots.** Compare TF/E3 and budget caps,
   success/cost frontiers, recovery tokens/tool calls and abstention. Apply H3's
   ≤5 percentage-point success difference and ≥20% mean recovery-token or tool-call
   reduction criteria. Do not compare mismatched budgets as one reused condition.
+  **Implementation ready 2026-11-07:** cap/settings identities, explicit cap-2
+  sweep projection and non-reuse of E3 as TF cap 10 are covered. Cost/frontier
+  plots require observed faults and label missing observations. Full grids and
+  actual conclusions remain pending.
 - [ ] **A3 — Statistics/report integration.** Use all 3 reps,
   task-paired bootstrap with 10,000 resamples/seed 4015, effect sizes and 95% CIs,
   exact McNemar on per-task majority success, and the declared recovery denominator.
@@ -293,6 +450,11 @@ not a full experiment runner.
   per-fault-class and cross-model inputs. A one-rep pilot cannot establish these
   significance results. Keep Track A/B separate and report local API charge zero
   separately from hardware/electricity costs.
+  **Implementation ready 2026-11-07:** strict report entry point, paired
+  bootstrap/McNemar, exact H2/H3 threshold checks and explicit frozen-manifest
+  coverage guards are tested. Synthetic checks do not close actual analyses;
+  confidence-interval interpretation and final gap-resolution conclusions still
+  require the approved frozen data and review.
 - [ ] **A4 — Human failure labels.** Sample 10 failed runs each for TF/E0/B0/R-L, seeded and
   domain-stratified; export objective, versions/diagrams, trace and decisions.
   Humans apply the agreed taxonomy and retain `results/failure_labels.csv`.
@@ -316,22 +478,44 @@ not a full experiment runner.
 
 ## 10. R — reproducibility, CI and documentation closure
 
-- [ ] **R1 — Clean-environment install and CI.** This checkout has no `.github` workflow.
+- [ ] **R1 — Clean-environment install and CI.** The existing `.github/workflows/tests.yml` still needs hosted execution evidence.
   Provide the required no-API-key GitHub Actions checks with a Python version
   compatible with the pinned Sherpa fork (the session used 3.13; existing 3.14 is
   unsuitable). Install actual dependencies/pinned timezone data; do not rely on
   ignored `tmp/`. Ensure required runtime tests execute rather than silently
   skipping because Sherpa is absent. Exercise the optional UI checks separately.
   *Status 2026-11-06 (`dev-basit`), still open:* `.github/workflows/tests.yml` (Python 3.12, pinned Sherpa extra, no API keys, fails if Sherpa tests are skipped, separate inspector job) is written but has not yet run on GitHub.
-- [ ] **R2 — Integrated full reproduction commands.** CONTEXT's `make reproduce`/`make live EXP=g2`, shared
-  `typedflow.eval.run`, core experiment config and team table commands are not
-  demonstrated by this checkout. Finish/adapt them to the amended local-only plan,
+  **Partial 2026-11-07:** supported Python 3.13 direct imports/core tests and
+  optional UI tests pass locally; a scratch-built installed package executes the
+  manual order-count workflow and loads current failure records. Existing runtime
+  dependencies were reused, so this is not a clean-machine dependency-resolution
+  claim. Added pipefail to the workflow's pytest/tee command; no push or CI dispatch.
+  **Fresh-environment follow-up 2026-11-07:** installed all declared extras into
+  isolated Python 3.13.12 without inherited project dependencies; all 130 installed
+  packages pass dependency compatibility checks, including exact pinned Git Sherpa
+  and tzdata. Detailed regression outcome/commands and dependency inventory are in
+  `docs/PENDING_UI_SETUP_20261107.md`: **656 passed, no skips, 2 upstream docstring
+  warnings**; 7 focused UI/import checks also passed. Clean local dependencies are
+  verified. Hosted results remain unverified: the read-only
+  unauthenticated Actions API returned 404. No workflow was dispatched.
+- [ ] **R2 — Integrated full reproduction commands.** The canonical runner,
+  audit and table commands exist and have offline integration coverage. CONTEXT's
+  illustrative Makefile/core-config wrappers are absent. Finish the approved
+  full reproduction handoff for the amended local-only plan,
   then rebuild final tables offline from a clean clone with no model access.
   Verify cache misses fail explicitly and all required artifacts are discoverable.
+  **Partial 2026-11-07:** exact grid/replay/audit/Gap 2/3 commands, identity checks
+  and current evidence inventory are in `docs/GAP_ANALYSIS_READINESS_20261107.md`.
+  Legacy manifests require fresh output paths. Frozen clean-clone evidence,
+  reviewed 720-row cap selection and general frozen provider-error ledger replay
+  are not claimed by the dev-only replay tools; retain those gaps explicitly.
 - [ ] **R3 — Preserve/share the real experiment cache.** After authorized runs, retain the versioned cache used for final
   results; follow CONTEXT's <100 MB repository / otherwise release-asset policy
   through an explicitly authorized publication process. Keep stub and live caches
   separate, record hashes and ensure the offline reproduction can locate them.
+  **Preparation 2026-11-07:** the readiness handoff gives a stable-cache size/hash
+  inventory and manual publication plan. No final cache was published, committed
+  or uploaded; R3 remains open pending the authorized full experiment evidence.
 - [ ] **R4 — Reconcile final docs/decisions.**
   Update final docs/configs to the approved local model/concurrency setup, agreed
   G3 reuse/counts, fault rates, policies, integrated commands and final environment.

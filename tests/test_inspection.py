@@ -31,6 +31,21 @@ def test_record_formats_and_selection(tmp_path, capsys):
         select_record([rows[0], rows[0]], "a")
 
 
+def test_current_acceptance_and_diagnosis_wrappers_are_read_only():
+    for path in (Path('results/recovery_acceptance_preparation_20261107/drift-approved.json'),
+                 Path('results/recovery_diagnosis_20261107/diagnosis.json')):
+        original = json.loads(path.read_text())
+        before = json.dumps(original, sort_keys=True)
+        row = normalize_record(original)
+        assert row['outcome']['terminal'] == 'abstained'
+        assert row['outcome']['final_output'] is None
+        assert row['spec_versions'] and row['cost']['recovery_preflights']
+        assert before == json.dumps(original, sort_keys=True)
+    assert row['evidence_kind'] == 'offline_recorded_failure_diagnosis'
+    with pytest.raises(ValueError, match='runtime object'):
+        normalize_record({'runtime': []})
+
+
 @pytest.mark.parametrize("text", ["", "{bad", "[]", "null", "{}", '{"trace":{}}',
                                      '{"trace":[2]}', '{"outcome":[]}', '{"cost":[],"trace":[]}',
                                      '{"spec_versions":[{}]}'])
