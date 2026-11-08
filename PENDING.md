@@ -560,3 +560,5 @@ making those claims. Do not mark the unchecked Runs entry in `PROGRESS.md`
 complete because a dev pilot or selected demo succeeds.
 
 **Update 2026-11-08 (Basit, late):** the other 45 test tasks were run for both models at repetition 0 on every model grid (`results/heldout_rest45_4b_20261108`, `results/heldout_rest45_8b_20261108`; 1,080 rows each plus manual controls; audit 0 errors; exact replay). All statistics are collected in `results/final_stats_20261108` (`tools/build_final_stats.py`). The 60-task table is in the paper source. Remaining work for Raahim is in `docs/HANDOFF_RAAHIM_20261108.md`.
+
+**Update 2026-11-08 (Basit, X1):** an exploratory recovery experiment on plans that already pass fault-free was run for both models (`results/x1_exec_recovery_4b_20261108` 700 rows, `results/x1_exec_recovery_8b_20261108` 945 rows; summaries in `results/x1_summary_20261108`, script `tools/analyze_x1.py`). Result: fixed retry/fallback rescues 10-16 faulted runs per model and rate that no-recovery loses; model replan/patch adds 0-4 cells (4B only), none for 8B. Paper has a new subsection and table `tab:x1`.

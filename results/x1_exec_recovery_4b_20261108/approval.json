@@ -1,0 +1,5 @@
+{
+  "utc": "2026-11-08T11:03:07.934624+00:00",
+  "approval": "Operator 2026-11-08: 'yes run it we need good data' (recovery on executable plans, exploratory).",
+  "scope": "exploratory; frozen sources; no tuning; separate from the pre-registered held-out grids"
+}

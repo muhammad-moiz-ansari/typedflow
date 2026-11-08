@@ -1,0 +1,236 @@
+{
+  "provenance": {
+    "git_sha": "839b8ca63f923dd32dfbfcc285540b709e4a85a2",
+    "git_dirty": false,
+    "sherpa_sha": "679f4fabd706cff1e4e2455807d0540b55d6f6b8",
+    "source_sha256": "666fdbf9ee751642cfb22bf7f44ffec3b5e468e51b59ae172f879b09ae492de5",
+    "sherpa_source_sha256": "a33957b4cdf814419d595190fabba1fbd97d73ee7ac2058908fbdfc131be0f0e",
+    "source_mode": "integrated_checkout"
+  },
+  "profile": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.4",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "num_ctx": 8192,
+    "thinking": false,
+    "json_mode": true,
+    "seed_base": 4015,
+    "input_usd_per_million": 0,
+    "output_usd_per_million": 0,
+    "openai_base_url": "http://127.0.0.1:11434/v1",
+    "recorded_on": "2026-11-03"
+  },
+  "rates": [
+    0.0,
+    0.25,
+    0.5
+  ],
+  "fault_reps": [
+    0,
+    1,
+    2
+  ],
+  "policies": [
+    "E0",
+    "E1",
+    "E3",
+    "TF",
+    "TF-no-history"
+  ],
+  "plans": [
+    {
+      "task_id": "crm_escalate_delayed_02",
+      "spec_sha256": "a06e12679bf927c30bc27ad1c2f4ff832e7628e0eae2256c73636ca2544b13ca",
+      "source_folder": "heldout_8b_20261108",
+      "source_run_id": "72548979d92ac7ace462ab3ac93caae4",
+      "source_rep": 0
+    },
+    {
+      "task_id": "crm_escalate_delayed_05",
+      "spec_sha256": "a06e12679bf927c30bc27ad1c2f4ff832e7628e0eae2256c73636ca2544b13ca",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "215eac86a726f2f379f09e407fe32a60",
+      "source_rep": 0
+    },
+    {
+      "task_id": "crm_order_count_02",
+      "spec_sha256": "f83f01bab258254ebdd9904d1c1d12e223b5ceb68042cb0a3ee865632e0fb1d4",
+      "source_folder": "heldout_8b_20261108",
+      "source_run_id": "397b908bd8039670c802e282095c69ea",
+      "source_rep": 0
+    },
+    {
+      "task_id": "crm_order_count_03",
+      "spec_sha256": "f83f01bab258254ebdd9904d1c1d12e223b5ceb68042cb0a3ee865632e0fb1d4",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "6933461fb4fa27e329f7dd1693022cf2",
+      "source_rep": 0
+    },
+    {
+      "task_id": "crm_order_count_04",
+      "spec_sha256": "f83f01bab258254ebdd9904d1c1d12e223b5ceb68042cb0a3ee865632e0fb1d4",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "c400c05e91850feceeda3f2f81bc36d5",
+      "source_rep": 0
+    },
+    {
+      "task_id": "crm_order_count_05",
+      "spec_sha256": "f83f01bab258254ebdd9904d1c1d12e223b5ceb68042cb0a3ee865632e0fb1d4",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "5ec292e901cc60b315308362ea575547",
+      "source_rep": 0
+    },
+    {
+      "task_id": "crm_refund_eligibility_02",
+      "spec_sha256": "d7ab48bf6db9338216faeb96a5bc63d814055f288e401a1d21fb71e09c0ddd52",
+      "source_folder": "heldout_8b_20261108",
+      "source_run_id": "2b389df74d6f0e46dbef1014d0f606f4",
+      "source_rep": 0
+    },
+    {
+      "task_id": "crm_refund_eligibility_04",
+      "spec_sha256": "d7ab48bf6db9338216faeb96a5bc63d814055f288e401a1d21fb71e09c0ddd52",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "e065641dc2b423fbe0ae65b1e8340643",
+      "source_rep": 0
+    },
+    {
+      "task_id": "product_budget_shortlist_02",
+      "spec_sha256": "e442dd97518c0e5eaf8ea05af62d3e5e4f14e40a07c34b6bd2ced2b18bbb4fef",
+      "source_folder": "heldout_8b_20261108",
+      "source_run_id": "da8c3f9dfb03783675e058fdde545452",
+      "source_rep": 0
+    },
+    {
+      "task_id": "product_budget_shortlist_03",
+      "spec_sha256": "e442dd97518c0e5eaf8ea05af62d3e5e4f14e40a07c34b6bd2ced2b18bbb4fef",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "a420c56bd17894c9cf05c1d55979a0aa",
+      "source_rep": 0
+    },
+    {
+      "task_id": "product_budget_shortlist_04",
+      "spec_sha256": "e442dd97518c0e5eaf8ea05af62d3e5e4f14e40a07c34b6bd2ced2b18bbb4fef",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "214ec630df4122995f28b7fcd6a4d827",
+      "source_rep": 0
+    },
+    {
+      "task_id": "product_budget_shortlist_05",
+      "spec_sha256": "e442dd97518c0e5eaf8ea05af62d3e5e4f14e40a07c34b6bd2ced2b18bbb4fef",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "b9f71154548870144e656348a396e565",
+      "source_rep": 0
+    },
+    {
+      "task_id": "product_currency_quote_02",
+      "spec_sha256": "d47395c4d22f95f6501e469da406d239f6c59c9e16faa52e9c6b099accc8c535",
+      "source_folder": "heldout_8b_20261108",
+      "source_run_id": "bc507961ef621192d6855cabf0eec72a",
+      "source_rep": 0
+    },
+    {
+      "task_id": "product_ram_shortlist_03",
+      "spec_sha256": "288e3764fffba5e4e7db2b698a63f3f6142269522cb8516c59e1adc8b1c5b5e4",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "64384b09fe9014434d1a8e1ee5c35f5c",
+      "source_rep": 0
+    },
+    {
+      "task_id": "product_ram_shortlist_05",
+      "spec_sha256": "288e3764fffba5e4e7db2b698a63f3f6142269522cb8516c59e1adc8b1c5b5e4",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "f93c7f3725dcd3d51331a1f6098cf892",
+      "source_rep": 0
+    },
+    {
+      "task_id": "scheduling_available_rooms_02",
+      "spec_sha256": "0d804c61c8a98f2fc82d980b7d69eb8402e3e48df66afe537e09499e50ee6095",
+      "source_folder": "heldout_8b_20261108",
+      "source_run_id": "b30a252448db5021a4e68869ffd6a9c8",
+      "source_rep": 0
+    },
+    {
+      "task_id": "scheduling_available_rooms_03",
+      "spec_sha256": "0d804c61c8a98f2fc82d980b7d69eb8402e3e48df66afe537e09499e50ee6095",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "73f015a0a536e7149085ca1657808927",
+      "source_rep": 0
+    },
+    {
+      "task_id": "scheduling_available_rooms_04",
+      "spec_sha256": "0d804c61c8a98f2fc82d980b7d69eb8402e3e48df66afe537e09499e50ee6095",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "17d001ebcbe6467699d988e3914f62af",
+      "source_rep": 0
+    },
+    {
+      "task_id": "scheduling_available_rooms_05",
+      "spec_sha256": "0d804c61c8a98f2fc82d980b7d69eb8402e3e48df66afe537e09499e50ee6095",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "f7179eecd37805bc40a0e764e4300800",
+      "source_rep": 0
+    },
+    {
+      "task_id": "scheduling_common_slots_02",
+      "spec_sha256": "ef7ecc920498a8956b3fb53ecb091796c6fc65562b66088d1b0a4c354a5ff680",
+      "source_folder": "heldout_8b_20261108",
+      "source_run_id": "fa53554961f6b34b9924e82980ae0aec",
+      "source_rep": 0
+    },
+    {
+      "task_id": "scheduling_common_slots_03",
+      "spec_sha256": "ef7ecc920498a8956b3fb53ecb091796c6fc65562b66088d1b0a4c354a5ff680",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "e392963edc570dfcad1568a60b29197e",
+      "source_rep": 0
+    },
+    {
+      "task_id": "scheduling_common_slots_04",
+      "spec_sha256": "ef7ecc920498a8956b3fb53ecb091796c6fc65562b66088d1b0a4c354a5ff680",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "c225e9a032010f714d0e127a95cb954f",
+      "source_rep": 0
+    },
+    {
+      "task_id": "scheduling_common_slots_05",
+      "spec_sha256": "ef7ecc920498a8956b3fb53ecb091796c6fc65562b66088d1b0a4c354a5ff680",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "e6aa003fd1f53bde3f157346de338427",
+      "source_rep": 0
+    },
+    {
+      "task_id": "scheduling_local_time_02",
+      "spec_sha256": "533799f914274a182c2be27b9c8e9d07a591c0991d9294e8c96c7cab10adcee9",
+      "source_folder": "heldout_8b_20261108",
+      "source_run_id": "4dda1a831ffcb69679cfaf0251924799",
+      "source_rep": 0
+    },
+    {
+      "task_id": "scheduling_local_time_03",
+      "spec_sha256": "533799f914274a182c2be27b9c8e9d07a591c0991d9294e8c96c7cab10adcee9",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "ea10f0dc4a942f68a9edcf2537481301",
+      "source_rep": 0
+    },
+    {
+      "task_id": "scheduling_local_time_04",
+      "spec_sha256": "533799f914274a182c2be27b9c8e9d07a591c0991d9294e8c96c7cab10adcee9",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "eeadcfa913e3553c8047782fa14e7ebb",
+      "source_rep": 0
+    },
+    {
+      "task_id": "scheduling_local_time_05",
+      "spec_sha256": "533799f914274a182c2be27b9c8e9d07a591c0991d9294e8c96c7cab10adcee9",
+      "source_folder": "heldout_rest45_8b_20261108",
+      "source_run_id": "467cf578299ed2906cee8c3fbd3a45c8",
+      "source_rep": 0
+    }
+  ]
+}

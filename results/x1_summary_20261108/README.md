@@ -1,0 +1,9 @@
+# X1: recovery policies on plans that already work (exploratory, 2026-11-08)
+
+Why: in the frozen grids almost no generated plan reaches an injected fault, so recovery policies cannot be compared. X1 takes the validated-DAG (G1-B-dag) plans that passed the oracle fault-free in the committed held-out runs (20 distinct plans for Qwen3.5 4B, 27 for Qwen3 8B), re-executes each fault-free (all pass again), and runs it under E0 (none), E1 (fixed retry/fallback), E3 (model replan, 10 repair calls), TF (model patch, 2 calls, history) and TF-no-history, with the g2/abl budgets, at fault rates 0, .25 and .5 and fault repetitions 0-2. Frozen sources, no tuning. Rate .5 is outside the frozen plan, and plan selection conditions on generation success, so this measures recovery only.
+
+Files: `summary.csv` (per model/rate/policy), `paired.csv` (policy vs E0, TF vs E3, TF vs TF-no-history on identical cells, exact sign test), `decisions.csv` (recovery decisions and realized fault classes). Raw rows: `../x1_exec_recovery_{4b,8b}_20261108/runs.jsonl` (700 and 945 rows). Rebuild: `python tools/analyze_x1.py`.
+
+Result (passed / runs; faulted runs in parentheses): 4B rate .25 (30): E0 26/60, E1 36, E3 38, TF 38, TF-no-history 36. 4B rate .5 (47): 9, 22, 24, 23, 22. 8B rate .25 (43): 33/81, 49, 49, 49, 49. 8B rate .5 (68): 9, 20, 20, 20, 20. No faulted run passes under E0; E1 rescues 10, 13 (4B) and 16, 11 (8B) faulted runs; E3/TF pass 3-4 cells that E1 loses for 4B and none for 8B. p-values treat cells as independent (they share plans and tasks), so they are descriptive.
+
+Replay: 8B replays exactly from the cache (0 mismatches, 0 fresh calls). For 4B, 694 of 700 rows replay; six rows contain a live model call that ended at the token limit (failed calls are not cached) and are kept as recorded.
