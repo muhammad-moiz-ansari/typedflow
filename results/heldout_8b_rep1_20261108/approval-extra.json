@@ -1,0 +1,4 @@
+{
+  "approval": "Operator instruction 2026-11-08: run the 8B ablation, budget-cap and manual grids on the held-out tasks.",
+  "scope": "abl (30) and g3 (75) at this repetition; manual M0/M1 once for reps 0-2; same frozen sources and trial profile; no tuning"
+}
