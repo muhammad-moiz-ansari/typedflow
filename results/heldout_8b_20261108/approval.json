@@ -1,0 +1,5 @@
+{
+  "utc": "2026-11-07T21:05:40.770494+00:00",
+  "approval": "Operator instruction 2026-11-08: run the 8B model on the held-out tasks.",
+  "scope": "g1 (105) and g2x (150) at repetition 0 on the 15 predeclared tasks; no prompt/validator/oracle/budget change; no tuning"
+}
