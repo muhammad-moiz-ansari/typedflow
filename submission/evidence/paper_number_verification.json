@@ -1,0 +1,456 @@
+{
+  "status": "verified",
+  "checks": {
+    "4b_rep0_rep1_correctness_changes": 2
+  },
+  "x1_vs_fixed_recovery": {
+    "4b": {
+      "E3": {
+        "extra_success_cells": 4,
+        "with_installed_patch": 4
+      },
+      "TF": {
+        "extra_success_cells": 3,
+        "with_installed_patch": 3
+      }
+    },
+    "8b": {
+      "E3": {
+        "extra_success_cells": 0,
+        "with_installed_patch": 0
+      },
+      "TF": {
+        "extra_success_cells": 0,
+        "with_installed_patch": 0
+      }
+    }
+  },
+  "full60": [
+    {
+      "model": "4B",
+      "stage": "g1",
+      "system": "B0",
+      "fault_rate": 0,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "4B",
+      "stage": "g1",
+      "system": "G1-A",
+      "fault_rate": 0,
+      "repair_cap": null,
+      "correct": 9
+    },
+    {
+      "model": "4B",
+      "stage": "g1",
+      "system": "G1-A-dag",
+      "fault_rate": 0,
+      "repair_cap": null,
+      "correct": 12
+    },
+    {
+      "model": "4B",
+      "stage": "g1",
+      "system": "G1-B-dag",
+      "fault_rate": 0,
+      "repair_cap": null,
+      "correct": 20
+    },
+    {
+      "model": "4B",
+      "stage": "g1",
+      "system": "E0",
+      "fault_rate": 0,
+      "repair_cap": null,
+      "correct": 4
+    },
+    {
+      "model": "4B",
+      "stage": "g1",
+      "system": "G1-U2",
+      "fault_rate": 0,
+      "repair_cap": null,
+      "correct": 1
+    },
+    {
+      "model": "4B",
+      "stage": "g1",
+      "system": "G1-V2",
+      "fault_rate": 0,
+      "repair_cap": null,
+      "correct": 4
+    },
+    {
+      "model": "4B",
+      "stage": "g2",
+      "system": "B0",
+      "fault_rate": 0.0,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "4B",
+      "stage": "g2",
+      "system": "E0",
+      "fault_rate": 0.0,
+      "repair_cap": null,
+      "correct": 4
+    },
+    {
+      "model": "4B",
+      "stage": "g2",
+      "system": "E1",
+      "fault_rate": 0.0,
+      "repair_cap": null,
+      "correct": 4
+    },
+    {
+      "model": "4B",
+      "stage": "g2",
+      "system": "E3",
+      "fault_rate": 0.0,
+      "repair_cap": null,
+      "correct": 4
+    },
+    {
+      "model": "4B",
+      "stage": "g2",
+      "system": "TF",
+      "fault_rate": 0.0,
+      "repair_cap": null,
+      "correct": 4
+    },
+    {
+      "model": "4B",
+      "stage": "g2",
+      "system": "B0",
+      "fault_rate": 0.25,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "4B",
+      "stage": "g2",
+      "system": "E0",
+      "fault_rate": 0.25,
+      "repair_cap": null,
+      "correct": 3
+    },
+    {
+      "model": "4B",
+      "stage": "g2",
+      "system": "E1",
+      "fault_rate": 0.25,
+      "repair_cap": null,
+      "correct": 4
+    },
+    {
+      "model": "4B",
+      "stage": "g2",
+      "system": "E3",
+      "fault_rate": 0.25,
+      "repair_cap": null,
+      "correct": 4
+    },
+    {
+      "model": "4B",
+      "stage": "g2",
+      "system": "TF",
+      "fault_rate": 0.25,
+      "repair_cap": null,
+      "correct": 4
+    },
+    {
+      "model": "4B",
+      "stage": "abl",
+      "system": "TF-no-validator",
+      "fault_rate": 0.25,
+      "repair_cap": null,
+      "correct": 6
+    },
+    {
+      "model": "4B",
+      "stage": "abl",
+      "system": "TF-no-history",
+      "fault_rate": 0.25,
+      "repair_cap": null,
+      "correct": 4
+    },
+    {
+      "model": "4B",
+      "stage": "g3",
+      "system": "TF",
+      "fault_rate": 0.25,
+      "repair_cap": 0,
+      "correct": 4
+    },
+    {
+      "model": "4B",
+      "stage": "g3",
+      "system": "TF",
+      "fault_rate": 0.25,
+      "repair_cap": 1,
+      "correct": 4
+    },
+    {
+      "model": "4B",
+      "stage": "g3",
+      "system": "TF",
+      "fault_rate": 0.25,
+      "repair_cap": 2,
+      "correct": 4
+    },
+    {
+      "model": "4B",
+      "stage": "g3",
+      "system": "TF",
+      "fault_rate": 0.25,
+      "repair_cap": 4,
+      "correct": 4
+    },
+    {
+      "model": "4B",
+      "stage": "g3",
+      "system": "TF",
+      "fault_rate": 0.25,
+      "repair_cap": 10,
+      "correct": 4
+    },
+    {
+      "model": "8B",
+      "stage": "g1",
+      "system": "B0",
+      "fault_rate": 0,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g1",
+      "system": "G1-A",
+      "fault_rate": 0,
+      "repair_cap": null,
+      "correct": 9
+    },
+    {
+      "model": "8B",
+      "stage": "g1",
+      "system": "G1-A-dag",
+      "fault_rate": 0,
+      "repair_cap": null,
+      "correct": 18
+    },
+    {
+      "model": "8B",
+      "stage": "g1",
+      "system": "G1-B-dag",
+      "fault_rate": 0,
+      "repair_cap": null,
+      "correct": 27
+    },
+    {
+      "model": "8B",
+      "stage": "g1",
+      "system": "E0",
+      "fault_rate": 0,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g1",
+      "system": "G1-U2",
+      "fault_rate": 0,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g1",
+      "system": "G1-V2",
+      "fault_rate": 0,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g2",
+      "system": "B0",
+      "fault_rate": 0.0,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g2",
+      "system": "E0",
+      "fault_rate": 0.0,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g2",
+      "system": "E1",
+      "fault_rate": 0.0,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g2",
+      "system": "E3",
+      "fault_rate": 0.0,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g2",
+      "system": "TF",
+      "fault_rate": 0.0,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g2",
+      "system": "B0",
+      "fault_rate": 0.25,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g2",
+      "system": "E0",
+      "fault_rate": 0.25,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g2",
+      "system": "E1",
+      "fault_rate": 0.25,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g2",
+      "system": "E3",
+      "fault_rate": 0.25,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g2",
+      "system": "TF",
+      "fault_rate": 0.25,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "abl",
+      "system": "TF-no-validator",
+      "fault_rate": 0.25,
+      "repair_cap": null,
+      "correct": 7
+    },
+    {
+      "model": "8B",
+      "stage": "abl",
+      "system": "TF-no-history",
+      "fault_rate": 0.25,
+      "repair_cap": null,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g3",
+      "system": "TF",
+      "fault_rate": 0.25,
+      "repair_cap": 0,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g3",
+      "system": "TF",
+      "fault_rate": 0.25,
+      "repair_cap": 1,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g3",
+      "system": "TF",
+      "fault_rate": 0.25,
+      "repair_cap": 2,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g3",
+      "system": "TF",
+      "fault_rate": 0.25,
+      "repair_cap": 4,
+      "correct": 0
+    },
+    {
+      "model": "8B",
+      "stage": "g3",
+      "system": "TF",
+      "fault_rate": 0.25,
+      "repair_cap": 10,
+      "correct": 0
+    }
+  ],
+  "sources_sha256": {
+    "results/heldout420_20261107/g1/runs.jsonl": "65a896337ae807575e922956d762ee1b41c6fcd8069c3bd54c216803e78f4dc1",
+    "results/heldout420_20261107/g2/runs.jsonl": "397c6ea5f8502a66704f8d326a5f6245fc5084691b5bd0dbaf9afef2f05f802f",
+    "results/heldout420_20261107/abl/runs.jsonl": "af226b262603db452131a36e99dacb959ddbcbcd912f884901b5ced6eb79114c",
+    "results/heldout420_20261107/g3/runs.jsonl": "72f6c230e5a8a0b6b75ad31ad727341556715b992d4f2a94a0bccc8b509f595d",
+    "results/heldout_rep1_20261108/g1/runs.jsonl": "f30e496309344f6d331fb1eab321516917e5b66f9e6b437105ac5bcfe454fd23",
+    "results/heldout_rep1_20261108/g2/runs.jsonl": "8da5ba6401b51bcd760c413cf6cc6afc5c9b854b354aae0c73afeffead39df1e",
+    "results/heldout_rep1_20261108/abl/runs.jsonl": "cf27d3412f79b5917a285f0da94b147117e11ec3214f3bacf170a489827f9ed8",
+    "results/heldout_rep1_20261108/g3/runs.jsonl": "61f4ac26fd49a9c22ac15f5982e1ac4e27be99d19bbdbac02cb2906917936bd7",
+    "results/heldout_rep2_20261108/g1/runs.jsonl": "9c32c6abbbf9df3d39c184d8397c33c7b2640aa75f3bec2fda8e9045c8ae64fb",
+    "results/heldout_rep2_20261108/g2/runs.jsonl": "eda745028de791994518022fe4f9cbf712b6e1b94a04748fdbb529159ea8a59a",
+    "results/heldout_rep2_20261108/abl/runs.jsonl": "3662b9426be7b02b9b5adc044386c39efbb71813ad1cc16a216f1a77667cc3fa",
+    "results/heldout_rep2_20261108/g3/runs.jsonl": "fc55b1c4bdcd98154c9f41c598867cb0116ed6521c8003a8cbc4c1343406bb34",
+    "results/heldout_8b_20261108/g1/runs.jsonl": "02fc90233395a8f82acc5b9e2466ef84c24ff6862a0f1e02ae9f7bb31813f4d7",
+    "results/heldout_8b_20261108/g2x/runs.jsonl": "adeee8e95a8f8ddd5143e4be126699e0349dfb2d18eff4666b9dd9cb3ee1a84d",
+    "results/heldout_8b_20261108/abl/runs.jsonl": "f99dcee8f40a8784fd156d8dec9e2225cf79ca6c060372c572a98bea04cb72b5",
+    "results/heldout_8b_20261108/g3/runs.jsonl": "1845358a2e76dbbd46be0bcdd0e7778347070f0c636669675139f7544018b7ee",
+    "results/heldout_8b_rep1_20261108/g1/runs.jsonl": "f09300ecc40784e8ff728141f8c0d7b166e75c300b5f387688201450d36bdcdd",
+    "results/heldout_8b_rep1_20261108/g2x/runs.jsonl": "20223695ef126d5bc8d5b52f5af099020c9372fd7d5d389435c222a063555833",
+    "results/heldout_8b_rep1_20261108/abl/runs.jsonl": "285581d1809da93f4a33befd839d7cf6f39cf8341447f6da3d65935194682b49",
+    "results/heldout_8b_rep1_20261108/g3/runs.jsonl": "39aebef6490d50ca82cbf55834264d76fc635a3d6a4f987910c7c8627e4f5145",
+    "results/heldout_8b_rep2_20261108/g1/runs.jsonl": "1b30f41ca5f1ece1486d9961a6846f1d39c8f6c83df4cfe4df6efde39d1238c8",
+    "results/heldout_8b_rep2_20261108/g2x/runs.jsonl": "c9d762f1aa66ad53155bf2dc30c9cc7e73ea1d0709c937187a8f42845e35820d",
+    "results/heldout_8b_rep2_20261108/abl/runs.jsonl": "21037802064c892be84a4b03f63b34b8fd07bd94bc7ba629fbe28cbeffa42187",
+    "results/heldout_8b_rep2_20261108/g3/runs.jsonl": "2bc55497755f276812abd4ee773ee0a98b5c8fde05d5c25e9fc4b2f69ccbc30b",
+    "results/heldout_rest45_4b_20261108/g1/runs.jsonl": "eb340c5d46c5275c9dc1c80f5825bd1e0d3bde5799a8c3887accc42564568c03",
+    "results/heldout_rest45_4b_20261108/g2/runs.jsonl": "7310ec84b1112f19498dae5354d5e67daa098fcc3ea955f2f6f0602dad6cf91a",
+    "results/heldout_rest45_4b_20261108/abl/runs.jsonl": "2617e3053441732932f4c7d4d58b5720fd39aad4e8c1120eca2d71e8e8db7020",
+    "results/heldout_rest45_4b_20261108/g3/runs.jsonl": "a9dbde14c9ec0fe870a1727a58d1443c3c5fbf7af5cf23edd6b5629f66575ff0",
+    "results/heldout_rest45_8b_20261108/g1/runs.jsonl": "979197077d9ec3a41eab2641ecb0a660af54b5a8fbc1f699365768ffc027a083",
+    "results/heldout_rest45_8b_20261108/g2x/runs.jsonl": "4c2693627ceaddb3f49d19d2bec430c2d536259bdc2238129526eba7cf998445",
+    "results/heldout_rest45_8b_20261108/abl/runs.jsonl": "56460f94e77cbf68d95f21e50502a615aaa07a590444e89cecac4981f0d07d98",
+    "results/heldout_rest45_8b_20261108/g3/runs.jsonl": "347f3e7e1078b2b8d677f70051a599c4512db9737932441f1751cd9e55eb4594",
+    "results/heldout420_20261107/base/runs.jsonl": "dff5d639d7591d813e6563ef21c618efed825dbe8246ffcff3b35508dea9c356",
+    "results/heldout_rest45_4b_20261108/base/runs.jsonl": "0c4d9b875e7695fc1ee08ca407fa6d6aeb4e79cb93acaadcad57041ca7efd146",
+    "results/heldout_rep1_20261108/base/runs.jsonl": "ff195fa8133ac2f6828b58c14da98f2ccce911c6a82c274605bd61ef195af86c",
+    "results/heldout_rep2_20261108/base/runs.jsonl": "5ebeffb0832b9e98e6a42fefafb2777f1506af3097549cf5b581f1b7a8b71d09",
+    "results/heldout_rl_reps_20261108/rl/runs.jsonl": "e12573590df23319de8dad23a394847e08e18906a685931565b7cded2891e3d4",
+    "results/x1_exec_recovery_4b_20261108/runs.jsonl": "94e29fb2ebcf83d7b15b0dc562d9e3382997cbdb2ee8e26cb957f8d6b813a9be",
+    "results/x1_exec_recovery_8b_20261108/runs.jsonl": "a351b24a5f8758d8c8e84b075d84e955dda45be82778b861873d2febaab62a90"
+  },
+  "note": "All attempts retained; mean/sample SD over 3 repetitions on the same 15 tasks; not independent generalization evidence. Manual cumulative rows and duplicated R-L source rows not pooled."
+}

@@ -1,26 +1,26 @@
-# Handoff to Raahim (2026-11-08, from Basit)
+# Final submission handoff — 8 November 2026
 
-Everything is on `main` and `dev-basit`. Experiments are finished. Latest results: [results/final_stats_20261108/README.md](../results/final_stats_20261108/README.md) (flat CSVs for every held-out run).
+## Completed
 
-## Done since the last handoff
-- Held-out Qwen3.5 4B: reps 0-2 on the 15-task subset, LangGraph baseline reps 0-2, and the other 45 test tasks (rep 0).
-- Held-out Qwen3 8B (8192 trial profile): reps 0-2 on the 15-task subset, all grids, and the other 45 tasks (rep 0).
-- Paper source `submission/paper/main.tex` updated (three-repeat table, 8B text, new 60-task table `tab:full60`); README, PENDING, PROGRESS, status doc and the source ZIP updated. All audits 0 errors, exact offline replay.
+All recorded experiments are finished; no new model runs were started for this review. The paper was checked against raw observations and the consolidated/X1 tables. The abstract is now 203 words, stale coverage claims are corrected, and mean/sample SD is reported for repeated conditions. The incorrect 85/105 seed-variation claim is corrected to 2/105 binary correctness changes. Exploratory successful 4B patches are distinguished from weak end-to-end performance; correlated-cell p-values are not interpreted as valid significance evidence. Failure examples now include two distinct full-TF held-out successes and a labelled conditional X1 patch.
 
-- **X1 (exploratory recovery on plans that already work):** `results/x1_exec_recovery_4b_20261108` (700 rows), `results/x1_exec_recovery_8b_20261108` (945 rows), summaries in `results/x1_summary_20261108` (`tools/analyze_x1.py`). It is the only data that actually compares recovery policies: E0 recovers none of the faulted runs, E1 fixed retry/fallback recovers 10-16 per model and rate, E3/TF add 3-4 cells for 4B and none for 8B. The paper has a new subsection and table `tab:x1`.
+The final IEEEtran PDF is **10 pages including references**, with 26 cited DOI/official-URL references. All ten pages were rendered and inspected; no overfull boxes or unresolved citations. The matching source ZIP and quality/hash report are packaged.
 
-## Assigned to Raahim (in this order; all experiments are finished, nothing needs the GPU)
-Owner of every item below: **Raahim**. Basit has no LaTeX on his laptop and is not doing these.
-1. **Check every number in `submission/paper/main.tex`** against `results/final_stats_20261108/summary_by_condition.csv` and `results/x1_summary_20261108/*.csv`. Focus: abstract, the held-out section, tables `tab:heldout`, `tab:full60` and `tab:x1`, limitations and conclusion. Also read the abstract, introduction and limitations for leftover older wording ("not run", "fifteen tasks only", "two repetitions"). Fix mismatches in `main.tex` and rebuild the source ZIP.
-2. **Build the PDF.** Upload `output/source/Phase2_G2-03_23I-0612_Source_DRAFT.zip` to Overleaf (IEEEtran) or run `tectonic main.tex` / `latexmk -pdf main.tex` in `submission/paper`. It must be **8-10 pages including references**. The new text adds two tables and about 40 lines, so expect to trim: first shorten the 8B repetition detail and the ablation paragraph, then shrink table fonts. Look at every page (tables render, no overflow). Delete `output/pdf/PDF_NEEDS_REBUILD.md`, save the PDF in `output/pdf/`.
-3. **Run Turnitin similarity and the AI-writing report on the exact final PDF** (not an older build) and keep both reports for the group head.
-4. **Create the `phase2-final` tag** after the PDF is final, and give the group head the repo and release links.
-5. **Group head submits by 11:55 PM PKT Sunday 8 Nov 2026:** PDF, source ZIP, both Turnitin reports, repo/release links.
-6. *Optional, only if time remains after 1-5:* (a) LangGraph R-L on the other 45 tasks (adapt `results/heldout_rl_reps_20261108/driver.py` with the task list from `results/heldout_rest45_4b_20261108/driver_shared.py`; needs the frozen checkout at `v1-freeze`, a clean tree and `tools/gpu_guard.py`); (b) more X1 fault repetitions (change `FAULT_REPS` in `results/x1_exec_recovery_4b_20261108/driver_shared.py`); (c) G1-A-dag plans as a second X1 plan source. Do not change prompts, validators or budgets.
+- Paper: `output/pdf/Phase2_G2-03_23I-0612_Paper.pdf`
+- Source: `output/source/Phase2_G2-03_23I-0612_Source.zip`
+- Verification: `submission/paper/quality-check.json`, `submission/evidence/paper_number_verification.json`, `repetition_statistics.csv`, `x1_efficiency.csv`
+- Final release: https://github.com/muhammad-moiz-ansari/typedflow/releases/tag/phase2-final
 
-## Caveats to keep in the paper
-- The headline is negative: full TF solves 4/60 (4B) and 0/60 (8B); the validated DAG is the clear gain (20/60 and 27/60). Realized faults are rare, so the recovery comparison cannot separate E1/E3/TF.
-- 8B repetitions 1-2 of the generation and recovery grids equal repetition 0 exactly (temperature 0). The 45 added tasks have one repetition.
-- The 8B used the separate 8192-context trial profile; the canonical 4096 config is unchanged.
-- Do not change prompts, validators or budgets and re-run: the held-out result is frozen at `v1-freeze` (`839b8ca`).
-- Deadline: group head submits by 11:55 PM PKT Sunday 8 Nov.
+## What Raahim/group head must do next
+
+1. Read the final paper and confirm any supervisor feedback communicated outside the repo is addressed. The method and findings must remain understandable to all members.
+2. Obtain **actual Turnitin similarity and AI-writing reports on this exact final PDF**. None have been fabricated or supplied. The SHA-256 in quality-check.json identifies the reviewed file. Any paper change requires a new build, new reports and an updated final-version reference.
+3. Verify supervisor access to the repository/release. Submit the paper, source ZIP, both reports and repo/release links by **Sunday 8 November 2026, 11:55 PM PKT**.
+
+Required report names: `Phase2_G2-03_23I-0612_Similarity.pdf` and `Phase2_G2-03_23I-0612_AIReport.pdf`.
+
+## Limitations that stay explicit
+
+The full-60 repetition-zero headline is validated DAG 20/60 (4B) and 27/60 (8B), full TF 4/60 and 0/60. Only the fifteen-task subset has three repetitions; the other 45 have one and R-L covers only fifteen. Track A remains single-repeat. X1 is exploratory, conditions on executable plans, adds rate .5 and contains correlated plan/task cells. Its six 4B failed completions remain recorded but unreplayed. Limited conditional patch successes do not establish end-to-end or efficiency superiority. Do not tune prompts or budgets on held-out outcomes.
+
+No additional experiments are required to finish packaging this agreed submission. Do not restart old launchers merely because historical notes list pending experiments.

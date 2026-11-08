@@ -1,5 +1,10 @@
 # TypedFlow — remaining work and acceptance checklist
 
+## Final paper preparation complete — 8 November 2026
+
+The final 10-page PDF and matching source ZIP are rebuilt and numerically checked. Mean/sample SD, two full-TF success examples and conditional X1 patch evidence are included. See docs/HANDOFF_RAAHIM_20261108.md (or the same filename within docs) for the current next steps. Actual Turnitin similarity/AI reports, supervisor-access confirmation and group-head submission remain. Historical pending notes below are superseded where contradicted by the final handoff.
+
+
 ## Stop state — 7 November 2026
 
 The shortened 420-row Qwen-only held-out batch, audit and exact replay are complete. No experiments remain running and no paid DeepSeek inference occurred. The updated eight-page paper includes the negative findings. Read [the final stop handoff](docs/STOP_HANDOFF_20261107.md) before acting on historical pending items below. Next work is final review, supervisor-feedback confirmation, real Turnitin reports, phase2-final release and submission; original repetition/coverage and effective live-repair limitations remain disclosed.
