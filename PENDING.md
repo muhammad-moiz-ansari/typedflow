@@ -558,3 +558,5 @@ final Gap 2/3 conclusions, integrated clean-clone reproduction or all course
 deliverables. Close the applicable IDs above with reviewable evidence before
 making those claims. Do not mark the unchecked Runs entry in `PROGRESS.md`
 complete because a dev pilot or selected demo succeeds.
+
+**Update 2026-11-08 (Basit, late):** the other 45 test tasks were run for both models at repetition 0 on every model grid (`results/heldout_rest45_4b_20261108`, `results/heldout_rest45_8b_20261108`; 1,080 rows each plus manual controls; audit 0 errors; exact replay). All statistics are collected in `results/final_stats_20261108` (`tools/build_final_stats.py`). The 60-task table is in the paper source. Remaining work for Raahim is in `docs/HANDOFF_RAAHIM_20261108.md`.
