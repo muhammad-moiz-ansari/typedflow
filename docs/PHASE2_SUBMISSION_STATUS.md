@@ -69,3 +69,6 @@ Member names/rolls are verified from the revised Phase 1 report. Emails follow t
 ## Conclusion
 
 Implementation is substantially complete. Research submission is incomplete: frozen repeated held-out gap evaluation, successful live model repair, final paper, Turnitin and release remain unresolved. The brief accepts negative findings; missing evaluation still affects its rubric. Exact replay proves record reproducibility, not independent model repetition.
+
+## Remaining work (assigned to Raahim)
+See `docs/HANDOFF_RAAHIM_20261108.md`: verify the paper numbers, build the PDF (8-10 pages), Turnitin and AI-writing reports on the final PDF, `phase2-final` tag, submission by 11:55 PM PKT Sunday 8 Nov 2026. All experiments are finished.

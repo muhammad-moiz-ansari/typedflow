@@ -2,7 +2,7 @@
 
 G2-03: Dynamic Workflow Generation for LLM-based AI Agents. TypedFlow generates typed workflows, validates them, executes them in pinned Sherpa, and attempts bounded recovery. Phase 1 evidence is preserved under `typedflow-baseline/`.
 
-**Current status:** the pipeline and controls are implemented. Local executable generation and live repair remain weak. Development results do not establish the Phase 1 hypotheses. The completed 200-task WorfBench comparison has one repetition; a reduced held-out study (three repetitions plus a held-out LangGraph baseline) is complete, while full coverage of the other 45 test tasks, final paper review, Turnitin reports and `phase2-final` remain outstanding.
+**Remaining work is assigned to Raahim in [docs/HANDOFF_RAAHIM_20261108.md](docs/HANDOFF_RAAHIM_20261108.md) (paper check, PDF build, Turnitin, tag, submission); experiments are finished.** **Current status:** the pipeline and controls are implemented. Local executable generation and live repair remain weak. Development results do not establish the Phase 1 hypotheses. The completed 200-task WorfBench comparison has one repetition; a reduced held-out study (three repetitions plus a held-out LangGraph baseline) is complete, while full coverage of the other 45 test tasks, final paper review, Turnitin reports and `phase2-final` remain outstanding.
 
 ## Start here
 

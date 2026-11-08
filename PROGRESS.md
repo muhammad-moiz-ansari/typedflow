@@ -565,3 +565,5 @@ The full suite and actual Streamlit headless checks ran outside the sandbox beca
 - **Branches:** with Basit's explicit permission, `dev-basit` was fast-forwarded into `main` so Raahim can pull. No tag, no freeze, no test-split run. Sherpa fork `dev-basit` is unchanged since `679f4fa`.
 
 - **X1 exploratory recovery on executable plans** (`results/x1_exec_recovery_{4b,8b}_20261108`, `results/x1_summary_20261108`): E0 recovers 0 faulted runs; E1 fixed retry/fallback 10 of 30 and 13 of 47 (4B), 16 of 43 and 11 of 68 (8B); E3 and TF add 3-4 cells for 4B, none for 8B. Exact replay for 8B; 694 of 700 for 4B (six length-ended calls are not cached).
+
+**ASSIGNED TO RAAHIM (2026-11-08):** all remaining work (verify paper numbers, build the PDF at 8-10 pages, Turnitin and AI reports on the final PDF, `phase2-final` tag, submission by 11:55 PM Sunday 8 Nov) is listed in order in `docs/HANDOFF_RAAHIM_20261108.md`. Experiments are finished.
