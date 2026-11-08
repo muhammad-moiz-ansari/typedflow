@@ -7,11 +7,7 @@ permits official URLs for references without a DOI. `reference-metadata.json`
 preserves the metadata fetched from official arXiv abstract pages; paper entries
 are cited as preprints, not assigned invented conference bibliographic details.
 
-This is a **review draft**, not a declaration of complete Phase 2 evaluation.
-It includes the completed 420-row reduced held-out study and explicitly identifies missing
-repeated/full-coverage experiments and effective live repair evidence. The member
-names and rolls come from the revised Phase 1 report; emails follow the group
-head-confirmed NU format.
+The reviewed submission paper is ten pages including references and incorporates the full-60, three-repeat-subset and exploratory X1 evidence. Its exact hash and checks are in quality-check.json. The source retains limitations and does not claim all research gaps are fully resolved. Actual Turnitin reports and group-head submission remain required.
 
 ## Rebuild
 
@@ -38,15 +34,12 @@ under `submission/evidence/`; the original records remain in `results/`.
   results into held-out findings by changing the wording.
 - Update the draft if approved additional experiments finish. Use actual outcomes,
   including provider-invalid observations, rather than inserting expected results.
-- The two success illustrations deliberately distinguish one generated TF success
-  from one authored-control success. They do not fulfill two distinct successful
-  proposed-system task examples.
-- Confirm 8â€“10 pages including references, resolved citations and clean rendering.
+- The paper now includes two distinct full-TF held-out success examples and a separately labelled conditional X1 patch case.
+- Confirm 8Ã¢â‚¬â€œ10 pages including references, resolved citations and clean rendering.
 - Obtain real similarity and AI-writing reports on the exact final PDF. Changes
   after the reports require new reports. No report is generated or fabricated here.
 - Create the reviewed `phase2-final` release and complete the submission checklist
   in `docs/PHASE2_SUBMISSION_STATUS.md`.
 
-The draft PDF uses a `_DRAFT` suffix to keep it separate from the final required
-submission name. The source includes no TODO markers, invented result cells or
+The final PDF uses the required submission name. The source includes no TODO markers, invented result cells or
 unverified member-email placeholders.

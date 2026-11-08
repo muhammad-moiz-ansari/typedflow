@@ -2,11 +2,11 @@
 
 G2-03: Dynamic Workflow Generation for LLM-based AI Agents. TypedFlow generates typed workflows, validates them, executes them in pinned Sherpa, and attempts bounded recovery. Phase 1 evidence is preserved under `typedflow-baseline/`.
 
-**Remaining work is assigned to Raahim in [docs/HANDOFF_RAAHIM_20261108.md](docs/HANDOFF_RAAHIM_20261108.md) (paper check, PDF build, Turnitin, tag, submission); experiments are finished.** **Current status:** the pipeline and controls are implemented. Local executable generation and live repair remain weak. Development results do not establish the Phase 1 hypotheses. The completed 200-task WorfBench comparison has one repetition; a reduced held-out study (three repetitions plus a held-out LangGraph baseline) is complete, while full coverage of the other 45 test tasks, final paper review, Turnitin reports and `phase2-final` remain outstanding.
+**Current status:** all agreed experiments and final paper preparation are complete. The [final handoff](docs/HANDOFF_RAAHIM_20261108.md) links the 10-page IEEE PDF and source ZIP. Real Turnitin similarity/AI reports and group-head submission remain. Full-60 repetition-zero correctness is 20/60 (4B) and 27/60 (8B) for validated DAG generation, versus 4/60 and 0/60 for full TF. Three repetitions cover the 15-task subset; X1 recovery is exploratory. Negative findings and incomplete repeated coverage remain explicit.
 
 ## Start here
 
-- [Stop handoff: completed work and next person’s tasks](docs/STOP_HANDOFF_20261107.md)
+- [Final handoff and remaining submission steps](docs/HANDOFF_RAAHIM_20261108.md)
 
 - [Phase 2 requirements and submission blockers](docs/PHASE2_SUBMISSION_STATUS.md)
 - [Generated evidence tables and source hashes](submission/evidence/README.md)
@@ -85,19 +85,19 @@ The three-repeat plan was reduced by explicit deadline instructions. The other 4
 
 ## Gap-resolution table
 
-| Gap | Component | Metric | Base-paper result | Our result | Addressed |
-| --- | --- | --- | --- | --- | --- |
-| Typed executability | Typed contracts, graph/dataflow validator and feedback | Structural validity; official F1; executable correctness | Reproduced S0: 110/200 structural validity, graph F1 .459567 on the same 200 tasks and 8B profile | S1: 137/200, graph F1 .454224. G1-V2 dev correct 1/15 per model; held-out 4B 1/15 in each of three repetitions | Partially: checks implemented; semantic/task improvement unproven |
-| Runtime recovery | Monitor, fixed recovery, validated versioned patch/replan, approval | Correctness under faults; conditional recovery; valid live repair | N/A: WorfBench does not provide a comparable executable recovery result | Manual M0/M1 at .25: dev 4/15 vs 7/15; test 3/15 vs 5/15; live patch proposals invalid | Partially: runtime controls demonstrated; learned repair unproven |
-| Budget-aware repair | Model/tool/token limits and exhaustion | Success-cost frontier, compliance, usage, latency | N/A: no comparable WorfBench runtime-repair budget result | Controlled zero-call stop; small cap pilots insufficient for a frontier | Partially: enforcement implemented; efficiency hypothesis unproven |
+| Gap | Component | Metric/base-paper comparison | Recorded evidence | Addressed |
+| --- | --- | --- | --- | --- |
+| Typed executability | Typed contracts, graph/dataflow checks and feedback | Same 200-task official S0/S1 WorfEval; executable correctness separately | Structural validity 110/200 to 137/200; graph F1 .459567 to .454224. Full-60 validated DAG correct 20/60 (4B), 27/60 (8B) | Partially |
+| Runtime recovery | Monitor, retry/fallback, checked patch/replan, approval | Faulted success; no directly comparable WorfBench runtime result | Fixed recovery accounts for most X1 recovery; TF adds three cells over fixed recovery for 4B, none for 8B. X1 is conditioned/exploratory | Partially |
+| Budget-aware repair | Model/tool/token caps and safe exhaustion | Compliance and success-cost trade-off; WorfBench budget result N/A | Budget enforcement works; no established end-to-end efficiency frontier | Partially |
 
-These assessments are not confirmatory hypothesis tests. Keep the paper consistent with this table.
+See the paper and source-hashed statistics for scope, repetitions, invalid rows and caveats. These are not confirmatory superiority claims.
 
 ## Changes since Phase 1
 
 The base paper and three gaps are retained. Phase 2 adds typed schemas, definite assignment, real Sherpa execution, three-domain fixed splits, monitoring, versioned repair, budgets, LangGraph controls and audited replay. The five-task Gemini feasibility pilot remains historical, not Phase 2 held-out evidence. Recorded Phase 2 development uses local Qwen profiles. Weather examples remain generation-only examples.
 
-Track A preserves official textual prompts/scoring. Executable B0 adapts the graph prompt to the typed catalog and is not an official WorfBench result. The deadline reduction retains all 200 Track A tasks but reduces three repetitions to one; it does not satisfy the brief's repeated-run requirement. Canonical profiles and held-out data have not been silently changed. See [amendments](docs/EXPERIMENT_AMENDMENTS.md) and freeze decisions. No final freeze/release is claimed.
+Track A preserves official textual prompts/scoring. Executable B0 adapts the graph prompt to the typed catalog and is not an official WorfBench result. The deadline reduction retains all 200 Track A tasks but reduces three repetitions to one; it does not satisfy the brief's repeated-run requirement. Canonical profiles and held-out data have not been silently changed. See [amendments](docs/EXPERIMENT_AMENDMENTS.md) and freeze decisions. The original experiment freeze remains at v1-freeze; the submission version is identified separately by phase2-final.
 
 ## Repository map
 
