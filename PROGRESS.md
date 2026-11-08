@@ -551,7 +551,8 @@ The full suite and actual Streamlit headless checks ran outside the sandbox beca
 - **Repetition 2 (seed 4017)** (`results/heldout_rep2_20261108`): same design; audits 0 errors; exact replay 0 new inference tokens. G1-B-dag 5/15, full TF 1/15 at each rate (the same task; at .25 no fault hit it), every cap 1/15, ablation 2 and 1, manual M0 15 and 2, M1 15 and 10 (rate 0 and .25). Only one faulted observation recovered (no-validator ablation, `product_currency_quote_02`, retry); no model patch ever succeeded.
 - **R-L, reps 0-2** (`results/heldout_rl_reps_20261108`, 90 rows): 4/15 and 2/15 in every repetition; re-run of rep 0 reproduced all 30 original outcomes; exact replay with 0 fresh calls.
 - The paper source and README now describe three repetitions plus R-L; the PDF still needs a rebuild (no LaTeX here). - **Qwen3 8B held-out, rep 0** (`results/heldout_8b_20261108`): (8192-context trial profile, 255 rows, audit 0 errors, exact replay): validated DAG 8/15, unvalidated DAG 5/15, state-machine variants 0-2/15, and full TF, E0-E3 and B0 0/15 at both fault rates with no realized scheduled fault.
-- Open: 8B repetitions 1-2, the other 45 test tasks, Turnitin, `phase2-final` release.
+- **Qwen3 8B reps 1 and 2** (seeds 4016, 4017; `results/heldout_8b_rep{1,2}_20261108`): every one of the 255 outcomes per repetition equals repetition 0 (temperature 0 makes the 8B deterministic); audits 0 errors, exact replay 0 new tokens.
+- Open: the other 45 test tasks, Turnitin, `phase2-final` release.
 
 ### Basit - dev-only prompt and hint changes, handoff to Raahim (2026-11-06, evening)
 

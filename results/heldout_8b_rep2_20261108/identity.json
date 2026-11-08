@@ -1,0 +1,56 @@
+{
+  "provenance": {
+    "git_sha": "839b8ca63f923dd32dfbfcc285540b709e4a85a2",
+    "git_dirty": false,
+    "sherpa_sha": "679f4fabd706cff1e4e2455807d0540b55d6f6b8",
+    "source_sha256": "666fdbf9ee751642cfb22bf7f44ffec3b5e468e51b59ae172f879b09ae492de5",
+    "sherpa_source_sha256": "a33957b4cdf814419d595190fabba1fbd97d73ee7ac2058908fbdfc131be0f0e",
+    "source_mode": "integrated_checkout"
+  },
+  "profile": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.40.4",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "num_ctx": 8192,
+    "thinking": false,
+    "json_mode": true,
+    "seed_base": 4015,
+    "input_usd_per_million": 0,
+    "output_usd_per_million": 0,
+    "openai_base_url": "http://127.0.0.1:11434/v1",
+    "recorded_on": "2026-11-03"
+  },
+  "canonical_profile_num_ctx": 4096,
+  "profile_note": "explicitly separate 8192-context trial profile, same as the dev 8B comparison; canonical 4096 unchanged",
+  "task_ids": [
+    "crm_delivered_total_02",
+    "crm_escalate_delayed_02",
+    "crm_order_count_02",
+    "crm_refund_eligibility_02",
+    "crm_top_order_02",
+    "product_budget_shortlist_02",
+    "product_currency_quote_02",
+    "product_multicity_choice_02",
+    "product_ram_shortlist_02",
+    "product_reviewed_choice_02",
+    "scheduling_available_rooms_02",
+    "scheduling_book_earliest_02",
+    "scheduling_book_preferred_room_02",
+    "scheduling_common_slots_02",
+    "scheduling_local_time_02"
+  ],
+  "repetitions": [
+    2
+  ],
+  "counts": {
+    "g1": 105,
+    "g2x": 150
+  },
+  "plan_sha256": "ec2ebe2cb21a24b9435b169b674a5745c9c03553e3d7e7df3b2605bdf18b4708",
+  "driver_sha256": "0cf04e1a945b20a28b7615fbb16c5d7d3b148839bb484f6c42735783283ed7c9"
+}

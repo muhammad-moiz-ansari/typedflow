@@ -11,4 +11,4 @@ Secondary-model run of the 15 predeclared held-out test tasks on the unchanged `
 
 Experiment-invalid rows are retained: 7 in g1, 8 in g2x. Audit: 0 contract errors. Exact offline replay (`verified-replay/`, `replay_heldout_records.py`): all 255 rows unchanged, 0 new inference tokens.
 
-Only repetition 0 was run for this model; the ablation, budget-cap and manual grids were not run. Formal reporting stays blocked. Single repetition: no claim about variance.
+Repetitions 1 and 2 are in sibling folders (identical outcomes). Only the g1 and g2x grids were run for this model; the ablation, budget-cap and manual grids were not run. Formal reporting stays blocked.
