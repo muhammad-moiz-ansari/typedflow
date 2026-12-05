@@ -4,6 +4,10 @@
 \usepackage[hidelinks]{hyperref}
 
 
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\definecolor{modelA}{HTML}{2A78D6}\definecolor{modelB}{HTML}{EB6834}
+\definecolor{rateLow}{HTML}{86B6EF}\definecolor{rateHigh}{HTML}{1C5CAB}
 \newcommand{\tf}{TypedFlow}
 \newcommand{\code}[1]{\texttt{#1}}
 \makeatletter
@@ -23,6 +27,9 @@
 \IEEEauthorblockN{Memoona Naz Khan}
 \IEEEauthorblockA{Supervisor\\National University of Computer\\and Emerging Sciences\\Islamabad, Pakistan}
 }
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 3pt}
 \begin{document}
 \maketitle
 \bstctlcite{IEEEexample:BSTcontrol}
@@ -80,14 +87,14 @@ Repeating a write operation can repeat its side effect. Before retrying a write,
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.92\columnwidth]{figures/pipeline.drawio.png}
+\includegraphics[width=0.68\columnwidth]{figures/pipeline.drawio.png}
 \caption{Implemented pipeline. Recovery candidates return to validation and execution, and the independent oracle runs only after the run ends. The diagram shows capabilities; it does not claim that live model repairs succeeded.}
 \label{fig:pipeline}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/recovery.drawio.png}
+\includegraphics[width=0.80\columnwidth]{figures/recovery.drawio.png}
 \caption{Recovery decisions under the standard budget. A retry keeps the current workflow. A fallback, patch, or replan must pass validation, and in supervised mode human approval, before it is installed.}
 \label{fig:recovery}
 \end{figure}
@@ -139,14 +146,15 @@ We measure efficiency through model calls, tool calls, observed token usage, unk
 The complete Track A comparison gives mixed results (Table~\ref{tab:track}). With 8B, S1 produces 27 more structurally valid workflows, an increase of 13.5 percentage points. Node F1 drops by about .001518 and graph F1 by .005344, so fixing structural problems does not improve official matching on this sample. The gain seen in the twelve-task pilot does not hold across the full 200-task selection.
 
 \begin{table}[t]
-\caption{Track A: 200 tasks per condition, one repetition. ``Blocked'' keeps provider-invalid observations instead of filtering them.}
-\label{tab:track}\centering\footnotesize
-\begin{tabular}{llrrrr}\toprule
-Model & System & Valid & Invalid & Node F1 & Graph F1\\\midrule
-4B & S0 &132&2&blocked&blocked\\
-4B & S1 &169&2&blocked&blocked\\
-8B & S0 &110&0&.627167&.459567\\
-8B & S1 &137&0&.625649&.454224\\\bottomrule
+\caption{Track A: 200 tasks per condition, one repetition. ``Blocked'' keeps provider-invalid observations instead of filtering them. Bold marks the better system for each model.}
+\label{tab:track}\centering\footnotesize\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrcc}\toprule
+ & & \multicolumn{3}{c}{Structure (of 200)} & \multicolumn{2}{c}{Official F1}\\\cmidrule(lr){3-5}\cmidrule(l){6-7}
+Model & System & Valid & Valid \% & Invalid & Node & Graph\\\midrule
+Qwen3.5 4B & S0 &132&66.0&2&blocked&blocked\\
+ & S1 &\textbf{169}&\textbf{84.5}&2&blocked&blocked\\\midrule
+Qwen3 8B & S0 &110&55.0&0&\textbf{.627167}&\textbf{.459567}\\
+ & S1 &\textbf{137}&\textbf{68.5}&0&.625649&.454224\\\bottomrule
 \end{tabular}
 \end{table}
 
@@ -155,17 +163,17 @@ Four 4B observations hit the output-length limit. These failed predictions stay 
 Executable generation remains limited (Table~\ref{tab:generation}). E0 and G1-V2 each solve one of fifteen development tasks with each model. The best DAG condition solves five tasks with 4B and six with 8B. Each 105-row grid contains fifteen provider-invalid observations, which are kept. On this development sample, feedback alone does not make state-machine generation reliable.
 
 \begin{table}[t]
-\caption{Executable generation: correct / 15 dev tasks, one repetition. Parentheses show provider-invalid observations.}
-\label{tab:generation}\centering\footnotesize
-\begin{tabular}{lrr}\toprule
-Condition & Qwen3.5 4B & Qwen3 8B, 8192\\\midrule
-B0 &0 (0)&0 (1)\\
-G1-A &3 (3)&1 (2)\\
-G1-A-dag &4 (0)&4 (3)\\
-G1-B-dag &5 (0)&6 (3)\\
-E0 &1 (4)&1 (2)\\
-G1-U2 &0 (4)&1 (2)\\
-G1-V2 &1 (4)&1 (2)\\\bottomrule
+\caption{Executable generation: correct out of 15 development tasks, one repetition. Parentheses show provider-invalid observations. Bold marks the best condition per model.}
+\label{tab:generation}\centering\footnotesize\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcc}\toprule
+Condition & Description & 4B & 8B (8192)\\\midrule
+B0 & Baseline DAG prompt, no validation &0 (0)&0 (1)\\
+G1-A & State machine, no validation &3 (3)&1 (2)\\
+G1-A-dag & DAG, no validation &4 (0)&4 (3)\\
+G1-B-dag & DAG, validated &\textbf{5} (0)&\textbf{6} (3)\\
+E0 & State machine, validated &1 (4)&1 (2)\\
+G1-U2 & Two attempts, unguided review &0 (4)&1 (2)\\
+G1-V2 & Two attempts, validator feedback &1 (4)&1 (2)\\\bottomrule
 \end{tabular}
 \end{table}
 
@@ -177,13 +185,14 @@ The first pilots contain 30 recovery, 15 cap-sweep, six ablation, and 30 seconda
 The first controlled schema-drift attempts produced no usable repair; X1 later shows installed patches that succeed. One response used \code{patch\_operations} instead of the required \code{patch} field, and another broke producer-field constraints. The runtime rejected both. Neither attempt gave a valid live candidate with which to test supervised acceptance and rejection. A scripted demonstration checks the approval path with a supplied valid candidate, and the live supervision check remains open.
 
 \begin{table}[t]
-\caption{Manual/LangGraph development comparison: correct / 15. Same catalog and schedule policy, one repetition.}
-\label{tab:base}\centering\footnotesize
-\begin{tabular}{lrrr}\toprule
-System & Rate 0 & Rate .25 & Invalid total\\\midrule
-M0: manual, no recovery &15&4&0\\
-M1: manual, fixed recovery &15&7&0\\
-R-L: LangGraph &2&1&3\\\bottomrule
+\caption{Manual and LangGraph development comparison, 15 tasks, one repetition, same catalog and schedule policy.}
+\label{tab:base}\centering\footnotesize\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}\toprule
+ & & \multicolumn{2}{c}{Correct / 15} & \\\cmidrule(lr){3-4}
+System & Description & Rate 0 & Rate .25 & Invalid\\\midrule
+M0 & Manual graphs, no recovery &\textbf{15}&4&0\\
+M1 & Manual graphs, fixed recovery &\textbf{15}&\textbf{7}&0\\
+R-L & LangGraph agent &2&1&3\\\bottomrule
 \end{tabular}
 \end{table}
 
@@ -200,68 +209,131 @@ For 4B, the correct-task counts in repetition zero for B0, G1-A, G1-A-dag, G1-B-
 The paired correct-task counts for the no-validator and no-history conditions are 1/0, 2/1, and 2/1 across the three repetitions. In repetition zero, the no-validator arm meets two faults and records five recovery decisions, including rejected proposals and safe stops. In repetition one, both arms pass \code{scheduling\_local\_time\_02} after a retry. In repetition two, no-validator also passes \code{product\_currency\_quote\_02} after retrying a malformed output, and its other two recovery attempts end in rejected proposals and abstention. No model-proposed patch succeeds in these ordinary subset runs; the conditional repairs in X1 are evaluated separately. Both manual controls pass all fifteen fault-free tasks in every repetition. At .25, M0/M1 pass 3/5, 3/8, and 2/10. The manual plans are fixed, so these differences come from the fault schedule. R-L passes 4/15 fault-free and 2/15 at .25 in each repetition. It keeps between one and three invalid observations per repetition and rate, including policy-format errors, a safety-limit stop, and Ollama token-repeat errors.
 
 \begin{table}[t]
-\caption{Correct tasks out of 15: mean $\pm$ sample SD over three repetitions. All attempts, including invalid observations, stay in the denominator. Manual controls do not depend on the model; R-L uses only 4B.}
-\label{tab:heldout}\centering\footnotesize
-\begin{tabular}{lrr}\toprule
+\caption{Correct tasks out of 15: mean $\pm$ sample SD over three repetitions. All attempts, including invalid observations, stay in the denominator. Manual controls do not depend on the model; R-L was run only with 4B (---: not run).}
+\label{tab:heldout}\centering\footnotesize\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{lcc}\toprule
 Condition & Qwen3.5 4B & Qwen3 8B\\\midrule
-G1-A &2.00 $\pm$ 0.00&2.00 $\pm$ 0.00\\
-G1-A-dag &4.00 $\pm$ 0.00&5.00 $\pm$ 0.00\\
-G1-B-dag &5.33 $\pm$ 0.58&8.00 $\pm$ 0.00\\
-G1-U2 &0.00 $\pm$ 0.00&0.00 $\pm$ 0.00\\
-G1-V2 &1.00 $\pm$ 0.00&0.00 $\pm$ 0.00\\
-Full TF, rate 0 &0.67 $\pm$ 0.58&0.00 $\pm$ 0.00\\
-Full TF, rate .25 &0.67 $\pm$ 0.58&0.00 $\pm$ 0.00\\
-TF no validator &1.67 $\pm$ 0.58&0.33 $\pm$ 0.58\\
-TF no history &0.67 $\pm$ 0.58&0.00 $\pm$ 0.00\\
-TF caps 0/1/2/4/10, each &0.67 $\pm$ 0.58&0.00 $\pm$ 0.00\\
-M0, rate .25 &2.67 $\pm$ 0.58&same\\
-M1, rate .25 &7.67 $\pm$ 2.52&same\\
-R-L, rate 0 &4.00 $\pm$ 0.00&not run\\
-R-L, rate 0.25 &2.00 $\pm$ 0.00&not run\\
-\bottomrule\end{tabular}\end{table}
+\multicolumn{3}{l}{\textit{Generation only}}\\
+\quad G1-A &2.00 $\pm$ 0.00&2.00 $\pm$ 0.00\\
+\quad G1-A-dag &4.00 $\pm$ 0.00&5.00 $\pm$ 0.00\\
+\quad G1-B-dag &\textbf{5.33 $\pm$ 0.58}&\textbf{8.00 $\pm$ 0.00}\\
+\quad G1-U2 &0.00 $\pm$ 0.00&0.00 $\pm$ 0.00\\
+\quad G1-V2 &1.00 $\pm$ 0.00&0.00 $\pm$ 0.00\\\midrule
+\multicolumn{3}{l}{\textit{Full system and ablations}}\\
+\quad Full TF, rate 0 &0.67 $\pm$ 0.58&0.00 $\pm$ 0.00\\
+\quad Full TF, rate .25 &0.67 $\pm$ 0.58&0.00 $\pm$ 0.00\\
+\quad TF no validator &1.67 $\pm$ 0.58&0.33 $\pm$ 0.58\\
+\quad TF no history &0.67 $\pm$ 0.58&0.00 $\pm$ 0.00\\
+\quad TF caps 0/1/2/4/10, each &0.67 $\pm$ 0.58&0.00 $\pm$ 0.00\\\midrule
+\multicolumn{3}{l}{\textit{Controls}}\\
+\quad M0, rate .25 &\multicolumn{2}{c}{2.67 $\pm$ 0.58}\\
+\quad M1, rate .25 &\multicolumn{2}{c}{7.67 $\pm$ 2.52}\\
+\quad R-L, rate 0 &4.00 $\pm$ 0.00&---\\
+\quad R-L, rate .25 &2.00 $\pm$ 0.00&---\\\bottomrule
+\end{tabular}
+\end{table}
 
 The 8B generation and recovery grids use the same fifteen tasks and seeds with the separately identified 8192-context profile. Each repetition has 255 observations, zero contract-audit errors, and exact replay. The outcomes are identical across repetitions: B0, G1-A, G1-A-dag, G1-B-dag, E0, G1-U2, and G1-V2 pass 0, 2, 5, 8, 0, 0, and 0 tasks. No recovery system passes a task at either rate, and none reaches a fault. So 8B improves validated DAG generation over the matching 4B repetition (8 versus 6) without improving state-machine generation. The observed SD is zero for these conditions, which does not mean the model behaves deterministically on every input. The additional 30 ablation and 75 cap observations per repetition also audit and replay exactly. No-history and every cap produce no passes. No-validator passes one task in repetition zero, without a fault, and none in the others. Plans that execute in the no-validator condition meet three or four faults per repetition, and recovery turns none of these into a pass. Model-independent manual results match the 4B controls. Invalid counts per repetition are seven in g1 and eight in g2x, three, two, and two in ablation, and five per cap grid.
 
 Each 4B repetition keeps forty invalid observations among its 360 generated rows, which blocks formal reporting. Conditions can share requests, so these are not forty independent provider incidents. The generated records have zero contract-audit errors. Offline replay preserves all 420 repetition-zero observations, the 360 generated rows of each later repetition, and all R-L outcomes, versions, and logical usage without fresh inference. These checks support the reproducibility of the negative findings; they do not enlarge the sample or establish generalization.
 
 \subsection{Full 60-task test split, repetition zero}
-To complete the test split, the other 45 tasks are evaluated once per model on the frozen sources, using the canonical 4B profile, the 8192-context 8B trial, and seed 4015. Each model contributes 1,080 generated observations across the four grids, plus manual controls. All audit with zero contract errors and replay without new inference, and prompts, validator rules, and budgets are unchanged. Together with the subset's first repetition, they give the sixty-task results in Table~\ref{tab:full60}. Validated DAG generation is still the strongest condition, solving 20/60 tasks with 4B and 27/60 with 8B. Unvalidated DAG generation solves 12 and 18. Full TF solves four tasks for 4B at either rate, all from the added tasks, and none for 8B. Manual plans solve 54/60 fault-free tasks; their six failures are a limit of these controls, not of every possible system. Fault exposure is still low: one observation per 4B recovery system at .25 and none for 8B, so E1, E3, and TF are hard to tell apart. On the added tasks, the no-validator condition meets four faults for 4B and six for 8B, with 28 recovery decisions per model. These runs show no benefit from a model patch. R-L is not run on these tasks. Invalid counts in generation/recovery/ablation/caps are 22/48/15/30 for 4B and 38/50/13/30 for 8B.
+To complete the test split, the other 45 tasks are evaluated once per model on the frozen sources, using the canonical 4B profile, the 8192-context 8B trial, and seed 4015. Each model contributes 1,080 generated observations across the four grids, plus manual controls. All audit with zero contract errors and replay without new inference, and prompts, validator rules, and budgets are unchanged. Together with the subset's first repetition, they give the sixty-task results in Table~\ref{tab:full60} and Fig.~\ref{fig:full60}. Validated DAG generation is still the strongest condition, solving 20/60 tasks with 4B and 27/60 with 8B. Unvalidated DAG generation solves 12 and 18. Full TF solves four tasks for 4B at either rate, all from the added tasks, and none for 8B. Manual plans solve 54/60 fault-free tasks; their six failures are a limit of these controls, not of every possible system. Fault exposure is still low: one observation per 4B recovery system at .25 and none for 8B, so E1, E3, and TF are hard to tell apart. On the added tasks, the no-validator condition meets four faults for 4B and six for 8B, with 28 recovery decisions per model. These runs show no benefit from a model patch. R-L is not run on these tasks. Invalid counts in generation/recovery/ablation/caps are 22/48/15/30 for 4B and 38/50/13/30 for 8B.
 
 \begin{table}[t]
-\caption{Correct / 60 test tasks, repetition 0 (15 predeclared plus 45 added). Rate .25 unless stated.}
-\label{tab:full60}\centering\footnotesize
-\begin{tabular}{lrr}\toprule
-System & Qwen3.5 4B & Qwen3 8B\\\midrule
-G1-A (state machine, no validation) &9&9\\
-G1-A-dag (no validation) &12&18\\
-G1-B-dag (validated DAG) &20&27\\
-G1-V2 (validated state machine) &4&0\\
-Full TF, rate 0 / .25 &4 / 4&0 / 0\\
-TF no validator / no history &6 / 4&7 / 0\\
-Budget caps 0,1,2,4,10 (each) &4&0\\
-M0 / M1 manual, rate 0 &54 / 54&54 / 54\\
-M0 / M1 manual, rate .25 &17 / 25&17 / 25\\\bottomrule
+\caption{Correct out of 60 test tasks, repetition 0 (15 predeclared plus 45 added). Rate .25 unless stated. Bold marks the best model-generated condition.}
+\label{tab:full60}\centering\footnotesize\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{llcc}\toprule
+System & Description & 4B & 8B\\\midrule
+\multicolumn{4}{l}{\textit{Generation only}}\\
+\quad G1-A & State machine, no validation &9&9\\
+\quad G1-A-dag & DAG, no validation &12&18\\
+\quad G1-B-dag & DAG, validated &\textbf{20}&\textbf{27}\\
+\quad G1-V2 & State machine, validated &4&0\\\midrule
+\multicolumn{4}{l}{\textit{Full system and ablations}}\\
+\quad Full TF & Rate 0 / .25 &4 / 4&0 / 0\\
+\quad Ablations & No validator / no history &6 / 4&7 / 0\\
+\quad Budget caps & 0, 1, 2, 4, 10 (each) &4&0\\\midrule
+\multicolumn{4}{l}{\textit{Manual controls}}\\
+\quad M0 / M1 & Rate 0 &54 / 54&54 / 54\\
+\quad M0 / M1 & Rate .25 &17 / 25&17 / 25\\\bottomrule
 \end{tabular}
 \end{table}
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.95\columnwidth, height=4.5cm, xmin=0, xmax=32, bar width=3.8pt,
+  symbolic y coords={TF no history,TF no validator,Full TF,G1-V2,G1-B-dag,G1-A-dag,G1-A},
+  ytick=data, enlarge y limits=0.09, xlabel={Correct tasks out of 60},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  axis x line*=bottom, axis y line*=left, ytick style={draw=none},
+  xmajorgrids, grid style={black!10},
+  nodes near coords, nodes near coords style={font=\tiny, text=black},
+  legend style={font=\scriptsize, draw=none, at={(0.5,1.02)}, anchor=south, legend columns=2},
+  legend image code/.code={\fill[#1] (0pt,-2pt) rectangle (7pt,3pt);}]
+\addplot[fill=modelA, draw=none] coordinates {(9,G1-A) (12,G1-A-dag) (20,G1-B-dag) (4,G1-V2) (4,Full TF) (6,TF no validator) (4,TF no history)};
+\addplot[fill=modelB, draw=none] coordinates {(9,G1-A) (18,G1-A-dag) (27,G1-B-dag) (0,G1-V2) (0,Full TF) (7,TF no validator) (0,TF no history)};
+\legend{Qwen3.5 4B, Qwen3 8B}
+\end{axis}
+\end{tikzpicture}
+\caption{Model-generated conditions on the 60-task test split, repetition zero (values from Table~\ref{tab:full60}; Full TF is the same at rates 0 and .25). For scale, the manual graphs solve 54/60 fault-free.}
+\label{fig:full60}
+\end{figure}
 
 \subsection{Recovery on executable plans (exploratory)}
 Few runs in the end-to-end grids reach a fault, so they say little about recovery. X1 therefore evaluates recovery separately, on plans that already execute correctly. The sample contains twenty 4B and 27 8B validated-DAG plans that pass the held-out oracle without faults, and each plan passes again when rerun without faults. The five policies are E0 without recovery, E1 fixed retry and fallback, E3 model recovery with a larger budget, TF patching with history, and TF without history. Budgets are unchanged. Each plan runs at rates .25 and .5 over three fault repetitions, alongside fault-free controls; rate .5 lies outside the frozen design. Matched task, plan, rate, and repetition cells share the schedule, although exposure can diverge once recovery changes the tool calls. X1 measures recovery given a plan that is already correct and does not establish end-to-end success. It contains 700 4B and 945 8B observations. All 8B cases replay, as do 694 of the 700 4B cases; the other six contain token-limit failures that were not cached as successful completions.
 
-Fixed recovery accounts for most of the improvement in Table~\ref{tab:x1}. E0 passes none of the faulted cases: 0/30 and 0/47 for 4B, and 0/43 and 0/68 for 8B. E1 rescues ten and thirteen for 4B and sixteen and eleven for 8B, each a cell that E0 fails, with no loss in the other direction. The cells share tasks and plans, so we do not report a significance test that assumes independence. Across 120 paired 4B cells, E3 adds four successes beyond fixed recovery and TF adds three, again with no losses in the other direction. Neither adds a success for 8B. Patch decisions number 33/11/19 for 4B E3/TF/no-history and 22/6/14 for 8B, and invalid proposals number 12/2/6 and 32/8/11. For 4B, history adds two successful cells at rate .25 and one at rate .5; for 8B it adds none. The benefit from model-driven recovery is therefore small and limited to this selected 4B sample.
+Fixed recovery accounts for most of the improvement in Table~\ref{tab:x1} and Fig.~\ref{fig:x1}. E0 passes none of the faulted cases: 0/30 and 0/47 for 4B, and 0/43 and 0/68 for 8B. E1 rescues ten and thirteen for 4B and sixteen and eleven for 8B, each a cell that E0 fails, with no loss in the other direction. The cells share tasks and plans, so we do not report a significance test that assumes independence. Across 120 paired 4B cells, E3 adds four successes beyond fixed recovery and TF adds three, again with no losses in the other direction. Neither adds a success for 8B. Patch decisions number 33/11/19 for 4B E3/TF/no-history and 22/6/14 for 8B, and invalid proposals number 12/2/6 and 32/8/11. For 4B, history adds two successful cells at rate .25 and one at rate .5; for 8B it adds none. The benefit from model-driven recovery is therefore small and limited to this selected 4B sample.
 
 At fault rate .25, fixed recovery for 4B makes no model calls and uses 201 tool calls across sixty cells. TF uses five model calls and 210 tool calls, with 7,515 input and 923 output tokens, for two additional passes. For 8B, fixed recovery uses 295 tool calls across 81 cells, and TF uses five model calls and 297 tool calls, with 7,654 input and 939 output tokens, without an additional pass. These figures are recorded logical usage for plans that were already executable. They do not measure fresh-inference charges or establish an end-to-end efficiency frontier. Local API charges are zero, and hardware cost is not measured.
 
 \begin{table}[t]
-\caption{Exploratory recovery on executable plans: passed / runs (faulted runs in parentheses). Each cell pools 3 fault repetitions of the 20 (4B) or 27 (8B) base plans.}
-\label{tab:x1}\centering\footnotesize
-\begin{tabular}{llrrrrr}\toprule
-Model & Rate & E0 & E1 & E3 & TF & TF no hist.\\\midrule
-4B & .25 (30) &26/60&36/60&38/60&38/60&36/60\\
-4B & .50 (47) &9/60&22/60&24/60&23/60&22/60\\
-8B & .25 (43) &33/81&49/81&49/81&49/81&49/81\\
-8B & .50 (68) &9/81&20/81&20/81&20/81&20/81\\\bottomrule
+\caption{Exploratory recovery on executable plans: passed / runs. Each cell pools 3 fault repetitions of the 20 (4B) or 27 (8B) base plans. Bold marks the best policies in each row.}
+\label{tab:x1}\centering\footnotesize\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lccccccc}\toprule
+ & & & \multicolumn{5}{c}{Recovery policy}\\\cmidrule(l){4-8}
+Model & Rate & Faulted & E0 & E1 & E3 & TF & TF no hist.\\\midrule
+4B & .25 &30&26/60&36/60&\textbf{38/60}&\textbf{38/60}&36/60\\
+4B & .50 &47&9/60&22/60&\textbf{24/60}&23/60&22/60\\\midrule
+8B & .25 &43&33/81&\textbf{49/81}&\textbf{49/81}&\textbf{49/81}&\textbf{49/81}\\
+8B & .50 &68&9/81&\textbf{20/81}&\textbf{20/81}&\textbf{20/81}&\textbf{20/81}\\\bottomrule
 \end{tabular}
 \end{table}
+
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=0.52\textwidth, height=3.5cm, ymin=0, ymax=86, bar width=9pt, title={Qwen3.5 4B},
+  symbolic x coords={E0,E1,E3,TF,NH}, xtick=data, xticklabels={E0,E1,E3,TF,TF no hist.},
+  enlarge x limits=0.13, ytick={0,20,40,60}, tick label style={font=\scriptsize},
+  title style={font=\footnotesize, yshift=-3pt}, label style={font=\scriptsize},
+  axis x line*=bottom, axis y line*=left, xtick style={draw=none}, ymajorgrids, grid style={black!10},
+  nodes near coords, nodes near coords style={font=\tiny, text=black,
+  /pgf/number format/.cd, fixed, precision=0}, ylabel={Runs passed (\%)}]
+\addplot[fill=rateLow, draw=none] coordinates {(E0,43.3) (E1,60.0) (E3,63.3) (TF,63.3) (NH,60.0)};
+\addplot[fill=rateHigh, draw=none] coordinates {(E0,15.0) (E1,36.7) (E3,40.0) (TF,38.3) (NH,36.7)};
+
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[ybar, width=0.52\textwidth, height=3.5cm, ymin=0, ymax=86, bar width=9pt, title={Qwen3 8B},
+  symbolic x coords={E0,E1,E3,TF,NH}, xtick=data, xticklabels={E0,E1,E3,TF,TF no hist.},
+  enlarge x limits=0.13, ytick={0,20,40,60}, tick label style={font=\scriptsize},
+  title style={font=\footnotesize, yshift=-3pt}, label style={font=\scriptsize},
+  axis x line*=bottom, axis y line*=left, xtick style={draw=none}, ymajorgrids, grid style={black!10},
+  nodes near coords, nodes near coords style={font=\tiny, text=black,
+  /pgf/number format/.cd, fixed, precision=0}, legend style={font=\scriptsize, draw=none, at={(1.0,1.22)}, anchor=north east, legend columns=2}, legend image code/.code={\fill[#1] (0pt,-2pt) rectangle (7pt,3pt);}]
+\addplot[fill=rateLow, draw=none] coordinates {(E0,40.7) (E1,60.5) (E3,60.5) (TF,60.5) (NH,60.5)};
+\addplot[fill=rateHigh, draw=none] coordinates {(E0,11.1) (E1,24.7) (E3,24.7) (TF,24.7) (NH,24.7)};
+\legend{Rate .25, Rate .50}
+\end{axis}
+\end{tikzpicture}
+\caption{Exploratory recovery on plans that already pass without faults: percentage of runs passed, computed from Table~\ref{tab:x1}. E0 has no recovery and E1 uses fixed retry and fallback. The step from E0 to E1 accounts for most of the gain.}
+\label{fig:x1}
+\end{figure*}
 
 \section{Ablation and Base-Paper Comparison}
 Track A gives the same-data comparison with the base paper. S0 and S1 use local models on the 200 selected tasks and are scored with the official evaluator. These scores come from our reproduction, not from published leaderboard scores obtained under other configurations. WorfBench reports no comparable results for executable fault recovery or repair budgets, so those cells in Table~\ref{tab:gaps} are marked not applicable.
@@ -272,11 +344,11 @@ M0 and M1 test fixed recovery on identical manually written graphs. R-L is a fre
 
 \begin{table*}[t]
 \caption{Gap resolution from current evidence. Implementation and empirical effectiveness are assessed separately.}
-\label{tab:gaps}\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\label{tab:gaps}\centering\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
 \begin{tabular}{>{\raggedright\arraybackslash}p{.12\textwidth}>{\raggedright\arraybackslash}p{.18\textwidth}>{\raggedright\arraybackslash}p{.16\textwidth}>{\raggedright\arraybackslash}p{.18\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.07\textwidth}}\toprule
 Gap & Method & Metric & Base-paper comparison & TypedFlow evidence & Addressed\\\midrule
-Typed executability & Typed contracts, graph/dataflow checks, bounded feedback & Structural validity, official node/graph F1, executable correctness & Reproduced S0: 110/200 valid, graph F1 .459567, same 200 tasks and 8B profile & S1: 137/200 valid, graph F1 .454224; full-60 validated DAG correct 20/60 (4B), 27/60 (8B) & Partially\\
-Runtime recovery & Monitor, retry/fallback, checked versioned patch/replan and approval & Correctness under faults, conditional recovery, valid live patch & N/A: no comparable executable fault-recovery result & Manual M0/M1 at .25: dev 4/15 versus 7/15; test 3/15 versus 5/15, 3/15 versus 8/15 and 2/15 versus 10/15 (reps. 0 to 2); fixed retry recovers some held-out plans; X1 adds three TF successes over fixed recovery for 4B, none for 8B & Partially\\
+Typed executability & Typed contracts, graph/dataflow checks, bounded feedback & Structural validity, official node/graph F1, executable correctness & Reproduced S0: 110/200 valid, graph F1 .459567, same 200 tasks and 8B profile & S1: 137/200 valid, graph F1 .454224; full-60 validated DAG correct 20/60 (4B), 27/60 (8B) & Partially\\\midrule
+Runtime recovery & Monitor, retry/fallback, checked versioned patch/replan and approval & Correctness under faults, conditional recovery, valid live patch & N/A: no comparable executable fault-recovery result & Manual M0/M1 at .25: dev 4/15 versus 7/15; test 3/15 versus 5/15, 3/15 versus 8/15 and 2/15 versus 10/15 (reps. 0 to 2); fixed retry recovers some held-out plans; X1 adds three TF successes over fixed recovery for 4B, none for 8B & Partially\\\midrule
 Budget-aware repair & Model/tool/token limits and explicit exhaustion & Budget compliance and success-cost frontier & N/A: no comparable runtime-repair budget result & Controlled zero-call stop demonstrated; effective repair frontier unproven & Partially\\\bottomrule
 \end{tabular}
 \end{table*}
