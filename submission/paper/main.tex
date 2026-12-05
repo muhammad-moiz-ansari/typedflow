@@ -2,21 +2,24 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,booktabs,array,graphicx,url}
 \usepackage[hidelinks]{hyperref}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+
+
 \newcommand{\tf}{TypedFlow}
 \newcommand{\code}[1]{\texttt{#1}}
+\makeatletter
+\newcommand{\linebreakand}{\end{@IEEEauthorhalign}\hfill\mbox{}\par\vspace{0.8em}\mbox{}\hfill\begin{@IEEEauthorhalign}}
+\makeatother
 \title{TypedFlow: Typed Validation and Budgeted Recovery for Generated Agent Workflows}
 \author{
 \IEEEauthorblockN{Raahim Ibrar}
 \IEEEauthorblockA{National University of Computer\\and Emerging Sciences\\Islamabad, Pakistan\\raahim.ibrar59@gmail.com}
 \and
 \IEEEauthorblockN{Abdul Basit}
-\IEEEauthorblockA{National University of Computer\\and Emerging Sciences\\Islamabad, Pakistan\\\textit{[email to be added]}}
+\IEEEauthorblockA{National University of Computer\\and Emerging Sciences\\Islamabad, Pakistan\\basitkhan25m@gmail.com}
 \and
 \IEEEauthorblockN{Moiz Ansari}
 \IEEEauthorblockA{National University of Computer\\and Emerging Sciences\\Islamabad, Pakistan\\moizansari2005@gmail.com}
-\and
+\linebreakand
 \IEEEauthorblockN{Memoona Naz Khan}
 \IEEEauthorblockA{Supervisor\\National University of Computer\\and Emerging Sciences\\Islamabad, Pakistan}
 }
@@ -71,22 +74,22 @@ The validator reports unused states, missing outgoing transitions, paths that ca
 The control conditions vary the workflow representation, static validation, and the policy for generation attempts. E0 includes validation and conditional regeneration, so it is not a single-call baseline. G1-U2 and G1-V2 each get two attempts; the second uses unguided review instructions in G1-U2 and validator feedback in G1-V2. Compatible conditions share their first request, and repetitions use separate seeds. B0 and the DAG controls keep distinct identities. Runtime interface checks stay active even when validation at generation time is turned off.
 
 \subsection{Execution and recovery}
-Fig.~\ref{fig:pipeline} summarizes the implemented pipeline. Workflows run in a pinned Sherpa fork with the same domain tools as the control systems. The monitor records states, transitions, tool arguments and outputs, failure classes, and changes to the store. Depending on the policy, recovery may retry a call, switch to a declared compatible fallback, request a local patch, or replan. Each proposed replacement is checked before installation, and supervised mode also requires an explicit approval.
+Fig.~\ref{fig:pipeline} summarizes the implemented pipeline. Workflows run in a pinned Sherpa fork with the same domain tools as the control systems. The monitor records states, transitions, tool arguments and outputs, failure classes, and changes to the store. Depending on the policy, recovery may retry a call, switch to a declared compatible fallback, request a local patch, or replan. Each proposed replacement is checked before installation, and supervised mode also requires an explicit approval. Fig.~\ref{fig:recovery} shows these decisions.
 
 Repeating a write operation can repeat its side effect. Before retrying a write, the runtime checks the recorded side effects and applies conservative safety rules. Completing execution does not mean the task succeeded: the oracle may reject an output that has the right structure and the wrong answer. When a budget runs out, the resulting failure or abstention is recorded as such.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[node distance=4mm, every node/.style={draw,rounded corners,align=center,font=\footnotesize,minimum width=5.6cm,minimum height=6mm}, >={Stealth}]
-\node (g) {Task and catalog $\rightarrow$ local generation};
-\node[below=of g] (v) {Typed schema, graph and dataflow validation};
-\node[below=of v] (s) {Compilation $\rightarrow$ Sherpa execution and monitor};
-\node[below=of s] (r) {Failure $\rightarrow$ bounded recovery $\rightarrow$ checked version};
-\node[below=of r] (o) {Output, trajectory and post-run independent oracle};
-\draw[->] (g)--(v);\draw[->] (v)--(s);\draw[->] (s)--(r);\draw[->] (r)--(o);
-\end{tikzpicture}
+\includegraphics[width=0.92\columnwidth]{figures/pipeline.drawio.png}
 \caption{Implemented pipeline. Recovery candidates return to validation and execution, and the independent oracle runs only after the run ends. The diagram shows capabilities; it does not claim that live model repairs succeeded.}
 \label{fig:pipeline}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/recovery.drawio.png}
+\caption{Recovery decisions under the standard budget. A retry keeps the current workflow. A fallback, patch, or replan must pass validation, and in supervised mode human approval, before it is installed.}
+\label{fig:recovery}
 \end{figure}
 
 \subsection{Evidence preservation}
